@@ -1,6 +1,6 @@
 # Writing concise pull request descriptions
 
-Use this guide with the [GitHub PR template](PULL_REQUEST_TEMPLATE.md), [development flow](../rules/development-flow.md#pull-requests) and [verification rules](../rules/verification.md). Keep `What changed` and `Validation`; add the other sections only when they help the reviewer.
+Use this guide with the [GitHub PR template](../../.github/PULL_REQUEST_TEMPLATE.md), [development flow](../rules/development-flow.md#pull-requests) and [verification rules](../rules/verification.md). Keep `What changed` and `Validation`; add the other sections only when they help the reviewer.
 
 ## Before writing
 

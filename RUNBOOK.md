@@ -25,6 +25,7 @@ Use this runbook to start the project locally, check changes, investigate a buil
 - Do not store tokens, keys, passwords or secret variable values in Git or in this document.
 - Collect diagnostic evidence first; base a rollback decision on the confirmed cause.
 - Do not describe an endpoint, integration or procedure as available until it has been implemented and verified.
+- This document is for whoever operates the system, today and after the hand-over: it states how things are built and run, not who in the team decided or owns what (`docs/rules/boundaries.md`, "Always do").
 
 ---
 
@@ -35,6 +36,8 @@ Use this runbook to start the project locally, check changes, investigate a buil
 | Local | Current checkout | `http://localhost:3000` | Available through `pnpm dev` |
 | Test | `dev` branch | Vercel | Not set up yet |
 | Live website | `main` branch | The client's hosting | Not set up yet (open question O4 in `docs/architecture/decisions.md`) |
+
+Who owns the account behind each environment is recorded in the developers' private notes, not here; at the hand-over every environment the client keeps is moved to the client's own accounts.
 
 ---
 

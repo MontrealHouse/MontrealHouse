@@ -1,6 +1,6 @@
 # Codex setup
 
-For a developer who drives this project with OpenAI Codex (CLI or IDE extension). A Claude Code user copies `docs/templates/CLAUDE.md` to the repository root as a local, uncommitted file; it imports the same files.
+For a developer who drives this project with OpenAI Codex (CLI or IDE extension). A Claude Code user copies `docs/templates/CLAUDE.md` from the team's template repository `LesiaUKR/nextjs-js-project-template` to the repository root as a local, uncommitted file; it imports the same files.
 
 ## What Codex reads
 
