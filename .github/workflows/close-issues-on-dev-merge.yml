@@ -1,0 +1,48 @@
+name: Close issues on merge into dev
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [dev]
+
+permissions:
+  issues: write
+
+jobs:
+  close-issues:
+    name: Close the issues named in the pull request
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          failed=0
+          numbers=$(printf '%s\n' "$PR_BODY" \
+            | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?):?[[:space:]]+#[0-9]+\b' \
+            | grep -oE '[0-9]+$' \
+            | sort -un || true)
+
+          for number in $numbers; do
+            kind=$(gh api "repos/$GH_REPO/issues/$number" \
+              --jq 'if .pull_request then "pull-request" else .state end') || {
+              printf '::warning::Could not read #%s\n' "$number"
+              failed=1
+              continue
+            }
+            case "$kind" in
+              open)
+                gh issue close "$number" --reason completed \
+                  --comment "Closed by #$PR_NUMBER merged into dev." || failed=1
+                ;;
+              closed) printf 'Skipped #%s: already closed\n' "$number" ;;
+              *) printf 'Skipped #%s: a pull request\n' "$number" ;;
+            esac
+          done
+
+          exit "$failed"

@@ -1,0 +1,6 @@
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+  . "$HOME/.nvm/nvm.sh"
+  nvm use --silent >/dev/null
+fi
+
+./node_modules/.bin/lint-staged --max-arg-length 4000

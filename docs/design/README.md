@@ -1,0 +1,70 @@
+# Design sources
+
+Where the design lives, what we take from it, and how to notice it changed. Every other document links here instead of repeating URLs. **Skeleton:** the table and the access section are filled when the client hands over the design (open question O3 in [../architecture/decisions.md](../architecture/decisions.md)); the procedure below is the one the team already works by.
+
+## The places
+
+| What | Where | Use it for |
+| --- | --- | --- |
+| **Final design, deployed or shared** | `<URL of the deployed design, or the Figma file>` | Every page, layout, interaction and form as they must look and behave |
+| **Design-system catalogue** | `<URL or Figma page, if one exists>` | Tokens, typography, component states — the source of truth for the token layer and the base components |
+| **Reference implementation** | `<repository, if one exists>` | Reading the code behind a behaviour: component logic, copy, content shapes |
+
+**The current design, not a local checkout or an older export, is what we implement against.** If two deployments or two files exist, the client says which one is canonical; until then say which one you treat as canonical and why.
+
+## Access
+
+`<How access is granted and checked: a Figma invitation, `gh repo view <owner>/<repo>`, a staging password.>` Without access to a reference repository the deployed design and its catalogue are still fully usable; reading a file from the repository is a convenience, never a prerequisite.
+
+## What we take, and what we do not
+
+Take: pages and layouts, responsive behaviour, fonts, colours, spacing, reusable UI patterns, interaction states, copy, and the shapes the content implies (an entity's facts, gallery, SEO fields).
+
+Do not port: another stack's code — its TypeScript, its database layer, its runtime, its hand-written global stylesheet. Our stack is decided separately in [../architecture/decisions.md](../architecture/decisions.md); pages are rebuilt on our tokens rather than ported.
+
+Known defects in a reference are recorded here as they are found, so they are not copied as patterns.
+
+## The design is still moving
+
+Nothing here is frozen, so **an issue is a dated snapshot of the design, never the specification.** The current design — the pages and, where one exists, the design-system catalogue — wins over any value written into an issue, into these docs, or into an earlier note.
+
+**A reference does not always follow its own system.** Pages may use sizes, colours, spacings and radii that the catalogue does not name, and the same role may be drawn with values a few pixels apart on different pages. So a style check reads both: the page the task reproduces, and the catalogue entry for the same role. Where they disagree, neither wins by default — **the developer decides** which value or token the code uses, after seeing the options with their values.
+
+## Design verification before implementation
+
+Rule 14 in [../rules/RULES.md](../rules/RULES.md). It applies to every task that reproduces the design — the token layer, base components, layout, any public page, any restyling — and it happens **before the plan**, because what it finds changes the plan.
+
+1. Open the design of the page your task reproduces and measure what it shows; then open the catalogue and inspect the sections your task touches (colour, typography, layout and tokens, iconography, actions, forms, selection, navigation, data display, cards, feedback, overlays, motion, accessibility). Note every place where the page and the catalogue disagree.
+2. Where a reference repository exists, read the corresponding definitions on its main branch and note the commit SHA you read. Without repository access, the design alone is enough — say so in the comment.
+3. **Comment on the issue**: the verification date, the version or SHA you read, every difference from the snapshot in the issue, and every disagreement between the page and the catalogue — or "no differences" when there are none.
+4. **Ask the developer** to decide every style or token difference: for each one, the page value, the catalogue value, the existing token that is closest, and what changes on screen. Record the decision in the plan; never choose a value yourself.
+5. Implement only the values that check and those decisions confirmed. Never carry a value over from an older snapshot, from a reference's legacy stylesheet, or from earlier notes.
+6. Repeat the check when work resumes after a pause of more than a few days.
+
+Inside a catalogue, the **token tables and the component examples are the specification**; the descriptive prose around them is commentary. Where the two disagree, the table wins. Only a disagreement between the table and the implementation, or between the catalogue and a page, is a real question, and the developer decides it (they may consult the designer) rather than whoever writes the code.
+
+The acceptance criteria of a design task carry this check as their first item, so a pull request cannot close the issue without it.
+
+## Our own design-system page
+
+The first UI tasks build a catalogue of **our** components, mirroring the reference one, at `app/admin/design-system/`. It is the place to confirm that every component has every state the design defines. It lives under `/admin` so it is behind the login and out of the public site.
+
+## Our tokens and the findings
+
+Written with the token layer:
+
+- `design-tokens.md` — every token in `app/globals.css`, how to write it as a class or a variable, and how to map a new page without inventing a token per value. The rules it follows are in [../rules/code-conventions.md](../rules/code-conventions.md), "Styling".
+- `site-design-findings.md` — differences between the public site and the design, each with its fix, its status and, where values changed, a was → now table.
+- `admin-design-findings.md` — the same for the admin.
+
+## Admin screens
+
+If the design team delivers no design for the admin area, admin screens are designed by us, **in Figma, before they are coded**, from the tokens and components the public system already has. Rule 14 does not apply to them — there is nothing deployed to compare with — and the approved Figma frame is the brief for the implementation instead.
+
+- **Approval before code.** The developer who owns the task approves the frame, its proposed strings, and the component and folder names its spec block proposes. Nothing is coded before that, and no folder is created from a plan alone.
+- **The prompt.** The previous project kept an invariant prompt for every admin design session (the file, the tokens as a closed set, instantiate-never-redraw, the prohibition on editing anything that exists, the report). It is bound to that project's Figma file and tokens and was not carried over; write this project's version when the first admin screen is designed, reusing its gates: a brief before any layout, the file verified before the first edit, write access limited to one new frame per screen, every fill resolving to a token, every control an instance of an existing component, and "report and offer, never act" when something is missing.
+- **Open interface questions** are settled with [ux-practice-review.md](ux-practice-review.md) — one question, real sources, each marked verified or from memory — and the outcome is recorded in [ux-standards.md](ux-standards.md), which every later session reads first.
+
+## Open questions for the design team
+
+Tracked as O-IDs in [../architecture/decisions.md](../architecture/decisions.md).

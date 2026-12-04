@@ -1,0 +1,102 @@
+[
+  {
+    "color": "2da44e",
+    "description": "New functionality or feature",
+    "name": "feature"
+  },
+  {
+    "color": "d73a4a",
+    "description": "Something isn't working as expected",
+    "name": "bug"
+  },
+  {
+    "color": "e99695",
+    "description": "Code improvement without changing functionality",
+    "name": "refactor"
+  },
+  {
+    "color": "0969da",
+    "description": "Frontend development and client-side logic",
+    "name": "frontend"
+  },
+  {
+    "color": "8250df",
+    "description": "Backend, API, and server-side logic",
+    "name": "backend"
+  },
+  {
+    "color": "fb8500",
+    "description": "Admin panel functionality",
+    "name": "admin"
+  },
+  {
+    "color": "9a6700",
+    "description": "Database schema, migrations, and queries",
+    "name": "database"
+  },
+  {
+    "color": "bf5af2",
+    "description": "User interface, interactions, and responsive design",
+    "name": "UI/UX"
+  },
+  {
+    "color": "f1e05a",
+    "description": "Performance and loading optimizations",
+    "name": "performance"
+  },
+  {
+    "color": "b60205",
+    "description": "Authentication, authorization, and security",
+    "name": "security"
+  },
+  {
+    "color": "d876e3",
+    "description": "Tokens, base UI, design-system page",
+    "name": "design-system"
+  },
+  {
+    "color": "5319e7",
+    "description": "Project setup, tooling, shared foundations",
+    "name": "infrastructure"
+  },
+  {
+    "color": "0052cc",
+    "description": "CI, hosting, environments, deploy",
+    "name": "devops"
+  },
+  {
+    "color": "0075ca",
+    "description": "RUNBOOK, README, decisions",
+    "name": "documentation"
+  },
+  {
+    "color": "3e4b9e",
+    "description": "Groups issues; body holds the checklist",
+    "name": "epic"
+  },
+  {
+    "color": "b60205",
+    "description": "Blocks other work — start first",
+    "name": "priority:P0"
+  },
+  {
+    "color": "e99695",
+    "description": "Needed for MVP",
+    "name": "priority:P1"
+  },
+  {
+    "color": "fbca04",
+    "description": "Needed for full scope, not MVP",
+    "name": "priority:P2"
+  },
+  {
+    "color": "000000",
+    "description": "Waiting on an open question — O-ID named in the body",
+    "name": "blocked"
+  },
+  {
+    "color": "c5def5",
+    "description": "May move after the MVP milestone without breaking others",
+    "name": "mvp-deferrable"
+  }
+]

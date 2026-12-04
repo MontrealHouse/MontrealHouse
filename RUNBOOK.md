@@ -1,0 +1,136 @@
+# MontrealHouse Runbook
+
+Operational guide for developing, checking and deploying the MontrealHouse website. Every new service, environment or critical workflow gets exact commands, an owner and a verification procedure here.
+
+**Current state:** the repository holds the Next.js 16 scaffold with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 configured against a local PostgreSQL in Docker, and the documentation in `docs/`. The schema has no models and no migrations yet; there is no public page beyond the start page and no admin.
+
+## Contents
+
+1. [Purpose and boundaries](#1-purpose-and-boundaries)
+2. [Environments and sources of truth](#2-environments-and-sources-of-truth)
+3. [Access and configuration](#3-access-and-configuration)
+4. [Local development](#4-local-development)
+5. [Quality checks](#5-quality-checks)
+6. [Deployment and rollback](#6-deployment-and-rollback)
+7. [Incident response](#7-incident-response)
+8. [Common issues](#8-common-issues)
+
+---
+
+## 1. Purpose and boundaries
+
+Use this runbook to start the project locally, check changes, investigate a build failure or record an incident.
+
+- Before changing infrastructure, confirm the repository, branch, environment and target service.
+- Do not store tokens, keys, passwords or secret variable values in Git or in this document.
+- Collect diagnostic evidence first; base a rollback decision on the confirmed cause.
+- Do not describe an endpoint, integration or procedure as available until it has been implemented and verified.
+
+---
+
+## 2. Environments and sources of truth
+
+| Environment | Code source | Host | Status |
+| --- | --- | --- | --- |
+| Local | Current checkout | `http://localhost:3000` | Available through `pnpm dev` |
+| Test | `dev` branch | Vercel | Not set up yet |
+| Live website | `main` branch | The client's hosting | Not set up yet (open question O4 in `docs/architecture/decisions.md`) |
+
+---
+
+## 3. Access and configuration
+
+Variable names are listed in `.env.example`; values live only in `.env.local` locally and in each environment's settings. To be filled as each service is connected.
+
+---
+
+## 4. Local development
+
+### Prerequisites
+
+- Node.js 26 — `nvm use` reads `.nvmrc`.
+- pnpm 12 — the version is pinned in `packageManager` in `package.json`; pnpm switches to it inside the project.
+- Docker Desktop — for the local database and Mailpit.
+
+### Start
+
+```bash
+nvm use
+pnpm install
+pnpm db:up
+pnpm dev
+```
+
+### Local database and mail
+
+`pnpm db:up` starts two containers from `docker-compose.db.yml` with the settings from `.env.local` (`pnpm db:down` stops them; the data stays in the `postgres_data` volume):
+
+| Container | Port | What for |
+| --- | --- | --- |
+| `montrealhouse-postgres` (PostgreSQL 18) | `DB_PORT` from `.env.local`, 5435 by default | The local database; `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env.local` point to it |
+| `montrealhouse-mailpit` | 1025 (SMTP), 8025 (web) | Catches every e-mail the app sends locally; read them at `http://localhost:8025` |
+
+`.env.local` for the local database (no secrets — these are the container's own credentials):
+
+```text
+DATABASE_URL=postgresql://montrealhouse:montrealhouse@localhost:5435/montrealhouse?schema=public
+DATABASE_URL_UNPOOLED=postgresql://montrealhouse:montrealhouse@localhost:5435/montrealhouse?schema=public
+DB_PORT=5435
+MAIL_HOST=localhost
+MAIL_PORT=1025
+```
+
+Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`. Until the first migration exists, `pnpm db:migrate:status` ends with exit code 1 and «No migration found» — expected. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
+
+---
+
+## 5. Quality checks
+
+The gate runs before a commit, a pull request or "done" (`docs/rules/verification.md`); each command must exit with 0:
+
+```bash
+pnpm lint
+pnpm format:check
+pnpm knip
+pnpm build
+```
+
+There is no automated test runner; behaviour is checked by hand at `http://localhost:3000`.
+
+Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
+
+---
+
+## 6. Deployment and rollback
+
+To be written when the test environment on Vercel is set up and verified.
+
+---
+
+## 7. Incident response
+
+1. Record the start time, environment and visible impact.
+2. Check the URL, response status, most recent deployment or commit, and relevant log messages.
+3. Reproduce the problem in an available environment.
+4. Decide whether a rollback, a code fix or a configuration change is appropriate.
+5. After recovery, repeat the check and record the result.
+
+---
+
+## 8. Common issues
+
+### `pnpm -v` shows an older pnpm inside the project
+
+pnpm switches to the version in `packageManager` in `package.json`. If that field names an older version, update it to the pinned one (`pnpm@12.26.0`). Outside the project the globally installed pnpm runs.
+
+### The pre-commit hook blocks a commit
+
+Read the error of the specific ESLint or Prettier task, fix the file and stage it again. Do not bypass the hook with `--no-verify`. If `commit-msg` blocks the commit, rewrite the message in the format of `CONTRIBUTING.md`.
+
+### The database port is already in use
+
+`pnpm db:up` fails with «port is already allocated» when another PostgreSQL — a local service or another project's container — holds the port. Pick a free port, set it as `DB_PORT` in your `.env.local` and in the two database URLs, and run `pnpm db:up` again. The compose file reads the port from `.env.local`, so nothing in the repository changes.
+
+### Knip reports unused code
+
+Look at unused files first, then exports and dependencies: one unreachable entry point causes several findings further down. If a file is used by convention or through a dynamic import, correct the Knip entry points before deleting code.

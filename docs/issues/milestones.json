@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Sprint 1 — Foundation",
+    "weeks": "0–1 (4–12 Dec 2026)",
+    "due_on": "2026-12-12",
+    "description": "Scaffold and tooling, CI, the Vercel test project deploying dev, the Neon project on the company's account with production and dev branches, locale routing UA/EN, layout shell and tokens from the concept, Prisma schema (materials with translations, media pointers, leads outbox, admin users, audit), admin login and shell with the two roles superadmin and marketer (permission checks), signed uploads to the developer's Cloudinary dev account."
+  },
+  {
+    "title": "Sprint 2 — Home, forms, admin",
+    "weeks": "2 (15–19 Dec 2026)",
+    "due_on": "2026-12-19",
+    "description": "The ten landing blocks on the approved design, desktop and mobile; forms with the outbox, CRM G+ delivery and the e-mail copy; admin materials (list, form, cover, gallery, UA/EN text, visibility, order) and the accounts screen for superadmin; public news list, publication page and the home slider."
+  },
+  {
+    "title": "Sprint 3 — The rest of the site",
+    "weeks": "3 (22–26 Dec 2026)",
+    "due_on": "2026-12-26",
+    "description": "English version, third-party scripts (messenger widget, Binotel, GA4, Meta Pixel, Google Ads) and analytics events, SEO basics, 301 redirects from the old sitemap, news migration, legal documents, performance against the 1 MB target, test plans, security review; production pipeline prepared."
+  },
+  {
+    "title": "Sprint 4 — Launch",
+    "weeks": "4 (29–31 Dec 2026)",
+    "due_on": "2026-12-31",
+    "description": "Production environment on the client's hosting with the company's accounts, production data, final checks, the switch of the domain, hand-over."
+  }
+]

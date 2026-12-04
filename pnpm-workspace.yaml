@@ -1,0 +1,17 @@
+saveExact: true
+
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  sharp: false
+  unrs-resolver: false
+
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: '10'
+    eslint-plugin-jsx-a11y>eslint: '10'
+    eslint-plugin-react>eslint: '10'
+
+minimumReleaseAgeExclude:
+  - globster@1.0.1
+  - knip@6.51.1

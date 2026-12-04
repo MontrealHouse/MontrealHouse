@@ -1,0 +1,7 @@
+AGENTS.md
+pnpm-lock.yaml
+prisma/generated
+.dev-notes
+.claude
+docs
+CLAUDE.md

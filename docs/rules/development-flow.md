@@ -1,0 +1,56 @@
+# Development flow
+
+## Branches
+
+- `main` — production. Receives merges from `dev` only, after client approval.
+- `dev` — integration branch; the client reviews it on the stable dev deployment. Every feature pull request targets `dev`.
+- Work branches start from `dev` and are named `<issue>-<type>-<short-slug>`: `2-feat-add-token-layer`, `6-feat-add-prisma-schema`, `31-fix-locale-switcher-path`. One issue per branch.
+  - `<issue>` is the GitHub number without `#`. It goes first so branches group by issue, `git branch --list '6-*'` finds yours, and GitHub links the branch to the issue.
+  - `<type>` is one of the commit types, and only these: `feat`, `fix`, `chore`, `docs`, `refactor`, `ci`. Not `feature`, not `bugfix`.
+  - `<short-slug>` starts with a verb where there is one to use (`add-`, `fix-`, `remove-`, `rename-`) and stays within five or six words. Do not paste the issue title in full — the number already points at it.
+- **A branch without an issue number** is allowed only for `chore` and `docs` work that has no ticket and never will: `chore-pin-devdeps`, `docs-fix-runbook-typo`. Anything a reviewer might need context for gets an issue first — the number is what makes the work findable six weeks later.
+- If an issue builds on another issue's unmerged branch, base on that branch and say so in the pull request — never wait for a merge. If the dependency merged meanwhile, merge `dev` into your branch (no rebase of shared branches).
+- Branch protection and CI on `main`/`dev` are set up in the first sprint. Until then the rules above are discipline, not enforcement.
+
+First local setup: `git fetch origin && git switch dev` — a fresh checkout may have only `main` locally. `dev` is created from `main` right after the first commit of the repository (decision W2). Put `.dev-notes/` in your global gitignore (`git config --global core.excludesFile`), not in the repository's.
+
+## Commits
+
+Conventional Commits 1.0.0 (`CONTRIBUTING.md`), enforced by commitlint: `<type>(<scope>)[!]: <description> <task code>`.
+
+- The type is one of `feat`, `fix`, `chore`, `docs`, `refactor`, `ci` — the same six as in branch names.
+- Scopes: seven, by the large parts of the site, in `commitlint.config.mjs` — `site` (public pages, layout, locales, SEO), `admin` (admin, sign-in and roles, materials, media), `forms` (forms, outbox, CRM, mail), `db` (schema, migrations, seed), `core` (logger, errors, wrappers, shared `lib/` modules), `ci` (workflows, deployment, tooling), `docs` (`docs/`, `README`, `RUNBOOK`, `AGENTS.md`). The scope is optional: a change that spans several parts goes without one. A new scope is added through a pull request only when none of the seven fits.
+- The header ends with the task code (`s1-12`; `s0-0` for work without a task), checked by the local `header-task-code` rule in `commitlint.config.mjs`. The rule accepts a bounded range of sprints; a new sprint beyond it widens the range first (see `docs/issues/README.md`, "Creating issues").
+- The header is at most 100 characters; a pull request title has the same shape and no length limit.
+- Small, self-contained commits; each passes the pre-commit hook. No `wip` commits on a branch that will be reviewed without squashing.
+- The body explains _why_ when the title is not enough.
+- **Trailers: none.** Do not add AI co-author lines, "generated with" lines or tool signatures to commits or pull request descriptions in this repository.
+- Hooks are never bypassed (`--no-verify`).
+- **How an agent hands over git work.** The developer runs every git command themselves. The agent gives each command in its own code block (`git add` with all the files of the commit on one line, `git push` separately), so each can be copied on its own; the commit message is given as plain text in a block of its own for the commit window of the editor, never as a `git commit -m` command.
+
+## Pull requests
+
+- Title: conventional, same format as a commit, task code included (checked by `.github/workflows/commit-messages.yml`, together with every commit of the pull request).
+- Body: the template in `.github/PULL_REQUEST_TEMPLATE.md` — what changed, and under **Validation** the gate commands run with their result, the manual checks done, and what is not covered. Add `Closes #<issue>`.
+- Target `dev`. Squash-merge; the final title stays conventional.
+- Nothing foreign travels in a pull request: work that belongs to another issue is left out and raised as a follow-up issue.
+- Review by the other developer before merge (`CODEOWNERS` applies). The review checks the diff against `quality-criteria.md` and cites the ID in each finding. Address findings with new commits, not force-pushes, while the review is open.
+- `AGENTS.md` churn from `next dev` is committed with the work.
+
+## Issue lifecycle
+
+1. Read the live issue: `gh issue view <n> --comments`. Before creation the file in `docs/issues/` is the source and is edited freely; after creation GitHub is the source of truth and the file is kept in sync with it (point 6).
+2. Check `Depends on` and `Blocked by` in the issue footer, and the O-IDs in `docs/architecture/decisions.md`. An issue labelled `blocked` is not started without the answer.
+3. If the issue reproduces the design, verify it against the deployed reference pages and the reference's design-system page, comment the result on the issue, and let the developer decide every style or token difference (RULES 14, `docs/design/README.md`).
+4. Plan (`work-format.md`) → approval → branch → implement → gate → pull request.
+5. Acceptance criteria are ticked one by one in the pull request's Validation section.
+6. When scope changes during the work, rewrite the issue body to the current contract (`gh issue edit <n> --body-file`) and update the matching file in `docs/issues/` in the same change. Align the pull request title when one exists, and explain in the pull request body what changed in the issue scope and why, whether the pull request already exists or is created later. GitHub's issue-description edit history shows the previous text while available; the pull request explains the reason. The diff must not drift from the ticket silently, and a stale body misleads every reader.
+
+## Definition of done
+
+- Every acceptance criterion of the issue is met and stated as verified in the pull request.
+- The four gate commands pass; a Prisma change has a committed migration and `pnpm db:migrate:status` is clean on the development database.
+- The diff meets `quality-criteria.md`; no review finding is left open.
+- `RUNBOOK.md` and `.env.example` are updated in the pull request where the change touches environment or services. `docs/architecture/overview.md` is updated in the same pull request where the schema or the structure moved; `docs/` is committed, so the change reaches the other developer with the merge.
+- No secret, no `.dev-notes/`, no unrelated file in the diff.
+- Merged into `dev` and visible on the dev deployment.

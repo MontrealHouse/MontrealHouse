@@ -1,0 +1,6 @@
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+  . "$HOME/.nvm/nvm.sh"
+  nvm use --silent >/dev/null
+fi
+
+./node_modules/.bin/commitlint --edit "$1"
