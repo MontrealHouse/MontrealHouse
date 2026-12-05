@@ -1,6 +1,6 @@
 # Backlog — `docs/issues/`
 
-The files in this folder are the GitHub issues, labels and milestones of the repository as they were written and reviewed. Until an issue is created, the file here is the source: edit it freely, the script creates the issue from it. Once an issue exists in GitHub, **GitHub is the source of truth** — read it live with `gh issue view <n> --comments`. When an issue body is rewritten (a scope change during the work), the file here is updated in the same change so the archive matches GitHub. The pull request explains what changed and why (`../rules/development-flow.md`, issue lifecycle).
+This folder holds how issues are written and the tooling that creates them: the template, the labels, the milestones and the script. **The issues themselves live only in GitHub** — the issue list, the milestones and the board are the single source of truth; read an issue live with `gh issue view <n> --comments`. A developer drafts specifications as local files in `sprint-N/` (and `epics/`), which the script reads to create the issues; these drafts and the script's registry `created.json` are listed in `.gitignore` and are never committed, so no second copy of a task can go stale in the repository. A scope change is made in the GitHub issue, with a comment that gives the reason (`../rules/development-flow.md`, issue lifecycle).
 
 ## Contents
 
@@ -8,11 +8,11 @@ The files in this folder are the GitHub issues, labels and milestones of the rep
 | --- | --- |
 | `labels.json` | GitHub label names, colours and descriptions — the set the previous project settled on; the script requires every label an issue uses to exist already |
 | `milestones.json` | Sprint titles, weeks, due dates and scope descriptions of the four sprints; existing due dates on GitHub are preserved |
-| `epics/E1…En.md` | Epic specifications; an epic groups issues and its body holds the checklist (created with the first backlog) |
-| `sprint-1/…sprint-N/` | Task specifications; folder and task code preserve their origin, while `milestone` records current placement |
+| `epics/E1…En.md` | Local drafts of epic specifications, not committed; optional |
+| `sprint-1/…sprint-N/` | Local drafts of task specifications that the script publishes; not committed |
 | `issue-writing-template.md` | Required problem/result-led structure and UI wireframes |
 | `create-issues.py` | Live identity reconciliation, selected creation and native parent links |
-| `created.json` | Script-managed local/live identity map, including manually created issues; never edit by hand (created on the first run) |
+| `created.json` | Script-managed local map of drafts to GitHub numbers; not committed |
 
 ## Issue format
 
@@ -36,7 +36,7 @@ blocked_by: []
 
 A replaced planning bundle has `status: superseded` and `superseded_by`; it remains in the archive and is never published. A code does not change when its issue moves to another sprint.
 
-The script appends a named metadata footer (`ID`, `Part of`, `Estimate`, `Suggested owner`, `Depends on`, `Blocked by open question`). Once an issue exists, read its live body and comments; update the local copy and live body together for an approved scope change and add the required reason comment. Preserve historical states, assignments and completed work unless explicitly changed.
+The script appends a named metadata footer (`ID`, `Part of`, `Estimate`, `Suggested owner`, `Depends on`, `Blocked by open question`). Once an issue exists, read its live body and comments; an approved scope change is made in the live body with the required reason comment — the local draft is not kept in step. Preserve historical states, assignments and completed work unless explicitly changed.
 
 ## MVP boundary
 
@@ -82,7 +82,7 @@ The script reads the sprint folders listed in its `SPRINT_DIRS` constant and nam
 
 ## What the script does not do
 
-- It does not rewrite an existing issue body from a local file. Use a prepared UTF-8 body file with `gh issue edit --body-file`, synchronize both copies and post the approved scope-change reason.
+- It does not rewrite an existing issue body from a local file. Use a prepared UTF-8 body file with `gh issue edit --body-file` and post the approved scope-change reason.
 - It does not recreate the Project or reset existing workflow states. Add newly published issues to the board and set their initial status explicitly; preserve existing items.
 - It does not invent dependencies, close issues, change due dates or make an implementation/release claim. Native parent links are checked; a child already under another parent is refused rather than moved.
 

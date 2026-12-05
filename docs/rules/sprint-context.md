@@ -4,7 +4,7 @@ The current state only. This file is read at the start of every agent session (`
 
 - **The whole file: at most 1,000 words.**
 - **One "Current handoff" section, at most 250 words.** A new handoff replaces it; it is never added above the previous one. Earlier versions stay in git (`git log -p docs/rules/sprint-context.md`); there is no archive file.
-- **No copy of the backlog.** Sprints are GitHub milestones (`docs/issues/milestones.json`), tasks are GitHub issues (specifications in `docs/issues/sprint-N/`), owners and statuses are on the board. This file names the current milestone and, in the handoff, the issues in progress — by number, one line each — but never tables of a sprint's tasks, estimates or statuses. When in doubt, GitHub wins: `gh issue list --milestone "<current sprint>"`.
+- **No copy of the backlog.** Sprints are GitHub milestones (`docs/issues/milestones.json`), tasks are GitHub issues (drafted locally, never committed), owners and statuses are on the board. This file names the current milestone and, in the handoff, the issues in progress — by number, one line each — but never tables of a sprint's tasks, estimates or statuses. When in doubt, GitHub wins: `gh issue list --milestone "<current sprint>"`.
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
@@ -16,7 +16,7 @@ The current state only. This file is read at the start of every agent session (`
 ## Where the project is
 
 - Four sprints (`docs/issues/milestones.json`): foundation, then the home page with forms and the admin, then the rest of the site, then the launch. The design arrives in parallel with the development, so the client's response time on materials and approvals is the main risk.
-- Scope: a landing page, a news section with a publication page, an admin for news in Ukrainian, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, third-party scripts installed from the client (messenger widget, call tracking, analytics), SEO basics and 301 redirects from the old site. Browsers: current Chrome and Safari, mobile iOS and Android. Decided: locales (E1), form delivery (F1), the material model (B1), the admin roles (C1); open: the design sources (O3) and the hosting of the live site (O4).
+- Scope: a landing page, a news section with a publication page, an admin for news in Ukrainian, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, third-party scripts installed from the client (messenger widget, call tracking, analytics), SEO basics and 301 redirects from the old site. Browsers: current Chrome and Safari, mobile iOS and Android. Decided: locales (E1), form delivery (F1), the news model with a dictionary of types (B1), the admin roles (C1); open: the design sources (O3) and the hosting of the live site (O4).
 - Team: Lesia and Viktor, as in the previous project; the Vercel test project is on Viktor's account, and he adds its secrets to the repository; `docs/` is committed and changes in pull requests (decision W1). Plain JavaScript (decision A1); branch model `main` ← `dev` ← work branches, `dev` created right after the first commit (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
 - Nothing from the client's contract or specification is quoted in `docs/` — no terms, dates of payment or acceptance, approval windows or internal documents: the repository may be opened or handed to the client with its history. Those live in each developer's `.dev-notes/`.
 
@@ -33,7 +33,9 @@ Drop a row when it is answered.
 | Visual materials, rights and web licences of the brand fonts | The design, every UI task |
 | The news items to migrate; confirmation of the locale scheme, of the redirect of old `/ru/*` addresses to the Ukrainian pages and of the news slug map (decision E1) | The redirects issue and the migration |
 | The CRM API token, over a secure channel | Switching on the CRM delivery (F1) |
+| Phone confirmation for the client's mailbox, to register Neon on the client's account | The Neon project (D1); local work continues on Docker |
 | Design approval of the concept and of the home page | The home page, the remaining pages |
+| The name of the news section and its types in the design | The schema names and the types screen (B1) |
 
 ## Known facts easy to forget
 

@@ -44,3 +44,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# issue drafts: GitHub is the source of truth for tasks
+/docs/issues/sprint-*/
+/docs/issues/epics/
+/docs/issues/created.json
