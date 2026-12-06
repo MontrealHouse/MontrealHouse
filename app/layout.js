@@ -1,3 +1,5 @@
+import { defaultLocale, getEnabledLocale } from '@/lib/i18n/locales';
+
 import './globals.css';
 
 export const metadata = {
@@ -7,7 +9,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang={defaultLocale} dir={getEnabledLocale(defaultLocale).dir}>
       <body>{children}</body>
     </html>
   );
