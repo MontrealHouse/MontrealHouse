@@ -8,17 +8,18 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 4 December 2026
+## Current handoff — 6 December 2026
 
-- **Project state:** the repository is empty apart from `docs/`. The Next.js project is not scaffolded yet.
-- **Next step:** scaffold the Next.js 16 project step by step with the developer, porting the tooling listed in `docs/setup/tooling-checklist.md`; copy the templates from `docs/templates/` into place.
+- **State:** the Next.js 16 scaffold with the shared tooling is on `main` and `dev` (`dev` default, CI green). Labels, four milestones and Sprint 1 issues #1–#5 are on GitHub. The Vercel deploy workflow fails until `VERCEL_TOKEN` is added to the secrets. The Neon project on the client's account is not created yet; local work runs on Docker.
+- **In progress:** #1 — plan approved, no branch yet. On 6 December the action wrapper, `AuthError`, the zod mapping, the result helpers and `zod` moved to #4 (nothing in #1 imports them, `pnpm knip` would fail); `GET /api/health` added as the route wrapper's consumer; the locale registry moved into #1.
+- **Next:** branch `1-feat-logger-errors-wrappers` from `dev`; then #2 and #3.
 
 ## Where the project is
 
-- Four sprints (`docs/issues/milestones.json`): foundation, then the home page with forms and the admin, then the rest of the site, then the launch. The design arrives in parallel with the development, so the client's response time on materials and approvals is the main risk.
-- Scope: a landing page, a news section with a publication page, an admin for news in Ukrainian, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, third-party scripts installed from the client (messenger widget, call tracking, analytics), SEO basics and 301 redirects from the old site. Browsers: current Chrome and Safari, mobile iOS and Android. Decided: locales (E1), form delivery (F1), the news model with a dictionary of types (B1), the admin roles (C1); open: the design sources (O3) and the hosting of the live site (O4).
-- Team: Lesia and Viktor, as in the previous project; the Vercel test project is on Viktor's account, and he adds its secrets to the repository; `docs/` is committed and changes in pull requests (decision W1). Plain JavaScript (decision A1); branch model `main` ← `dev` ← work branches, `dev` created right after the first commit (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
-- Nothing from the client's contract or specification is quoted in `docs/` — no terms, dates of payment or acceptance, approval windows or internal documents: the repository may be opened or handed to the client with its history. Those live in each developer's `.dev-notes/`.
+- Four weekly sprints (`docs/issues/milestones.json`): foundation; home page, forms and admin; the rest of the site; launch. The design arrives in parallel, so the client's response time is the main risk.
+- Scope: a landing page, a news section with a publication page, a Ukrainian admin for news, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, the client's third-party scripts, SEO basics and 301 redirects from the old site. Decided: locales (E1), form delivery (F1), the news model (B1), the admin roles (C1); open: design sources (O3), hosting (O4).
+- Team: Lesia and Viktor, as in the previous project; the Vercel test project is on Viktor's account, and he adds its secrets. `docs/` is committed (W1); plain JavaScript (A1); `main` ← `dev` ← work branches (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
+- Nothing from the client's contract or specification is quoted in `docs/` — no terms, payment or acceptance dates, approval windows: the repository may be handed to the client with its history. Those live in each developer's `.dev-notes/`.
 
 ## Waiting on the client
 
