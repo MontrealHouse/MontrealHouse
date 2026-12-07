@@ -43,7 +43,11 @@ Who owns the account behind each environment is recorded in the developers' priv
 
 ## 3. Access and configuration
 
-Variable names are listed in `.env.example`; values live only in `.env.local` locally and in each environment's settings. To be filled as each service is connected.
+Variable names are listed in `.env.example`; values live only in `.env.local` locally and in each environment's settings. The table grows as each service is connected.
+
+| Variable | Required | Meaning |
+| --- | --- | --- |
+| `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 
 ---
 
@@ -113,10 +117,20 @@ To be written when the test environment on Vercel is set up and verified.
 ## 7. Incident response
 
 1. Record the start time, environment and visible impact.
-2. Check the URL, response status, most recent deployment or commit, and relevant log messages.
-3. Reproduce the problem in an available environment.
-4. Decide whether a rollback, a code fix or a configuration change is appropriate.
-5. After recovery, repeat the check and record the result.
+2. Open `GET /api/health` on the affected environment. Status 200 with the body `{"ok":true,"data":{"status":"ok"}}` means the application process answers requests; the check covers nothing else (no database, no outside service).
+3. Check the URL, response status, most recent deployment or commit, and relevant log messages (see "Logging" below).
+4. Reproduce the problem in an available environment.
+5. Decide whether a rollback, a code fix or a configuration change is appropriate.
+6. After recovery, repeat the check and record the result.
+
+### Logging
+
+The server writes its log to standard output: one JSON object per line when `NODE_ENV` is `production`, a readable line otherwise. Every record carries `time`, `level`, `event`, `module` and `msg`; a record written while a request is handled also carries `requestId`.
+
+- **Where to read.** Wherever the host collects the process's standard output: on Vercel, the project's Runtime Logs; on a server started with `pnpm start`, the process output or the service log.
+- **Search keys.** An API response produced by a thrown error (status 4xx or 500) carries `requestId` in its JSON body, and the record of that failure carries the same value; a refusal the handler returns on purpose (validation, a conflict) carries no `requestId` and is logged at `debug` only. The "Something went wrong" page shows a `digest` in small print, and the `request_error` record written for that render carries the same `digest`.
+- **Levels.** `debug` records appear only in development or with `LOG_LEVEL=debug`. `warn` marks an expected failure (an error of a known class, `route_failed`); `error` marks an unexpected one (`route_crashed` for a route handler, `request_error` for a render caught by Next.js).
+- **Content.** Fields are restricted to an allow-list: a field outside it is dropped and named in `droppedFields`; a key such as `email`, `phone`, `password`, `token`, `authorization` or `cookie` is replaced with `[Filtered]` at any depth. The message of an unexpected error is logged as written, with the first six frames of its stack, so an error message never includes personal data, and the body of an outside service's response never becomes an error message (`docs/rules/code-conventions.md`, "Validation and errors").
 
 ---
 

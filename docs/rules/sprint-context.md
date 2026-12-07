@@ -10,9 +10,9 @@ The current state only. This file is read at the start of every agent session (`
 
 ## Current handoff — 6 December 2026
 
-- **State:** the Next.js 16 scaffold with the shared tooling is on `main` and `dev` (`dev` default, CI green). Labels, four milestones and Sprint 1 issues #1–#5 are on GitHub. The Vercel deploy workflow fails until `VERCEL_TOKEN` is added to the secrets. The Neon project on the client's account is not created yet; local work runs on Docker.
-- **In progress:** #1 — plan approved, no branch yet. On 6 December the action wrapper, `AuthError`, the zod mapping, the result helpers and `zod` moved to #4 (nothing in #1 imports them, `pnpm knip` would fail); `GET /api/health` added as the route wrapper's consumer; the locale registry moved into #1.
-- **Next:** branch `1-feat-logger-errors-wrappers` from `dev`; then #2 and #3.
+- **State:** the Next.js 16 scaffold with the shared tooling is on `main` and `dev` (CI green); Sprint 1 issues #1–#5 are on GitHub. The Vercel deploy workflow fails until `VERCEL_TOKEN` is added; the Neon project is not created yet, local work runs on Docker.
+- **In progress:** #1 on branch `1-feat-logger-errors-wrappers`, gate green, not committed: the logger with its field policy, the error classes, `withRoute` with `GET /api/health`, `instrumentation.js`, the error pages, the locale registry, `LOG_LEVEL` in `.env.example` and `RUNBOOK.md`. The action wrapper, `AuthError`, the result helpers and `zod` moved to #4. Left: the browser check of the error pages, the issue edits and comments on #1 and #4 (the "Development logging" item moves to #4), the commit, the pull request.
+- **Next:** #2 and #3 after #1 is merged.
 
 ## Where the project is
 
