@@ -6,3 +6,59 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum AdminRole {
+  SUPERADMIN @map("superadmin")
+  MARKETING  @map("marketing")
+}
+
+enum AuditAction {
+  CREATE @map("create")
+  UPDATE @map("update")
+  DELETE @map("delete")
+}
+
+model AdminUser {
+  id           String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  email        String     @unique @db.Citext
+  passwordHash String
+  role         AdminRole
+  isActive     Boolean    @default(true)
+  lastLoginAt  DateTime?  @db.Timestamptz(3)
+  createdAt    DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime   @updatedAt @db.Timestamptz(3)
+  sessions     Session[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id        String    @id
+  userId    String    @db.Uuid
+  expiresAt DateTime  @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AttemptWindow {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime @db.Timestamptz(3)
+}
+
+model AuditLog {
+  id        String      @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId    String      @db.Uuid
+  entity    String
+  entityId  String
+  locale    String?     @db.VarChar(8)
+  action    AuditAction
+  diff      Json?
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  user      AdminUser   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([entity, entityId])
+  @@index([userId])
+}

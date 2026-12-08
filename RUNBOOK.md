@@ -2,7 +2,7 @@
 
 Operational guide for developing, checking and deploying the MontrealHouse website. Every new service, environment or critical workflow gets exact commands, an owner and a verification procedure here.
 
-**Current state:** the repository holds the Next.js 16 scaffold with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 configured against a local PostgreSQL in Docker, and the documentation in `docs/`. The schema has no models and no migrations yet; there is no public page beyond the start page and no admin.
+**Current state:** the repository holds the Next.js 16 scaffold with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 configured against a local PostgreSQL in Docker, and the documentation in `docs/`. One migration creates the administrator tables (`AdminUser`, `Session`, `AttemptWindow`, `AuditLog`) and is applied locally and in CI; `lib/db.js` builds the database client. There is no public page beyond the start page and no admin screens yet; the model is described in `docs/architecture/overview.md`.
 
 ## Contents
 
@@ -47,6 +47,8 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 
 | Variable | Required | Meaning |
 | --- | --- | --- |
+| `DATABASE_URL` | Yes | The connection string the application uses through the `pg` adapter (on Neon, the pooled host). It must be present when the application is built and started: the client is created when `lib/db.js` is first loaded, and a missing variable fails that load with `Missing environment variable DATABASE_URL`. |
+| `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 
 ---
@@ -65,6 +67,7 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 nvm use
 pnpm install
 pnpm db:up
+pnpm db:migrate:deploy
 pnpm dev
 ```
 
@@ -87,7 +90,11 @@ MAIL_HOST=localhost
 MAIL_PORT=1025
 ```
 
-Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`. Until the first migration exists, `pnpm db:migrate:status` ends with exit code 1 and «No migration found» — expected. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
+Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
+
+After cloning: `pnpm db:up`, then `pnpm db:migrate:deploy` (or `pnpm db:migrate:dev`), then `pnpm db:migrate:status` — it must report «Database schema is up to date!». The first migration runs `CREATE EXTENSION IF NOT EXISTS citext` (case-insensitive e-mail), so the database role needs the right to create that extension: the local container's role and the CI role are superusers, and on Neon the project's role can create `citext`.
+
+A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
 
 ---
 

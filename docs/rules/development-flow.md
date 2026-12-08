@@ -23,10 +23,10 @@ Conventional Commits 1.0.0 (`CONTRIBUTING.md`), enforced by commitlint: `<type>(
 - The header ends with the task code (`s1-12`; `s0-0` for work without a task), checked by the local `header-task-code` rule in `commitlint.config.mjs`. The rule accepts a bounded range of sprints; a new sprint beyond it widens the range first (see `docs/issues/README.md`, "Creating issues").
 - The header is at most 100 characters; a pull request title has the same shape and no length limit.
 - Small, self-contained commits; each passes the pre-commit hook. No `wip` commits on a branch that will be reviewed without squashing.
-- The body explains _why_ when the title is not enough.
+- **The body is a bullet list**, never a prose paragraph: one item per change, with its visible result; a decision is named in words with its id in brackets. Written by the method of [simplified-technical-english.md](simplified-technical-english.md) — plain words, the active voice, one idea per item, no item longer than about 20 words and never over 100 characters (commitlint refuses a longer body line). Example: `- ids come from the database: uuid with DEFAULT uuidv7() on PostgreSQL 18 (decision D2)`. A one-line change may go without a body.
 - **Trailers: none.** Do not add AI co-author lines, "generated with" lines or tool signatures to commits or pull request descriptions in this repository.
 - Hooks are never bypassed (`--no-verify`).
-- **How an agent hands over git work.** The developer runs every git command themselves. The agent gives each command in its own code block (`git add` with all the files of the commit on one line, `git push` separately), so each can be copied on its own; the commit message is given as plain text in a block of its own for the commit window of the editor, never as a `git commit -m` command.
+- **How an agent hands over git work.** The developer runs every git command themselves. The agent gives each command in its own code block (`git add` with all the files of the commit on one line, `git push` separately), so each can be copied on its own; the commit message is given as plain text in a block of its own for the commit window of the editor, never as a `git commit -m` command. The full message — header and body — is printed in the same reply as the commands, every time the handover is given or changed; a reference to an earlier reply is not a handover.
 
 ## Pull requests
 

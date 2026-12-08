@@ -1,3 +1,4 @@
 {
+  "entry": ["lib/db.js"],
   "ignoreDependencies": ["@prisma/client"]
 }

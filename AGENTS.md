@@ -42,6 +42,7 @@ Next.js 16 App Router, React 19, **plain JavaScript** (no `.ts`/`.tsx`, no `tsco
 ```bash
 pnpm install --frozen-lockfile
 pnpm db:up               # local PostgreSQL and Mailpit in Docker, settings from .env.local
+pnpm db:migrate:deploy   # apply the committed migrations to the local database (also what CI runs)
 pnpm dev                 # http://localhost:3000
 
 pnpm lint                # the gate: all four, exit 0, before a commit or PR
@@ -50,9 +51,8 @@ pnpm knip
 pnpm build
 
 pnpm db:validate
-pnpm db:migrate:status   # exits 1 until the first migration exists — expected
+pnpm db:migrate:status   # 0 and «up to date» once the migrations are applied; 1 while one is pending — run db:migrate:deploy first
 pnpm db:migrate:dev --name <migration-name>
-pnpm db:migrate:deploy
 ```
 
 There is no test framework. Verification is the gate plus a manual check at `http://localhost:3000`; never claim tests passed.
@@ -64,7 +64,7 @@ There is no test framework. Verification is the gate plus a manual check at `htt
 - `prisma/schema.prisma` holds the datasource and the models, with translations in separate tables; the generated client in `prisma/generated/` is tool output. Prisma CLI reads `.env.local` through `prisma.config.mjs`. Locally the database runs in Docker on the port given by `DB_PORT` in `.env.local`, and both `DATABASE_URL` and `DATABASE_URL_UNPOOLED` point to it. On Neon, `DATABASE_URL` is the pooled host for the app and `DATABASE_URL_UNPOOLED` the direct host the CLI uses, both with `sslmode=require`.
 - Cloudinary: everything that knows Cloudinary lives in `lib/cloudinary/`, and an ESLint rule keeps it there. Admin uploads go from the browser straight to Cloudinary with a signature from the admin signing endpoint; the API key reaches the browser only in that response to a signed-in administrator; the secret never leaves the server. Unsigned presets are forbidden.
 - `dev` is the test environment: after a green CI run, a workflow deploys it to Vercel as that project's production deployment (decision H1). `main` receives `dev` for a release and deploys to the client's hosting, which is not set up yet (open question O4). Work branches have no deployments.
-- Locales are `uk` (the default, without a prefix) and `en` (under `/en`); there is no RTL (decision E1). The admin interface is Ukrainian only, with two roles, `superadmin` and `marketer`, checked as permissions rather than role names (decision C1).
+- Locales are `uk` (the default, without a prefix) and `en` (under `/en`); there is no RTL (decision E1). The admin interface is Ukrainian only, with two roles, `superadmin` and `marketing`, checked as permissions rather than role names (decision C1).
 - The CRM is reached only through `lib/crm/`, and only from `lib/outbox/deliver-to-crm.js` (an ESLint zone). Its credentials exist only in the production environment; locally a stub answers instead, and on the Vercel test environment the CRM variables stay unset, so submissions stay `pending` (decision F1).
 - `AGENTS.md` is in `.prettierignore` because `next dev` rewrites the managed block at the top. `CLAUDE.md` is not committed: a developer who works with Claude Code copies `docs/templates/CLAUDE.md` from the team's template repository `LesiaUKR/nextjs-js-project-template` to the root, where it stays local (it is also in `.prettierignore`, so a local file never changes the gate).
 - `.dev-notes/` is an optional, per-developer private folder and may not exist in every checkout. When present, it is ignored through that developer's global gitignore. Agents do not create, enumerate or modify it by default; they may create or edit only an exact path explicitly authorized in the developer's current message. It is never listed in the repository's `.gitignore`, committed or treated as a shared source of truth.
