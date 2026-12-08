@@ -49,6 +49,7 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | The connection string the application uses through the `pg` adapter (on Neon, the pooled host). It must be present when the application is built and started: the client is created when `lib/db.js` is first loaded, and a missing variable fails that load with `Missing environment variable DATABASE_URL`. |
 | `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
+| `SITE_URL` | No | The public site origin used for the homepage's absolute `hreflang` links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 
 ---

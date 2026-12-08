@@ -1,0 +1,12 @@
+{
+  "Common": {
+    "siteName": "Montreal",
+    "languageSwitcher": "Site language",
+    "home": "Back to home"
+  },
+  "Errors": {
+    "unexpected": "Something went wrong",
+    "retry": "Try again",
+    "notFound": "Page not found"
+  }
+}

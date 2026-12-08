@@ -3,9 +3,11 @@ function ErrorScreen({ copy, digest, homeComponent: HomeLink = 'a', onRetry }) {
     <main>
       <h1>{copy.title}</h1>
       {digest ? <p>{digest}</p> : null}
-      <button type="button" onClick={() => onRetry()}>
-        {copy.retry}
-      </button>
+      {onRetry ? (
+        <button type="button" onClick={onRetry}>
+          {copy.retry}
+        </button>
+      ) : null}
       <HomeLink href="/">{copy.home}</HomeLink>
     </main>
   );
