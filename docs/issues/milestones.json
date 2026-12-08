@@ -3,7 +3,7 @@
     "title": "Sprint 1 — Foundation",
     "weeks": "0–1 (4–12 Dec 2026)",
     "due_on": "2026-12-12",
-    "description": "Scaffold and tooling, CI, the Vercel test project deploying dev, the Neon project on the company's account with production and dev branches, locale routing UA/EN, layout shell and tokens from the concept, Prisma schema (news with types and translations, media pointers, leads outbox, admin users, audit), admin login and shell with the two roles superadmin and marketer (permission checks), signed uploads to the developer's Cloudinary dev account."
+    "description": "Scaffold and tooling, CI, the Vercel test project deploying dev, the Neon project on the company's account with production and dev branches, locale routing UA/EN, layout shell and tokens from the concept, Prisma schema (news with types and translations, media pointers, leads outbox, admin users, audit), admin login and shell with the two roles superadmin and marketing (permission checks), signed uploads to the developer's Cloudinary dev account."
   },
   {
     "title": "Sprint 2 — Home, forms, admin",
