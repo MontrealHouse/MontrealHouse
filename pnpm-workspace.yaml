@@ -1,6 +1,8 @@
 saveExact: true
 
 allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
   '@prisma/engines': true
   prisma: true
   sharp: false

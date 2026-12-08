@@ -67,9 +67,9 @@ The Tailwind-first rule with one token layer is a carried-over candidate decisio
 
 ## Internationalisation
 
-- `lib/i18n/locales.js` is the only list of locales (`{ code, label, dir, enabled }`). Every consumer — proxy, switcher, admin tabs, `hreflang`, sitemap — reads it.
+- `lib/i18n/locales.js` is the only list of locales (`{ code, label, shortLabel, dir, isEnabled }`). Every consumer — proxy, switcher, admin tabs, `hreflang`, sitemap — reads it.
 - UI strings come from `messages/<locale>.json` via `next-intl`. No inline user-facing text in components.
-- Content comes from translation tables with **no fallback**: a public query requires the translation of the requested locale, so an item is shown complete or not shown. Publishing needs every enabled locale complete (the guard is one shared helper, called by every publish action). A locale with `enabled: false` is editable in the admin and not served. (A carried-over candidate decision; confirm it in `decisions.md`.)
+- Content comes from translation tables with **no fallback**: a public query requires the translation of the requested locale, so an item is shown complete or not shown. Publishing needs every enabled locale complete (the guard is one shared helper, called by every publish action). A locale with `isEnabled: false` is editable in the admin and not served. (A carried-over candidate decision; confirm it in `decisions.md`.)
 - `<html lang dir>` is set from the locale configuration in the locale layout.
 
 ## Data (Prisma)

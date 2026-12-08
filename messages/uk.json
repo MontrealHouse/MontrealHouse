@@ -1,0 +1,12 @@
+{
+  "Common": {
+    "siteName": "Монреаль",
+    "languageSwitcher": "Мова сайту",
+    "home": "На головну"
+  },
+  "Errors": {
+    "unexpected": "Щось пішло не так",
+    "retry": "Спробувати ще раз",
+    "notFound": "Сторінку не знайдено"
+  }
+}

@@ -23,6 +23,8 @@ Commands and the facts that are easy to get wrong are in `AGENTS.md`.
 
 `app/` holds routes only; every piece of server code lives in `lib/<domain>/`, and components live under `components/`. The full rule and its examples: [project-structure.md](project-structure.md).
 
+Public pages live under `app/[locale]/`. The proxy sends unprefixed public requests to the default locale and leaves the admin and API outside locale routing. The locale layout sets the document language and direction, and the request configuration loads its dictionary from `messages/`. Public navigation uses the locale-aware link in `lib/i18n/navigation.js`.
+
 The root of `lib/` holds the app-wide modules. `lib/db.js` is the only module that constructs the Prisma client: it reads `DATABASE_URL` through `requireEnv` (`lib/env.js`), connects through the `pg` adapter (`@prisma/adapter-pg`), is `server-only`, keeps one instance per process outside production (hot reload re-evaluates modules) and forwards Prisma's `warn` and `error` events to the logger with the operation name only — never the message, which can carry SQL with data. Everything else imports `db` from `@/lib/db`. The command-line tools (`prisma migrate`, `prisma db seed`) do not use it: they read `DATABASE_URL_UNPOOLED` through `prisma.config.mjs`.
 
 ## Data model
