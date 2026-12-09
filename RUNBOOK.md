@@ -69,6 +69,7 @@ nvm use
 pnpm install
 pnpm db:up
 pnpm db:migrate:deploy
+pnpm admin:account   # the first administrator, see "Administrator accounts"
 pnpm dev
 ```
 
@@ -96,6 +97,22 @@ Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `
 After cloning: `pnpm db:up`, then `pnpm db:migrate:deploy` (or `pnpm db:migrate:dev`), then `pnpm db:migrate:status` — it must report «Database schema is up to date!». The first migration runs `CREATE EXTENSION IF NOT EXISTS citext` (case-insensitive e-mail), so the database role needs the right to create that extension: the local container's role and the CI role are superusers, and on Neon the project's role can create `citext`.
 
 A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
+
+### Administrator accounts
+
+The admin is at `/admin`; it is in Ukrainian and needs an account to sign in. Accounts have two roles, `superadmin` and `marketing` (`docs/architecture/decisions.md`, decision C1); only `superadmin` manages accounts. The first account, and a forgotten password, are handled from the command line:
+
+```bash
+pnpm admin:account
+```
+
+The script asks, one question at a time: the action (`1` create an administrator, `2` set a new password), the role for a new account (`1` superadmin, `2` marketing), the e-mail, and the password twice — nothing is shown while you type it; 12 to 128 characters. It then prints the database host, the action, the e-mail and the role, and writes nothing until you type `yes`. Setting a new password also ends every session of that account. The script needs an interactive terminal (the VS Code terminal is fine; a piped input is refused), reads `DATABASE_URL_UNPOOLED` from `.env.local` or the environment, and refuses a database whose host is not local unless the command carries `--allow-remote`:
+
+```bash
+pnpm admin:account --allow-remote
+```
+
+A sign-in is limited to five failed attempts per e-mail and thirty per address in fifteen minutes; a session lasts 24 hours and is not extended, after which the user signs in again.
 
 ---
 
@@ -155,6 +172,10 @@ Read the error of the specific ESLint or Prettier task, fix the file and stage i
 ### The database port is already in use
 
 `pnpm db:up` fails with «port is already allocated» when another PostgreSQL — a local service or another project's container — holds the port. Pick a free port, set it as `DB_PORT` in your `.env.local` and in the two database URLs, and run `pnpm db:up` again. The compose file reads the port from `.env.local`, so nothing in the repository changes.
+
+### Signed out unexpectedly
+
+A session ends 24 hours after sign-in, when the account is deactivated, or when its password is set anew with `pnpm admin:account`; the next request then lands on `/admin/session-expired`, which clears the cookie and opens the sign-in page with the original address in `next`. Signing in again returns the user to that address. If sign-in itself answers «Забагато спроб», wait fifteen minutes: the attempt counter for that e-mail or address is full.
 
 ### Knip reports unused code
 
