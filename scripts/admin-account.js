@@ -2,6 +2,7 @@ import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 
 import { hash } from '../lib/auth/password.js';
+import { LoginField } from '../lib/validation/auth/login-field.js';
 import { loginFormSchema } from '../lib/validation/auth/login-form-schema.js';
 import {
   MAX_PASSWORD_LENGTH,
@@ -121,7 +122,7 @@ const requireRole = answer => {
 };
 
 const requireEmail = answer => {
-  const parsed = loginFormSchema.shape.email.safeParse(answer);
+  const parsed = loginFormSchema.shape[LoginField.EMAIL].safeParse(answer);
 
   if (!parsed.success) {
     throw refuse('This is not an email address.');

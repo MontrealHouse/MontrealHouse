@@ -7,11 +7,9 @@ const CONNECTION_VARIABLE = 'DATABASE_URL_UNPOOLED';
 const ALLOW_REMOTE_FLAG = '--allow-remote';
 const LOCAL_DATABASE_HOSTS = new Set(['', 'localhost', '127.0.0.1', '[::1]']);
 
-function readConnectionString() {
-  return requireEnv(CONNECTION_VARIABLE);
-}
+const readConnectionString = () => requireEnv(CONNECTION_VARIABLE);
 
-function readHostname(connectionString) {
+const readHostname = connectionString => {
   try {
     return new URL(connectionString).hostname.toLowerCase();
   } catch {
@@ -19,9 +17,9 @@ function readHostname(connectionString) {
       `${CONNECTION_VARIABLE} is not a connection URL this script can read. Expected a postgresql:// string.`
     );
   }
-}
+};
 
-function requireLocalDatabase(connectionString, action) {
+const requireLocalDatabase = (connectionString, action) => {
   const hostname = readHostname(connectionString);
 
   if (
@@ -34,11 +32,10 @@ function requireLocalDatabase(connectionString, action) {
   throw new Error(
     `Refusing to ${action} ${hostname}. Pass ${ALLOW_REMOTE_FLAG} to use a database that is not local.`
   );
-}
+};
 
-function createCliClient(connectionString) {
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
-}
+const createCliClient = connectionString =>
+  new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 
 export {
   createCliClient,

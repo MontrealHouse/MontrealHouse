@@ -6,6 +6,7 @@ import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 function useFieldErrorText(field) {
   const errorsT = useTranslations('Errors');
   const errorKey = findErrorKey(field);
+
   return errorKey ? errorsT(errorKey, ERROR_MESSAGE_VALUES) : undefined;
 }
 
