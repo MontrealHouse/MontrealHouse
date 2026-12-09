@@ -10,11 +10,11 @@ The current state only. This file is read at the start of every agent session (`
 
 ## Current handoff — 9 December 2026
 
-- **State:** #1 (PR #6), #3 (PR #8) and #2 (PR #9) are merged into `dev`: the logger and error wrappers, the administrator schema, locale routing with `next-intl`. #4 is split into two pull requests. #5 and #7 (`blocked`) are open.
-- **In progress — #4 part 1** on `4-feat-add-admin-auth`, committed and reviewed in a separate session, fixes committed; the pull request is next. It brings sign-in with a 24-hour database session, the page guard with permissions (C1), the admin shell and its 404/403/error screens, base components without tokens and `pnpm admin:account`. Shared changes: `"type": "module"`; `clsx` and `tailwind-merge`; no component catalogue page; `requireAdmin` and `AuthError` move to part 2; every commit is a working state (`development-flow.md`); the three reviews run in a separate session (`verification.md`, `docs/tools/review-branch/`).
-- **Left for part 1:** the pull request. Browser-only checks still open: field errors without reload, keyboard, 375/1440. Touch point for the public forms: `messages/en.json` has none of the new `Errors.*` keys yet — only the Ukrainian admin reads them.
-- **Part 2** (`4-feat-add-accounts-screen`): the accounts screen for `superadmin`; the 403 check under `marketing` is mandatory there.
-- **Next:** #5 after part 1 is merged.
+- **State:** #1, #3, #2 and #4 part 1 (PR #10) are merged into `dev`. #5 and #7 (`blocked`) are open.
+- **In progress — #4 part 2** on `4-feat-add-accounts-screen`, not committed yet: the accounts screen at `/admin/accounts` for `superadmin` — the list, a new `marketing` account, the account page with «Активний» and a password reset. A `superadmin` changes only through `pnpm admin:account` (C1, updated). The gate is green and the scenarios passed over HTTP and SQL; the browser test runs on 10 December.
+- **Shared changes:** `lib/i18n/request.js` sets `timeZone: 'Europe/Kyiv'` and named date formats (`lib/i18n/date-time-format.js`), so dates go through `next-intl`. New blocks for every admin screen, after the previous project: `components/admin/ui/` (table, page headers, form card, save panel, form error) and the field layer `components/ui/field/`. Admin tables scroll sideways; no cards. `messages/en.json` has none of the new `Errors.*` keys — only the Ukrainian admin reads them.
+- **Left for part 2:** the browser test, the commits, `/review-branch` in a new session, then the pull request that closes #4.
+- **Next:** #5 after part 2 is merged.
 
 ## Where the project is
 

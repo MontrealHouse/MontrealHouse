@@ -100,7 +100,7 @@ A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `
 
 ### Administrator accounts
 
-The admin is at `/admin`; it is in Ukrainian and needs an account to sign in. Accounts have two roles, `superadmin` and `marketing` (`docs/architecture/decisions.md`, decision C1); only `superadmin` manages accounts. The first account, and a forgotten password, are handled from the command line:
+The admin is at `/admin`; it is in Ukrainian and needs an account to sign in. Accounts have two roles, `superadmin` and `marketing` (`docs/architecture/decisions.md`, decision C1); only `superadmin` manages accounts, and only `marketing` accounts. On the accounts screen, `/admin/accounts`, a `superadmin` sees every account, creates a `marketing` account with a first password, and on the account's page deactivates or reactivates it and sets a new password; deactivating an account or setting its password ends its sessions at once. A `superadmin` account is created, and its password set anew, only from the command line, which needs access to the server. The first account is created the same way:
 
 ```bash
 pnpm admin:account
@@ -175,7 +175,7 @@ Read the error of the specific ESLint or Prettier task, fix the file and stage i
 
 ### Signed out unexpectedly
 
-A session ends 24 hours after sign-in, when the account is deactivated, or when its password is set anew with `pnpm admin:account`; the next request then lands on `/admin/session-expired`, which clears the cookie and opens the sign-in page with the original address in `next`. Signing in again returns the user to that address. If sign-in itself answers «Забагато спроб», wait fifteen minutes: the attempt counter for that e-mail or address is full.
+A session ends 24 hours after sign-in, when the account is deactivated, or when its password is set anew — on the accounts screen or with `pnpm admin:account`; the next request then lands on `/admin/session-expired`, which clears the cookie and opens the sign-in page with the original address in `next`. Signing in again returns the user to that address. If sign-in itself answers «Забагато спроб», wait fifteen minutes: the attempt counter for that e-mail or address is full.
 
 ### Knip reports unused code
 

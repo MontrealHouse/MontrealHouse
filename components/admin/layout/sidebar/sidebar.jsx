@@ -6,6 +6,8 @@ import { SIDEBAR_GROUPS } from '@/lib/admin/sidebar-groups';
 import { hasPermission } from '@/lib/auth/permissions';
 import { getSession } from '@/lib/auth/session';
 
+const GROUP_LABEL_SUFFIX = 'sidebar-group';
+
 const toVisibleGroups = role =>
   SIDEBAR_GROUPS.map(group => ({
     ...group,
@@ -26,15 +28,32 @@ async function Sidebar() {
 
   return (
     <nav aria-label={translate('navLabel')} className="flex flex-col gap-4">
-      {groups.map(({ id, links }) => (
-        <ul key={id} role="list" className="flex flex-col gap-1">
-          {links.map(({ href, labelKey }) => (
-            <li key={href}>
-              <SidebarLink href={href}>{translate(labelKey)}</SidebarLink>
-            </li>
-          ))}
-        </ul>
-      ))}
+      {groups.map(({ id, labelKey: groupLabelKey, links }) => {
+        const groupLabelId = groupLabelKey
+          ? `${id}-${GROUP_LABEL_SUFFIX}`
+          : undefined;
+
+        return (
+          <div key={id} className="flex flex-col gap-1">
+            {groupLabelKey ? (
+              <p id={groupLabelId} className="uppercase">
+                {translate(groupLabelKey)}
+              </p>
+            ) : null}
+            <ul
+              role="list"
+              aria-labelledby={groupLabelId}
+              className="flex flex-col gap-1"
+            >
+              {links.map(({ href, labelKey }) => (
+                <li key={href}>
+                  <SidebarLink href={href}>{translate(labelKey)}</SidebarLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
 }
