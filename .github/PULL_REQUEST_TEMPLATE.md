@@ -4,6 +4,11 @@ Example: feat(auth): add database-backed admin login s1-06
 
 Remove optional sections that do not help the reviewer. Replace every
 placeholder before opening the pull request.
+
+Write for whoever reads the repository after the hand-over: no developer
+names or @mentions of the team, no internal ids (decisions, criteria, plan
+steps, review findings), no links to docs/ files, nothing about changes to
+the team's own rules or tooling. Name every decision in words.
 -->
 
 ## What changed

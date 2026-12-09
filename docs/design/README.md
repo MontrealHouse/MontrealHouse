@@ -45,9 +45,9 @@ Inside a catalogue, the **token tables and the component examples are the specif
 
 The acceptance criteria of a design task carry this check as their first item, so a pull request cannot close the issue without it.
 
-## Our own design-system page
+## No component catalogue page
 
-The first UI tasks build a catalogue of **our** components, mirroring the reference one, at `app/admin/design-system/`. It is the place to confirm that every component has every state the design defines. It lives under `/admin` so it is behind the login and out of the public site.
+This project builds no catalogue page of its own components (the previous project had one at `/admin/design-system`). The states a component must have are confirmed against the reference catalogue and the design directly, in the task that builds or restyles the component, and recorded in `admin-design-findings.md` once the token layer exists.
 
 ## Our tokens and the findings
 

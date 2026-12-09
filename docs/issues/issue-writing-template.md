@@ -212,7 +212,7 @@ Decision: use email and password with database sessions. Add session helpers, mi
 The database can store admin accounts and sessions, but the application has no authentication flow yet:
 
 - `/admin/login` does not exist;
-- `/admin/design-system` can be opened without signing in;
+- `/admin` can be opened without signing in;
 - a seeded administrator cannot start or end a browser session.
 
 This ticket adds the secure entry point for administrators: email-and-password login, a database-backed session, logout and protection of every admin route. It provides the shared authorization foundation for the admin shell and the first content CRUD (#8).

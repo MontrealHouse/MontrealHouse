@@ -53,6 +53,7 @@ pnpm build
 pnpm db:validate
 pnpm db:migrate:status   # 0 and «up to date» once the migrations are applied; 1 while one is pending — run db:migrate:deploy first
 pnpm db:migrate:dev --name <migration-name>
+pnpm admin:account       # create an administrator or set a new password; refuses a non-local database without --allow-remote
 ```
 
 There is no test framework. Verification is the gate plus a manual check at `http://localhost:3000`; never claim tests passed.
