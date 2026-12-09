@@ -31,7 +31,13 @@ Conventional Commits 1.0.0 (`CONTRIBUTING.md`), enforced by commitlint: `<type>(
 ## Pull requests
 
 - Title: conventional, same format as a commit, task code included (checked by `.github/workflows/commit-messages.yml`, together with every commit of the pull request).
-- Body: the template in `.github/PULL_REQUEST_TEMPLATE.md` — what changed, and under **Validation** the gate commands run with their result, the manual checks done, and what is not covered. Add `Closes #<issue>`.
+- Body: the template in `.github/PULL_REQUEST_TEMPLATE.md` — what changed, and under **Validation** the gate commands run with their result, the manual checks done, and what is not covered. Add `Closes #<issue>` (`Part of #<issue>` for one pull request of several).
+- **The body is written for whoever reads the repository later**, the client's technical contact after the hand-over included; `docs/` may not travel with the code, the pull request does. So the body carries:
+  - no names of developers, no `@` mentions of team members, no "for <name>" notes;
+  - no internal ids — decisions, open questions, quality criteria, plan steps, review findings — and no references to files under `docs/`; every decision and rule is named in words;
+  - nothing about changes to the team's own rules or agent tooling that travel in the same pull request — the product and the code only.
+
+  The task code stays in the title (the title check requires it), and the GitHub issue reference stays at the end.
 - Target `dev`. Squash-merge; the final title stays conventional.
 - Nothing foreign travels in a pull request: work that belongs to another issue is left out and raised as a follow-up issue.
 - Review by the other developer before merge (`CODEOWNERS` applies). The review checks the diff against `quality-criteria.md` and cites the ID in each finding. Address findings with new commits, not force-pushes, while the review is open.
