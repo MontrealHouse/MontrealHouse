@@ -129,7 +129,7 @@ New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові з
 | `Errors.fields.passwordTooShort` | Не менше {passwordMin} символів. |
 | `Admin.shell.groups.system` | Система (shown in capitals by a class, as the frame draws it) |
 
-The forbidden page already says "Зверніться до суперадміністратора." (`Admin.forbidden.description`); the role name on this screen is the short "Суперадмін" — the developer decides whether the forbidden text follows (open, 9 Dec 2026).
+The forbidden page says "Зверніться до суперадміна." (`Admin.forbidden.description`), the short role name this screen uses; it said "суперадміністратора" until 9 Dec 2026 (the developer's decision).
 
 ## Components and folders
 
@@ -154,6 +154,7 @@ Taken by the developer on 9 Dec 2026, after the frame was approved; the frame is
 - **Requirement labels** follow this file, as text: "Обов'язкове" on the e-mail and the password of the create form, "Необов'язкове" on "Скинути пароль"; none on the role line and none on the read-only e-mail. The frame's "Optional" on the role and "Обов'язкове" on the read-only e-mail are removed.
 - **Dates** are what `Intl` gives for Ukrainian — "9 груд. 2026 р., 16:54" and "9 груд. 2026 р." (the frame drops "р.") — in the `Europe/Kyiv` time zone.
 - **The sidebar group label** "СИСТЕМА" is rendered above "Облікові записи".
+- **The forbidden page** names the role as on this screen: "Зверніться до суперадміна."
 - **Narrow screens** scroll the table sideways instead of turning it into cards (section "Narrow screens").
 - **Until the token layer:** "Новий обліковий запис" and the back link are plain underlined links without icons; the status is a word, not a badge; the save button is the part 1 button, which is disabled while it saves (the fields stay editable).
 
