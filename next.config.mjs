@@ -15,6 +15,7 @@ const excludedPrefixes = [
 const nextConfig = {
   experimental: {
     globalNotFound: true,
+    authInterrupts: true,
   },
   async redirects() {
     return [
