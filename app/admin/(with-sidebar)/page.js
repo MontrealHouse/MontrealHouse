@@ -1,23 +1,23 @@
 import { getTranslations } from 'next-intl/server';
 
-import { HOME_MESSAGES } from '@/lib/admin/messages';
+import { AdminMessages } from '@/lib/admin/messages';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
 
 export async function generateMetadata() {
-  const t = await getTranslations(HOME_MESSAGES);
+  const translate = await getTranslations(AdminMessages.HOME);
 
-  return { title: t('title') };
+  return { title: translate('title') };
 }
 
 export default async function AdminHomePage() {
   await requireAdminPage(Permission.VIEW_OVERVIEW);
-  const t = await getTranslations(HOME_MESSAGES);
+  const translate = await getTranslations(AdminMessages.HOME);
 
   return (
     <div className="flex flex-col gap-4">
-      <h1>{t('title')}</h1>
-      <p>{t('description')}</p>
+      <h1>{translate('title')}</h1>
+      <p>{translate('description')}</p>
     </div>
   );
 }

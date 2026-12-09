@@ -7,14 +7,15 @@ import { Alert } from '@/components/ui/alert/alert';
 import { Button } from '@/components/ui/button/button';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
+import { AdminMessages } from '@/lib/admin/messages';
 import { loginAction } from '@/lib/auth/login-action';
 import { LoginField } from '@/lib/validation/auth/login-field';
 import { loginFormSchema } from '@/lib/validation/auth/login-form-schema';
 import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 
 function LoginForm({ next }) {
-  const t = useTranslations('Admin.login');
-  const errorsT = useTranslations('Errors');
+  const translate = useTranslations(AdminMessages.LOGIN.namespace);
+  const translateErrors = useTranslations('Errors');
   const [state, formAction, isPending] = useActionState(loginAction, null);
   const [form, fields, formProps] = useAppForm({
     action: formAction,
@@ -22,28 +23,28 @@ function LoginForm({ next }) {
     lastResult: state?.submission ?? null,
   });
   const formErrorCode = form.errors?.[0];
-  const pendingText = isPending ? t('submitting') : null;
+  const pendingText = isPending ? translate('submitting') : null;
 
   return (
     <form {...formProps} action={formAction} className="flex flex-col gap-4">
       <FormField
         field={fields[LoginField.EMAIL]}
-        label={t('email')}
+        label={translate('email')}
         type="email"
         autoComplete="username"
       />
       <FormField
         field={fields[LoginField.PASSWORD]}
-        label={t('password')}
+        label={translate('password')}
         type="password"
         autoComplete="current-password"
       />
       <input type="hidden" name={fields[LoginField.NEXT].name} value={next} />
       {formErrorCode ? (
-        <Alert>{errorsT(formErrorCode, ERROR_MESSAGE_VALUES)}</Alert>
+        <Alert>{translateErrors(formErrorCode, ERROR_MESSAGE_VALUES)}</Alert>
       ) : null}
       <Button type="submit" isPending={isPending}>
-        {t('submit')}
+        {translate('submit')}
       </Button>
       <p role="status" className="sr-only">
         {pendingText}
