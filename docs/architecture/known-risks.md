@@ -14,10 +14,18 @@ How the file is kept:
 ### The client address from `x-forwarded-for` can be forged
 
 - **Where.** `lib/helpers/client-ip.js`, read by the sign-in rate limit of the admin.
-- **What can happen.** The limit of 30 sign-in attempts per address in 15 minutes uses the first address in the `x-forwarded-for` request header. A client can send this header itself. If nothing in front of the application overwrites it, each request can claim a new address and the per-address limit never triggers. A request with neither `x-forwarded-for` nor `x-real-ip` counts as `unknown`, so all such requests share one counter. Each forged address also adds a row to the `AttemptWindow` table; such rows are removed only at the next successful sign-in, so the size of the table between sign-ins is set by whoever sends the requests. An index on `AttemptWindow.resetAt` would not help: by the time of a sign-in most rows have expired, and PostgreSQL then reads the whole table anyway.
-- **What limits it today.** The limit of 5 attempts per e-mail address in 15 minutes does not depend on the client address.
+- **What can happen.** The limit of 30 sign-in attempts per address in 15 minutes uses the first address in the `x-forwarded-for` request header. A client can send this header itself. If nothing in front of the application overwrites it, each request can claim a new address and the per-address limit never triggers. A request with neither `x-forwarded-for` nor `x-real-ip` counts as `unknown`, so all such requests share one counter. Each forged address also adds a row to the `AttemptWindow` table, and so does each new e-mail tried from an address still under its limit; such rows are removed only at the next successful sign-in, so the size of the table between sign-ins is set by whoever sends the requests. An address that is over its limit adds no e-mail row (`lib/auth/rate-limit.js` counts the address first). An index on `AttemptWindow.resetAt` would not help: by the time of a sign-in most rows have expired, and PostgreSQL then reads the whole table anyway.
+- **What limits it today.** The limit of 5 attempts per e-mail address in 15 minutes does not depend on the client address, so password guessing against one account stays limited.
 - **What closes it.** When the hosting of the live site is decided (open question O4), read the address only from the header that the platform or the reverse proxy sets and overwrites, and document which one in `RUNBOOK.md`. To be checked in the security review of the admin sign-in.
 - **Status.** Open.
+
+### Anyone who knows an administrator's e-mail can keep that account locked out
+
+- **Where.** `lib/auth/rate-limit.js`, the limit of 5 sign-in attempts per e-mail address in 15 minutes.
+- **What can happen.** The per-e-mail counter is checked before the password. Someone who knows the e-mail of an administrator sends five wrong passwords every 15 minutes, from any address and without forged headers. The real administrator, from another address and with the right password, keeps seeing «Забагато спроб» until the attempts stop.
+- **What limits it today.** The admin has a handful of accounts and their e-mails are not published; the lockout lasts 15 minutes after the last attempt; the attempts are logged as `login_failed` and `login_rate_limited`, so a pattern is visible in the runtime logs. The previous project ran the same limit.
+- **What closes it.** Counting the per-account limit by the pair "e-mail and address", with a higher overall limit per account or a growing delay instead of a hard refusal. Not done now: it weakens the protection against guessing from many addresses, and the risk is small for an internal admin.
+- **Status.** Accepted (the developer's decision, 9 Dec 2026).
 
 ### Database TLS depends on the major version of `pg`
 
