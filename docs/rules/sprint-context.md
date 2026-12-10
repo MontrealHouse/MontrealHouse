@@ -10,10 +10,11 @@ The current state only. This file is read at the start of every agent session (`
 
 ## Current handoff — 10 December 2026
 
-- **State:** #1, #3, #2 and #4 part 1 (PR #10) are merged into `dev`. #5 and #7 (`blocked`) are open.
-- **In progress — #4 part 2** on `4-feat-add-accounts-screen`, pushed: the accounts screen at `/admin/accounts` for `superadmin` — the list, a new `marketing` account, the account page with «Активний» and a password reset confirmed in a dialog. A `superadmin` changes only through `pnpm admin:account` (C1, updated). The browser test passed except the widths, left for the token layer. The three reviews ran in a separate session; their fixes are committed and wait for a short browser re-check (a stale page, a too short new password). Then the pull request that closes #4.
-- **Shared changes:** `lib/i18n/request.js` sets `timeZone: 'Europe/Kyiv'` and named date formats (`lib/i18n/date-time-format.js`). New blocks for every admin screen, after the previous project: `components/admin/ui/` (table, page headers, form card, save panel, form error, confirm dialog), `components/ui/field/`, `components/ui/modal/`; one e-mail check in `lib/validation/email-schemas.js`. Every base component in `components/ui` has its own folder (`project-structure.md`). `messages/en.json` gets the new `Errors.*` keys with the public forms.
-- **Next:** #5 after part 2 is merged. The news screens complete the save panel after the previous project: the saved or unchanged note, no save without changes, the unsaved-changes warning.
+- **State:** #1–#4 are merged into `dev`; #4 is closed. Its check at 375, 768 and 1440 px waits for the token layer. #7 (`blocked`) waits for the client's names of the news section and its types.
+- **In progress — #5** on `5-feat-add-signed-image-upload`: the signed upload endpoint, the `Icon` and `Badge` components, the locale tabs and the page `/admin/news/new` with the Media and Content cards. Without the news schema, «Зберегти» validates, fills empty alt texts and writes nothing. Frame 02 of the admin Figma file is approved; its spec is `docs/design/admin-screens/02-news-media.md`.
+- **Decided for #5:** the media of a news item is one ordered list of up to 25 photos, the first is the cover, no separate cover field (the news model, B1, updated); an empty alt text is filled with the title in the same locale on save; unused Cloudinary files go in a daily sweep, only where the account serves one database (K2), a separate issue; the `cloudinary` SDK signs uploads; icons come from `lucide-react` behind our `Icon` registry; development uses its own Cloudinary account (K1).
+- **Reuse:** `components/admin/ui/`, `components/ui/field/`, `components/ui/modal/`, `lib/i18n/date-time-format.js`. `messages/en.json` gets the new `Errors.*` keys with the public forms.
+- **Next:** finish #5, reviews in a separate session, the pull request; #7 after the client answers; the cleanup issue after the schema.
 
 ## Where the project is
 
