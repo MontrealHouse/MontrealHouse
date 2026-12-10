@@ -13,6 +13,7 @@ function FormField({ field, ...props }) {
       defaultValue={field.defaultValue}
       required={field.required}
       errorText={errorText}
+      isErrorSpaceReserved
     />
   );
 }

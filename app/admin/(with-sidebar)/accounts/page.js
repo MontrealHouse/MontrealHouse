@@ -1,0 +1,43 @@
+import { getFormatter, getTranslations } from 'next-intl/server';
+
+import { getAccountColumns } from '@/components/admin/accounts/account-columns';
+import { ListPageHeader } from '@/components/admin/ui/list-page-header';
+import { DataTable } from '@/components/admin/ui/table/data-table';
+import { listAccounts } from '@/lib/accounts/queries';
+import { AdminMessages } from '@/lib/admin/messages';
+import { ADMIN_NEW_ACCOUNT_PATH } from '@/lib/admin/routes';
+import { requireAdminPage } from '@/lib/auth/guard';
+import { Permission } from '@/lib/auth/permissions';
+
+export async function generateMetadata() {
+  const translate = await getTranslations(AdminMessages.ACCOUNTS);
+
+  return { title: translate('title') };
+}
+
+export default async function AdminAccountsPage() {
+  await requireAdminPage(Permission.MANAGE_ACCOUNTS);
+
+  const [translate, format, accounts] = await Promise.all([
+    getTranslations(AdminMessages.ACCOUNTS),
+    getFormatter({ locale: AdminMessages.ACCOUNTS.locale }),
+    listAccounts(),
+  ]);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <ListPageHeader
+        title={translate('title')}
+        description={translate('description')}
+        createHref={ADMIN_NEW_ACCOUNT_PATH}
+        createLabel={translate('newAccount')}
+      />
+      <p role="status">{translate('count', { count: accounts.length })}</p>
+      <DataTable
+        caption={translate('title')}
+        columns={getAccountColumns({ format, translate })}
+        rows={accounts}
+      />
+    </div>
+  );
+}

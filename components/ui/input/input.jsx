@@ -1,30 +1,45 @@
-import { useId } from 'react';
+import { getFieldDescription } from '@/components/ui/field-description';
+import { FieldFrame } from '@/components/ui/field/field-frame';
+import { useControlId } from '@/components/ui/use-control-id';
 
-import { cn } from '@/lib/cn';
-
-const ERROR_ID_SUFFIX = '-error';
-
-function Input({ className, errorText, id, label, ...props }) {
-  const generatedId = useId();
-  const controlId = id ?? generatedId;
-  const errorId = `${controlId}${ERROR_ID_SUFFIX}`;
+function Input({
+  'aria-describedby': describedBy,
+  className,
+  errorText,
+  helperText,
+  id,
+  isErrorSpaceReserved,
+  label,
+  requirementLabel,
+  ...props
+}) {
+  const controlId = useControlId(id);
+  const { descriptionIds } = getFieldDescription({
+    describedBy,
+    errorText,
+    helperText,
+    id: controlId,
+  });
   const isInvalid = errorText ? true : undefined;
-  const describedBy = errorText ? errorId : undefined;
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={controlId}>{label}</label>
+    <FieldFrame
+      className={className}
+      id={controlId}
+      errorText={errorText}
+      helperText={helperText}
+      isErrorSpaceReserved={isErrorSpaceReserved}
+      label={label}
+      requirementLabel={requirementLabel}
+    >
       <input
         {...props}
         id={controlId}
         aria-invalid={isInvalid}
-        aria-describedby={describedBy}
+        aria-describedby={descriptionIds}
         className="min-h-11 border px-3"
       />
-      <p id={errorId} className="min-h-6">
-        {errorText}
-      </p>
-    </div>
+    </FieldFrame>
   );
 }
 

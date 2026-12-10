@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 
-import { Alert } from '@/components/ui/alert/alert';
+import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { Button } from '@/components/ui/button/button';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
@@ -11,11 +11,9 @@ import { AdminMessages } from '@/lib/admin/messages';
 import { loginAction } from '@/lib/auth/login-action';
 import { LoginField } from '@/lib/validation/auth/login-field';
 import { loginFormSchema } from '@/lib/validation/auth/login-form-schema';
-import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 
 function LoginForm({ next }) {
   const translate = useTranslations(AdminMessages.LOGIN.namespace);
-  const translateErrors = useTranslations('Errors');
   const [state, formAction, isPending] = useActionState(loginAction, null);
   const [form, fields, formProps] = useAppForm({
     action: formAction,
@@ -40,9 +38,7 @@ function LoginForm({ next }) {
         autoComplete="current-password"
       />
       <input type="hidden" name={fields[LoginField.NEXT].name} value={next} />
-      {formErrorCode ? (
-        <Alert>{translateErrors(formErrorCode, ERROR_MESSAGE_VALUES)}</Alert>
-      ) : null}
+      <FormErrorAlert errorCode={formErrorCode} />
       <Button type="submit" isPending={isPending}>
         {translate('submit')}
       </Button>
