@@ -1,3 +1,24 @@
 @import 'tailwindcss';
 @source not '../docs';
-@source not '../.claude';
+
+@theme static {
+  --color-ink: #111722;
+  --color-brand-light: #dde2ea;
+  --color-indigo: #0d1760;
+  --color-info-surface: #e8efff;
+  --color-success: #174f3a;
+  --color-success-surface: #e3f1e8;
+  --color-warning: #895c16;
+  --color-warning-surface: #fff2d9;
+  --color-error: #b83232;
+  --color-error-surface: #fbe9e9;
+
+  --spacing-icon-14: 14px;
+  --spacing-icon-16: 16px;
+  --spacing-icon-20: 20px;
+  --spacing-icon-24: 24px;
+
+  --text-admin-badge: 0.75rem;
+  --text-admin-badge--line-height: 1.667;
+  --text-admin-badge--font-weight: 600;
+}

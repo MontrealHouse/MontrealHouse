@@ -49,3 +49,6 @@ next-env.d.ts
 /docs/issues/sprint-*/
 /docs/issues/epics/
 /docs/issues/created.json
+
+# local Claude Code settings, agents and skills
+/.claude/
