@@ -8,13 +8,13 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 9 December 2026
+## Current handoff — 10 December 2026
 
 - **State:** #1, #3, #2 and #4 part 1 (PR #10) are merged into `dev`. #5 and #7 (`blocked`) are open.
-- **In progress — #4 part 2** on `4-feat-add-accounts-screen`, not committed yet: the accounts screen at `/admin/accounts` for `superadmin` — the list, a new `marketing` account, the account page with «Активний» and a password reset. A `superadmin` changes only through `pnpm admin:account` (C1, updated). The gate is green and the scenarios passed over HTTP and SQL; the browser test runs on 10 December.
-- **Shared changes:** `lib/i18n/request.js` sets `timeZone: 'Europe/Kyiv'` and named date formats (`lib/i18n/date-time-format.js`), so dates go through `next-intl`. New blocks for every admin screen, after the previous project: `components/admin/ui/` (table, page headers, form card, save panel, form error) and the field layer `components/ui/field/`. Admin tables scroll sideways; no cards. `messages/en.json` has none of the new `Errors.*` keys — only the Ukrainian admin reads them.
-- **Left for part 2:** the browser test, the commits, `/review-branch` in a new session, then the pull request that closes #4.
-- **Next:** #5 after part 2 is merged.
+- **In progress — #4 part 2** on `4-feat-add-accounts-screen`, five commits, not pushed: the accounts screen at `/admin/accounts` for `superadmin` — the list, a new `marketing` account, the account page with «Активний» and a password reset confirmed in a dialog. A `superadmin` changes only through `pnpm admin:account` (C1, updated). The gate is green; the browser test passed on 10 December, except the widths, left for the token layer.
+- **Shared changes:** `lib/i18n/request.js` sets `timeZone: 'Europe/Kyiv'` and named date formats (`lib/i18n/date-time-format.js`), so dates go through `next-intl`. New blocks for every admin screen, after the previous project: `components/admin/ui/` (table, page headers, form card, save panel, form error, confirm dialog), `components/ui/field/` and `components/ui/modal/`. Admin tables scroll sideways; no cards. `messages/en.json` has none of the new `Errors.*` keys — only the Ukrainian admin reads them.
+- **Left for part 2:** `/review-branch` in a new session, its fixes as new commits, then the pull request that closes #4.
+- **Next:** #5 after part 2 is merged. The news screens complete the save panel after the previous project: the saved or unchanged note, no save without changes, the unsaved-changes warning.
 
 ## Where the project is
 
