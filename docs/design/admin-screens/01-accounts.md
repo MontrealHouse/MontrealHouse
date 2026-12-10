@@ -1,6 +1,6 @@
 # 01. Accounts — spec
 
-The written half of the Figma frame "01. Облікові записи — список, створення і сторінка запису (#4)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `1:1888`). The frame shows the list, the create form, the record page and the list after a create; this file says how they behave, which text they use and what the frame leaves out. Together they are the brief for the accounts screen of #4 (S1-04), part 2.
+The written half of the Figma frame "01. Облікові записи — список, створення і сторінка запису (#4)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `1:1888`). The frame shows the list, the create form, the record page and the confirmation of a new password (node `6:555`, added 10 Dec 2026); this file says how they behave, which text they use and what the frame leaves out. Together they are the brief for the accounts screen of #4 (S1-04), part 2.
 
 - Routes: `/admin/accounts`, `/admin/accounts/new`, `/admin/accounts/<id>`. Issue #4.
 - Status: **drawn and approved 9 Dec 2026; built 9 Dec 2026.** The frame was read again before the code (rule 14) and matched this file; the decisions taken after approval are listed under "Decisions after approval" below.
@@ -86,7 +86,8 @@ Audit: create → `AdminUser` `CREATE` with `{ email, role }`; update → `UPDAT
 
 - Tab order on the list: sidebar links, sign-out, "Новий обліковий запис", the table region (focusable, so the arrow keys scroll it), then the e-mail links top to bottom. The pencil is decorative (`aria-hidden`); the link's name is the e-mail.
 - Tab order on a page: sidebar, "Облікові записи" back link, the fields in order, "Зберегти", "Скасувати". Every field has a visible label; the helper and the error are tied with `aria-describedby`; `aria-invalid` on a refused field; the first refused field gets focus after a refused submit.
-- `Enter` in a field submits. No dialogs on this screen, so no focus trap.
+- `Enter` in a field submits; with a value in "Скинути пароль" it opens the confirmation instead, as "Зберегти" does.
+- The confirmation is a modal dialog: focus starts on "Скасувати" and stays inside; `Escape`, the close button or a click outside closes it; focus then returns to what opened it.
 - A pending save disables nothing: the button shows "Збереження…" with `aria-busy`, the fields keep their values.
 - Colour is never the only signal: the status badge carries its word; the saved note carries its text; a refused field has the error text, not only the red border.
 - Start/end, for RTL later: the pencil sits at the **end** of the e-mail cell; the back link's chevron is at the **start** and mirrors; the panel is on the **end** side of the body.
@@ -127,6 +128,10 @@ New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові з
 | `Admin.accounts.panel.created` / `.lastLogin` | Створено / Останній вхід |
 | `Errors.fields.emailTaken` | Обліковий запис з цією адресою вже є. |
 | `Errors.fields.passwordTooShort` | Не менше {passwordMin} символів. |
+| `Admin.accounts.resetDialog.title` / `.entity` | Скинути пароль? / Обліковий запис: {email} |
+| `Admin.accounts.resetDialog.text` | Старий пароль перестане діяти, а всі сесії цієї людини закриються одразу. Передайте новий пароль особисто. |
+| `Admin.accounts.resetDialog.confirm` | Скинути пароль |
+| `Admin.confirm.cancel` / `Admin.shell.closeDialog` | Скасувати / Закрити вікно |
 | `Admin.shell.groups.system` | Система (shown in capitals by a class, as the frame draws it) |
 
 The forbidden page says "Зверніться до суперадміна." (`Admin.forbidden.description`), the short role name this screen uses; it said "суперадміністратора" until 9 Dec 2026 (the developer's decision).
@@ -142,9 +147,10 @@ As built on 9 Dec 2026:
 - shared admin blocks in `components/admin/ui/`: `table/data-table.jsx`, `list-page-header.jsx`, `form-page-header.jsx`, `form-section.jsx`, `save-panel.jsx`, `form-error-alert.jsx` (the sign-in form uses it too);
 - the field layer in `components/ui/field/` (`field-frame.jsx`, `field-label.jsx`, `field-messages.jsx`, `field-description.js`, `use-control-id.js`) and `components/ui/checkbox/checkbox.jsx`, after the previous project's; `Input` and `CheckboxFormField` are built on them;
 - `lib/i18n/date-time-format.js` — the named date formats `next-intl` uses; the time zone `Europe/Kyiv` is set in `lib/i18n/request.js`;
-- `app/admin/(with-sidebar)/accounts/{page,new/page,[id]/page}.js`.
+- `app/admin/(with-sidebar)/accounts/{page,new/page,[id]/page}.js`;
+- the confirmation, after the previous project's: `components/ui/modal/{modal.jsx,use-dialog.js}` (the native `<dialog>`, its keyboard and focus), `lib/ui/focus.js` (`getFocusableElements`, `trapFocus`) and `components/admin/ui/confirm-dialog.jsx`.
 
-Not built: a select field, a confirm dialog, a list component of its own (the page renders `DataTable`), the advisory lock and the "last active superadmin" count of the first plan.
+Not built: a select field, a list component of its own (the page renders `DataTable`), the advisory lock and the "last active superadmin" count of the first plan.
 
 ## Decisions after approval
 
@@ -155,6 +161,7 @@ Taken by the developer on 9 Dec 2026, after the frame was approved; the frame is
 - **Dates** are what `Intl` gives for Ukrainian — "9 груд. 2026 р., 16:54" and "9 груд. 2026 р." (the frame drops "р.") — in the `Europe/Kyiv` time zone.
 - **The sidebar group label** "СИСТЕМА" is rendered above "Облікові записи".
 - **The forbidden page** names the role as on this screen: "Зверніться до суперадміна."
+- **A new password is confirmed** (10 Dec 2026, after the browser test): when "Скинути пароль" holds a value, "Зберегти" or `Enter` opens "Скинути пароль?" (node `6:555`), and only its "Скинути пароль" saves; an empty field saves at once. Unchecking "Активний" asks nothing: checking it again undoes it. Until the token layer the dialog has no tone colour and no icon.
 - **Narrow screens** scroll the table sideways instead of turning it into cards (section "Narrow screens").
 - **Until the token layer:** "Новий обліковий запис" and the back link are plain underlined links without icons; the status is a word, not a badge; the save button is the part 1 button, which is disabled while it saves (the fields stay editable).
 

@@ -1,8 +1,9 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { useActionState, useId } from 'react';
+import { useActionState, useId, useRef, useState } from 'react';
 
+import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
 import { SavePanel } from '@/components/admin/ui/save-panel';
@@ -48,6 +49,9 @@ function AccountForm({ action, record = null }) {
   const translate = useTranslations(AdminMessages.ACCOUNTS.namespace);
   const format = useFormatter();
   const roleId = useId();
+  const formRef = useRef(null);
+  const isResetConfirmedRef = useRef(false);
+  const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
   const isEditing = record !== null;
   const [state, formAction, isPending] = useActionState(action, null);
   const currentRecord = state?.ok ? state.data.record : record;
@@ -80,11 +84,38 @@ function AccountForm({ action, record = null }) {
       ]
     : undefined;
 
+  const handleSubmit = event => {
+    const password = new FormData(event.currentTarget).get(
+      AccountField.PASSWORD
+    );
+    const isResetUnconfirmed =
+      isEditing && Boolean(password) && !isResetConfirmedRef.current;
+
+    if (isResetUnconfirmed) {
+      event.preventDefault();
+      setIsResetDialogOpen(true);
+      return;
+    }
+
+    isResetConfirmedRef.current = false;
+    formProps.onSubmit(event);
+  };
+
+  const handleResetClose = () => setIsResetDialogOpen(false);
+
+  const handleResetConfirm = () => {
+    isResetConfirmedRef.current = true;
+    setIsResetDialogOpen(false);
+    formRef.current.requestSubmit();
+  };
+
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
       <form
         {...formProps}
+        ref={formRef}
         action={formAction}
+        onSubmit={handleSubmit}
         className="flex min-w-0 flex-1 flex-col gap-4"
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
@@ -159,6 +190,20 @@ function AccountForm({ action, record = null }) {
           <p>{translate('panel.newNote')}</p>
         )}
       </SavePanel>
+      {isEditing ? (
+        <ConfirmDialog
+          isOpen={isResetDialogOpen}
+          onClose={handleResetClose}
+          onConfirm={handleResetConfirm}
+          title={translate('resetDialog.title')}
+          entityLabel={translate('resetDialog.entity', {
+            email: currentRecord.email,
+          })}
+          confirmLabel={translate('resetDialog.confirm')}
+        >
+          <p>{translate('resetDialog.text')}</p>
+        </ConfirmDialog>
+      ) : null}
     </div>
   );
 }
