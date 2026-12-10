@@ -1,6 +1,6 @@
-import { getFieldDescription } from '@/components/ui/field/field-description';
+import { getFieldDescription } from '@/components/ui/field-description';
 import { FieldFrame } from '@/components/ui/field/field-frame';
-import { useControlId } from '@/components/ui/field/use-control-id';
+import { useControlId } from '@/components/ui/use-control-id';
 
 function Input({
   'aria-describedby': describedBy,

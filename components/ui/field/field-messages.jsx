@@ -1,4 +1,4 @@
-import { getFieldDescription } from '@/components/ui/field/field-description';
+import { getFieldDescription } from '@/components/ui/field-description';
 
 function FieldMessages({
   errorText,

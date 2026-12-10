@@ -1,6 +1,5 @@
-import { useControlId } from '@/components/ui/field/use-control-id';
-
-const DESCRIPTION_ID_SUFFIX = '-description';
+import { getFieldDescription } from '@/components/ui/field-description';
+import { useControlId } from '@/components/ui/use-control-id';
 
 function Checkbox({
   'aria-describedby': describedBy,
@@ -10,10 +9,11 @@ function Checkbox({
   ...props
 }) {
   const controlId = useControlId(id);
-  const descriptionId = `${controlId}${DESCRIPTION_ID_SUFFIX}`;
-  const descriptionIds =
-    [describedBy, description && descriptionId].filter(Boolean).join(' ') ||
-    undefined;
+  const { descriptionIds, helperId } = getFieldDescription({
+    describedBy,
+    helperText: description,
+    id: controlId,
+  });
 
   return (
     <div className="flex items-start gap-2">
@@ -26,7 +26,7 @@ function Checkbox({
       />
       <div className="flex flex-col gap-1">
         <label htmlFor={controlId}>{label}</label>
-        {description ? <p id={descriptionId}>{description}</p> : null}
+        {description ? <p id={helperId}>{description}</p> : null}
       </div>
     </div>
   );

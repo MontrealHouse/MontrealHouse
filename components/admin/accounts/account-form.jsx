@@ -20,8 +20,11 @@ import {
   accountCreateSchema,
   accountUpdateSchema,
 } from '@/lib/validation/accounts/account-form-schema';
+import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 
 const NEW_ACCOUNT_DEFAULTS = { [AccountField.IS_ACTIVE]: true };
+
+const resetPasswordSchema = accountUpdateSchema.shape[AccountField.PASSWORD];
 
 const NEW_FORM_KEYS = {
   description: 'card.newDescription',
@@ -62,7 +65,7 @@ function AccountForm({ action, record = null }) {
     lastResult: state?.submission ?? null,
   });
   const keys = isEditing ? EDIT_FORM_KEYS : NEW_FORM_KEYS;
-  const isSaved = isEditing && state?.ok === true;
+  const isSaved = isEditing && Boolean(state?.ok);
   const activeDescription = isEditing
     ? translate('fields.isActiveHint')
     : undefined;
@@ -88,10 +91,13 @@ function AccountForm({ action, record = null }) {
     const password = new FormData(event.currentTarget).get(
       AccountField.PASSWORD
     );
-    const isResetUnconfirmed =
-      isEditing && Boolean(password) && !isResetConfirmedRef.current;
+    const isConfirmationRequired =
+      isEditing &&
+      Boolean(password) &&
+      resetPasswordSchema.safeParse(password).success &&
+      !isResetConfirmedRef.current;
 
-    if (isResetUnconfirmed) {
+    if (isConfirmationRequired) {
       event.preventDefault();
       setIsResetDialogOpen(true);
       return;
@@ -120,11 +126,18 @@ function AccountForm({ action, record = null }) {
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
         {isEditing ? (
-          <input
-            type="hidden"
-            name={fields[AccountField.ID].name}
-            value={currentRecord.id}
-          />
+          <>
+            <input
+              type="hidden"
+              name={fields[AccountField.ID].name}
+              value={currentRecord.id}
+            />
+            <input
+              type="hidden"
+              name={fields[AccountField.IS_ACTIVE_ON_LOAD].name}
+              value={String(currentRecord.isActive)}
+            />
+          </>
         ) : null}
         <FormSection
           title={translate('card.title')}
@@ -161,7 +174,7 @@ function AccountForm({ action, record = null }) {
             autoComplete="new-password"
             label={translate(keys.password)}
             requirementLabel={translate(keys.passwordRequirement)}
-            helperText={translate(keys.passwordHint)}
+            helperText={translate(keys.passwordHint, ERROR_MESSAGE_VALUES)}
           />
           <CheckboxFormField
             field={fields[AccountField.IS_ACTIVE]}

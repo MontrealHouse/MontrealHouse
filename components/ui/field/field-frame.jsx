@@ -1,4 +1,4 @@
-import { getFieldDescription } from '@/components/ui/field/field-description';
+import { getFieldDescription } from '@/components/ui/field-description';
 import { FieldLabel } from '@/components/ui/field/field-label';
 import { FieldMessages } from '@/components/ui/field/field-messages';
 import { cn } from '@/lib/cn';

@@ -2,12 +2,11 @@ import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 
 import { hash } from '../lib/auth/password.js';
-import { LoginField } from '../lib/validation/auth/login-field.js';
-import { loginFormSchema } from '../lib/validation/auth/login-form-schema.js';
 import {
   MAX_PASSWORD_LENGTH,
   MIN_PASSWORD_LENGTH,
 } from '../lib/validation/auth/password-policy.js';
+import { emailSchema } from '../lib/validation/email-schemas.js';
 import {
   createCliClient,
   readConnectionString,
@@ -122,7 +121,7 @@ const requireRole = answer => {
 };
 
 const requireEmail = answer => {
-  const parsed = loginFormSchema.shape[LoginField.EMAIL].safeParse(answer);
+  const parsed = emailSchema.safeParse(answer);
 
   if (!parsed.success) {
     throw refuse('This is not an email address.');

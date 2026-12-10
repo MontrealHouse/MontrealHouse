@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useRef } from 'react';
 
 import { getFocusableElements, trapFocus } from '@/lib/ui/focus';
