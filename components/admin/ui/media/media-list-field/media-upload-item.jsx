@@ -6,6 +6,7 @@ import { MediaUploadError } from '@/components/admin/ui/media/media-upload-error
 import { getUploadErrorText } from '@/components/admin/ui/media/upload-error-text';
 import { UploadProgress } from '@/components/admin/ui/media/upload-progress';
 import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
+import { Tooltip } from '@/components/admin/ui/tooltip';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Icon } from '@/components/ui/icon/icon';
@@ -129,13 +130,15 @@ function MediaUploadItem({
         <>
           <UploadProgress fileNameId={`${id}-file`} upload={shownUpload} />
           {isReady ? null : (
-            <Button
-              variant={ButtonVariant.ICON}
-              aria-label={mediaFieldT('cancelUpload')}
-              onClick={handleCancel}
-            >
-              <Icon name={IconName.CLOSE} size={IconSize.SIZE_18} />
-            </Button>
+            <Tooltip label={mediaFieldT('cancelUpload')}>
+              <Button
+                variant={ButtonVariant.ICON}
+                aria-label={mediaFieldT('cancelUpload')}
+                onClick={handleCancel}
+              >
+                <Icon name={IconName.CLOSE} size={IconSize.SIZE_18} />
+              </Button>
+            </Tooltip>
           )}
         </>
       )}

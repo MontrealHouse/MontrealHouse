@@ -30,8 +30,8 @@ const TRANSLATION_FIELDS = [
 function NewsForm({ action }) {
   const translate = useTranslations(AdminMessages.NEWS.namespace);
   const [state, formAction, isPending] = useActionState(action, null);
-  const isChecked = Boolean(state?.ok);
-  const defaultValue = isChecked ? state.data : undefined;
+  const hasCheckedResult = Boolean(state?.ok);
+  const defaultValue = hasCheckedResult ? state.data : undefined;
   const [form, fields, formProps] = useAppForm({
     action: formAction,
     schema: newsFormSchema,
@@ -40,7 +40,8 @@ function NewsForm({ action }) {
   });
   const failedSubmit = useFailedSubmits({ form, result: state });
   const { isUploading, handleUploadingChange } = useUploadStatus();
-  const savedMedia = isChecked ? state.data.media : NO_MEDIA;
+  const savedMedia = hasCheckedResult ? state.data[NewsField.MEDIA] : NO_MEDIA;
+  const isChecked = hasCheckedResult && !form.dirty;
 
   return (
     <div className="flex flex-col gap-brand-24 lg:flex-row lg:items-start">

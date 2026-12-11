@@ -1,5 +1,6 @@
 import { useFormatter, useTranslations } from 'next-intl';
 
+import { Tooltip } from '@/components/admin/ui/tooltip';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Icon } from '@/components/ui/icon/icon';
@@ -43,14 +44,16 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
         </div>
       </div>
       {onCancel ? (
-        <Button
-          variant={ButtonVariant.TEXT}
-          aria-label={t('cancelUpload')}
-          className="mx-0 text-error hover:text-button-destructive-hover"
-          onClick={onCancel}
-        >
-          <Icon name={IconName.CLOSE} size={IconSize.SIZE_20} />
-        </Button>
+        <Tooltip label={t('cancelUpload')}>
+          <Button
+            variant={ButtonVariant.TEXT}
+            aria-label={t('cancelUpload')}
+            className="mx-0 text-error hover:text-button-destructive-hover"
+            onClick={onCancel}
+          >
+            <Icon name={IconName.CLOSE} size={IconSize.SIZE_20} />
+          </Button>
+        </Tooltip>
       ) : null}
     </>
   );

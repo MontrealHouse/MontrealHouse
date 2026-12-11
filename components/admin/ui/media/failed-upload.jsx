@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { Tooltip } from '@/components/admin/ui/tooltip';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Icon } from '@/components/ui/icon/icon';
@@ -28,14 +29,16 @@ function FailedUpload({ fileName, isStacked = false, onDismiss, reason }) {
           </span>
         )}
       </span>
-      <Button
-        variant={ButtonVariant.TEXT}
-        aria-label={t('dismissFailedUpload', { fileName })}
-        className="mx-0 -my-brand-4 size-icon-24 min-h-0 shrink-0 p-0 text-error hover:text-button-destructive-hover"
-        onClick={onDismiss}
-      >
-        <Icon name={IconName.CLOSE} size={IconSize.SIZE_14} />
-      </Button>
+      <Tooltip label={t('dismissFailedUpload', { fileName })}>
+        <Button
+          variant={ButtonVariant.TEXT}
+          aria-label={t('dismissFailedUpload', { fileName })}
+          className="mx-0 -my-brand-4 size-icon-24 min-h-0 shrink-0 p-0 text-error hover:text-button-destructive-hover"
+          onClick={onDismiss}
+        >
+          <Icon name={IconName.CLOSE} size={IconSize.SIZE_14} />
+        </Button>
+      </Tooltip>
     </span>
   );
 }

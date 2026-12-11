@@ -28,7 +28,8 @@
       "imageInvalid": "Фото не розпізнано. Завантажте його ще раз.",
       "uploadFolderInvalid": "Це фото не можна додати до цієї публікації.",
       "imageDuplicate": "Це фото вже є в списку.",
-      "mediaLimitExceeded": "Не більше {mediaMax} фото."
+      "mediaLimitExceeded": "Не більше {mediaMax} фото.",
+      "formInvalid": "Дані форми пошкоджені. Оновіть сторінку й спробуйте ще раз."
     }
   },
   "Admin": {
