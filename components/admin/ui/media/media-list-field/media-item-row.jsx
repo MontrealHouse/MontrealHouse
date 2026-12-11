@@ -1,0 +1,158 @@
+import { useTranslations } from 'next-intl';
+
+import { MediaCard } from '@/components/admin/ui/media/media-card/media-card';
+import { MediaCardActions } from '@/components/admin/ui/media/media-card/media-card-actions';
+import { MediaCardSummary } from '@/components/admin/ui/media/media-card/media-card-summary';
+import { DropPosition } from '@/components/admin/ui/media/media-list-field/use-drag-reorder';
+import { PositionSelect } from '@/components/admin/ui/position/position-select';
+import { Badge } from '@/components/ui/badge/badge';
+import { BadgeVariant } from '@/components/ui/badge/badge-variant';
+import { Icon } from '@/components/ui/icon/icon';
+import { IconName } from '@/components/ui/icon/icon-name';
+import { IconSize } from '@/components/ui/icon/icon-size';
+import { AdminMessages } from '@/lib/admin/messages';
+import { cn } from '@/lib/cn';
+import { MediaField } from '@/lib/validation/media/media-field';
+
+const FIRST_POSITION = 1;
+const COVER_INDEX = 0;
+
+const DROP_LINE_CLASSES = {
+  [DropPosition.BEFORE]:
+    'before:absolute before:start-0 before:end-0 before:-top-[7px] before:rounded-pill before:border-t-2 before:border-blue',
+  [DropPosition.AFTER]:
+    'after:absolute after:start-0 after:end-0 after:-bottom-[7px] after:rounded-pill after:border-t-2 after:border-blue',
+};
+
+const HANDLE_ICON = (
+  <Icon name={IconName.ELLIPSIS_VERTICAL} size={IconSize.SIZE_24} />
+);
+
+function MediaItemRow({
+  children,
+  count,
+  dragHandleProps,
+  dragItemProps,
+  dropPosition,
+  hiddenFieldNames,
+  index,
+  isDragging,
+  isOpen,
+  isUploading = false,
+  item,
+  onMove,
+  onRemove,
+  onToggle,
+  preview,
+  removeLabel,
+  summary,
+  toggleLabel,
+}) {
+  const t = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
+  const errorsT = useTranslations('Errors');
+  const fields = item.getFieldset();
+  const textFields = fields[MediaField.ACCESSIBLE_TEXT].getFieldset();
+  const mediaType = fields[MediaField.TYPE].initialValue;
+  const hiddenErrorKey = hiddenFieldNames
+    .map(fieldName => fields[fieldName].errors?.[0])
+    .find(Boolean);
+  const hiddenErrorText = hiddenErrorKey ? errorsT(hiddenErrorKey) : null;
+  const isCover = index === COVER_INDEX;
+  const dragBorderClassName = isDragging
+    ? 'border-dashed border-blue'
+    : undefined;
+
+  const handlePositionChange = position => {
+    onMove(index, position - FIRST_POSITION);
+  };
+
+  const handleRemove = () => {
+    onRemove(index);
+  };
+
+  const handleToggle = () => {
+    onToggle(item.key);
+  };
+
+  const handle = (
+    <span
+      {...dragHandleProps}
+      aria-hidden="true"
+      className="flex w-layout-44 shrink-0 cursor-grab justify-center self-stretch text-ink active:cursor-grabbing pointer-coarse:hidden"
+    >
+      <span className="flex h-section-80 items-center">{HANDLE_ICON}</span>
+    </span>
+  );
+
+  const coverBadge = isCover ? (
+    <Badge variant={BadgeVariant.BRAND}>{t('cover')}</Badge>
+  ) : null;
+
+  const notice = hiddenErrorText ? (
+    <p role="alert" className="text-field-message text-field-error">
+      {hiddenErrorText}
+    </p>
+  ) : null;
+
+  const cardSummary = (
+    <MediaCardSummary
+      {...summary}
+      isOpen={isOpen}
+      nameBadge={coverBadge}
+      notice={notice}
+      textFields={textFields}
+    />
+  );
+
+  const positionSelect = (
+    <PositionSelect
+      id={`${item.id}-position`}
+      label={t('position')}
+      className="w-brand-64"
+      count={count}
+      value={index + FIRST_POSITION}
+      onChange={handlePositionChange}
+    />
+  );
+
+  const actions = (
+    <MediaCardActions
+      isDisabled={isUploading}
+      isOpen={isOpen}
+      onRemove={handleRemove}
+      onToggle={handleToggle}
+      removeLabel={removeLabel}
+      toggleLabel={toggleLabel}
+    />
+  );
+
+  return (
+    <li
+      {...dragItemProps}
+      className={cn('relative', DROP_LINE_CLASSES[dropPosition])}
+    >
+      {hiddenFieldNames.map(fieldName => (
+        <input
+          key={fields[fieldName].key}
+          type="hidden"
+          name={fields[fieldName].name}
+          defaultValue={fields[fieldName].defaultValue}
+        />
+      ))}
+      <MediaCard
+        actions={actions}
+        className={dragBorderClassName}
+        controls={positionSelect}
+        isOpen={isOpen}
+        leading={handle}
+        mediaType={mediaType}
+        preview={preview}
+        summary={cardSummary}
+      >
+        {children}
+      </MediaCard>
+    </li>
+  );
+}
+
+export { MediaItemRow };

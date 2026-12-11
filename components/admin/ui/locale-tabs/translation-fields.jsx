@@ -26,7 +26,7 @@ function TranslationFields({
     translationPublishSchema,
   });
 
-  function renderPanel({ code, dir }) {
+  function renderPanel({ code }) {
     const localeFields = translations[code].getFieldset();
 
     return (
@@ -40,7 +40,6 @@ function TranslationFields({
             key={name}
             field={localeFields[name]}
             lang={code}
-            dir={dir}
             label={t(`fields.${name}`)}
             requirementLabel={formT(requirementKey)}
           />

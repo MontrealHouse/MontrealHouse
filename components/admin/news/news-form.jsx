@@ -5,17 +5,23 @@ import { useActionState } from 'react';
 
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { TranslationFields } from '@/components/admin/ui/locale-tabs/translation-fields';
+import { MediaListField } from '@/components/admin/ui/media/media-list-field/media-list-field';
+import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
 import { SavePanel } from '@/components/admin/ui/save-panel';
 import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ADMIN_ROOT } from '@/lib/admin/routes';
+import { UploadFolder } from '@/lib/media/upload-folder';
+import { MAX_NEWS_MEDIA_ITEMS } from '@/lib/validation/media/media-limits';
 import { NewsField } from '@/lib/validation/news/news-field';
 import {
   newsFormSchema,
   newsTranslationPublishSchema,
 } from '@/lib/validation/news/news-form-schema';
 import { NewsTranslationField } from '@/lib/validation/news/news-translation-field';
+
+const NO_MEDIA = [];
 
 const TRANSLATION_FIELDS = [
   { name: NewsTranslationField.TITLE, requirementKey: 'requiredToPublish' },
@@ -33,6 +39,8 @@ function NewsForm({ action }) {
     lastResult: state?.submission ?? null,
   });
   const failedSubmit = useFailedSubmits({ form, result: state });
+  const { isUploading, handleUploadingChange } = useUploadStatus();
+  const savedMedia = isChecked ? state.data.media : NO_MEDIA;
 
   return (
     <div className="flex flex-col gap-brand-24 lg:flex-row lg:items-start">
@@ -41,6 +49,15 @@ function NewsForm({ action }) {
         className="flex min-w-0 flex-1 flex-col gap-brand-16"
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
+        <MediaListField
+          failedSubmit={failedSubmit}
+          field={fields[NewsField.MEDIA]}
+          folder={UploadFolder.NEWS}
+          form={form}
+          maxItems={MAX_NEWS_MEDIA_ITEMS}
+          savedValue={savedMedia}
+          onUploadingChange={handleUploadingChange}
+        />
         <TranslationFields
           failedSubmit={failedSubmit}
           field={fields[NewsField.TRANSLATIONS]}
@@ -54,10 +71,14 @@ function NewsForm({ action }) {
         title={translate('panel.title')}
         formId={form.id}
         isPending={isPending}
+        isSaveDisabled={isUploading}
         cancelHref={ADMIN_ROOT}
       >
         <div role="status">
-          {isChecked ? <p>{translate('panel.checked')}</p> : null}
+          {isUploading ? <p>{translate('panel.uploading')}</p> : null}
+          {isChecked && !isUploading ? (
+            <p>{translate('panel.checked')}</p>
+          ) : null}
         </div>
       </SavePanel>
     </div>

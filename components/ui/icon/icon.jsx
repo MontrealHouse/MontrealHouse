@@ -31,7 +31,6 @@ const ICON_COMPONENTS = {
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;
-const DIRECTIONAL_ICONS = new Set([IconName.CHEVRON_DOWN]);
 
 function Icon({ className, label, name, ref, size = DEFAULT_ICON_SIZE }) {
   const LucideIcon = Object.hasOwn(ICON_COMPONENTS, name)
@@ -47,12 +46,7 @@ function Icon({ className, label, name, ref, size = DEFAULT_ICON_SIZE }) {
     role: label ? 'img' : undefined,
     'aria-label': label,
     'aria-hidden': label ? undefined : true,
-    className: cn(
-      'inline-block shrink-0',
-      ICON_SIZE_CLASSES[size],
-      DIRECTIONAL_ICONS.has(name) && 'rtl:-scale-x-100',
-      className
-    ),
+    className: cn('inline-block shrink-0', ICON_SIZE_CLASSES[size], className),
   };
 
   return <LucideIcon {...iconProps} />;

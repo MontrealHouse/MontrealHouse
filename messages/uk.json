@@ -23,7 +23,12 @@
       "passwordTooLong": "Не більше {passwordMax} символів.",
       "emailTaken": "Обліковий запис з цією адресою вже є.",
       "passwordTooShort": "Не менше {passwordMin} символів.",
-      "titleTooLong": "Не більше {titleMax} символів."
+      "titleTooLong": "Не більше {titleMax} символів.",
+      "altTooLong": "Не більше {altMax} символів.",
+      "imageInvalid": "Фото не розпізнано. Завантажте його ще раз.",
+      "uploadFolderInvalid": "Це фото не можна додати до цієї публікації.",
+      "imageDuplicate": "Це фото вже є в списку.",
+      "mediaLimitExceeded": "Не більше {mediaMax} фото."
     }
   },
   "Admin": {
@@ -51,7 +56,7 @@
     },
     "home": {
       "title": "Адміністрування",
-      "description": "Оберіть розділ у меню. Розділ новин з'явиться після наступного оновлення."
+      "description": "Оберіть розділ у меню."
     },
     "error": {
       "title": "Щось пішло не так",
@@ -72,7 +77,8 @@
       "save": "Зберегти",
       "saving": "Збереження…",
       "cancel": "Скасувати",
-      "requiredToPublish": "Потрібно для публікації"
+      "requiredToPublish": "Потрібно для публікації",
+      "optional": "Необов'язкове"
     },
     "confirm": {
       "cancel": "Скасувати"
@@ -156,11 +162,66 @@
         },
         "fields": {
           "title": "Заголовок"
+        },
+        "media": {
+          "title": "Медіа",
+          "scope": "Усі мови",
+          "count": "{count} з {max}",
+          "description": "Перше фото — обкладинка: його видно в списку новин і вгорі публікації. Перетягніть фото за ручку або оберіть позицію, щоб змінити порядок. Alt-текст описує фото для тих, хто його не бачить; порожній alt заповниться заголовком публікації цією мовою.",
+          "images": "Фото",
+          "upload": "Завантажити фото",
+          "accepted": "JPG, PNG, WebP, до {maxMebibytes} МБ",
+          "empty": "Фото ще немає. Перше додане стане обкладинкою.",
+          "full": "Галерея вміщує до {max} фото. Приберіть одне, щоб додати інше.",
+          "rejected": "Не JPG, PNG чи WebP до {maxMebibytes} МБ — пропущено: {fileNames}.",
+          "duplicates": "Уже є в галереї — пропущено: {fileNames}.",
+          "notAdded": "Не додано, бо галерея вміщує до {max} фото: {fileNames}.",
+          "cover": "Обкладинка",
+          "position": "Позиція",
+          "dimensions": "{width} × {height}",
+          "moved": "Переміщено на позицію {position} з {count}.",
+          "collapseAll": "Згорнути всі",
+          "expandAll": "Розгорнути всі",
+          "showDetails": "Показати alt-текст: {fileName}",
+          "hideDetails": "Сховати alt-текст: {fileName}",
+          "altLabel": "Alt-текст · {locale}",
+          "altPlaceholder": "Опишіть фото або залиште порожнім — візьметься заголовок",
+          "retry": "Повторити"
         }
       },
       "panel": {
         "title": "Публікація",
-        "checked": "Перевірено, помилок немає. Запис у базу з'явиться зі схемою новин."
+        "checked": "Перевірено, помилок немає. Запис у базу з'явиться зі схемою новин.",
+        "uploading": "Зачекайте, поки завершиться завантаження."
+      }
+    },
+    "mediaFileField": {
+      "uploadNew": "Завантажити нове фото",
+      "uploadNewLabel": "Завантажити нове фото замість {fileName}",
+      "imageChanged": "Фото змінено — перевірте alt-текст.",
+      "cancelUpload": "Скасувати завантаження",
+      "dismissFailedUpload": "Прибрати рядок: {fileName}",
+      "dismissNotice": "Закрити повідомлення",
+      "errors": {
+        "uploadFailed": "Завантаження не завершилось. Перевірте з'єднання і спробуйте ще раз."
+      },
+      "image": {
+        "remove": "Прибрати фото: {fileName}",
+        "errors": {
+          "wrongType": "Цей тип файла не підтримується. Оберіть фото JPG, PNG або WebP.",
+          "tooLarge": "Файл більший за {maxMebibytes} МБ. Оберіть менше фото."
+        }
+      }
+    },
+    "mediaCard": {
+      "type": {
+        "image": "Фото"
+      },
+      "status": {
+        "alt": "Alt-текст: {details}",
+        "written": "{locales} написано",
+        "missing": "{locales} бракує",
+        "error": "{locales} з помилкою"
       }
     }
   }
