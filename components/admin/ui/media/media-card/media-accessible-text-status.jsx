@@ -9,7 +9,7 @@ const STATUS_ORDER = Object.values(LocaleMarkStatus);
 const DETAILS_SEPARATOR = '; ';
 
 function MediaAccessibleTextStatus({ statuses }) {
-  const t = useTranslations(AdminMessages.MEDIA_CARD.namespace);
+  const translate = useTranslations(AdminMessages.MEDIA_CARD.namespace);
   const format = useFormatter();
   const details = STATUS_ORDER.map(status => {
     const labels = locales
@@ -17,7 +17,7 @@ function MediaAccessibleTextStatus({ statuses }) {
       .map(({ shortLabel }) => shortLabel);
 
     return labels.length > 0
-      ? t(`status.${status}`, { locales: format.list(labels) })
+      ? translate(`status.${status}`, { locales: format.list(labels) })
       : null;
   })
     .filter(Boolean)
@@ -25,7 +25,7 @@ function MediaAccessibleTextStatus({ statuses }) {
 
   return (
     <p className="flex h-brand-48 items-center gap-brand-16 text-button text-filter-chip-text">
-      <span className="sr-only">{t('status.alt', { details })}</span>
+      <span className="sr-only">{translate('status.alt', { details })}</span>
       {locales.map(({ code, shortLabel }) => (
         <span
           key={code}

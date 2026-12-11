@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { MediaCard } from '@/components/admin/ui/media/media-card/media-card';
 import { MediaCardActions } from '@/components/admin/ui/media/media-card/media-card-actions';
 import { MediaCardSummary } from '@/components/admin/ui/media/media-card/media-card-summary';
-import { DropPosition } from '@/components/admin/ui/media/media-list-field/use-drag-reorder';
+import { DropPosition } from '@/components/admin/ui/media/media-list-field/drop-position';
 import { PositionSelect } from '@/components/admin/ui/position/position-select';
 import { Badge } from '@/components/ui/badge/badge';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
@@ -49,15 +49,17 @@ function MediaItemRow({
   summary,
   toggleLabel,
 }) {
-  const t = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
-  const errorsT = useTranslations('Errors');
+  const translate = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
+  const translateErrors = useTranslations('Errors');
   const fields = item.getFieldset();
   const textFields = fields[MediaField.ACCESSIBLE_TEXT].getFieldset();
   const mediaType = fields[MediaField.TYPE].initialValue;
   const hiddenErrorKey = hiddenFieldNames
     .map(fieldName => fields[fieldName].errors?.[0])
     .find(Boolean);
-  const hiddenErrorText = hiddenErrorKey ? errorsT(hiddenErrorKey) : null;
+  const hiddenErrorText = hiddenErrorKey
+    ? translateErrors(hiddenErrorKey)
+    : null;
   const isCover = index === COVER_INDEX;
   const isFrozen = isUploading || isLocked;
   const handleProps = isFrozen ? undefined : dragHandleProps;
@@ -91,7 +93,7 @@ function MediaItemRow({
   );
 
   const coverBadge = isCover ? (
-    <Badge variant={BadgeVariant.BRAND}>{t('cover')}</Badge>
+    <Badge variant={BadgeVariant.BRAND}>{translate('cover')}</Badge>
   ) : null;
 
   const notice = hiddenErrorText ? (
@@ -113,7 +115,7 @@ function MediaItemRow({
   const positionSelect = (
     <PositionSelect
       id={`${item.id}-position`}
-      label={t('position')}
+      label={translate('position')}
       className="w-brand-64"
       disabled={isFrozen}
       count={count}

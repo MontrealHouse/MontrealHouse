@@ -78,7 +78,7 @@ function Alert({
         <button
           type="button"
           aria-label={dismissLabel}
-          className="flex size-layout-44 shrink-0 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-current hover:bg-white/50"
+          className="flex size-layout-44 shrink-0 cursor-pointer appearance-none items-center justify-center rounded-pill border-0 bg-transparent text-current hover:bg-white/50"
           onClick={handleDismiss}
         >
           <Icon name={IconName.CLOSE} size={IconSize.SIZE_20} />

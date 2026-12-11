@@ -30,7 +30,6 @@ function MediaCardUploadLine({
     >
       <FailedUpload
         fileName={failedFileName}
-        isStacked
         reason={failureReason}
         onDismiss={onDismiss}
       />

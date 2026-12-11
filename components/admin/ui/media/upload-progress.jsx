@@ -17,7 +17,7 @@ const FILE_SIZE_FORMAT = {
 const PERCENT_FORMAT = { style: 'percent' };
 
 function UploadProgress({ fileNameId, onCancel, upload }) {
-  const t = useTranslations(AdminMessages.MEDIA_FILE_FIELD.namespace);
+  const translate = useTranslations(AdminMessages.MEDIA_FILE_FIELD.namespace);
   const format = useFormatter();
   const fileSize = format.number(
     upload.fileSize / BYTES_PER_MEBIBYTE,
@@ -44,10 +44,10 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
         </div>
       </div>
       {onCancel ? (
-        <Tooltip label={t('cancelUpload')}>
+        <Tooltip label={translate('cancelUpload')}>
           <Button
             variant={ButtonVariant.TEXT}
-            aria-label={t('cancelUpload')}
+            aria-label={translate('cancelUpload')}
             className="mx-0 text-error hover:text-button-destructive-hover"
             onClick={onCancel}
           >

@@ -15,6 +15,7 @@ import {
 import { IconName } from '@/components/ui/icon/icon-name';
 import { ICON_SIZE_CLASSES, IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
+import { requireEntry } from '@/lib/helpers/require-entry';
 
 const ICON_COMPONENTS = {
   [IconName.CHEVRON_DOWN]: ChevronDown,
@@ -31,18 +32,15 @@ const ICON_COMPONENTS = {
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;
+const ICON_STROKE_WIDTH = 1.7;
 
 function Icon({ className, label, name, ref, size = DEFAULT_ICON_SIZE }) {
-  const LucideIcon = Object.hasOwn(ICON_COMPONENTS, name)
-    ? ICON_COMPONENTS[name]
-    : null;
-  if (!LucideIcon) {
-    throw new Error(`Unknown icon: ${name}`);
-  }
+  requireEntry(ICON_COMPONENTS, name, 'icon');
+  const LucideIcon = ICON_COMPONENTS[name];
 
   const iconProps = {
     ref,
-    strokeWidth: 1.7,
+    strokeWidth: ICON_STROKE_WIDTH,
     role: label ? 'img' : undefined,
     'aria-label': label,
     'aria-hidden': label ? undefined : true,

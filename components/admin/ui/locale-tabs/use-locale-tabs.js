@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 
 import { useNewFailedSubmit } from '@/components/admin/ui/use-new-failed-submit';
 import { defaultLocale, locales } from '@/lib/i18n/locales';
-import { findIncompleteLocales } from '@/lib/validation/publication';
+import { findIncompleteLocales } from '@/lib/validation/publication-schemas';
 
 const findErrorLocales = (errors, fieldName) => {
   const errorNames = Object.keys(errors ?? {});

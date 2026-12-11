@@ -31,12 +31,14 @@ function SelectOption({
     onChoose(index);
   };
 
+  const ariaDisabled = option.disabled ? true : undefined;
+
   return (
     <div
       id={id}
       role="option"
       aria-selected={isSelected}
-      aria-disabled={option.disabled || undefined}
+      aria-disabled={ariaDisabled}
       tabIndex={-1}
       className={cn(
         OPTION_CLASS,

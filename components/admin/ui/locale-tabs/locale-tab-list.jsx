@@ -13,7 +13,7 @@ function LocaleTabList({
   onSelect,
   selectedLocale,
 }) {
-  const t = useTranslations(AdminMessages.LOCALE_TABS.namespace);
+  const translate = useTranslations(AdminMessages.LOCALE_TABS.namespace);
 
   const handleKeyDown = event => {
     const tab = findTabForKey(event);
@@ -29,7 +29,7 @@ function LocaleTabList({
 
   return (
     <div
-      aria-label={t('label')}
+      aria-label={translate('label')}
       className="flex flex-wrap gap-brand-8"
       role="tablist"
       onKeyDown={handleKeyDown}

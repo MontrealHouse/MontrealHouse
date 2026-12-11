@@ -68,7 +68,7 @@ function NewsForm({ action }) {
             failedSubmit={failedSubmit}
             field={fields[NewsField.TRANSLATIONS]}
             form={form}
-            messagesNamespace={`${AdminMessages.NEWS.namespace}.form`}
+            messagesNamespace={AdminMessages.NEWS_FORM.namespace}
             translationFields={TRANSLATION_FIELDS}
             translationPublishSchema={newsTranslationPublishSchema}
           />

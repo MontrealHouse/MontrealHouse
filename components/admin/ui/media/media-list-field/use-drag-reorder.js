@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const DropPosition = {
-  BEFORE: 'before',
-  AFTER: 'after',
-};
+import { DropPosition } from '@/components/admin/ui/media/media-list-field/drop-position';
 
 const NO_DRAG = { from: null, insertAt: null };
 const DRAG_DATA_TYPE = 'text/plain';
@@ -115,4 +112,4 @@ function useDragReorder({ onMove }) {
   };
 }
 
-export { DropPosition, useDragReorder };
+export { useDragReorder };

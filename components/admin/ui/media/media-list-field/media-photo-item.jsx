@@ -12,11 +12,12 @@ import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
 import { MediaImage } from '@/components/ui/media-image/media-image';
 import { AdminMessages } from '@/lib/admin/messages';
 import { toMediaName } from '@/lib/cloudinary/media-name';
-import { imagePointerSchema } from '@/lib/validation/media/image-pointer';
 import { ImagePointerField } from '@/lib/validation/media/image-pointer-field';
+import { imagePointerSchema } from '@/lib/validation/media/image-pointer-schemas';
 import { MediaField } from '@/lib/validation/media/media-field';
 import { IMAGE_FILE_POLICY } from '@/lib/validation/media/media-file-policy';
 
+const THUMBNAIL_SIZES = '120px';
 const POINTER_FIELD_NAMES = Object.values(ImagePointerField);
 const HIDDEN_FIELD_NAMES = [MediaField.TYPE, ...POINTER_FIELD_NAMES];
 
@@ -35,10 +36,12 @@ function MediaPhotoItem({
   savedPublicIds,
   ...rowProps
 }) {
-  const t = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
-  const mediaFieldT = useTranslations(AdminMessages.MEDIA_FILE_FIELD.namespace);
-  const formT = useTranslations(AdminMessages.FORM.namespace);
-  const errorsT = useTranslations('Errors');
+  const translate = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
+  const translateMediaFile = useTranslations(
+    AdminMessages.MEDIA_FILE_FIELD.namespace
+  );
+  const translateForm = useTranslations(AdminMessages.FORM.namespace);
+  const translateErrors = useTranslations('Errors');
   const fields = item.getFieldset();
   const textFields = fields[MediaField.ACCESSIBLE_TEXT].getFieldset();
   const pointer = toPointer(item.initialValue);
@@ -48,10 +51,11 @@ function MediaPhotoItem({
     pointer.publicId !== originalPublicId &&
     !savedPublicIds.includes(pointer.publicId);
   const toggleLabel = isOpen
-    ? t('hideDetails', { fileName })
-    : t('showDetails', { fileName });
-  const getAltLabel = ({ shortLabel }) => t('altLabel', { locale: shortLabel });
-  const getAltRequirementLabel = () => formT('optional');
+    ? translate('hideDetails', { fileName })
+    : translate('showDetails', { fileName });
+  const getAltLabel = ({ shortLabel }) =>
+    translate('altLabel', { locale: shortLabel });
+  const getAltRequirementLabel = () => translateForm('optional');
 
   const replace = nextPointer => {
     for (const name of POINTER_FIELD_NAMES) {
@@ -89,9 +93,9 @@ function MediaPhotoItem({
   });
 
   const isUploading = Boolean(upload);
-  const errorCodeText = errorCode ? errorsT(errorCode) : undefined;
+  const errorCodeText = errorCode ? translateErrors(errorCode) : undefined;
   const failureReason =
-    getUploadErrorText(mediaFieldT, uploadError) ?? errorCodeText;
+    getUploadErrorText(translateMediaFile, uploadError) ?? errorCodeText;
   const uploadLine =
     isUploading || failedFileName ? (
       <MediaCardUploadLine
@@ -103,14 +107,16 @@ function MediaPhotoItem({
         onDismiss={reset}
       />
     ) : null;
-  const changeNotice = isReplaced ? mediaFieldT('imageChanged') : undefined;
+  const changeNotice = isReplaced
+    ? translateMediaFile('imageChanged')
+    : undefined;
 
   const thumbnail = (
     <MediaImage
       alt=""
       fallback={<MediaThumbnailPlaceholder />}
       image={pointer}
-      sizes="120px"
+      sizes={THUMBNAIL_SIZES}
       className="h-section-80 w-section-120 shrink-0 rounded-8 bg-brand-light object-cover"
     />
   );
@@ -121,13 +127,16 @@ function MediaPhotoItem({
       isDisabled={isUploading}
       onUpload={browse}
       thumbnail={thumbnail}
-      uploadLabel={mediaFieldT('uploadNewLabel', { fileName })}
-      uploadTooltip={mediaFieldT('uploadNew')}
+      uploadLabel={translateMediaFile('uploadNewLabel', { fileName })}
+      uploadTooltip={translateMediaFile('uploadNew')}
     />
   );
   const summary = {
     name: fileName,
-    detail: t('dimensions', { width: pointer.width, height: pointer.height }),
+    detail: translate('dimensions', {
+      width: pointer.width,
+      height: pointer.height,
+    }),
     changeNotice,
     uploadLine,
   };
@@ -140,7 +149,7 @@ function MediaPhotoItem({
       isUploading={isUploading}
       item={item}
       preview={preview}
-      removeLabel={mediaFieldT('image.remove', { fileName })}
+      removeLabel={translateMediaFile('image.remove', { fileName })}
       summary={summary}
       toggleLabel={toggleLabel}
     >
@@ -149,7 +158,7 @@ function MediaPhotoItem({
         fields={textFields}
         getLabel={getAltLabel}
         getRequirementLabel={getAltRequirementLabel}
-        placeholder={t('altPlaceholder')}
+        placeholder={translate('altPlaceholder')}
       />
       <input {...fileInputProps} accept={IMAGE_FILE_POLICY.accept} />
     </MediaItemRow>

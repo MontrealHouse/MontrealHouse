@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
+import { isFieldValidationSubmit } from '@/components/ui/form/is-field-validation-submit';
 import { FormParseStatus } from '@/lib/validation/form-parse-status';
 
 const INVALID_FIELD_SELECTOR = '[aria-invalid="true"]';
 const HIDDEN_SELECTOR = '[hidden]';
 const SUBMIT_EVENT = 'submit';
-const CONFORM_INTENT_NAME = '__intent__';
 const NO_SUBMIT_ATTEMPTS = 0;
 const NO_ERRORS = {};
 const INITIAL_FAILED_SUBMIT = {
@@ -53,9 +53,9 @@ function useFailedSubmits({ form, result }) {
     let frame = null;
 
     const handleSubmitAttempt = event => {
-      const isFieldValidation = event.submitter?.name === CONFORM_INTENT_NAME;
+      const isOtherForm = event.target.getAttribute('id') !== form.id;
 
-      if (event.target.getAttribute('id') !== form.id || isFieldValidation) {
+      if (isOtherForm || isFieldValidationSubmit(event)) {
         return;
       }
 

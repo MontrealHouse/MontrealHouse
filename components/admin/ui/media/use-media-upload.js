@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { MediaUploadError } from '@/components/admin/ui/media/media-upload-error';
 import { uploadFile } from '@/lib/cloudinary/direct-upload';
 import { ErrorCode } from '@/lib/errors/error-code';
 import { MediaFileErrorKey } from '@/lib/validation/media/media-file-error-key';
@@ -13,16 +12,15 @@ const IDLE_STATE = {
   failedFileName: null,
 };
 
-const UPLOAD_FAILURE = { uploadError: MediaUploadError.FAILED };
+const UPLOAD_FAILURE = { uploadError: MediaFileErrorKey.FAILED };
+const FILE_ERROR_KEYS = Object.values(MediaFileErrorKey);
 
-const FILE_ERRORS = {
-  [MediaFileErrorKey.WRONG_TYPE]: MediaUploadError.WRONG_TYPE,
-  [MediaFileErrorKey.TOO_LARGE]: MediaUploadError.TOO_LARGE,
+const toFileFailure = error => {
+  const errorKey = error.issues[0]?.message;
+  const isKnown = FILE_ERROR_KEYS.includes(errorKey);
+
+  return { uploadError: isKnown ? errorKey : MediaFileErrorKey.FAILED };
 };
-
-const toFileFailure = error => ({
-  uploadError: FILE_ERRORS[error.issues[0]?.message] ?? MediaUploadError.FAILED,
-});
 
 const toUploadFailure = result =>
   result.code === ErrorCode.UNAUTHENTICATED

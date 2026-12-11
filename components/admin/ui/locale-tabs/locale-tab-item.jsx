@@ -40,10 +40,10 @@ function LocaleTabItem({
   panelId,
   tabId,
 }) {
-  const t = useTranslations(AdminMessages.LOCALE_TABS.namespace);
+  const translate = useTranslations(AdminMessages.LOCALE_TABS.namespace);
   const nameKey = getNameKey({ hasErrors, isIncomplete, isInPreparation });
   const ariaLabel = nameKey
-    ? t(`names.${nameKey}`, { locale: label })
+    ? translate(`names.${nameKey}`, { locale: label })
     : undefined;
   const tabIndex = isSelected ? 0 : -1;
   const markStatus = getMarkStatus({ hasErrors, isIncomplete });
@@ -69,7 +69,7 @@ function LocaleTabItem({
       onClick={handleClick}
     >
       {label}
-      {isInPreparation ? <span>{t('inPreparation')}</span> : null}
+      {isInPreparation ? <span>{translate('inPreparation')}</span> : null}
       <LocaleMark status={markStatus} className={markClassName} />
     </button>
   );

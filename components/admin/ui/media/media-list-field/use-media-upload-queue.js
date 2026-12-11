@@ -1,13 +1,8 @@
 import { useRef, useState } from 'react';
 
+import { UploadStatus } from '@/components/admin/ui/media/media-list-field/upload-status';
 import { toFileMediaName } from '@/lib/cloudinary/media-name';
 import { imageFileSchema } from '@/lib/validation/media/media-file-schemas';
-
-const UploadStatus = {
-  UPLOADING: 'uploading',
-  READY: 'ready',
-  FAILED: 'failed',
-};
 
 const NO_UPLOADS = [];
 
@@ -103,4 +98,4 @@ function useMediaUploadQueue({ onInsert }) {
   return { uploads, add, complete, fail, retry, remove };
 }
 
-export { useMediaUploadQueue, UploadStatus };
+export { useMediaUploadQueue };

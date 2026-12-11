@@ -21,7 +21,7 @@ function MediaCard({
   preview,
   summary,
 }) {
-  const t = useTranslations(AdminMessages.MEDIA_CARD.namespace);
+  const translate = useTranslations(AdminMessages.MEDIA_CARD.namespace);
 
   return (
     <div
@@ -38,7 +38,7 @@ function MediaCard({
           {controls}
           <div className="flex flex-col items-end justify-between gap-brand-8 self-stretch">
             <Badge variant={MEDIA_TYPE_BADGE_VARIANTS[mediaType]}>
-              {t(`type.${mediaType}`)}
+              {translate(`type.${mediaType}`)}
             </Badge>
             {actions}
           </div>

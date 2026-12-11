@@ -1,10 +1,11 @@
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { cn } from '@/lib/cn';
+import { requireEntry } from '@/lib/helpers/require-entry';
 
 const DEFAULT_CLASS =
   'inline-flex min-h-11 items-center justify-center border px-4 disabled:cursor-not-allowed disabled:opacity-60';
 const VARIANT_BASE_CLASS =
-  'inline-flex min-h-layout-44 appearance-none items-center justify-center gap-brand-8 rounded-full border-0 bg-transparent font-sans text-button transition-[color,background-color,border-color,box-shadow,scale] duration-control ease-smooth active:not-disabled:scale-97 disabled:cursor-not-allowed disabled:opacity-45';
+  'inline-flex min-h-layout-44 appearance-none items-center justify-center gap-brand-8 rounded-pill border-0 bg-transparent font-sans text-button transition-[color,background-color,border-color,box-shadow,scale] duration-control ease-smooth active:not-disabled:scale-97 disabled:cursor-not-allowed disabled:opacity-45';
 
 const VARIANT_CLASSES = {
   [ButtonVariant.OUTLINE]:
@@ -20,11 +21,10 @@ const getVariantClass = variant => {
     return DEFAULT_CLASS;
   }
 
-  if (!Object.hasOwn(VARIANT_CLASSES, variant)) {
-    throw new Error(`Unknown button variant: ${variant}`);
-  }
-
-  return cn(VARIANT_BASE_CLASS, VARIANT_CLASSES[variant]);
+  return cn(
+    VARIANT_BASE_CLASS,
+    requireEntry(VARIANT_CLASSES, variant, 'button variant')
+  );
 };
 
 function Button({

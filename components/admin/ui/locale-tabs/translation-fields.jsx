@@ -16,8 +16,8 @@ function TranslationFields({
   translationFields,
   translationPublishSchema,
 }) {
-  const t = useTranslations(messagesNamespace);
-  const formT = useTranslations(AdminMessages.FORM.namespace);
+  const translate = useTranslations(messagesNamespace);
+  const translateForm = useTranslations(AdminMessages.FORM.namespace);
   const translations = field.getFieldset();
   const { getPanelProps, tabListProps } = useLocaleTabs({
     failedSubmit,
@@ -40,8 +40,8 @@ function TranslationFields({
             key={name}
             field={localeFields[name]}
             lang={code}
-            label={t(`fields.${name}`)}
-            requirementLabel={formT(requirementKey)}
+            label={translate(`fields.${name}`)}
+            requirementLabel={translateForm(requirementKey)}
           />
         ))}
       </div>
@@ -50,10 +50,10 @@ function TranslationFields({
 
   return (
     <FormSection
-      title={t('content.title')}
-      scope={t('content.scope')}
+      title={translate('content.title')}
+      scope={translate('content.scope')}
       scopeVariant={BadgeVariant.BRAND}
-      description={t('content.description')}
+      description={translate('content.description')}
     >
       <LocaleTabList {...tabListProps} />
       {locales.map(renderPanel)}

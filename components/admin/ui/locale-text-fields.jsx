@@ -13,12 +13,12 @@ function LocaleTextFields({
   getRequirementLabel,
   placeholder,
 }) {
-  const t = useTranslations(AdminMessages.LOCALE_TABS.namespace);
+  const translate = useTranslations(AdminMessages.LOCALE_TABS.namespace);
 
   return locales.map(locale => {
     const isInPreparation = !locale.isEnabled;
     const requirementLabel = isInPreparation
-      ? t('inPreparation')
+      ? translate('inPreparation')
       : getRequirementLabel(locale);
     const inputClassName = isInPreparation ? IN_PREPARATION_CLASS : undefined;
 

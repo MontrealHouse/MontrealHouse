@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl';
 
-import { UploadStatus } from '@/components/admin/ui/media/media-list-field/use-media-upload-queue';
+import { UploadStatus } from '@/components/admin/ui/media/media-list-field/upload-status';
 import { MediaRemoveButton } from '@/components/admin/ui/media/media-remove-button';
-import { MediaUploadError } from '@/components/admin/ui/media/media-upload-error';
 import { getUploadErrorText } from '@/components/admin/ui/media/upload-error-text';
 import { UploadProgress } from '@/components/admin/ui/media/upload-progress';
 import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
@@ -14,6 +13,7 @@ import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
+import { MediaFileErrorKey } from '@/lib/validation/media/media-file-error-key';
 
 const NO_PROGRESS = 0;
 const COMPLETE_PROGRESS = 1;
@@ -33,9 +33,11 @@ function MediaUploadItem({
   onRetry,
   onUploadingChange,
 }) {
-  const t = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
-  const mediaFieldT = useTranslations(AdminMessages.MEDIA_FILE_FIELD.namespace);
-  const errorsT = useTranslations('Errors');
+  const translate = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
+  const translateMediaFile = useTranslations(
+    AdminMessages.MEDIA_FILE_FIELD.namespace
+  );
+  const translateErrors = useTranslations('Errors');
   const { id, file, status } = entry;
 
   const handleComplete = pointer => {
@@ -60,10 +62,10 @@ function MediaUploadItem({
   const isFailed = status === UploadStatus.FAILED;
   const borderColorClassName = isFailed ? 'border-error' : 'border-line';
   const isReady = status === UploadStatus.READY;
-  const canRetry = uploadError === MediaUploadError.FAILED;
+  const canRetry = uploadError === MediaFileErrorKey.FAILED;
   const errorText = errorCode
-    ? errorsT(errorCode)
-    : getUploadErrorText(mediaFieldT, uploadError);
+    ? translateErrors(errorCode)
+    : getUploadErrorText(translateMediaFile, uploadError);
   const fallbackProgress = isReady ? COMPLETE_PROGRESS : NO_PROGRESS;
   const shownUpload =
     upload && !isReady ? upload : toShownUpload(file, fallbackProgress);
@@ -115,11 +117,11 @@ function MediaUploadItem({
           <div className="flex items-center gap-brand-8">
             {canRetry ? (
               <Button variant={ButtonVariant.OUTLINE} onClick={handleRetry}>
-                {t('retry')}
+                {translate('retry')}
               </Button>
             ) : null}
             <MediaRemoveButton
-              label={mediaFieldT('dismissFailedUpload', {
+              label={translateMediaFile('dismissFailedUpload', {
                 fileName: file.name,
               })}
               onClick={handleRemove}
@@ -130,10 +132,10 @@ function MediaUploadItem({
         <>
           <UploadProgress fileNameId={`${id}-file`} upload={shownUpload} />
           {isReady ? null : (
-            <Tooltip label={mediaFieldT('cancelUpload')}>
+            <Tooltip label={translateMediaFile('cancelUpload')}>
               <Button
                 variant={ButtonVariant.ICON}
-                aria-label={mediaFieldT('cancelUpload')}
+                aria-label={translateMediaFile('cancelUpload')}
                 onClick={handleCancel}
               >
                 <Icon name={IconName.CLOSE} size={IconSize.SIZE_18} />

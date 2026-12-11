@@ -68,9 +68,11 @@ function MediaListField({
   onUploadingChange,
   savedValue,
 }) {
-  const t = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
-  const alertT = useTranslations(AdminMessages.MEDIA_FILE_FIELD.namespace);
-  const errorsT = useTranslations('Errors');
+  const translate = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
+  const translateMediaFile = useTranslations(
+    AdminMessages.MEDIA_FILE_FIELD.namespace
+  );
+  const translateErrors = useTranslations('Errors');
   const format = useFormatter();
   const [announcement, setAnnouncement] = useState('');
   const [notice, setNotice] = useState(NO_NOTICE);
@@ -82,10 +84,12 @@ function MediaListField({
   );
   const listErrorKey = field.errors?.[0];
   const listErrorText = listErrorKey
-    ? errorsT(listErrorKey, ERROR_MESSAGE_VALUES)
+    ? translateErrors(listErrorKey, ERROR_MESSAGE_VALUES)
     : null;
   const hasCollapseAll = items.length >= MIN_ROWS_FOR_COLLAPSE_ALL;
-  const collapseAllLabel = hasOpen ? t('collapseAll') : t('expandAll');
+  const collapseAllLabel = hasOpen
+    ? translate('collapseAll')
+    : translate('expandAll');
 
   const handleNewFailedSubmit = errors => {
     open(findErrorItemKeys(errors, field.name, items));
@@ -120,7 +124,7 @@ function MediaListField({
   const handleMove = (from, to) => {
     form.reorder({ name: field.name, from, to });
     setAnnouncement(
-      t('moved', { position: to + FIRST_POSITION, count: items.length })
+      translate('moved', { position: to + FIRST_POSITION, count: items.length })
     );
   };
 
@@ -148,16 +152,16 @@ function MediaListField({
 
   const counter = (
     <span className="text-functional text-muted">
-      {t('count', { count, max: maxItems })}
+      {translate('count', { count, max: maxItems })}
     </span>
   );
 
   return (
     <FormSection
-      title={t('title')}
-      scope={t('scope')}
+      title={translate('title')}
+      scope={translate('scope')}
       scopeVariant={BadgeVariant.NEUTRAL}
-      description={t('description')}
+      description={translate('description')}
       meta={counter}
     >
       <div className="sticky top-0 z-1 flex flex-col gap-brand-16 border-b border-line bg-white pt-brand-8 pb-brand-16">
@@ -167,14 +171,14 @@ function MediaListField({
           aria-labelledby={imagesLabelId}
           className="flex flex-col gap-brand-8"
         >
-          <FieldLabel id={imagesLabelId}>{t('images')}</FieldLabel>
+          <FieldLabel id={imagesLabelId}>{translate('images')}</FieldLabel>
           <div className="flex flex-wrap items-center gap-brand-16">
             <MediaSourceButton
               className="w-auto flex-1"
               disabled={isFull}
               icon={IconName.UPLOAD}
-              label={t('upload')}
-              note={t('accepted', {
+              label={translate('upload')}
+              note={translate('accepted', {
                 maxMebibytes: IMAGE_FILE_POLICY.maxMebibytes,
               })}
               noteId={formatsId}
@@ -196,14 +200,14 @@ function MediaListField({
                 />
                 <span aria-hidden="true" className="grid">
                   <span
-                    className={cn(SWAPPED_LABEL_CLASS, hasOpen || 'invisible')}
+                    className={cn(SWAPPED_LABEL_CLASS, !hasOpen && 'invisible')}
                   >
-                    {t('collapseAll')}
+                    {translate('collapseAll')}
                   </span>
                   <span
                     className={cn(SWAPPED_LABEL_CLASS, hasOpen && 'invisible')}
                   >
-                    {t('expandAll')}
+                    {translate('expandAll')}
                   </span>
                 </span>
               </Button>
@@ -212,7 +216,7 @@ function MediaListField({
         </div>
         {isFull ? (
           <p className="text-field-message text-muted">
-            {t('full', { max: maxItems })}
+            {translate('full', { max: maxItems })}
           </p>
         ) : null}
         {listErrorText ? (
@@ -226,11 +230,11 @@ function MediaListField({
           key={notice.id}
           variant={AlertVariant.WARNING}
           isDismissible
-          dismissLabel={alertT('dismissNotice')}
+          dismissLabel={translateMediaFile('dismissNotice')}
         >
           {notice.rejected.length > 0 ? (
             <p>
-              {t('rejected', {
+              {translate('rejected', {
                 fileNames: format.list(notice.rejected),
                 maxMebibytes: IMAGE_FILE_POLICY.maxMebibytes,
               })}
@@ -238,12 +242,14 @@ function MediaListField({
           ) : null}
           {notice.duplicates.length > 0 ? (
             <p>
-              {t('duplicates', { fileNames: format.list(notice.duplicates) })}
+              {translate('duplicates', {
+                fileNames: format.list(notice.duplicates),
+              })}
             </p>
           ) : null}
           {notice.overLimit.length > 0 ? (
             <p>
-              {t('notAdded', {
+              {translate('notAdded', {
                 fileNames: format.list(notice.overLimit),
                 max: maxItems,
               })}
@@ -253,7 +259,7 @@ function MediaListField({
       ) : null}
       {isEmpty ? (
         <p className="rounded-12 bg-paper p-brand-24 text-admin-body text-muted">
-          {t('empty')}
+          {translate('empty')}
         </p>
       ) : (
         <ul role="list" className="flex flex-col gap-brand-12">
