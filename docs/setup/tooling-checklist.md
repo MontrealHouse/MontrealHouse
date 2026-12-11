@@ -1,6 +1,6 @@
 # Tooling to port when the Next.js project is scaffolded
 
-The root-level configuration of the previous project (`teus-group-website`) that enforces the rules in `docs/rules/`. Port each file when the project is created, with the changes named here; the rest of the content is generic. Tooling configuration is "never modify without an approved plan" (`rules/boundaries.md`), so this list is the plan's checklist, not a licence to copy blindly.
+The previous project's root-level configuration that enforces the rules in `docs/rules/`. Port each file when the project is created, with the changes named here; the rest of the content is generic. Tooling configuration is "never modify without an approved plan" (`rules/boundaries.md`), so this list is the plan's checklist, not a licence to copy blindly.
 
 | File | What it enforces | Change for this project |
 | --- | --- | --- |
