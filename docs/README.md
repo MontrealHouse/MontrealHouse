@@ -12,7 +12,7 @@ Shared working documentation of this project: how we work, how code is written a
 | [issues/](issues/README.md) | How issues are written and created: the template, the labels, the milestones, the creation script, the task-code rule | Ready. `milestones.json` is a skeleton; `epics/` and `sprint-N/` are created with the first backlog |
 | [tools/](tools/README.md) | Agent and skill definitions shared as text and installed outside git: the quality-criteria reviewer (Claude Code, Codex, universal prompt), the UX practice reviewer, the handoff writer, the weekly report writer | Ready |
 | [templates/](templates/) | `pr-writing-template.md` — how to write a pull request description; `dev-notes/` — the README of a private `.dev-notes/` and the templates of the files it holds. The root files (`AGENTS.md`, `CONTRIBUTING.md`, the pull request template) live at their real places; a local `CLAUDE.md` comes from the team's template repository `LesiaUKR/nextjs-js-project-template` | Ready |
-| [setup/](setup/tooling-checklist.md) | The tooling of the previous project to port when the Next.js project is scaffolded (ESLint, Prettier, Husky, commitlint, Knip, CI), with what to change in each file | Ready |
+| [setup/](setup/tooling-checklist.md) | The root-level tooling (ESLint, Prettier, Husky, commitlint, Knip, CI): what each file enforces, how it is set here, and the versions chosen at the scaffold | Ready |
 
 ## Decisions about this folder itself
 
