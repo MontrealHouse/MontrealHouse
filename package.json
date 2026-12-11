@@ -33,6 +33,7 @@
     "@prisma/client": "7.10.1",
     "cloudinary": "2.11.0",
     "clsx": "2.1.1",
+    "lucide-react": "1.89.0",
     "next": "16.5.0",
     "next-intl": "4.17.1",
     "react": "19.3.1",

@@ -22,7 +22,8 @@
       "passwordRequired": "Введіть пароль.",
       "passwordTooLong": "Не більше {passwordMax} символів.",
       "emailTaken": "Обліковий запис з цією адресою вже є.",
-      "passwordTooShort": "Не менше {passwordMin} символів."
+      "passwordTooShort": "Не менше {passwordMin} символів.",
+      "titleTooLong": "Не більше {titleMax} символів."
     }
   },
   "Admin": {
@@ -42,9 +43,11 @@
       "signedInAs": "Ви увійшли як",
       "backToAdmin": "Повернутися в адмінку",
       "groups": {
-        "system": "Система"
+        "system": "Система",
+        "news": "Новини"
       },
-      "closeDialog": "Закрити вікно"
+      "closeDialog": "Закрити вікно",
+      "newNews": "Нова публікація"
     },
     "home": {
       "title": "Адміністрування",
@@ -68,7 +71,8 @@
       "required": "Обов'язкове поле",
       "save": "Зберегти",
       "saving": "Збереження…",
-      "cancel": "Скасувати"
+      "cancel": "Скасувати",
+      "requiredToPublish": "Потрібно для публікації"
     },
     "confirm": {
       "cancel": "Скасувати"
@@ -129,6 +133,34 @@
         "entity": "Обліковий запис: {email}",
         "text": "Старий пароль перестане діяти, а всі сесії цієї людини закриються одразу. Передайте новий пароль особисто.",
         "confirm": "Скинути пароль"
+      }
+    },
+    "localeTabs": {
+      "label": "Мова змісту",
+      "inPreparation": "Готується",
+      "names": {
+        "incomplete": "{locale}: не заповнено",
+        "hasErrors": "{locale}: є помилки",
+        "inPreparation": "{locale}: готується",
+        "inPreparationHasErrors": "{locale}: готується, є помилки"
+      }
+    },
+    "news": {
+      "newTitle": "Нова публікація",
+      "back": "Огляд",
+      "form": {
+        "content": {
+          "title": "Зміст",
+          "scope": "Кожною мовою",
+          "description": "Заповніть кожну мову на її вкладці."
+        },
+        "fields": {
+          "title": "Заголовок"
+        }
+      },
+      "panel": {
+        "title": "Публікація",
+        "checked": "Перевірено, помилок немає. Запис у базу з'явиться зі схемою новин."
       }
     }
   }

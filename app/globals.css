@@ -2,9 +2,14 @@
 @source not '../docs';
 
 @theme static {
+  --color-white: #ffffff;
   --color-ink: #111722;
-  --color-brand-light: #dde2ea;
+  --color-muted: #68717c;
+  --color-blue: #3161c4;
+  --color-navy: #060b25;
   --color-indigo: #0d1760;
+  --color-brand-light: #dde2ea;
+  --color-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
   --color-info-surface: #e8efff;
   --color-success: #174f3a;
   --color-success-surface: #e3f1e8;
@@ -12,13 +17,39 @@
   --color-warning-surface: #fff2d9;
   --color-error: #b83232;
   --color-error-surface: #fbe9e9;
+  --color-filter-chip-text: color-mix(
+    in srgb,
+    var(--color-muted) 68%,
+    var(--color-ink)
+  );
+  --color-admin-marker-on-selected: #f5c542;
+
+  --spacing-brand-8: 8px;
+  --spacing-brand-16: 16px;
+  --spacing-brand-24: 24px;
+  --spacing-layout-44: 44px;
 
   --spacing-icon-14: 14px;
   --spacing-icon-16: 16px;
   --spacing-icon-20: 20px;
   --spacing-icon-24: 24px;
 
+  --radius-8: 8px;
+  --radius-pill: 999px;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-duration-control: 200ms;
+
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--font-weight: 700;
   --text-admin-badge: 0.75rem;
   --text-admin-badge--line-height: 1.667;
   --text-admin-badge--font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration-control: 0ms;
+  }
 }

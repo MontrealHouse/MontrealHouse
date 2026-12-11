@@ -47,6 +47,7 @@ const VISITOR_FILE_MODULES = [
   'lib/outbox/send-submission.js',
 ];
 const CRM_ADAPTER_USERS = ['lib/crm/**', 'lib/outbox/deliver-to-crm.js'];
+const ICON_REGISTRY_FILES = ['components/ui/icon/icon.jsx'];
 const LibraryPattern = {
   TIPTAP: {
     group: ['@tiptap/*'],
@@ -88,6 +89,11 @@ const LibraryPattern = {
     regex: '/crm/',
     message:
       'lib/crm/ is imported only by the outbox delivery: send a lead through lib/outbox/ (decision F1, A3).',
+  },
+  LUCIDE: {
+    regex: '^lucide-react(?:/|$)',
+    message:
+      'The lucide-react package is used only by components/ui/icon/icon.jsx: render Icon with an IconName (decision J1, A8).',
   },
 };
 const LIBRARY_ZONES = [
@@ -134,6 +140,11 @@ const LIBRARY_ZONES = [
     name: 'crm-adapter',
     files: CRM_ADAPTER_USERS,
     libraries: [LibraryPattern.CRM_ADAPTER],
+  },
+  {
+    name: 'icon-registry',
+    files: ICON_REGISTRY_FILES,
+    libraries: [LibraryPattern.LUCIDE],
   },
 ];
 const LIBRARY_PATTERNS = Object.values(LibraryPattern);
