@@ -63,6 +63,7 @@ function MediaListField({
   field,
   folder,
   form,
+  isLocked = false,
   maxItems,
   onUploadingChange,
   savedValue,
@@ -267,6 +268,7 @@ function MediaListField({
               form={form}
               index={index}
               isDragging={draggingIndex === index}
+              isLocked={isLocked}
               isOpen={isOpen(toOpenKey(item))}
               item={item}
               savedPublicIds={savedPublicIds}

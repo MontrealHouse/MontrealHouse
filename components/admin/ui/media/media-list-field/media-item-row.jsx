@@ -37,6 +37,7 @@ function MediaItemRow({
   hiddenFieldNames,
   index,
   isDragging,
+  isLocked = false,
   isOpen,
   isUploading = false,
   item,
@@ -58,6 +59,8 @@ function MediaItemRow({
     .find(Boolean);
   const hiddenErrorText = hiddenErrorKey ? errorsT(hiddenErrorKey) : null;
   const isCover = index === COVER_INDEX;
+  const isFrozen = isUploading || isLocked;
+  const handleProps = isFrozen ? undefined : dragHandleProps;
   const dragBorderClassName = isDragging
     ? 'border-dashed border-blue'
     : undefined;
@@ -76,9 +79,12 @@ function MediaItemRow({
 
   const handle = (
     <span
-      {...dragHandleProps}
+      {...handleProps}
       aria-hidden="true"
-      className="flex w-layout-44 shrink-0 cursor-grab justify-center self-stretch text-ink active:cursor-grabbing pointer-coarse:hidden"
+      className={cn(
+        'flex w-layout-44 shrink-0 cursor-grab justify-center self-stretch text-ink active:cursor-grabbing pointer-coarse:hidden',
+        isFrozen && 'cursor-not-allowed opacity-45'
+      )}
     >
       <span className="flex h-section-80 items-center">{HANDLE_ICON}</span>
     </span>
@@ -109,6 +115,7 @@ function MediaItemRow({
       id={`${item.id}-position`}
       label={t('position')}
       className="w-brand-64"
+      disabled={isFrozen}
       count={count}
       value={index + FIRST_POSITION}
       onChange={handlePositionChange}
@@ -117,7 +124,7 @@ function MediaItemRow({
 
   const actions = (
     <MediaCardActions
-      isDisabled={isUploading}
+      isDisabled={isFrozen}
       isOpen={isOpen}
       onRemove={handleRemove}
       onToggle={handleToggle}

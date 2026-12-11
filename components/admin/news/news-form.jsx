@@ -49,23 +49,29 @@ function NewsForm({ action }) {
         className="flex min-w-0 flex-1 flex-col gap-brand-16"
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
-        <MediaListField
-          failedSubmit={failedSubmit}
-          field={fields[NewsField.MEDIA]}
-          folder={UploadFolder.NEWS}
-          form={form}
-          maxItems={MAX_NEWS_MEDIA_ITEMS}
-          savedValue={savedMedia}
-          onUploadingChange={handleUploadingChange}
-        />
-        <TranslationFields
-          failedSubmit={failedSubmit}
-          field={fields[NewsField.TRANSLATIONS]}
-          form={form}
-          messagesNamespace={`${AdminMessages.NEWS.namespace}.form`}
-          translationFields={TRANSLATION_FIELDS}
-          translationPublishSchema={newsTranslationPublishSchema}
-        />
+        <fieldset
+          disabled={isPending}
+          className="flex min-w-0 flex-col gap-brand-16"
+        >
+          <MediaListField
+            failedSubmit={failedSubmit}
+            field={fields[NewsField.MEDIA]}
+            folder={UploadFolder.NEWS}
+            form={form}
+            isLocked={isPending}
+            maxItems={MAX_NEWS_MEDIA_ITEMS}
+            savedValue={savedMedia}
+            onUploadingChange={handleUploadingChange}
+          />
+          <TranslationFields
+            failedSubmit={failedSubmit}
+            field={fields[NewsField.TRANSLATIONS]}
+            form={form}
+            messagesNamespace={`${AdminMessages.NEWS.namespace}.form`}
+            translationFields={TRANSLATION_FIELDS}
+            translationPublishSchema={newsTranslationPublishSchema}
+          />
+        </fieldset>
       </form>
       <SavePanel
         title={translate('panel.title')}

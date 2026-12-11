@@ -7,6 +7,7 @@ import { locales } from '@/lib/i18n/locales';
 const IN_PREPARATION_CLASS = 'border-dashed bg-transparent';
 
 function LocaleTextFields({
+  disabled = false,
   fields,
   getLabel,
   getRequirementLabel,
@@ -25,6 +26,7 @@ function LocaleTextFields({
       <FormField
         key={locale.code}
         className={inputClassName}
+        disabled={disabled}
         field={fields[locale.code]}
         lang={locale.code}
         placeholder={placeholder}

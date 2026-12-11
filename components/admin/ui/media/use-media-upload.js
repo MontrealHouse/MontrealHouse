@@ -44,11 +44,21 @@ function useMediaUpload({
 }) {
   const [state, setState] = useState(IDLE_STATE);
   const controllerRef = useRef(null);
+  const callbacksRef = useRef({ onComplete, onError, onUploadingChange });
+
+  useEffect(() => {
+    callbacksRef.current = { onComplete, onError, onUploadingChange };
+  });
 
   useEffect(
     () => () => {
-      controllerRef.current?.abort();
+      if (!controllerRef.current) {
+        return;
+      }
+
+      controllerRef.current.abort();
       controllerRef.current = null;
+      callbacksRef.current.onUploadingChange?.(false);
     },
     []
   );
@@ -56,7 +66,7 @@ function useMediaUpload({
   const finish = nextState => {
     controllerRef.current = null;
     setState(nextState);
-    onUploadingChange?.(false);
+    callbacksRef.current.onUploadingChange?.(false);
   };
 
   const reset = () => {
@@ -65,7 +75,7 @@ function useMediaUpload({
 
   const failWith = (fileName, failure) => {
     finish(toFailedState(fileName, failure));
-    onError?.(failure);
+    callbacksRef.current.onError?.(failure);
   };
 
   const cancel = () => {
@@ -95,7 +105,7 @@ function useMediaUpload({
     };
 
     controllerRef.current = controller;
-    onUploadingChange?.(true);
+    callbacksRef.current.onUploadingChange?.(true);
     setState({
       ...IDLE_STATE,
       upload: { fileName: file.name, fileSize: file.size, progress: 0 },
@@ -119,7 +129,7 @@ function useMediaUpload({
       }
 
       finish(IDLE_STATE);
-      onComplete(result.data);
+      callbacksRef.current.onComplete(result.data);
     } catch {
       if (isCurrent()) {
         failWith(file.name, UPLOAD_FAILURE);

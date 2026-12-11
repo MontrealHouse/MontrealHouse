@@ -145,6 +145,7 @@ function MediaPhotoItem({
       toggleLabel={toggleLabel}
     >
       <LocaleTextFields
+        disabled={isUploading}
         fields={textFields}
         getLabel={getAltLabel}
         getRequirementLabel={getAltRequirementLabel}
