@@ -22,7 +22,14 @@
       "passwordRequired": "Введіть пароль.",
       "passwordTooLong": "Не більше {passwordMax} символів.",
       "emailTaken": "Обліковий запис з цією адресою вже є.",
-      "passwordTooShort": "Не менше {passwordMin} символів."
+      "passwordTooShort": "Не менше {passwordMin} символів.",
+      "titleTooLong": "Не більше {titleMax} символів.",
+      "altTooLong": "Не більше {altMax} символів.",
+      "imageInvalid": "Фото не розпізнано. Завантажте його ще раз.",
+      "uploadFolderInvalid": "Це фото не можна додати до цієї публікації.",
+      "imageDuplicate": "Це фото вже є в списку.",
+      "mediaLimitExceeded": "Не більше {mediaMax} фото.",
+      "formInvalid": "Дані форми пошкоджені. Оновіть сторінку й спробуйте ще раз."
     }
   },
   "Admin": {
@@ -42,13 +49,15 @@
       "signedInAs": "Ви увійшли як",
       "backToAdmin": "Повернутися в адмінку",
       "groups": {
-        "system": "Система"
+        "system": "Система",
+        "news": "Новини"
       },
-      "closeDialog": "Закрити вікно"
+      "closeDialog": "Закрити вікно",
+      "newNews": "Нова публікація"
     },
     "home": {
       "title": "Адміністрування",
-      "description": "Оберіть розділ у меню. Розділ новин з'явиться після наступного оновлення."
+      "description": "Оберіть розділ у меню."
     },
     "error": {
       "title": "Щось пішло не так",
@@ -68,7 +77,9 @@
       "required": "Обов'язкове поле",
       "save": "Зберегти",
       "saving": "Збереження…",
-      "cancel": "Скасувати"
+      "cancel": "Скасувати",
+      "requiredToPublish": "Потрібно для публікації",
+      "optional": "Необов'язкове"
     },
     "confirm": {
       "cancel": "Скасувати"
@@ -129,6 +140,89 @@
         "entity": "Обліковий запис: {email}",
         "text": "Старий пароль перестане діяти, а всі сесії цієї людини закриються одразу. Передайте новий пароль особисто.",
         "confirm": "Скинути пароль"
+      }
+    },
+    "localeTabs": {
+      "label": "Мова змісту",
+      "inPreparation": "Готується",
+      "names": {
+        "incomplete": "{locale}: не заповнено",
+        "hasErrors": "{locale}: є помилки",
+        "inPreparation": "{locale}: готується",
+        "inPreparationHasErrors": "{locale}: готується, є помилки"
+      }
+    },
+    "news": {
+      "newTitle": "Нова публікація",
+      "back": "Огляд",
+      "form": {
+        "content": {
+          "title": "Зміст",
+          "scope": "Кожною мовою",
+          "description": "Заповніть кожну мову на її вкладці."
+        },
+        "fields": {
+          "title": "Заголовок"
+        },
+        "media": {
+          "title": "Медіа",
+          "scope": "Усі мови",
+          "count": "{count} з {max}",
+          "description": "Перше фото — обкладинка: його видно в списку новин і вгорі публікації. Перетягніть фото за ручку або оберіть позицію, щоб змінити порядок. Alt-текст описує фото для тих, хто його не бачить; порожній alt заповниться заголовком публікації цією мовою.",
+          "images": "Фото",
+          "upload": "Завантажити фото",
+          "accepted": "JPG, PNG, WebP, до {maxMebibytes} МБ",
+          "empty": "Фото ще немає. Перше додане стане обкладинкою.",
+          "full": "Галерея вміщує до {max} фото. Приберіть одне, щоб додати інше.",
+          "rejected": "Не JPG, PNG чи WebP до {maxMebibytes} МБ — пропущено: {fileNames}.",
+          "duplicates": "Уже є в галереї — пропущено: {fileNames}.",
+          "notAdded": "Не додано, бо галерея вміщує до {max} фото: {fileNames}.",
+          "cover": "Обкладинка",
+          "position": "Позиція",
+          "dimensions": "{width} × {height}",
+          "moved": "Переміщено на позицію {position} з {count}.",
+          "collapseAll": "Згорнути всі",
+          "expandAll": "Розгорнути всі",
+          "showDetails": "Показати alt-текст: {fileName}",
+          "hideDetails": "Сховати alt-текст: {fileName}",
+          "altLabel": "Alt-текст · {locale}",
+          "altPlaceholder": "Опишіть фото або залиште порожнім — візьметься заголовок",
+          "retry": "Повторити"
+        }
+      },
+      "panel": {
+        "title": "Публікація",
+        "checked": "Перевірено, помилок немає. Запис у базу з'явиться зі схемою новин.",
+        "uploading": "Зачекайте, поки завершиться завантаження."
+      }
+    },
+    "mediaFileField": {
+      "uploadNew": "Завантажити нове фото",
+      "uploadNewLabel": "Завантажити нове фото замість {fileName}",
+      "imageChanged": "Фото змінено — перевірте alt-текст.",
+      "cancelUpload": "Скасувати завантаження",
+      "dismissFailedUpload": "Прибрати рядок: {fileName}",
+      "dismissNotice": "Закрити повідомлення",
+      "errors": {
+        "uploadFailed": "Завантаження не завершилось. Перевірте з'єднання і спробуйте ще раз."
+      },
+      "image": {
+        "remove": "Прибрати фото: {fileName}",
+        "errors": {
+          "wrongType": "Цей тип файла не підтримується. Оберіть фото JPG, PNG або WebP.",
+          "tooLarge": "Файл більший за {maxMebibytes} МБ. Оберіть менше фото."
+        }
+      }
+    },
+    "mediaCard": {
+      "type": {
+        "image": "Фото"
+      },
+      "status": {
+        "alt": "Alt-текст: {details}",
+        "written": "{locales} написано",
+        "missing": "{locales} бракує",
+        "error": "{locales} з помилкою"
       }
     }
   }

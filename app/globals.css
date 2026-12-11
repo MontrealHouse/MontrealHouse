@@ -1,3 +1,103 @@
 @import 'tailwindcss';
 @source not '../docs';
-@source not '../.claude';
+
+@theme static {
+  --color-white: #ffffff;
+  --color-paper: #f5f5f1;
+  --color-ink: #111722;
+  --color-muted: #68717c;
+  --color-blue: #3161c4;
+  --color-info: var(--color-blue);
+  --color-navy: #060b25;
+  --color-indigo: #0d1760;
+  --color-brand-light: #dde2ea;
+  --color-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --color-info-surface: #e8efff;
+  --color-success: #174f3a;
+  --color-success-surface: #e3f1e8;
+  --color-warning: #895c16;
+  --color-warning-surface: #fff2d9;
+  --color-error: #b83232;
+  --color-error-surface: #fbe9e9;
+  --color-field-error: var(--color-error);
+  --color-filter-chip-text: color-mix(
+    in srgb,
+    var(--color-muted) 68%,
+    var(--color-ink)
+  );
+  --color-admin-marker-on-selected: #f5c542;
+  --color-button-icon-hover-border: color-mix(
+    in srgb,
+    var(--color-brand-light) 72%,
+    var(--color-blue)
+  );
+  --color-button-destructive-hover: color-mix(
+    in srgb,
+    var(--color-error) 82%,
+    var(--color-ink)
+  );
+  --color-control-border: color-mix(
+    in srgb,
+    var(--color-brand-light) 72%,
+    var(--color-blue)
+  );
+
+  --spacing-brand-4: 4px;
+  --spacing-brand-8: 8px;
+  --spacing-brand-12: 12px;
+  --spacing-brand-16: 16px;
+  --spacing-brand-24: 24px;
+  --spacing-brand-48: 48px;
+  --spacing-brand-64: 64px;
+  --spacing-brand-96: 96px;
+  --spacing-layout-6: 6px;
+  --spacing-layout-36: 36px;
+  --spacing-layout-44: 44px;
+  --spacing-alert-inset: 20px;
+  --spacing-section-80: 80px;
+  --spacing-section-120: 120px;
+
+  --spacing-icon-14: 14px;
+  --spacing-icon-16: 16px;
+  --spacing-icon-18: 18px;
+  --spacing-icon-20: 20px;
+  --spacing-icon-22: 22px;
+  --spacing-icon-24: 24px;
+
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-pill: 999px;
+
+  --shadow-floating: 0 16px 40px rgb(from var(--color-navy) r g b / 0.22);
+  --shadow-control-focus: 0 0 0 3px rgb(from var(--color-blue) r g b / 0.15);
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-duration-control: 200ms;
+
+  --text-functional: 0.875rem;
+  --text-functional--line-height: 1.45;
+  --text-functional--font-weight: 600;
+  --text-field-message: 0.75rem;
+  --text-field-message--line-height: 1rem;
+  --text-field-message--font-weight: 400;
+  --text-field-message--letter-spacing: 0.025rem;
+  --text-control-small: 0.875rem;
+  --text-control-small--line-height: 1.45;
+  --text-control-small--font-weight: 500;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--font-weight: 700;
+  --text-admin-body: 0.875rem;
+  --text-admin-body--line-height: 1.43;
+  --text-admin-body--font-weight: 400;
+  --text-admin-badge: 0.75rem;
+  --text-admin-badge--line-height: 1.667;
+  --text-admin-badge--font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration-control: 0ms;
+  }
+}

@@ -4,7 +4,7 @@ The written half of the Figma frame "01. Облікові записи — сп�
 
 - Routes: `/admin/accounts`, `/admin/accounts/new`, `/admin/accounts/<id>`. Issue #4.
 - Status: **drawn and approved 9 Dec 2026; built 9 Dec 2026.** The frame was read again before the code (rule 14) and matched this file; the decisions taken after approval are listed under "Decisions after approval" below.
-- Style: the admin components copied from the previous project's Figma file (section "Components" of the same file). The project has no token layer yet (open question O3): every colour and spacing in the frame is a plain value, not a variable, and the screens are restyled when the token layer arrives. Nothing here is a design decision about tokens.
+- Style: the admin components of the section "Components" of the same file. The project has no token layer yet (open question O3): every colour and spacing in the frame is a plain value, not a variable, and the screens are restyled when the token layer arrives. Nothing here is a design decision about tokens.
 - Width: designed at 1440, desktop-first. 768 and 375 are described below, not drawn.
 - Drafts that are not built live in the frame "01x. Драфти — не будується" (node `1:2299`) under the main frame: the deactivation dialog from the list, kept for the future.
 
@@ -46,7 +46,7 @@ No actions column: everything about one record happens on its page. The superadm
 
 ## Pages
 
-The layout of the previous project's catalog forms: `BackLink` "Облікові записи", the title, the card on the left, the panel "Обліковий запис" on the right (320 wide).
+The layout of the admin catalog forms: `BackLink` "Облікові записи", the title, the card on the left, the panel "Обліковий запис" on the right (320 wide).
 
 ### Create — `/admin/accounts/new`
 
@@ -96,7 +96,7 @@ Audit: create → `AdminUser` `CREATE` with `{ email, role }`; update → `UPDAT
 
 ## Narrow screens
 
-The admin is designed for the desktop, as in the previous project: the table never turns into cards.
+The admin is designed for the desktop: the table never turns into cards.
 
 - **768:** the sidebar stacks above the content (as the shell does); the table keeps its four columns, and the e-mail and the date never wrap. The page body stacks: the card first, the panel under it at full width.
 - **375:** the table keeps its columns and scrolls sideways inside its own region, named after the table and reachable with `Tab`; the page itself never scrolls sideways. Inputs stay at 16 px so iOS Safari does not zoom.
@@ -148,10 +148,10 @@ As built on 9 Dec 2026:
 - `lib/accounts/{create-account-action,update-account-action}.js` — one Server Action per file, both `requireAdmin(Permission.MANAGE_ACCOUNTS)`; the update action refuses a superadmin record;
 - `components/admin/accounts/account-columns.jsx` (the four columns) and `account-form.jsx` (create and record page);
 - shared admin blocks in `components/admin/ui/`: `table/data-table.jsx`, `list-page-header.jsx`, `form-page-header.jsx`, `form-section.jsx`, `save-panel.jsx`, `form-error-alert.jsx` (the sign-in form uses it too);
-- the field layer in `components/ui/field/` (`field-frame.jsx`, `field-label.jsx`, `field-messages.jsx`), with `components/ui/field-description.js` and `components/ui/use-control-id.js` one level up because `Input` and `Checkbox` use them too, and `components/ui/checkbox/checkbox.jsx`, after the previous project's; `Input` and `CheckboxFormField` are built on them;
+- the field layer in `components/ui/field/` (`field-frame.jsx`, `field-label.jsx`, `field-messages.jsx`), with `components/ui/field-description.js` and `components/ui/use-control-id.js` one level up because `Input` and `Checkbox` use them too, and `components/ui/checkbox/checkbox.jsx`; `Input` and `CheckboxFormField` are built on them;
 - `lib/i18n/date-time-format.js` — the named date formats `next-intl` uses; the time zone `Europe/Kyiv` is set in `lib/i18n/request.js`;
 - `app/admin/(with-sidebar)/accounts/{page,new/page,[id]/page}.js`;
-- the confirmation, after the previous project's: `components/ui/modal/{modal.jsx,use-dialog.js}` (the native `<dialog>`, its keyboard and focus), `lib/ui/focus.js` (`getFocusableElements`, `trapFocus`) and `components/admin/ui/confirm-dialog.jsx`.
+- the confirmation: `components/ui/modal/{modal.jsx,use-dialog.js}` (the native `<dialog>`, its keyboard and focus), `lib/ui/focus.js` (`getFocusableElements`, `trapFocus`) and `components/admin/ui/confirm-dialog.jsx`.
 
 Not built: a select field, a list component of its own (the page renders `DataTable`), the advisory lock and the "last active superadmin" count of the first plan.
 

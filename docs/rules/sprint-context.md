@@ -1,6 +1,6 @@
 # Sprint context
 
-The current state only. This file is read at the start of every agent session (`AGENTS.md` lists it; Claude Code imports it through a local `CLAUDE.md`), so every word in it is paid for in every session. The previous project's copy grew from about 950 to 15,000 words in two months — handoffs added above each other and sprint task tables — and had to be cut back by hand. The limits below keep that from happening:
+The current state only. This file is read at the start of every agent session (`AGENTS.md` lists it; Claude Code imports it through a local `CLAUDE.md`), so every word in it is paid for in every session. The limits below keep it short:
 
 - **The whole file: at most 1,000 words.**
 - **One "Current handoff" section, at most 250 words.** A new handoff replaces it; it is never added above the previous one. Earlier versions stay in git (`git log -p docs/rules/sprint-context.md`); there is no archive file.
@@ -8,18 +8,19 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 10 December 2026
+## Current handoff — 11 December 2026
 
-- **State:** #1, #3, #2 and #4 part 1 (PR #10) are merged into `dev`. #5 and #7 (`blocked`) are open.
-- **In progress — #4 part 2** on `4-feat-add-accounts-screen`, pushed: the accounts screen at `/admin/accounts` for `superadmin` — the list, a new `marketing` account, the account page with «Активний» and a password reset confirmed in a dialog. A `superadmin` changes only through `pnpm admin:account` (C1, updated). The browser test passed except the widths, left for the token layer. The three reviews ran in a separate session; their fixes are committed and wait for a short browser re-check (a stale page, a too short new password). Then the pull request that closes #4.
-- **Shared changes:** `lib/i18n/request.js` sets `timeZone: 'Europe/Kyiv'` and named date formats (`lib/i18n/date-time-format.js`). New blocks for every admin screen, after the previous project: `components/admin/ui/` (table, page headers, form card, save panel, form error, confirm dialog), `components/ui/field/`, `components/ui/modal/`; one e-mail check in `lib/validation/email-schemas.js`. Every base component in `components/ui` has its own folder (`project-structure.md`). `messages/en.json` gets the new `Errors.*` keys with the public forms.
-- **Next:** #5 after part 2 is merged. The news screens complete the save panel after the previous project: the saved or unchanged note, no save without changes, the unsaved-changes warning.
+- **State:** #1–#4 are merged into `dev`; #4 is closed. #7 (`blocked`) waits for the client's names of the news section and its types.
+- **#5 built** on `5-feat-add-signed-image-upload`, not pushed: the signed upload endpoint, the start of the token layer, `Icon`, `Badge`, `Select`, the locale tabs and `/admin/news/new` with the Media and Content cards. «Зберегти» validates, fills empty alt texts and writes nothing until the news schema. The browser check passed. **Next:** the reviews in a new session (`/review-branch`), their fixes, the pull request.
+- **Decided for #5:** one ordered photo list per news item, the first is the cover (the news model, B1); unused files go in a daily sweep where the account serves one database, a separate issue (K2); the tokens of the admin Figma file are ported as is, screen by screen (J2); the components shared with #4 are not restyled yet; no right-to-left code.
+- **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account and revisit the parameter before connecting it.
+- **Later:** #7 after the client answers; the clean-up issue after the schema; a token task restyles #4 and the shared components, then checks 375, 768 and 1440 px. `messages/en.json` gets the new `Errors.*` keys with the public forms.
 
 ## Where the project is
 
 - Four weekly sprints (`docs/issues/milestones.json`): foundation; home page, forms and admin; the rest of the site; launch. The design arrives in parallel, so the client's response time is the main risk.
 - Scope: a landing page, a news section with a publication page, a Ukrainian admin for news, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, the client's third-party scripts, SEO basics and 301 redirects from the old site. Decided: locales (E1), form delivery (F1), the news model (B1), the admin roles (C1); open: design sources (O3), hosting (O4).
-- Team: Lesia and Viktor, as in the previous project; the Vercel test project is on Viktor's account, and he adds its secrets. `docs/` is committed (W1); plain JavaScript (A1); `main` ← `dev` ← work branches (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
+- Team: Lesia and Viktor; the Vercel test project is on Viktor's account, and he adds its secrets. `docs/` is committed (W1); plain JavaScript (A1); `main` ← `dev` ← work branches (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
 - Nothing from the client's contract or specification is quoted in `docs/`: the repository may be handed to the client with its history (`docs/README.md`, "Not here, on purpose").
 
 ## Waiting on the client

@@ -1,0 +1,137 @@
+'use client';
+
+import { getFieldDescription } from '@/components/ui/field-description';
+import { FieldFrame } from '@/components/ui/field/field-frame';
+import { Icon } from '@/components/ui/icon/icon';
+import { IconName } from '@/components/ui/icon/icon-name';
+import { IconSize } from '@/components/ui/icon/icon-size';
+import { SelectMenu } from '@/components/ui/select/select-menu';
+import { useSelectControl } from '@/components/ui/select/use-select-control';
+import { cn } from '@/lib/cn';
+
+const TRIGGER_CLASS =
+  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-brand-4 rounded-12 border border-control-border bg-white ps-brand-12 pe-brand-8 text-start font-sans text-control-small text-ink transition-colors duration-control ease-smooth hover:border-muted focus:border-blue focus:shadow-control-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50';
+const OPEN_TRIGGER_CLASS = 'border-blue shadow-control-focus hover:border-blue';
+const INVALID_TRIGGER_CLASS =
+  'border-error shadow-none ring-1 ring-error hover:border-error focus:border-error focus:shadow-none';
+
+function Select({
+  'aria-describedby': describedBy,
+  children,
+  className,
+  defaultValue,
+  disabled,
+  errorText,
+  fieldClassName,
+  helperText,
+  id,
+  label,
+  onChange,
+  requirementLabel,
+  value,
+  ...props
+}) {
+  const {
+    activateOption,
+    activeIndex,
+    activeOptionId,
+    choose,
+    controlId,
+    handleNativeChange,
+    handlePopoverToggle,
+    isOpen,
+    menuId,
+    menuRef,
+    nativeRef,
+    options,
+    position,
+    selectedValue,
+    triggerProps,
+  } = useSelectControl({
+    children,
+    defaultValue,
+    disabled,
+    id,
+    onChange,
+    value,
+  });
+  const { descriptionIds } = getFieldDescription({
+    describedBy,
+    errorText,
+    helperText,
+    id: controlId,
+  });
+  const isInvalid = errorText ? true : undefined;
+  const triggerLabel = options.find(
+    option => option.value === selectedValue
+  )?.label;
+  const nativeDefaultValue = value === undefined ? defaultValue : undefined;
+
+  const handleNativeFocus = () => {
+    triggerProps.ref.current?.focus();
+  };
+
+  return (
+    <FieldFrame
+      className={fieldClassName}
+      id={controlId}
+      label={label}
+      requirementLabel={requirementLabel}
+      helperText={helperText}
+      errorText={errorText}
+    >
+      <div className={cn('relative min-w-0', className)}>
+        <select
+          {...props}
+          ref={nativeRef}
+          id={`${controlId}-native`}
+          className="pointer-events-none sr-only absolute"
+          tabIndex={-1}
+          aria-hidden="true"
+          disabled={disabled}
+          value={value}
+          defaultValue={nativeDefaultValue}
+          onChange={handleNativeChange}
+          onFocus={handleNativeFocus}
+        >
+          {children}
+        </select>
+        <button
+          {...triggerProps}
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          aria-controls={menuId}
+          aria-activedescendant={activeOptionId}
+          aria-describedby={descriptionIds}
+          aria-invalid={isInvalid}
+          className={cn(
+            TRIGGER_CLASS,
+            isOpen && OPEN_TRIGGER_CLASS,
+            isInvalid && INVALID_TRIGGER_CLASS
+          )}
+        >
+          <span className="min-w-0 text-start wrap-anywhere">
+            {triggerLabel}
+          </span>
+          <Icon name={IconName.CHEVRON_DOWN} size={IconSize.SIZE_16} />
+        </button>
+        <SelectMenu
+          ref={menuRef}
+          id={menuId}
+          activeIndex={activeIndex}
+          isOpen={isOpen}
+          label={label}
+          options={options}
+          position={position}
+          selectedValue={selectedValue}
+          onActivate={activateOption}
+          onChoose={choose}
+          onToggle={handlePopoverToggle}
+        />
+      </div>
+    </FieldFrame>
+  );
+}
+
+export { Select };

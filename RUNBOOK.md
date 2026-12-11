@@ -51,6 +51,29 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
 | `SITE_URL` | No | The public site origin used for the homepage's absolute `hreflang` links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
+| `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
+| `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
+| `CLOUDINARY_API_SECRET` | For media uploads | The account's API secret. It signs uploads on the server and never leaves the server. |
+
+### Media uploads (Cloudinary)
+
+Files are stored in Cloudinary, never in the database: the database keeps only pointers (`publicId`, width, height). An upload from the admin takes three steps:
+
+1. The admin page sends `POST /admin/api/cloudinary/sign` with the JSON body `{"folder":"news"}`. The endpoint needs a signed-in administrator; without a session it answers 401, for any other folder 422.
+2. The server signs the upload parameters with the API secret (SHA-256) and returns the cloud name, the API key, the signature and the parameters.
+3. The browser sends the file with these values straight to Cloudinary. Cloudinary accepts only JPG, PNG and WebP, puts the file in the folder `news` and gives it a `publicId` that starts with `news/`.
+
+The accounts have no unsigned upload presets, and none may be added: an unsigned preset lets anyone upload to the account.
+
+The signature uses the `folder` parameter, which places the file and prefixes its `publicId` the same way in both Cloudinary folder modes, fixed and dynamic. Before connecting a new account, read its folder mode on the account's Dashboard ("Folder mode") and check it against this section.
+
+To check the endpoint without a session:
+
+```bash
+curl -s -i -X POST -H "Content-Type: application/json" -d '{"folder":"news"}' http://localhost:3000/admin/api/cloudinary/sign
+```
+
+The answer is `401` with `"ok":false` and `"code":"UNAUTHENTICATED"` in the body.
 
 ---
 

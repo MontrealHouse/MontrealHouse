@@ -17,7 +17,7 @@ You never write, edit or move a file, and you never recommend changing a base co
 
 Start from these when the question matches; fetch each again before marking it VERIFIED. The full list, kept up to date, is the section "Pages already checked" in `docs/design/ux-practice-review.md`.
 
-Loading state of a button (checked 2026-09-29 in the previous project):
+Loading state of a button (checked 2026-09-29):
 
 - React Aria, Button — https://react-aria.adobe.com/Button — pending buttons remain focusable but are otherwise disabled; the pending state is announced to assistive technologies.
 - React Spectrum, Button — https://react-spectrum.adobe.com/react-spectrum/Button.html — "After a 1 second delay, an indeterminate spinner will be displayed in place of the button label and icon."

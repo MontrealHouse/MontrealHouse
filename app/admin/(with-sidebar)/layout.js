@@ -3,7 +3,9 @@ import { Suspense } from 'react';
 
 import { Sidebar } from '@/components/admin/layout/sidebar/sidebar';
 import { SignedInUser } from '@/components/admin/layout/signed-in-user';
+import { MediaConfigProvider } from '@/components/ui/media-image/media-config-provider';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getMediaConfig } from '@/lib/media/media-delivery';
 
 export default async function AdminWithSidebarLayout({ children }) {
   const translate = await getTranslations(AdminMessages.SHELL);
@@ -17,7 +19,11 @@ export default async function AdminWithSidebarLayout({ children }) {
           <SignedInUser />
         </Suspense>
       </aside>
-      <main className="min-w-0 flex-1 p-4">{children}</main>
+      <main className="min-w-0 flex-1 p-4">
+        <MediaConfigProvider config={getMediaConfig()}>
+          {children}
+        </MediaConfigProvider>
+      </main>
     </div>
   );
 }

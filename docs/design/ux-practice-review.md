@@ -57,7 +57,7 @@ Not a source: blog posts, Medium, YouTube, StackOverflow answers, a reference im
 
 Pages an earlier review fetched and quoted, grouped by question, so the next run starts from them. The date is when they were read: fetch the page again before marking it VERIFIED — the mark applies only to a page opened in the current run.
 
-**Loading state of a button** — 2026-09-29, the previous project:
+**Loading state of a button** — 2026-09-29:
 
 - React Aria, Button — <https://react-aria.adobe.com/Button>: pending buttons remain focusable but are otherwise disabled, and the pending state is announced to assistive technologies (read through a summarising tool; open the page for the exact wording before quoting it).
 - React Spectrum, Button — <https://react-spectrum.adobe.com/react-spectrum/Button.html>: "After a 1 second delay, an indeterminate spinner will be displayed in place of the button label and icon."
@@ -65,7 +65,7 @@ Pages an earlier review fetched and quoted, grouped by question, so the next run
 - WCAG 2.2, Understanding SC 4.1.3 Status Messages — <https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html>: a status message includes information "on the waiting state of an application".
 - The other position: Primer, Button — <https://primer.style/components/button> keeps the label visible and replaces only the icon slot with the spinner; it does not describe a button without an icon.
 
-**Button versus link** — 2026-09-29, the previous project:
+**Button versus link** — 2026-09-29:
 
 - WAI-ARIA APG, Button pattern — <https://www.w3.org/WAI/ARIA/apg/patterns/button/>: "It is important that both the appearance and role of a widget match the function it provides."
 - WAI-ARIA APG, Link pattern — <https://www.w3.org/WAI/ARIA/apg/patterns/link/>: native `<a href>` is strongly encouraged; Enter executes the link.

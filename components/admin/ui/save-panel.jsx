@@ -13,6 +13,7 @@ function SavePanel({
   dates = NO_DATES,
   formId,
   isPending,
+  isSaveDisabled = false,
   title,
 }) {
   const translate = useTranslations(AdminMessages.FORM.namespace);
@@ -26,7 +27,12 @@ function SavePanel({
     >
       <h2 id={titleId}>{title}</h2>
       {children}
-      <Button type="submit" form={formId} isPending={isPending}>
+      <Button
+        type="submit"
+        form={formId}
+        isPending={isPending}
+        disabled={isSaveDisabled}
+      >
         {saveLabel}
       </Button>
       <Link href={cancelHref} className="self-start underline">

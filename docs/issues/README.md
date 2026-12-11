@@ -6,7 +6,7 @@ This folder holds how issues are written and the tooling that creates them: the 
 
 | Path | Content |
 | --- | --- |
-| `labels.json` | GitHub label names, colours and descriptions — the set the previous project settled on; the script requires every label an issue uses to exist already |
+| `labels.json` | GitHub label names, colours and descriptions — the team's label set; the script requires every label an issue uses to exist already |
 | `milestones.json` | Sprint titles, weeks, due dates and scope descriptions of the four sprints; existing due dates on GitHub are preserved |
 | `epics/E1…En.md` | Local drafts of epic specifications, not committed; optional |
 | `sprint-1/…sprint-N/` | Local drafts of task specifications that the script publishes; not committed |
@@ -40,7 +40,7 @@ The script appends a named metadata footer (`ID`, `Part of`, `Estimate`, `Sugges
 
 ## MVP boundary
 
-To be written with the first plan: which sprints form the MVP, and which labels (`mvp-deferrable`) mark work that may move after it. The previous project phrased it as "MVP = Sprints 1–3 closed without issues labelled `mvp-deferrable`", a contractual milestone.
+To be written with the first plan: which sprints form the MVP, and which labels (`mvp-deferrable`) mark work that may move after it.
 
 ## Task codes
 
