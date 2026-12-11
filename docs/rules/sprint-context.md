@@ -8,13 +8,13 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 10 December 2026
+## Current handoff — 11 December 2026
 
-- **State:** #1–#4 are merged into `dev`; #4 is closed. Its check at 375, 768 and 1440 px waits for the token layer. #7 (`blocked`) waits for the client's names of the news section and its types.
-- **In progress — #5** on `5-feat-add-signed-image-upload`: the signed upload endpoint, the `Icon` and `Badge` components, the locale tabs and the page `/admin/news/new` with the Media and Content cards. Without the news schema, «Зберегти» validates, fills empty alt texts and writes nothing. Frame 02 of the admin Figma file is approved; its spec is `docs/design/admin-screens/02-news-media.md`.
-- **Decided for #5:** the media of a news item is one ordered list of up to 25 photos, the first is the cover, no separate cover field (the news model, B1, updated); an empty alt text is filled with the title in the same locale on save; unused Cloudinary files go in a daily sweep, only where the account serves one database (K2), a separate issue; the `cloudinary` SDK signs uploads; icons come from `lucide-react` behind our `Icon` registry; development uses its own Cloudinary account (K1).
-- **Reuse:** `components/admin/ui/`, `components/ui/field/`, `components/ui/modal/`, `lib/i18n/date-time-format.js`. `messages/en.json` gets the new `Errors.*` keys with the public forms.
-- **Next:** finish #5, reviews in a separate session, the pull request; #7 after the client answers; the cleanup issue after the schema.
+- **State:** #1–#4 are merged into `dev`; #4 is closed. #7 (`blocked`) waits for the client's names of the news section and its types.
+- **#5 built** on `5-feat-add-signed-image-upload`, not pushed: the signed upload endpoint, the start of the token layer, `Icon`, `Badge`, `Select`, the locale tabs and `/admin/news/new` with the Media and Content cards. «Зберегти» validates, fills empty alt texts and writes nothing until the news schema. The browser check passed. **Next:** the reviews in a new session (`/review-branch`), their fixes, the pull request.
+- **Decided for #5:** one ordered photo list per news item, the first is the cover (the news model, B1); unused files go in a daily sweep where the account serves one database, a separate issue (K2); the previous project's tokens are ported as is, screen by screen (J2); the components shared with #4 are not restyled yet; no right-to-left code.
+- **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account and revisit the parameter before connecting it.
+- **Later:** #7 after the client answers; the clean-up issue after the schema; a token task restyles #4 and the shared components, then checks 375, 768 and 1440 px. `messages/en.json` gets the new `Errors.*` keys with the public forms.
 
 ## Where the project is
 

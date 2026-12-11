@@ -3,7 +3,7 @@
 The written half of the Figma frame "02. Нова публікація — картки «Медіа» і «Зміст» (#5)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `7:3524`). The frame shows the look: the page at 1440 with four photos and seven states. This file holds only what the frame cannot show: behaviour, the save without a database, the keyboard, narrow screens, the strings and the differences from the frame. Together they are the brief for issue #5 (S1-05).
 
 - Route: `/admin/news/new`, for both roles (`Permission.MANAGE_NEWS`). Issue #5.
-- Status: **drawn and approved 10 Dec 2026; not built yet.** Rule 14 does not apply: the frame is ours and there is nothing deployed to compare with (`docs/design/README.md`, "Admin screens").
+- Status: **drawn and approved 10 Dec 2026; built 11 Dec 2026** (see "As built"). Rule 14 does not apply: the frame is ours and there is nothing deployed to compare with (`docs/design/README.md`, "Admin screens").
 - Style: the admin components copied from the previous project's Figma file; no token layer yet (open question O3), so the code uses Tailwind's default palette and is restyled with the token layer.
 - Scope: the media card and the content card with the title only. Not here: video, the media library, the other fields of a news item, saving to the database, the news list (Sprint 2; the news schema is issue #7).
 
@@ -63,7 +63,7 @@ New strings for `messages/uk.json`; `Admin.form.save`, `.saving`, `.cancel` and 
 | `Admin.shell.groups.news` / `Admin.shell.newNews` | Новини / Нова публікація |
 | `Admin.news.newTitle` / `.back` | Нова публікація / Огляд |
 | `Admin.news.form.content.title` / `.scope` / `.description` | Зміст / Кожною мовою / Заповніть кожну мову на її вкладці. |
-| `Admin.news.form.fields.title` / `.titleHint` | Заголовок / Потрібно для публікації |
+| `Admin.news.form.fields.title` / `Admin.form.requiredToPublish` | Заголовок / Потрібно для публікації |
 | `Admin.news.form.media.title` / `.scope` / `.count` | Медіа / Усі мови / {count} з {max} |
 | `Admin.news.form.media.description` | Перше фото — обкладинка: його видно в списку новин і вгорі публікації. Перетягніть фото за ручку або оберіть позицію, щоб змінити порядок. Alt-текст описує фото для тих, хто його не бачить; порожній alt заповниться заголовком публікації цією мовою. |
 | `Admin.news.form.media.images` / `.upload` / `.accepted` | Фото / Завантажити фото / JPG, PNG, WebP, до {maxMebibytes} МБ |
@@ -74,20 +74,22 @@ New strings for `messages/uk.json`; `Admin.form.save`, `.saving`, `.cancel` and 
 | `Admin.news.form.media.collapseAll` / `.expandAll` | Згорнути всі / Розгорнути всі |
 | `Admin.news.form.media.showDetails` / `.hideDetails` | Показати alt-текст: {fileName} / Сховати alt-текст: {fileName} |
 | `Admin.news.form.media.altLabel` / `.altPlaceholder` | Alt-текст · {locale} / Опишіть фото або залиште порожнім — візьметься заголовок |
-| `Admin.news.form.media.status.alt` / `.written` / `.missing` / `.error` | Alt-текст: {details} / {locales} написано / {locales} бракує / {locales} з помилкою |
+| `Admin.mediaCard.status.alt` / `.written` / `.missing` / `.error` | Alt-текст: {details} / {locales} написано / {locales} бракує / {locales} з помилкою |
 | `Admin.news.form.media.retry` | Повторити |
 | `Admin.news.panel.title` / `.checked` / `.uploading` | Публікація / Перевірено, помилок немає. Запис у базу з'явиться зі схемою новин. / Зачекайте, поки завершиться завантаження. |
 | `Admin.mediaFileField.image.remove` | Прибрати фото: {fileName} |
 | `Admin.mediaFileField.uploadNew` / `.uploadNewLabel` | Завантажити нове фото / Завантажити нове фото замість {fileName} |
 | `Admin.mediaFileField.imageChanged` | Фото змінено — перевірте alt-текст. |
-| `Admin.mediaFileField.cancelUpload` / `.dismissFailedUpload` | Скасувати завантаження / Прибрати рядок: {fileName} |
+| `Admin.mediaFileField.cancelUpload` / `.dismissFailedUpload` / `.dismissNotice` | Скасувати завантаження / Прибрати рядок: {fileName} / Закрити повідомлення |
 | `Admin.mediaFileField.errors.uploadFailed` | Завантаження не завершилось. Перевірте з'єднання і спробуйте ще раз. |
 | `Admin.mediaFileField.image.errors.wrongType` / `.tooLarge` | Цей тип файла не підтримується. Оберіть фото JPG, PNG або WebP. / Файл більший за {maxMebibytes} МБ. Оберіть менше фото. |
 | `Admin.mediaCard.type.image` / `Admin.form.optional` | Фото / Необов'язкове |
 | `Admin.localeTabs.label` / `.names.incomplete` / `.names.hasErrors` | Мова змісту / {locale}: не заповнено / {locale}: є помилки |
-| `Errors.fields.titleTooLong` / `.altTooLong` | Не більше {max} символів. / Не більше {max} символів. |
+| `Admin.localeTabs.inPreparation` / `.names.inPreparation` / `.names.inPreparationHasErrors` | Готується / {locale}: готується / {locale}: готується, є помилки (a locale switched off in the registry) |
+| `Admin.home.description` (changed) | Оберіть розділ у меню. |
+| `Errors.fields.titleTooLong` / `.altTooLong` | Не більше {titleMax} символів. / Не більше {altMax} символів. |
 | `Errors.fields.imageInvalid` / `.uploadFolderInvalid` | Фото не розпізнано. Завантажте його ще раз. / Це фото не можна додати до цієї публікації. |
-| `Errors.fields.imageDuplicate` / `.mediaLimitExceeded` | Це фото вже є в списку. / Не більше {max} фото. |
+| `Errors.fields.imageDuplicate` / `.mediaLimitExceeded` | Це фото вже є в списку. / Не більше {mediaMax} фото. |
 
 ## Components and folders — proposed
 
@@ -102,6 +104,18 @@ Taken by the developer on 10 Dec 2026; the frame is brought in line where it dif
 - **The label of the add group** is "Фото", not "Зображення": the screen says "фото" everywhere. It stays visible even though the button under it says "Завантажити фото".
 - **The panel after "Зберегти"** shows the checked note; it is not drawn.
 - **"Позиція"** is our own listbox, not the native `<select>`: the native menu is drawn by the operating system and cannot match the admin.
+
+## As built
+
+Built on 11 Dec 2026. What differs from the frame and from the proposal above:
+
+- **Styling.** The token layer started with this screen (decision J2): the new components carry the previous project's tokens with their names and values, listed in `docs/design/design-tokens.md`. The components shared with the accounts screen — the card frame, the input, the save panel, the default button — keep their plain look and gained only new props, so the page mixes the styled media card and tabs with plain cards and fields until the token task restyles them.
+- **Badges** are 20 px high, as the previous project's code renders them; the frame draws 32 px.
+- **The formats note** sits at the end of the upload button, as in the previous project's code; the frame puts it right after the label.
+- **No right-to-left code** (decision E1, `code-conventions.md`): arrows do not mirror, menus are placed from the left edge, icons do not flip; logical CSS properties stay.
+- **The signature** uses the `folder` parameter, because the development Cloudinary account is in fixed folder mode; it works the same in dynamic mode (`RUNBOOK.md`, "Media uploads").
+- **Strings.** The copy table above is updated to the built keys: the requirement label is the shared `Admin.form.requiredToPublish`; the alt status lives in `Admin.mediaCard.status` because the component is shared; the limits are named `{titleMax}`, `{altMax}` and `{mediaMax}`, because the message values are shared by every form; `Admin.mediaFileField.dismissNotice` names the cross of the skipped-files warning; the locale tabs have texts for a locale switched off in the registry; the overview text lost its "news comes later" sentence.
+- **Secret check.** A build with marker values for `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` set only in the build process found neither value in `.next/static` nor anywhere in `.next`.
 
 ## System gaps and overrides
 
