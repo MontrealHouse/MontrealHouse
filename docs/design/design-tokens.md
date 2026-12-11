@@ -2,7 +2,7 @@
 
 Every token of the project, declared once in `@theme static` in `app/globals.css` (decision J2). The rules for writing styles are in [../rules/code-conventions.md](../rules/code-conventions.md), "Styling"; this file lists what exists and how to read it.
 
-**The list is not complete.** The layer started with the components of the news media screen ([admin-screens/02-news-media.md](admin-screens/02-news-media.md)); each later screen adds its tokens here in the same change. The tokens are the previous project's, with its names and values — the same values the admin Figma file "MontrealHouse Admin Panel" is drawn with — and are remapped when the design system arrives (open question O3). The components built before the layer (the accounts screen) are not restyled yet.
+**The list is not complete.** The layer started with the components of the news media screen ([admin-screens/02-news-media.md](admin-screens/02-news-media.md)); each later screen adds its tokens here in the same change. The tokens take the names and values the admin Figma file "MontrealHouse Admin Panel" is drawn with and are remapped when the design system arrives (open question O3). The components built before the layer (the accounts screen) are not restyled yet.
 
 ## How to use a token
 

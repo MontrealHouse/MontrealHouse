@@ -4,7 +4,7 @@ The written half of the Figma frame "02. Нова публікація — ка�
 
 - Route: `/admin/news/new`, for both roles (`Permission.MANAGE_NEWS`). Issue #5.
 - Status: **drawn and approved 10 Dec 2026; built 11 Dec 2026** (see "As built"). Rule 14 does not apply: the frame is ours and there is nothing deployed to compare with (`docs/design/README.md`, "Admin screens").
-- Style: the admin components copied from the previous project's Figma file; no token layer yet (open question O3), so the code uses Tailwind's default palette and is restyled with the token layer.
+- Style: the admin components of the section "Components" of the same file; no token layer yet (open question O3), so the code uses Tailwind's default palette and is restyled with the token layer.
 - Scope: the media card and the content card with the title only. Not here: video, the media library, the other fields of a news item, saving to the database, the news list (Sprint 2; the news schema is issue #7).
 
 ## The model
@@ -50,7 +50,7 @@ The server refuses: a pointer outside the folder `news` or not shaped like a Clo
 ## Narrow screens
 
 - **768:** the sidebar stacks above the content; the cards come first, the panel under them at full width.
-- **375:** in a photo row the thumbnail sits above the texts; "Позиція", the trash and the chevron go in one row under the name, as in the previous project. The alt fields take the full width; inputs stay at 16 px. The page never scrolls sideways.
+- **375:** in a photo row the thumbnail sits above the texts; "Позиція", the trash and the chevron go in one row under the name. The alt fields take the full width; inputs stay at 16 px. The page never scrolls sideways.
 
 The widths are checked in the browser after the token layer, as for frame 01.
 
@@ -93,7 +93,7 @@ New strings for `messages/uk.json`; `Admin.form.save`, `.saving`, `.cancel` and 
 
 ## Components and folders — proposed
 
-After the previous project's final media card, without video and the media library: `components/ui/` — `icon/` (over `lucide-react`, decision J1), `badge/`, `select/` (our own listbox), `media-image/`; `components/admin/ui/` — `locale-tabs/`, `locale-text-fields.jsx`, `position/position-select.jsx`, `tooltip.jsx`, `media/` (upload pieces, `media-card/`, `media-list-field/`); `components/admin/news/news-form.jsx`; `lib/cloudinary/`, `lib/media/`, `lib/validation/media/`, `lib/validation/news/`, `lib/news/`; `app/admin/(with-sidebar)/news/new/page.js`; `app/admin/api/cloudinary/sign/route.js` (`Permission.MANAGE_MEDIA`).
+Without video and the media library: `components/ui/` — `icon/` (over `lucide-react`, decision J1), `badge/`, `select/` (our own listbox), `media-image/`; `components/admin/ui/` — `locale-tabs/`, `locale-text-fields.jsx`, `position/position-select.jsx`, `tooltip.jsx`, `media/` (upload pieces, `media-card/`, `media-list-field/`); `components/admin/news/news-form.jsx`; `lib/cloudinary/`, `lib/media/`, `lib/validation/media/`, `lib/validation/news/`, `lib/news/`; `app/admin/(with-sidebar)/news/new/page.js`; `app/admin/api/cloudinary/sign/route.js` (`Permission.MANAGE_MEDIA`).
 
 ## Decisions after approval
 
@@ -109,9 +109,9 @@ Taken by the developer on 10 Dec 2026; the frame is brought in line where it dif
 
 Built on 11 Dec 2026. What differs from the frame and from the proposal above:
 
-- **Styling.** The token layer started with this screen (decision J2): the new components carry the previous project's tokens with their names and values, listed in `docs/design/design-tokens.md`. The components shared with the accounts screen — the card frame, the input, the save panel, the default button — keep their plain look and gained only new props, so the page mixes the styled media card and tabs with plain cards and fields until the token task restyles them.
-- **Badges** are 20 px high, as the previous project's code renders them; the frame draws 32 px.
-- **The formats note** sits at the end of the upload button, as in the previous project's code; the frame puts it right after the label.
+- **Styling.** The token layer started with this screen (decision J2): the new components carry the tokens of the admin Figma file with their names and values, listed in `docs/design/design-tokens.md`. The components shared with the accounts screen — the card frame, the input, the save panel, the default button — keep their plain look and gained only new props, so the page mixes the styled media card and tabs with plain cards and fields until the token task restyles them.
+- **Badges** are 20 px high (the developer's decision, 11 Dec 2026); the frame draws 32 px.
+- **The formats note** sits at the end of the upload button; the frame puts it right after the label.
 - **No right-to-left code** (decision E1, `code-conventions.md`): arrows do not mirror, menus are placed from the left edge, icons do not flip; logical CSS properties stay.
 - **The signature** uses the `folder` parameter, because the development Cloudinary account is in fixed folder mode; it works the same in dynamic mode (`RUNBOOK.md`, "Media uploads").
 - **Strings.** The copy table above is updated to the built keys: the requirement label is the shared `Admin.form.requiredToPublish`; the alt status lives in `Admin.mediaCard.status` because the component is shared; the limits are named `{titleMax}`, `{altMax}` and `{mediaMax}`, because the message values are shared by every form; `Admin.mediaFileField.dismissNotice` names the cross of the skipped-files warning; the locale tabs have texts for a locale switched off in the registry; the overview text lost its "news comes later" sentence.

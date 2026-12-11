@@ -47,7 +47,7 @@ The acceptance criteria of a design task carry this check as their first item, s
 
 ## No component catalogue page
 
-This project builds no catalogue page of its own components (the previous project had one at `/admin/design-system`). The states a component must have are confirmed against the reference catalogue and the design directly, in the task that builds or restyles the component, and recorded in `admin-design-findings.md` once the token layer exists.
+This project builds no catalogue page of its own components. The states a component must have are confirmed against the reference catalogue and the design directly, in the task that builds or restyles the component, and recorded in `admin-design-findings.md` once the token layer exists.
 
 ## Our tokens and the findings
 
@@ -62,8 +62,8 @@ Written with the token layer:
 If the design team delivers no design for the admin area, admin screens are designed by us, **in Figma, before they are coded**, from the tokens and components the public system already has. Rule 14 does not apply to them — there is nothing deployed to compare with — and the approved Figma frame is the brief for the implementation instead.
 
 - **Approval before code.** The developer who owns the task approves the frame, its proposed strings, and the component and folder names its spec block proposes. Nothing is coded before that, and no folder is created from a plan alone.
-- **The prompt.** The previous project kept an invariant prompt for every admin design session (the file, the tokens as a closed set, instantiate-never-redraw, the prohibition on editing anything that exists, the report). It is bound to that project's Figma file and tokens and was not carried over; write this project's version when the first admin screen is designed, reusing its gates: a brief before any layout, the file verified before the first edit, write access limited to one new frame per screen, every fill resolving to a token, every control an instance of an existing component, and "report and offer, never act" when something is missing.
-- **Where the frames live.** The Figma file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`), with the previous project's admin components copied into its "Components" section until this project's token layer exists. The written half of every frame is one Markdown file in [admin-screens/](admin-screens/), `NN-<screen>.md`, in English: behaviour, keyboard, narrow screens, the proposed strings with their keys, and the system gaps the frame met.
+- **The prompt.** Every admin design session follows one invariant prompt (the file, the tokens as a closed set, instantiate-never-redraw, the prohibition on editing anything that exists, the report). It is written when the first admin screen is designed, with these gates: a brief before any layout, the file verified before the first edit, write access limited to one new frame per screen, every fill resolving to a token, every control an instance of an existing component, and "report and offer, never act" when something is missing.
+- **Where the frames live.** The Figma file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`), with the admin components in its "Components" section. The written half of every frame is one Markdown file in [admin-screens/](admin-screens/), `NN-<screen>.md`, in English: behaviour, keyboard, narrow screens, the proposed strings with their keys, and the system gaps the frame met.
 - **Open interface questions** are settled with [ux-practice-review.md](ux-practice-review.md) — one question, real sources, each marked verified or from memory — and the outcome is recorded in [ux-standards.md](ux-standards.md), which every later session reads first.
 
 ## Open questions for the design team

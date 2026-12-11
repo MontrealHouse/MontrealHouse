@@ -23,7 +23,7 @@ How the file is kept:
 
 - **Where.** `lib/auth/rate-limit.js`, the limit of 5 sign-in attempts per e-mail address in 15 minutes.
 - **What can happen.** The per-e-mail counter is checked before the password. Someone who knows the e-mail of an administrator sends five wrong passwords every 15 minutes, from any address and without forged headers. The real administrator, from another address and with the right password, keeps seeing «Забагато спроб» until the attempts stop.
-- **What limits it today.** The admin has a handful of accounts and their e-mails are not published; the lockout lasts 15 minutes after the last attempt; the attempts are logged as `login_failed` and `login_rate_limited`, so a pattern is visible in the runtime logs. The previous project ran the same limit.
+- **What limits it today.** The admin has a handful of accounts and their e-mails are not published; the lockout lasts 15 minutes after the last attempt; the attempts are logged as `login_failed` and `login_rate_limited`, so a pattern is visible in the runtime logs.
 - **What closes it.** Counting the per-account limit by the pair "e-mail and address", with a higher overall limit per account or a growing delay instead of a hard refusal. Not done now: it weakens the protection against guessing from many addresses, and the risk is small for an internal admin.
 - **Status.** Accepted (the developer's decision, 9 Dec 2026).
 
