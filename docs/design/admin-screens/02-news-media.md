@@ -4,7 +4,7 @@ The written half of the Figma frame "02. Нова публікація — ка�
 
 - Route: `/admin/news/new`, for both roles (`Permission.MANAGE_NEWS`). Issue #5.
 - Status: **drawn and approved 10 Dec 2026; built 11 Dec 2026** (see "As built"). Rule 14 does not apply: the frame is ours and there is nothing deployed to compare with (`docs/design/README.md`, "Admin screens").
-- Style: the admin components of the section "Components" of the same file; no token layer yet (open question O3), so the code uses Tailwind's default palette and is restyled with the token layer.
+- Style: the admin components of the section "Components" of the same file, with the tokens of that file (the token layer, decision J2; see "As built").
 - Scope: the media card and the content card with the title only. Not here: video, the media library, the other fields of a news item, saving to the database, the news list (Sprint 2; the news schema is issue #7).
 
 ## The model
@@ -115,11 +115,16 @@ Built on 11 Dec 2026. What differs from the frame and from the proposal above:
 - **No right-to-left code** (decision E1, `code-conventions.md`): arrows do not mirror, menus are placed from the left edge, icons do not flip; logical CSS properties stay.
 - **The signature** uses the `folder` parameter, because the development Cloudinary account is in fixed folder mode; it works the same in dynamic mode (`RUNBOOK.md`, "Media uploads").
 - **Strings.** The copy table above is updated to the built keys: the requirement label is the shared `Admin.form.requiredToPublish`; the alt status lives in `Admin.mediaCard.status` because the component is shared; the limits are named `{titleMax}`, `{altMax}` and `{mediaMax}`, because the message values are shared by every form; `Admin.mediaFileField.dismissNotice` names the cross of the skipped-files warning; the locale tabs have texts for a locale switched off in the registry; the overview text lost its "news comes later" sentence.
+- **File size.** The limit is counted in mebibytes (10 × 1024 × 1024 bytes) and shown as «МБ», on the upload button and in the progress line: for the editor the number on the button and the number the check uses are the same.
+- **Tooltips.** Every icon-only button shows its name as a tooltip on hover and focus: the trash, the chevron, "Завантажити нове фото", the cancel of an upload and the cross of a failed upload.
+- **The checked note** stays only while the form is unchanged since the check: any edit after it — a title, an alt text, the order, a new photo — hides the note (the form compares its values with the returned ones).
+- **A malformed request.** Every part of the news form schema carries an error key, so no default validation text reaches the screen: a broken media row shows `Errors.fields.imageInvalid` under the row, any other malformed part `Errors.fields.formInvalid` ("Дані форми пошкоджені. Оновіть сторінку й спробуйте ще раз.").
+- **The drop line** is placed with `-top-[7px]` and `-bottom-[7px]`, a value bound to geometry: the 2 px line sits in the middle of the 12 px gap between rows — half the gap (6 px) plus half the line (1 px).
 - **Secret check.** A build with marker values for `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` set only in the build process found neither value in `.next/static` nor anywhere in `.next`.
 
 ## System gaps and overrides
 
-Nothing in the shared components changed. For the token-layer task:
+The shared components gained only new props; their look did not change (see "As built"). For the token-layer task:
 
 - Figma does not rotate the chevron inside an instance; the code turns it 180° in an expanded row.
 - The thumbnails are placeholder icons in the frame.
