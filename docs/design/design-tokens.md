@@ -48,10 +48,13 @@ Every token of the project, declared once in `@theme static` in `app/globals.css
 | `--spacing-brand-64` | 64 px | The width of the position select; the height of an upload row's placeholder |
 | `--spacing-brand-96` | 96 px | The width of an upload row's placeholder |
 | `--spacing-layout-6` | 6 px | The padding of a select menu |
+| `--spacing-layout-20` | 20 px | The padding of the text area of the rich text editor; the indent of its lists and quote attribution |
 | `--spacing-layout-36` | 36 px | The minimum height of a select option |
 | `--spacing-layout-44` | 44 px | The minimum height of a control (a locale tab, a select trigger, a button); the size of an icon button |
 | `--spacing-alert-inset` | 20 px | The padding of an alert |
 | `--spacing-section-80` / `--spacing-section-120` | 80 / 120 px | The height and width of a media thumbnail |
+| `--spacing-admin-editor` | 200 px | The minimum height of the text area of the rich text editor (the frame's value; the previous project's code used 240 px) |
+| `--spacing-admin-link-field` | 420 px | The width of the link field of the rich text editor |
 
 ## Icon sizes
 
@@ -84,7 +87,9 @@ Every token of the project, declared once in `@theme static` in `app/globals.css
 
 | Token | Size / line height / weight | Role |
 | --- | --- | --- |
-| `--text-functional` | 14 px / 1.45 / 600 | Labels of controls (the upload button) |
+| `--text-h3` | 18 px (1.125rem) / 1.3 / 600 | A heading 2 inside the rich text editor |
+| `--text-control` | 16 px (1rem) / 1.45 / 500 | A heading 3 and the quote text inside the rich text editor |
+| `--text-functional` | 14 px / 1.45 / 600 | Labels of controls (the upload button); the quote attribution inside the rich text editor |
 | `--text-field-message` | 12 px / 16 px / 400, letter spacing 0.025rem | Notes and messages under a field |
 | `--text-control-small` | 14 px (0.875rem) / 1.45 / 500 | The text of a small control and its options |
 | `--text-button` | 14 px (0.875rem) / 1 / 700 | Buttons and locale tabs |

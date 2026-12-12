@@ -1,12 +1,19 @@
 import {
+  Bold,
   ChevronDown,
   CircleCheck,
   CircleX,
   CloudUpload,
   EllipsisVertical,
+  Heading2,
+  Heading3,
   Image,
   Info,
+  Link,
+  List,
+  ListOrdered,
   Plus,
+  TextQuote,
   Trash,
   TriangleAlert,
   X,
@@ -29,6 +36,13 @@ const ICON_COMPONENTS = {
   [IconName.IMAGE]: Image,
   [IconName.TRASH]: Trash,
   [IconName.ELLIPSIS_VERTICAL]: EllipsisVertical,
+  [IconName.BOLD]: Bold,
+  [IconName.LINK]: Link,
+  [IconName.HEADING_2]: Heading2,
+  [IconName.HEADING_3]: Heading3,
+  [IconName.LIST]: List,
+  [IconName.LIST_ORDERED]: ListOrdered,
+  [IconName.TEXT_QUOTE]: TextQuote,
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;

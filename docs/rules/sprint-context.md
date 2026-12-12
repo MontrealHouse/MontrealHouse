@@ -8,13 +8,13 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 11 December 2026
+## Current handoff — 12 December 2026
 
-- **State:** #1–#4 are merged into `dev`; #4 is closed. #7 (`blocked`) waits for the client's names of the news section and its types.
-- **#5 built** on `5-feat-add-signed-image-upload`, not pushed: the signed upload endpoint, the start of the token layer, `Icon`, `Badge`, `Select`, the locale tabs and `/admin/news/new` with the Media and Content cards. «Зберегти» validates, fills empty alt texts and writes nothing until the news schema. The browser check passed. **Next:** the reviews in a new session (`/review-branch`), their fixes, the pull request.
-- **Decided for #5:** one ordered photo list per news item, the first is the cover (the news model, B1); unused files go in a daily sweep where the account serves one database, a separate issue (K2); the tokens of the admin Figma file are ported as is, screen by screen (J2); the components shared with #4 are not restyled yet; no right-to-left code.
+- **State:** #1–#5 are merged into `dev`; #5 is closed (PR #12). #7 (`blocked`) waits for the client's names of the news section and its types.
+- **#13 in progress** on `13-feat-add-rich-text-editor`, not pushed: the news text editor on TipTap and the format of the stored text. Order: the admin frame and its spec, the document schema, the "Text" field of the content card on `/admin/news/new`, the public renderer. "Зберегти" still validates and writes nothing until the news schema.
+- **Decided for #13:** the formatting set of the previous project — paragraph, headings 2 and 3, bold, link, bulleted and numbered list, quote with attribution; no italic, no images in the text. Links are `https://` or a site path without a language prefix; `tel:` is reconsidered with the news migration. The public renderer is written now, and Knip ignores its folder until the public news page uses it. The news text format gets its own decision row.
 - **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account and revisit the parameter before connecting it.
-- **Later:** #7 after the client answers; the clean-up issue after the schema; a token task restyles #4 and the shared components, then checks 375, 768 and 1440 px. `messages/en.json` gets the new `Errors.*` keys with the public forms.
+- **Later:** #7 after the client answers; the clean-up issue after the schema; a token task restyles #4 and the shared components, then checks 375, 768 and 1440 px; the public news page removes the Knip exception. `messages/en.json` gets the new `Errors.*` keys with the public forms.
 
 ## Where the project is
 

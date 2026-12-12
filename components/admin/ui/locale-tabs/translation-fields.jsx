@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { Fragment } from 'react';
 
 import { FormSection } from '@/components/admin/ui/form-section';
 import { LocaleTabList } from '@/components/admin/ui/locale-tabs/locale-tab-list';
@@ -27,7 +28,31 @@ function TranslationFields({
   });
 
   function renderPanel({ code }) {
-    const localeFields = translations[code].getFieldset();
+    const localeField = translations[code];
+    const localeFields = localeField.getFieldset();
+
+    function renderField({ hasHelper, name, render, requirementKey }) {
+      const helperText = hasHelper
+        ? translate(`fields.${name}Helper`)
+        : undefined;
+      const fieldProps = {
+        field: localeFields[name],
+        helperText,
+        label: translate(`fields.${name}`),
+        lang: code,
+        requirementLabel: translateForm(requirementKey),
+      };
+
+      if (render) {
+        return (
+          <Fragment key={name}>
+            {render({ ...fieldProps, form, resetKey: localeField.key })}
+          </Fragment>
+        );
+      }
+
+      return <FormField key={name} {...fieldProps} />;
+    }
 
     return (
       <div
@@ -35,15 +60,7 @@ function TranslationFields({
         {...getPanelProps(code)}
         className="flex flex-col gap-brand-8"
       >
-        {translationFields.map(({ name, requirementKey }) => (
-          <FormField
-            key={name}
-            field={localeFields[name]}
-            lang={code}
-            label={translate(`fields.${name}`)}
-            requirementLabel={translateForm(requirementKey)}
-          />
-        ))}
+        {translationFields.map(renderField)}
       </div>
     );
   }
