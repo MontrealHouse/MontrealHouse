@@ -10,6 +10,13 @@ const IconName = {
   IMAGE: 'image',
   TRASH: 'trash',
   ELLIPSIS_VERTICAL: 'ellipsisVertical',
+  BOLD: 'bold',
+  LINK: 'link',
+  HEADING_2: 'heading2',
+  HEADING_3: 'heading3',
+  LIST: 'list',
+  LIST_ORDERED: 'listOrdered',
+  TEXT_QUOTE: 'textQuote',
 };
 
 export { IconName };

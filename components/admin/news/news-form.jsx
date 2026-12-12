@@ -7,6 +7,7 @@ import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { TranslationFields } from '@/components/admin/ui/locale-tabs/translation-fields';
 import { MediaListField } from '@/components/admin/ui/media/media-list-field/media-list-field';
 import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
+import { RichTextBodyField } from '@/components/admin/ui/rich-text-editor/rich-text-body-field';
 import { SavePanel } from '@/components/admin/ui/save-panel';
 import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
 import { useAppForm } from '@/components/ui/form/use-app-form';
@@ -23,8 +24,16 @@ import { NewsTranslationField } from '@/lib/validation/news/news-translation-fie
 
 const NO_MEDIA = [];
 
+const renderBodyField = fieldProps => <RichTextBodyField {...fieldProps} />;
+
 const TRANSLATION_FIELDS = [
   { name: NewsTranslationField.TITLE, requirementKey: 'requiredToPublish' },
+  {
+    name: NewsTranslationField.BODY,
+    requirementKey: 'requiredToPublish',
+    hasHelper: true,
+    render: renderBodyField,
+  },
 ];
 
 function NewsForm({ action }) {
@@ -52,6 +61,7 @@ function NewsForm({ action }) {
         <FormErrorAlert errorCode={form.errors?.[0]} />
         <fieldset
           disabled={isPending}
+          inert={isPending}
           className="flex min-w-0 flex-col gap-brand-16"
         >
           <MediaListField
