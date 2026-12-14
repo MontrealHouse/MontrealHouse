@@ -15,9 +15,12 @@ async function Hero() {
         <span className="block">{translate('titleSecondLine')}</span>
       </h1>
       <div className="flex flex-wrap gap-brand-8">
-        <Button variant={ButtonVariant.OUTLINE} disabled>
+        <a
+          className="inline-flex min-h-layout-44 items-center text-button underline"
+          href="#apartments"
+        >
           {translate('chooseApartment')}
-        </Button>
+        </a>
         <Button variant={ButtonVariant.OUTLINE} disabled>
           {translate('requestCall')}
         </Button>

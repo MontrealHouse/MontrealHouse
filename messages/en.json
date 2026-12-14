@@ -58,6 +58,44 @@
         }
       }
     },
+    "apartments": {
+      "label": "Choose an Apartment",
+      "title": "Choose Your Asset at Montreal House",
+      "intro": "The project is at an advanced stage of completion while still offering a selection of apartments with different sizes and layouts. Panoramic windows, thoughtfully designed floor plans, and views of Kyiv make it possible to choose a space suited to personal living, long-term ownership, or an investment strategy. A backup power supply and parking spaces in the two-level underground car park are essential features that enhance everyday comfort and add value to centrally located real estate.",
+      "layoutsTitle": "Available Layouts",
+      "chooseParking": "Choose a Parking Space",
+      "areaUnit": "m²",
+      "roomTypes": {
+        "oneRoom": "1 room",
+        "twoRooms": "2 rooms"
+      },
+      "facts": {
+        "section": "Section",
+        "floor": "Floor",
+        "status": "Status",
+        "unknownValue": "—",
+        "floorNote": "The client will provide the floor",
+        "statusNote": "The client will provide the status"
+      },
+      "plans": {
+        "plan50": {
+          "area": "50.16",
+          "imageAlt": "3D layout: 1 room, 50.16 m²"
+        },
+        "plan66": {
+          "area": "66.67",
+          "imageAlt": "3D layout: 2 rooms, 66.67 m²"
+        },
+        "plan88": {
+          "area": "88.13",
+          "imageAlt": "3D layout: 2 rooms, 88.13 m²"
+        }
+      },
+      "dialog": {
+        "requestCall": "Request a Call",
+        "close": "Close"
+      }
+    },
     "architecture": {
       "label": "Architecture",
       "title": "Architecture with Character",
