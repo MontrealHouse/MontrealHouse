@@ -136,6 +136,38 @@
         }
       }
     },
+    "developer": {
+      "label": "Developer",
+      "title": "Project Developer",
+      "paragraphs": {
+        "experience": "Alliance Novobud has been developing residential projects in Kyiv and the Kyiv metropolitan area for over 18 years. The company’s approach is centred on architecture, functionality, quality of execution, and environments that remain relevant over time.",
+        "project": "Montreal House continues this approach in the business-class segment: a prime central location, distinctive architecture, and a well-designed lifestyle for residents."
+      },
+      "stats": {
+        "experience": {
+          "value": "18+",
+          "label": "years of experience"
+        },
+        "familiesAndInvestors": {
+          "value": "12,000",
+          "label": "families and investors"
+        },
+        "completedArea": {
+          "value": "600,000+",
+          "label": "m² of completed residential property"
+        },
+        "areaUnderConstruction": {
+          "value": "220,000+",
+          "label": "m² of residential property under construction"
+        },
+        "completedBuildings": {
+          "value": "38",
+          "label": "completed buildings and car parks"
+        }
+      },
+      "moreAboutDeveloper": "More About Alliance Novobud",
+      "imageAlt": "Montreal House facade with vertical fins"
+    },
     "hero": {
       "titlePrefix": "Montreal House.",
       "titleFirstLine": "Your Address",
