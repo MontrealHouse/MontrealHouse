@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Section } from '@/components/ui/section/section';
@@ -15,15 +17,17 @@ async function Apartments() {
 
   return (
     <Section id="apartments" titleId="apts-title">
-      <p>
+      <RevealBlock>
         {APARTMENTS_BLOCK_NUMBER} {translate('label')}
-      </p>
-      <h2 id="apts-title">{translate('title')}</h2>
-      <p>{translate('intro')}</p>
+      </RevealBlock>
+      <h2 id="apts-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
+      <RevealBlock>{translate('intro')}</RevealBlock>
       <h3>{translate('layoutsTitle')}</h3>
       <ul id="apt-cols" role="list">
         {APARTMENTS_TILES.map(({ key, number, roomType, section }) => (
-          <li key={key}>
+          <RevealBlock as="li" key={key}>
             {key === APARTMENTS_ACTIONS_KEY ? (
               <>
                 <Button variant={ButtonVariant.OUTLINE} disabled>
@@ -56,7 +60,7 @@ async function Apartments() {
                 </dl>
               </>
             )}
-          </li>
+          </RevealBlock>
         ))}
       </ul>
     </Section>

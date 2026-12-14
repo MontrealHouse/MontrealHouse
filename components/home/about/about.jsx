@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 import { ABOUT_BLOCK_NUMBER, ABOUT_PARAGRAPH_KEYS } from './about-data';
@@ -9,13 +11,15 @@ async function About() {
 
   return (
     <Section id="about" titleId="about-title">
-      <p>
+      <RevealBlock>
         {ABOUT_BLOCK_NUMBER} {translate('label')}
-      </p>
-      <h2 id="about-title">{translate('title')}</h2>
-      <p>{translate('address')}</p>
+      </RevealBlock>
+      <h2 id="about-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
+      <RevealBlock>{translate('address')}</RevealBlock>
       {ABOUT_PARAGRAPH_KEYS.map(key => (
-        <p key={key}>{translate(`paragraphs.${key}`)}</p>
+        <RevealBlock key={key}>{translate(`paragraphs.${key}`)}</RevealBlock>
       ))}
       <div data-slot="about-media" />
     </Section>

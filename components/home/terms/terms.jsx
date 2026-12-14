@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 import { PURCHASE_TERMS, TERMS_BLOCK_NUMBER } from './terms-data';
@@ -9,23 +11,25 @@ async function Terms() {
 
   return (
     <Section id="terms" titleId="terms-title">
-      <p>
+      <RevealBlock>
         {TERMS_BLOCK_NUMBER} {translate('label')}
-      </p>
-      <h2 id="terms-title">{translate('title')}</h2>
-      <p>{translate('intro')}</p>
+      </RevealBlock>
+      <h2 id="terms-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
+      <RevealBlock>{translate('intro')}</RevealBlock>
       <h3>{translate('installments.title')}</h3>
-      <p>
+      <RevealBlock>
         {translate('installments.duration', {
           months: PURCHASE_TERMS.installmentMonths,
         })}
-      </p>
-      <p>
+      </RevealBlock>
+      <RevealBlock>
         {translate('installments.initialPayment', {
           percent: PURCHASE_TERMS.initialPaymentPercent,
         })}
-      </p>
-      <dl>
+      </RevealBlock>
+      <RevealBlock as="dl">
         <dt>{translate('fullPayment.title')}</dt>
         <dd>
           {translate('fullPayment.benefit', {
@@ -34,7 +38,7 @@ async function Terms() {
         </dd>
         <dt>{translate('personalised.title')}</dt>
         <dd>{translate('personalised.description')}</dd>
-      </dl>
+      </RevealBlock>
     </Section>
   );
 }

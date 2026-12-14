@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 import { LIFESTYLE_PARAGRAPH_KEYS, LIFESTYLE_TILES } from './lifestyle-data';
@@ -9,19 +11,21 @@ async function Lifestyle() {
 
   return (
     <Section id="lifestyle" titleId="life-title">
-      <p>{translate('label')}</p>
-      <h2 id="life-title">{translate('title')}</h2>
+      <RevealBlock>{translate('label')}</RevealBlock>
+      <h2 id="life-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
       {LIFESTYLE_PARAGRAPH_KEYS.map(key => (
-        <p key={key}>{translate(`paragraphs.${key}`)}</p>
+        <RevealBlock key={key}>{translate(`paragraphs.${key}`)}</RevealBlock>
       ))}
       <ul id="life-grid" role="list">
         {LIFESTYLE_TILES.map(({ key, number }) => (
-          <li key={key}>
+          <RevealBlock as="li" key={key}>
             <div data-slot="lifestyle-tile-media" />
             <p>
               {number} {translate(`tiles.${key}.label`)}
             </p>
-          </li>
+          </RevealBlock>
         ))}
       </ul>
     </Section>

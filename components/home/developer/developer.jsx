@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 import {
@@ -14,18 +16,20 @@ async function Developer() {
   return (
     <Section id="developer" titleId="dev-title">
       <div data-slot="developer-facade" />
-      <p>
+      <RevealBlock>
         {DEVELOPER_BLOCK_NUMBER} {translate('label')}
-      </p>
-      <h2 id="dev-title">{translate('title')}</h2>
-      <p>{translate('paragraphs.experience')}</p>
-      <p>{translate('paragraphs.project')}</p>
+      </RevealBlock>
+      <h2 id="dev-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
+      <RevealBlock>{translate('paragraphs.experience')}</RevealBlock>
+      <RevealBlock>{translate('paragraphs.project')}</RevealBlock>
       <dl>
         {DEVELOPER_STAT_KEYS.map(key => (
-          <div key={key}>
+          <RevealBlock as="div" key={key}>
             <dt>{translate(`stats.${key}.value`)}</dt>
             <dd>{translate(`stats.${key}.label`)}</dd>
-          </div>
+          </RevealBlock>
         ))}
       </dl>
       <a

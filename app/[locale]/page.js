@@ -12,6 +12,7 @@ import { Lobby } from '@/components/home/lobby/lobby';
 import { Location } from '@/components/home/location/location';
 import { News } from '@/components/home/news/news';
 import { Parking } from '@/components/home/parking/parking';
+import { Reveal } from '@/components/home/shared/reveal';
 import { Terms } from '@/components/home/terms/terms';
 import { Terraces } from '@/components/home/terraces/terraces';
 import { getPathname } from '@/lib/i18n/navigation';
@@ -41,20 +42,22 @@ export default async function Home() {
         {translateLanding('skipToContent')}
       </a>
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Location />
-        <Lifestyle />
-        <Architecture />
-        <Lobby />
-        <Advantages />
-        <Terraces />
-        <Apartments />
-        <Parking />
-        <Terms />
-        <Developer />
-        <News />
-        <Contacts />
+        <Reveal>
+          <Hero />
+          <About />
+          <Location />
+          <Lifestyle />
+          <Architecture />
+          <Lobby />
+          <Advantages />
+          <Terraces />
+          <Apartments />
+          <Parking />
+          <Terms />
+          <Developer />
+          <News />
+          <Contacts />
+        </Reveal>
       </main>
     </>
   );

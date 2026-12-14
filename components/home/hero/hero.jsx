@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Section } from '@/components/ui/section/section';
@@ -11,8 +13,8 @@ async function Hero() {
     <Section id="top" titleId="hero-title">
       <h1 id="hero-title">
         <span className="sr-only">{translate('titlePrefix')}</span>{' '}
-        <span className="block">{translate('titleFirstLine')}</span>{' '}
-        <span className="block">{translate('titleSecondLine')}</span>
+        <RevealLine>{translate('titleFirstLine')}</RevealLine>{' '}
+        <RevealLine>{translate('titleSecondLine')}</RevealLine>
       </h1>
       <div className="flex flex-wrap gap-brand-8">
         <a
@@ -26,7 +28,7 @@ async function Hero() {
         </Button>
       </div>
       <div data-slot="hero-media" />
-      <p>{translate('address')}</p>
+      <RevealBlock>{translate('address')}</RevealBlock>
       <div data-slot="hero-scenes" />
     </Section>
   );

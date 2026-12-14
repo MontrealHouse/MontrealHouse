@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 import { ADVANTAGES_BLOCK_NUMBER, ADVANTAGES_CARDS } from './advantages-data';
@@ -9,17 +11,19 @@ async function Advantages() {
 
   return (
     <Section id="advantages" titleId="adv-title">
-      <p>
+      <RevealBlock>
         {ADVANTAGES_BLOCK_NUMBER} {translate('label')}
-      </p>
-      <h2 id="adv-title">{translate('title')}</h2>
-      <p>{translate('intro')}</p>
+      </RevealBlock>
+      <h2 id="adv-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
+      <RevealBlock>{translate('intro')}</RevealBlock>
       <div data-slot="advantages-media" />
       <ul id="adv-rail" role="list" aria-label={translate('listLabel')}>
         {ADVANTAGES_CARDS.map(({ key, number }) => (
-          <li key={key}>
+          <RevealBlock as="li" key={key}>
             {number} {translate(`cards.${key}.label`)}
-          </li>
+          </RevealBlock>
         ))}
       </ul>
     </Section>

@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 async function Parking() {
@@ -7,17 +9,19 @@ async function Parking() {
 
   return (
     <Section id="parking" titleId="parking-title">
-      <p>{translate('label')}</p>
-      <h2 id="parking-title">{translate('title')}</h2>
-      <p>{translate('paragraphs.capacity')}</p>
-      <p>{translate('paragraphs.dailyUse')}</p>
-      <figure>
+      <RevealBlock>{translate('label')}</RevealBlock>
+      <h2 id="parking-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
+      <RevealBlock>{translate('paragraphs.capacity')}</RevealBlock>
+      <RevealBlock>{translate('paragraphs.dailyUse')}</RevealBlock>
+      <RevealBlock as="figure">
         <div data-slot="parking-diagram" />
         <figcaption>{translate('diagram.caption')}</figcaption>
-      </figure>
+      </RevealBlock>
       <div data-slot="parking-shelter-media" />
-      <p>{translate('paragraphs.shelter')}</p>
-      <p>{translate('paragraphs.conclusion')}</p>
+      <RevealBlock>{translate('paragraphs.shelter')}</RevealBlock>
+      <RevealBlock>{translate('paragraphs.conclusion')}</RevealBlock>
     </Section>
   );
 }

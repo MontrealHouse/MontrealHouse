@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Section } from '@/components/ui/section/section';
@@ -11,10 +13,12 @@ async function Location() {
 
   return (
     <Section id="location" titleId="loc-title">
-      <p>{translate('label')}</p>
-      <h2 id="loc-title">{translate('title')}</h2>
+      <RevealBlock>{translate('label')}</RevealBlock>
+      <h2 id="loc-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
       {LOCATION_PARAGRAPH_KEYS.map(key => (
-        <p key={key}>{translate(`paragraphs.${key}`)}</p>
+        <RevealBlock key={key}>{translate(`paragraphs.${key}`)}</RevealBlock>
       ))}
       <Button variant={ButtonVariant.OUTLINE} disabled>
         {translate('openLocation')}

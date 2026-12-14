@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { RevealBlock } from '@/components/home/shared/reveal-block';
+import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Section } from '@/components/ui/section/section';
 
 import { CONTACTS_BLOCK_NUMBER, CONTACTS_PHONE } from './contacts-data';
@@ -9,17 +11,19 @@ async function Contacts() {
 
   return (
     <Section id="contacts" titleId="contacts-title">
-      <p>
+      <RevealBlock>
         {CONTACTS_BLOCK_NUMBER} {translate('label')}
-      </p>
-      <h2 id="contacts-title">{translate('title')}</h2>
+      </RevealBlock>
+      <h2 id="contacts-title">
+        <RevealLine>{translate('title')}</RevealLine>
+      </h2>
       <a
         className="underline"
         href={`tel:${CONTACTS_PHONE.replaceAll(' ', '')}`}
       >
         {CONTACTS_PHONE}
       </a>
-      <dl>
+      <RevealBlock as="dl">
         <dt>{translate('address.label')}</dt>
         <dd>{translate('address.value')}</dd>
         <dt>{translate('hours.label')}</dt>
@@ -28,7 +32,7 @@ async function Contacts() {
           <br />
           {translate('hours.weekends')}
         </dd>
-      </dl>
+      </RevealBlock>
       <div data-slot="contacts-map" />
       <div data-slot="contacts-form" />
     </Section>
