@@ -46,6 +46,32 @@
           "alt": "Roof terrace overlooking Kyiv"
         }
       }
+    },
+    "location": {
+      "label": "Location",
+      "title": "At the Centre of Urban Capital",
+      "paragraphs": {
+        "walkability": "Montreal House is located in the heart of Kyiv’s business, cultural, and culinary scene. Thanks to its high level of walkability, the city’s key destinations are easily accessible on foot, without relying on a car.",
+        "landmarks": "Nearby landmarks include St. Nicholas Roman Catholic Cathedral, Ukraine Palace, the Olympic National Sports Complex, metro stations, theatres, restaurants, business centres, and universities. At the same time, the complex is set away from busy thoroughfares, ensuring privacy and tranquillity.",
+        "investment": "For international buyers and investors, walkability is a significant advantage that enhances everyday comfort, increases rental appeal, and supports property liquidity. At Montreal House, a central location is more than just an address — it is an integral part of the property’s investment value."
+      },
+      "openLocation": "Open Location",
+      "map": {
+        "interactiveLabel": "Interactive map: Montreal House, 83 Antonovycha Street, St. Nicholas Church, the metro and the Olympic National Sports Complex",
+        "diagramLabel": "Location diagram: Montreal House on Antonovycha Street, St. Nicholas Church, Olimpiiska and Palats Ukraina metro stations, the Olympic National Sports Complex, the Ukraine Palace of Arts",
+        "innerRadius": "500 m",
+        "outerRadius": "1 km",
+        "olympicSportsComplex": "Olympic Sports Complex",
+        "ukrainePalace": "Ukraine Palace of Arts",
+        "stNicholasChurch": "St. Nicholas Church",
+        "antonovychaStreet": "Antonovycha St.",
+        "velykaVasylkivskaStreet": "Velyka Vasylkivska St.",
+        "metroMarker": "M",
+        "olimpiiskaStation": "Olimpiiska",
+        "palatsUkrainaStation": "Palats Ukraina",
+        "buildingName": "Montreal House",
+        "buildingAddress": "83 Antonovycha St."
+      }
     }
   },
   "Errors": {
