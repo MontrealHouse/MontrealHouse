@@ -237,6 +237,26 @@
         "buildingAddress": "83 Antonovycha St."
       }
     },
+    "parking": {
+      "label": "Parking",
+      "title": "Two-Level Underground Parking",
+      "paragraphs": {
+        "capacity": "At Montreal House, comfort begins with the details. The two-level underground parking facility, featuring 197 parking spaces, is an essential part of the building’s thoughtfully designed infrastructure, offering residents convenience, privacy, and an additional level of comfort.",
+        "dailyUse": "It is a space where every car has its designated place, allowing daily journeys to begin and end without unnecessary hassle.",
+        "shelter": "Special attention has been given to safety: a designated shelter will be provided within the parking facility, offering residents additional protection and greater peace of mind under any circumstances.",
+        "conclusion": "Montreal House is where architecture, comfort, and infrastructure come together, with every detail carefully considered to meet the demands of modern urban living."
+      },
+      "diagram": {
+        "staticLabel": "Diagram of the two underground parking levels",
+        "interactiveLabel": "3D diagram of the two-level underground car park: a straight ramp from Antonovycha Street leads to level −2, an internal ramp between the rows of spaces leads up to level −1 and the exit",
+        "courtyardLevel": "0 · courtyard",
+        "upperParkingLevel": "−1 · level",
+        "lowerParkingLevel": "−2 · level",
+        "caption": "Indicative diagram",
+        "parkingImageAlt": "Underground parking at Montreal House"
+      },
+      "shelterImageAlt": "Visualisation of the shelter in the car park: a lounge with sofas, tables and a children’s corner"
+    },
     "terraces": {
       "label": "Rooftop Terraces",
       "title": "Kyiv from a Private Perspective",
