@@ -1,4 +1,4 @@
-import { Paragraph } from '@/components/ui/paragraph';
+import { Paragraph } from '@/components/ui/paragraph/paragraph';
 
 import styles from './reveal.module.css';
 

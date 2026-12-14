@@ -4,7 +4,7 @@ import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Heading1 } from '@/components/ui/heading-1';
+import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { Section } from '@/components/ui/section/section';
 
 async function Hero() {

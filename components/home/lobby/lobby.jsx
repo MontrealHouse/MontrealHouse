@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Paragraphs } from '@/components/home/shared/paragraphs';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
-import { Heading2 } from '@/components/ui/heading-2';
+import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { Section } from '@/components/ui/section/section';
 
 import { LOBBY_PARAGRAPH_KEYS } from './lobby-data';

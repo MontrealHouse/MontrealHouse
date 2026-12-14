@@ -2,8 +2,8 @@ import { getTranslations } from 'next-intl/server';
 
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
-import { Heading2 } from '@/components/ui/heading-2';
-import { Heading3 } from '@/components/ui/heading-3';
+import { Heading2 } from '@/components/ui/heading-2/heading-2';
+import { Heading3 } from '@/components/ui/heading-3/heading-3';
 import { Section } from '@/components/ui/section/section';
 
 import { PURCHASE_TERMS, TERMS_BLOCK_NUMBER } from './terms-data';
