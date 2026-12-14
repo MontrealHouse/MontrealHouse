@@ -18,6 +18,46 @@
       },
       "imageAlt": "The main entrance of Montreal House: a woman steps out of a car beneath the copper canopy"
     },
+    "advantages": {
+      "label": "Advantages",
+      "title": "A Private World in the City Centre",
+      "intro": "Montreal House combines the advantages of a central address with the privacy of a gated residential space. The garden, terraces, concierge service, underground parking, and controlled access are designed as a single system of everyday comfort. For residents, this means quality of life without unnecessary compromises. For investors, these are the features that support the property’s appeal and liquidity.",
+      "listLabel": "Residence advantages",
+      "previous": "Previous advantage",
+      "next": "Next advantage",
+      "cards": {
+        "concierge": {
+          "label": "Concierge Service",
+          "alt": "Lobby render: the concierge desk",
+          "note": "Lobby render: the concierge desk"
+        },
+        "parking": {
+          "label": "Two-Level Underground Parking",
+          "alt": "Underground parking",
+          "note": "Parking render from the current site, low resolution"
+        },
+        "chargingStations": {
+          "label": "Electric Vehicle Charging Stations",
+          "alt": "Render of the tallest section’s facade",
+          "note": "Placeholder: the client will supply a photo of the charging stations"
+        },
+        "courtyard": {
+          "label": "Private Inner Courtyard",
+          "alt": "The inner courtyard with trees and flowers, a boy playing with a ball",
+          "note": "Render: the inner courtyard"
+        },
+        "childrensAreas": {
+          "label": "Children’s Areas",
+          "alt": "Aerial render of the courtyard",
+          "note": "Placeholder: the client will supply a render of the children’s areas"
+        },
+        "accessControl": {
+          "label": "Access Control and Video Surveillance",
+          "alt": "Render of the complex from the street at dusk",
+          "note": "Placeholder: street render; the client will supply a photo of the access system"
+        }
+      }
+    },
     "architecture": {
       "label": "Architecture",
       "title": "Architecture with Character",
