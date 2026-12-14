@@ -198,6 +198,13 @@
         "buildingName": "Montreal House",
         "buildingAddress": "83 Antonovycha St."
       }
+    },
+    "terraces": {
+      "label": "Rooftop Terraces",
+      "title": "Kyiv from a Private Perspective",
+      "description": "The rooftop terraces at Montreal House reveal the city from a perspective available to few. Here, you can hold a morning meeting, relax after a busy day, or spend time alone with the panorama of Kyiv. Thoughtful landscaping and a private format turn the roof into a fully fledged space for residents.",
+      "requestOffer": "Get an Offer",
+      "imageAlt": "A Montreal House rooftop terrace in the evening, a couple looking over the lights of Kyiv"
     }
   },
   "Errors": {
