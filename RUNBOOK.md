@@ -2,7 +2,7 @@
 
 Operational guide for developing, checking and deploying the MontrealHouse website. Every new service, environment or critical workflow gets exact commands, an owner and a verification procedure here.
 
-**Current state:** the repository holds the Next.js 16 scaffold with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 configured against a local PostgreSQL in Docker, and the documentation in `docs/`. One migration creates the administrator tables (`AdminUser`, `Session`, `AttemptWindow`, `AuditLog`) and is applied locally and in CI; `lib/db.js` builds the database client. There is no public page beyond the start page and no admin screens yet; the model is described in `docs/architecture/overview.md`.
+**Current state:** the repository holds the Next.js 16 scaffold with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 configured against a local PostgreSQL in Docker, and the documentation in `docs/`. One migration creates the administrator tables (`AdminUser`, `Session`, `AttemptWindow`, `AuditLog`) and is applied locally and in CI; `lib/db.js` builds the database client. There is no public page beyond the start page. The admin has sign-in, the accounts screen for the superadmin, and the form of a new news item with its media and text, which validates and does not yet save; the model is described in `docs/architecture/overview.md`.
 
 ## Contents
 

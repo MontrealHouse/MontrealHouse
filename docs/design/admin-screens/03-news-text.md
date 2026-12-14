@@ -88,7 +88,7 @@ The last one is read only by the tab mark until publishing exists.
 ## Components and folders — proposed
 
 - `components/admin/ui/rich-text-editor/`: `rich-text-editor.jsx`, `rich-text-body-field.jsx`, `editor-toolbar.jsx`, `toolbar-button.jsx`, `link-field.jsx`, `editor-extensions.js`, `quote-attribution.js`, `to-editor-document.js`, `from-editor-document.js`, `editor-node-type.js`, `editor-mark-type.js`, `rich-text-editor.module.css`. The only folder that imports `@tiptap/*`.
-- `components/ui/rich-text/`: `rich-text-blocks.jsx`, `rich-text-inline.jsx` — the public renderer.
+- `components/ui/rich-text/`: `rich-text-blocks.jsx`, `rich-text-inline.jsx` — the public renderer; not in `dev`, arrives with the publication task (#24).
 - `lib/validation/rich-text/`: `rich-text-block-type.js`, `rich-text-heading-level.js`, `rich-text-href-error-key.js`, `rich-text-href-policy.js`, `rich-text-body-schemas.js`.
 - `lib/ui/popover.js`; `lib/news/news-form-values.js`.
 
