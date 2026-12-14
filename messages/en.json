@@ -257,6 +257,24 @@
       },
       "shelterImageAlt": "Visualisation of the shelter in the car park: a lounge with sofas, tables and a children’s corner"
     },
+    "terms": {
+      "label": "Purchase Terms",
+      "title": "Terms for a Well-Considered Investment",
+      "intro": "Montreal House makes it possible to enter a nearly completed project in the centre of Kyiv by choosing a convenient financial scenario. Flexible payment terms and personalised support help align the purchase with your investment strategy. You choose a specific apartment and parking space within an asset whose actual condition can already be assessed.",
+      "installments": {
+        "title": "Installment Plan",
+        "duration": "up to {months} months",
+        "initialPayment": "from {percent}% initial payment"
+      },
+      "fullPayment": {
+        "title": "Benefit for Full Payment",
+        "benefit": "up to {percent}%"
+      },
+      "personalised": {
+        "title": "Personalised Terms",
+        "description": "for investment purchases"
+      }
+    },
     "terraces": {
       "label": "Rooftop Terraces",
       "title": "Kyiv from a Private Perspective",

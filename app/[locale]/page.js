@@ -9,6 +9,7 @@ import { Lifestyle } from '@/components/home/lifestyle/lifestyle';
 import { Lobby } from '@/components/home/lobby/lobby';
 import { Location } from '@/components/home/location/location';
 import { Parking } from '@/components/home/parking/parking';
+import { Terms } from '@/components/home/terms/terms';
 import { Terraces } from '@/components/home/terraces/terraces';
 import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
@@ -47,6 +48,7 @@ export default async function Home() {
         <Terraces />
         <Apartments />
         <Parking />
+        <Terms />
       </main>
     </>
   );
