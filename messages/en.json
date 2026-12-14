@@ -47,6 +47,42 @@
         }
       }
     },
+    "lifestyle": {
+      "label": "Lifestyle",
+      "title": "A Lifestyle That Converts into Value",
+      "paragraphs": {
+        "centralAddress": "A central address offers more than comfort. It gives you time back, expands opportunities, and remains in demand regardless of changing life circumstances.",
+        "dailyRoutes": "A business meeting, workout, dinner, theatre, or a walk through the city centre — the city’s main routes begin right outside your home.",
+        "ownerAndInvestor": "For the owner, it means the freedom to live at their own pace. For the investor, it is a clear asset in a location with naturally limited supply, high walkability, and an urban lifestyle scenario that is understood internationally.",
+        "longTermValue": "Montreal House is a space for living today and capital designed for the future."
+      },
+      "tiles": {
+        "business": {
+          "label": "Business",
+          "alt": "A woman with a laptop in the lobby by the copper column"
+        },
+        "culture": {
+          "label": "Culture",
+          "alt": "A neo-Gothic facade inspired by St. Nicholas Church"
+        },
+        "gastronomy": {
+          "label": "Gastronomy",
+          "alt": "A dinner table on the terrace overlooking the city"
+        },
+        "sports": {
+          "label": "Sports",
+          "alt": "A runner on the plaza by the sports arena"
+        },
+        "urbanRoutes": {
+          "label": "Urban Routes",
+          "alt": "A walking route along the stone facade and copper canopies"
+        },
+        "privacy": {
+          "label": "Privacy",
+          "alt": "A planted inner courtyard between the residential sections"
+        }
+      }
+    },
     "location": {
       "label": "Location",
       "title": "At the Centre of Urban Capital",
