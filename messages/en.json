@@ -136,6 +136,53 @@
         }
       }
     },
+    "contacts": {
+      "label": "Contacts",
+      "title": "Choose Your Address in the Heart of Kyiv",
+      "address": {
+        "label": "Construction Site",
+        "value": "83 Antonovycha Street, Kyiv"
+      },
+      "hours": {
+        "label": "Working Hours",
+        "weekdays": "MON–FRI: 09:00–19:00",
+        "weekends": "SAT–SUN: 10:00–17:00"
+      },
+      "map": {
+        "interactiveLabel": "Map: Montreal House, 83 Antonovycha Street",
+        "diagramLabel": "Map: 83 Antonovycha Street",
+        "antonovychaStreet": "Antonovycha St.",
+        "velykaVasylkivskaStreet": "Velyka Vasylkivska St.",
+        "buildingName": "Montreal House",
+        "openGoogleMaps": "Google Maps"
+      },
+      "form": {
+        "requestCall": "Request a Call",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "phone": "Phone",
+        "callTime": {
+          "label": "Preferred Call Time",
+          "anyTime": "Any time",
+          "morning": "09–12",
+          "midday": "12–15",
+          "afternoon": "15–19"
+        },
+        "purpose": {
+          "label": "Purpose of Purchase",
+          "living": "For living",
+          "investment": "For investment"
+        },
+        "interest": {
+          "label": "Interested In",
+          "apartment": "Apartment",
+          "parking": "Parking space"
+        },
+        "consent": "I agree to the processing of my personal data",
+        "demoNote": "Demo form: nothing is sent.",
+        "success": "Thank you, we have received your request. A manager will call you at the time you chose."
+      }
+    },
     "developer": {
       "label": "Developer",
       "title": "Project Developer",

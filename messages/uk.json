@@ -136,6 +136,53 @@
         }
       }
     },
+    "contacts": {
+      "label": "Контакти",
+      "title": "Оберіть свою адресу у центрі Києва",
+      "address": {
+        "label": "Місце будівництва",
+        "value": "м. Київ, вул. Антоновича, 83"
+      },
+      "hours": {
+        "label": "Графік роботи",
+        "weekdays": "ПН–ПТ: 09:00–19:00",
+        "weekends": "СБ–НД: 10:00–17:00"
+      },
+      "map": {
+        "interactiveLabel": "Карта: Montreal House, вул. Антоновича, 83",
+        "diagramLabel": "Карта: вул. Антоновича, 83",
+        "antonovychaStreet": "вул. Антоновича",
+        "velykaVasylkivskaStreet": "Велика Васильківська",
+        "buildingName": "Montreal House",
+        "openGoogleMaps": "Google Maps"
+      },
+      "form": {
+        "requestCall": "Замовити дзвінок",
+        "firstName": "Ім’я",
+        "lastName": "Прізвище",
+        "phone": "Телефон",
+        "callTime": {
+          "label": "Зручний час дзвінка",
+          "anyTime": "Будь-коли",
+          "morning": "09–12",
+          "midday": "12–15",
+          "afternoon": "15–19"
+        },
+        "purpose": {
+          "label": "Мета придбання",
+          "living": "Для життя",
+          "investment": "Для інвестиції"
+        },
+        "interest": {
+          "label": "Цікавить",
+          "apartment": "Квартира",
+          "parking": "Паркомісце"
+        },
+        "consent": "Погоджуюся з обробкою персональних даних",
+        "demoNote": "Демо-форма: дані нікуди не надсилаються.",
+        "success": "Дякуємо, ми отримали заявку. Менеджер зателефонує у вибраний час."
+      }
+    },
     "developer": {
       "label": "Девелопер",
       "title": "Девелопер проєкту",

@@ -4,6 +4,7 @@ import { About } from '@/components/home/about/about';
 import { Advantages } from '@/components/home/advantages/advantages';
 import { Apartments } from '@/components/home/apartments/apartments';
 import { Architecture } from '@/components/home/architecture/architecture';
+import { Contacts } from '@/components/home/contacts/contacts';
 import { Developer } from '@/components/home/developer/developer';
 import { Hero } from '@/components/home/hero/hero';
 import { Lifestyle } from '@/components/home/lifestyle/lifestyle';
@@ -53,6 +54,7 @@ export default async function Home() {
         <Terms />
         <Developer />
         <News />
+        <Contacts />
       </main>
     </>
   );
