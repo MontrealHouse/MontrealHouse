@@ -4,6 +4,7 @@ import { About } from '@/components/home/about/about';
 import { Architecture } from '@/components/home/architecture/architecture';
 import { Hero } from '@/components/home/hero/hero';
 import { Lifestyle } from '@/components/home/lifestyle/lifestyle';
+import { Lobby } from '@/components/home/lobby/lobby';
 import { Location } from '@/components/home/location/location';
 import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
@@ -37,6 +38,7 @@ export default async function Home() {
         <Location />
         <Lifestyle />
         <Architecture />
+        <Lobby />
       </main>
     </>
   );

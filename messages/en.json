@@ -123,6 +123,16 @@
         }
       }
     },
+    "lobby": {
+      "label": "Lobby",
+      "title": "A Lobby That Sets the Standard",
+      "paragraphs": {
+        "firstImpression": "The Montreal House lobby creates the first impression of the home: spacious, bright, and representative.",
+        "arrival": "A ceiling height of more than 9 metres emphasises the volume of the space. A unique circular driveway leads to the main entrance, designed according to the principles of the finest five-star hotels: the car stops directly in front of the lobby, ensuring a comfortable and private arrival for residents and guests. The only hotel in Kyiv with a comparable arrival experience is Hilton Kyiv.",
+        "interior": "Panoramic glazing, clean lines, stone, glass, and metal create a timeless interior without ostentatious luxury."
+      },
+      "imageAlt": "The Montreal House lobby by day: a copper column, the concierge desk, a woman with a dachshund"
+    },
     "location": {
       "label": "Location",
       "title": "At the Centre of Urban Capital",
