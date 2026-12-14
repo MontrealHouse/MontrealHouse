@@ -215,6 +215,9 @@
       "moreAboutDeveloper": "More About Alliance Novobud",
       "imageAlt": "Montreal House facade with vertical fins"
     },
+    "footer": {
+      "copyright": "© 2026 Montreal House"
+    },
     "hero": {
       "titlePrefix": "Montreal House.",
       "titleFirstLine": "Your Address",

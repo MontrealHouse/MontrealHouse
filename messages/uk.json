@@ -215,6 +215,9 @@
       "moreAboutDeveloper": "Більше про Alliance Novobud",
       "imageAlt": "Фасад Montreal House з вертикальними ламелями"
     },
+    "footer": {
+      "copyright": "© 2026 ЖК «Montreal House»"
+    },
     "hero": {
       "titlePrefix": "ЖК Montreal House.",
       "titleFirstLine": "Ваша адреса",
