@@ -18,6 +18,46 @@
       },
       "imageAlt": "The main entrance of Montreal House: a woman steps out of a car beneath the copper canopy"
     },
+    "architecture": {
+      "label": "Architecture",
+      "title": "Architecture with Character",
+      "paragraphs": {
+        "design": "Montreal House was created as a contemporary architectural accent in central Kyiv. Cascading geometry, panoramic glazing, and balanced proportions create a restrained, recognisable image.",
+        "distinctions": "Large expanses of glass, open terraces, and city views bring light and air into the space. The international calibre of the concept is confirmed by the European Property Awards 2020–2021: Montreal House received a Five-Star award in the Best Architecture Multiple Residence category and won in the Residential Development Multiple Units category. In Ukraine, the project also received the title of “Residential Complex of the Year 2023” according to IBUILD. This is architecture recognised by the international and Ukrainian professional communities and designed for long-term value."
+      },
+      "requestConsultation": "Get a Consultation",
+      "mosaic": {
+        "features": {
+          "cascadingLevels": "Cascading Building Levels",
+          "panoramicGlazing": "Panoramic Glazing",
+          "rooftopTerraces": "Rooftop Terraces"
+        },
+        "figures": {
+          "sections": "Sections",
+          "floors": "Floors",
+          "apartments": "Apartments"
+        },
+        "imageAlt": {
+          "courtyard": "Aerial render: sections of different heights around the courtyard",
+          "tower": "Render of the tallest section’s facade",
+          "livingRoom": "Panoramic living-room windows overlooking central Kyiv",
+          "terrace": "Render of a rooftop terrace"
+        }
+      },
+      "recognition": {
+        "title": "Recognition",
+        "awards": {
+          "europeanPropertyAwards": {
+            "label": "Five Stars for Architecture",
+            "alt": "European Property Awards 2020–2021: five stars, Best Architecture Multiple Residence Ukraine, Montreal House"
+          },
+          "ibuild": {
+            "label": "Residential Complex of the Year 2023",
+            "alt": "IBUILD 2023 award, Ukrainian Special Building Awards"
+          }
+        }
+      }
+    },
     "hero": {
       "titlePrefix": "Montreal House.",
       "titleFirstLine": "Your Address",

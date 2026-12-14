@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { About } from '@/components/home/about/about';
+import { Architecture } from '@/components/home/architecture/architecture';
 import { Hero } from '@/components/home/hero/hero';
 import { Lifestyle } from '@/components/home/lifestyle/lifestyle';
 import { Location } from '@/components/home/location/location';
@@ -35,6 +36,7 @@ export default async function Home() {
         <About />
         <Location />
         <Lifestyle />
+        <Architecture />
       </main>
     </>
   );

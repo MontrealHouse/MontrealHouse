@@ -18,6 +18,46 @@
       },
       "imageAlt": "Головний вхід Montreal House: жінка виходить з автомобіля під мідним навісом"
     },
+    "architecture": {
+      "label": "Архітектура",
+      "title": "Архітектура з характером",
+      "paragraphs": {
+        "design": "Montreal House створений як сучасний архітектурний акцент центрального Києва. Каскадна геометрія, панорамне скління та виважені пропорції формують стриманий, упізнаваний образ.",
+        "distinctions": "Великі площини скла, відкриті тераси й краєвиди міста додають простору світла та повітря. Міжнародний рівень концепції підтверджено European Property Awards 2020–2021: Montreal House отримав відзнаку «П’ять зірок» у категорії Best Architecture Multiple Residence та став переможцем у категорії Residential Development Multiple Units. В Україні проєкт також здобув титул «Житловий комплекс 2023 року» за версією IBUILD. Це архітектура, визнана міжнародною та українською професійною спільнотою й розрахована на довгострокову цінність."
+      },
+      "requestConsultation": "Отримати консультацію",
+      "mosaic": {
+        "features": {
+          "cascadingLevels": "Каскадна поверховість",
+          "panoramicGlazing": "Панорамне скління",
+          "rooftopTerraces": "Тераси на даху"
+        },
+        "figures": {
+          "sections": "секцій",
+          "floors": "поверхів",
+          "apartments": "квартир"
+        },
+        "imageAlt": {
+          "courtyard": "Рендер з висоти: секції різної висоти навколо двору",
+          "tower": "Рендер фасаду вищої секції",
+          "livingRoom": "Панорамні вікна вітальні з видом на центр Києва",
+          "terrace": "Рендер тераси на даху"
+        }
+      },
+      "recognition": {
+        "title": "Визнання",
+        "awards": {
+          "europeanPropertyAwards": {
+            "label": "П’ять зірок за архітектуру",
+            "alt": "European Property Awards 2020–2021: п’ять зірок, Best Architecture Multiple Residence Ukraine, Montreal House"
+          },
+          "ibuild": {
+            "label": "Житловий комплекс 2023 року",
+            "alt": "Відзнака IBUILD 2023, Конфедерація будівельників України"
+          }
+        }
+      }
+    },
     "hero": {
       "titlePrefix": "ЖК Montreal House.",
       "titleFirstLine": "Ваша адреса",
