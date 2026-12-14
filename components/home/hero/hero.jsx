@@ -1,0 +1,32 @@
+import { getTranslations } from 'next-intl/server';
+
+import { Button } from '@/components/ui/button/button';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { Section } from '@/components/ui/section/section';
+
+async function Hero() {
+  const translate = await getTranslations('Landing.hero');
+
+  return (
+    <Section id="top" titleId="hero-title">
+      <h1 id="hero-title">
+        <span className="sr-only">{translate('titlePrefix')}</span>{' '}
+        <span className="block">{translate('titleFirstLine')}</span>{' '}
+        <span className="block">{translate('titleSecondLine')}</span>
+      </h1>
+      <div className="flex flex-wrap gap-brand-8">
+        <Button variant={ButtonVariant.OUTLINE} disabled>
+          {translate('chooseApartment')}
+        </Button>
+        <Button variant={ButtonVariant.OUTLINE} disabled>
+          {translate('requestCall')}
+        </Button>
+      </div>
+      <div data-slot="hero-media" />
+      <p>{translate('address')}</p>
+      <div data-slot="hero-scenes" />
+    </Section>
+  );
+}
+
+export { Hero };

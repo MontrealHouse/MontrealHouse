@@ -5,7 +5,36 @@
     "home": "Back to home"
   },
   "Landing": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "hero": {
+      "titlePrefix": "Montreal House.",
+      "titleFirstLine": "Your Address",
+      "titleSecondLine": "in the Heart of Capital",
+      "chooseApartment": "Choose an Apartment",
+      "requestCall": "Request a Call",
+      "address": "83 Antonovycha Street",
+      "logoLabel": "Montreal House",
+      "scenes": {
+        "label": "Views of the residence",
+        "previous": "Previous view",
+        "next": "Next view",
+        "building": {
+          "alt": "Montreal House on Antonovycha Street at dusk"
+        },
+        "courtyard": {
+          "title": "Private Inner Courtyard",
+          "alt": "The courtyard and terraces from above"
+        },
+        "lobby": {
+          "title": "Lobby",
+          "alt": "Lobby with a copper column and concierge desk"
+        },
+        "terraces": {
+          "title": "Rooftop Terraces",
+          "alt": "Roof terrace overlooking Kyiv"
+        }
+      }
+    }
   },
   "Errors": {
     "unexpected": "Something went wrong",

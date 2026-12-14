@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
-import { Section } from '@/components/ui/section/section';
+import { Hero } from '@/components/home/hero/hero';
 import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 
@@ -20,7 +20,6 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const translateCommon = await getTranslations('Common');
   const translateLanding = await getTranslations('Landing');
 
   return (
@@ -29,9 +28,7 @@ export default async function Home() {
         {translateLanding('skipToContent')}
       </a>
       <main id="main" tabIndex={-1}>
-        <Section id="top" titleId="hero-title">
-          <h1 id="hero-title">{translateCommon('siteName')}</h1>
-        </Section>
+        <Hero />
       </main>
     </>
   );

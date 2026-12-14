@@ -5,7 +5,36 @@
     "home": "На головну"
   },
   "Landing": {
-    "skipToContent": "Перейти до вмісту"
+    "skipToContent": "Перейти до вмісту",
+    "hero": {
+      "titlePrefix": "ЖК Montreal House.",
+      "titleFirstLine": "Ваша адреса",
+      "titleSecondLine": "у центрі капіталу",
+      "chooseApartment": "Обрати квартиру",
+      "requestCall": "Замовити дзвінок",
+      "address": "вул. Антоновича, 83",
+      "logoLabel": "Montreal House",
+      "scenes": {
+        "label": "Ракурси комплексу",
+        "previous": "Попередній ракурс",
+        "next": "Наступний ракурс",
+        "building": {
+          "alt": "Montreal House на вулиці Антоновича у вечірньому світлі"
+        },
+        "courtyard": {
+          "title": "Приватний внутрішній двір",
+          "alt": "Внутрішній двір і тераси Montreal House з висоти"
+        },
+        "lobby": {
+          "title": "Лобі",
+          "alt": "Лобі з мідною колоною та консьєрж-стійкою"
+        },
+        "terraces": {
+          "title": "Тераси на даху",
+          "alt": "Тераса на даху з краєвидом на Київ"
+        }
+      }
+    }
   },
   "Errors": {
     "unexpected": "Щось пішло не так",
