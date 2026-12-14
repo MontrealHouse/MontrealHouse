@@ -1,0 +1,49 @@
+.line,
+.lineContent {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line.awaitingView,
+  .line.entering {
+    overflow: clip;
+  }
+
+  .line.awaitingView .lineContent {
+    transform: translateY(110%);
+  }
+
+  .line.entering .lineContent {
+    animation: rise-into-view var(--transition-duration-enter)
+      var(--ease-smooth) both;
+  }
+
+  .fade.awaitingView:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .fade.entering {
+    animation: fade-into-view var(--transition-duration-enter)
+      var(--ease-smooth) both;
+  }
+}
+
+@keyframes rise-into-view {
+  from {
+    transform: translateY(110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-into-view {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

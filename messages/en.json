@@ -4,6 +4,376 @@
     "languageSwitcher": "Site language",
     "home": "Back to home"
   },
+  "Landing": {
+    "skipToContent": "Skip to content",
+    "about": {
+      "label": "About the Complex",
+      "title": "A Rare Address in the Heart of Kyiv",
+      "address": "83 Antonovycha Street",
+      "paragraphs": {
+        "primeLocation": "In major cities, the greatest value lies in assets that cannot be replicated: a prime central location, distinctive architecture, and limited supply.",
+        "projectProgress": "Montreal House is a business-class residential complex located at 83 Antonovycha Street, in the heart of Kyiv. The project is already at an advanced stage of construction, allowing its quality and investment potential to be assessed today.",
+        "investment": "This is an investment guided by the same principles as Manhattan real estate: a prestigious address, a shortage of high-quality properties in the city centre, and the potential for long-term capital preservation. The name Montreal House reflects the philosophy of Montreal — a combination of contemporary architecture, comfort, green spaces, and privacy.",
+        "availability": "Despite being in the final stages of development, the complex still offers apartments and underground parking spaces — a rare opportunity for a project of this calibre."
+      },
+      "imageAlt": "The main entrance of Montreal House: a woman steps out of a car beneath the copper canopy"
+    },
+    "advantages": {
+      "label": "Advantages",
+      "title": "A Private World in the City Centre",
+      "intro": "Montreal House combines the advantages of a central address with the privacy of a gated residential space. The garden, terraces, concierge service, underground parking, and controlled access are designed as a single system of everyday comfort. For residents, this means quality of life without unnecessary compromises. For investors, these are the features that support the property’s appeal and liquidity.",
+      "listLabel": "Residence advantages",
+      "previous": "Previous advantage",
+      "next": "Next advantage",
+      "cards": {
+        "concierge": {
+          "label": "Concierge Service",
+          "alt": "Lobby render: the concierge desk",
+          "note": "Lobby render: the concierge desk"
+        },
+        "parking": {
+          "label": "Two-Level Underground Parking",
+          "alt": "Underground parking",
+          "note": "Parking render from the current site, low resolution"
+        },
+        "chargingStations": {
+          "label": "Electric Vehicle Charging Stations",
+          "alt": "Render of the tallest section’s facade",
+          "note": "Placeholder: the client will supply a photo of the charging stations"
+        },
+        "courtyard": {
+          "label": "Private Inner Courtyard",
+          "alt": "The inner courtyard with trees and flowers, a boy playing with a ball",
+          "note": "Render: the inner courtyard"
+        },
+        "childrensAreas": {
+          "label": "Children’s Areas",
+          "alt": "Aerial render of the courtyard",
+          "note": "Placeholder: the client will supply a render of the children’s areas"
+        },
+        "accessControl": {
+          "label": "Access Control and Video Surveillance",
+          "alt": "Render of the complex from the street at dusk",
+          "note": "Placeholder: street render; the client will supply a photo of the access system"
+        }
+      }
+    },
+    "apartments": {
+      "label": "Choose an Apartment",
+      "title": "Choose Your Asset at Montreal House",
+      "intro": "The project is at an advanced stage of completion while still offering a selection of apartments with different sizes and layouts. Panoramic windows, thoughtfully designed floor plans, and views of Kyiv make it possible to choose a space suited to personal living, long-term ownership, or an investment strategy. A backup power supply and parking spaces in the two-level underground car park are essential features that enhance everyday comfort and add value to centrally located real estate.",
+      "layoutsTitle": "Available Layouts",
+      "chooseParking": "Choose a Parking Space",
+      "areaUnit": "m²",
+      "roomTypes": {
+        "oneRoom": "1 room",
+        "twoRooms": "2 rooms"
+      },
+      "facts": {
+        "section": "Section",
+        "floor": "Floor",
+        "status": "Status",
+        "unknownValue": "—",
+        "floorNote": "The client will provide the floor",
+        "statusNote": "The client will provide the status"
+      },
+      "plans": {
+        "plan50": {
+          "area": "50.16",
+          "imageAlt": "3D layout: 1 room, 50.16 m²"
+        },
+        "plan66": {
+          "area": "66.67",
+          "imageAlt": "3D layout: 2 rooms, 66.67 m²"
+        },
+        "plan88": {
+          "area": "88.13",
+          "imageAlt": "3D layout: 2 rooms, 88.13 m²"
+        }
+      },
+      "dialog": {
+        "requestCall": "Request a Call",
+        "close": "Close"
+      }
+    },
+    "architecture": {
+      "label": "Architecture",
+      "title": "Architecture with Character",
+      "paragraphs": {
+        "design": "Montreal House was created as a contemporary architectural accent in central Kyiv. Cascading geometry, panoramic glazing, and balanced proportions create a restrained, recognisable image.",
+        "distinctions": "Large expanses of glass, open terraces, and city views bring light and air into the space. The international calibre of the concept is confirmed by the European Property Awards 2020–2021: Montreal House received a Five-Star award in the Best Architecture Multiple Residence category and won in the Residential Development Multiple Units category. In Ukraine, the project also received the title of “Residential Complex of the Year 2023” according to IBUILD. This is architecture recognised by the international and Ukrainian professional communities and designed for long-term value."
+      },
+      "requestConsultation": "Get a Consultation",
+      "mosaic": {
+        "features": {
+          "cascadingLevels": "Cascading Building Levels",
+          "panoramicGlazing": "Panoramic Glazing",
+          "rooftopTerraces": "Rooftop Terraces"
+        },
+        "figures": {
+          "sections": "Sections",
+          "floors": "Floors",
+          "apartments": "Apartments"
+        },
+        "imageAlt": {
+          "courtyard": "Aerial render: sections of different heights around the courtyard",
+          "tower": "Render of the tallest section’s facade",
+          "livingRoom": "Panoramic living-room windows overlooking central Kyiv",
+          "terrace": "Render of a rooftop terrace"
+        }
+      },
+      "recognition": {
+        "title": "Recognition",
+        "awards": {
+          "europeanPropertyAwards": {
+            "label": "Five Stars for Architecture",
+            "alt": "European Property Awards 2020–2021: five stars, Best Architecture Multiple Residence Ukraine, Montreal House"
+          },
+          "ibuild": {
+            "label": "Residential Complex of the Year 2023",
+            "alt": "IBUILD 2023 award, Ukrainian Special Building Awards"
+          }
+        }
+      }
+    },
+    "contacts": {
+      "label": "Contacts",
+      "title": "Choose Your Address in the Heart of Kyiv",
+      "address": {
+        "label": "Construction Site",
+        "value": "83 Antonovycha Street, Kyiv"
+      },
+      "hours": {
+        "label": "Working Hours",
+        "weekdays": "MON–FRI: 09:00–19:00",
+        "weekends": "SAT–SUN: 10:00–17:00"
+      },
+      "map": {
+        "interactiveLabel": "Map: Montreal House, 83 Antonovycha Street",
+        "diagramLabel": "Map: 83 Antonovycha Street",
+        "antonovychaStreet": "Antonovycha St.",
+        "velykaVasylkivskaStreet": "Velyka Vasylkivska St.",
+        "buildingName": "Montreal House",
+        "openGoogleMaps": "Google Maps"
+      },
+      "form": {
+        "requestCall": "Request a Call",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "phone": "Phone",
+        "callTime": {
+          "label": "Preferred Call Time",
+          "anyTime": "Any time",
+          "morning": "09–12",
+          "midday": "12–15",
+          "afternoon": "15–19"
+        },
+        "purpose": {
+          "label": "Purpose of Purchase",
+          "living": "For living",
+          "investment": "For investment"
+        },
+        "interest": {
+          "label": "Interested In",
+          "apartment": "Apartment",
+          "parking": "Parking space"
+        },
+        "consent": "I agree to the processing of my personal data",
+        "demoNote": "Demo form: nothing is sent.",
+        "success": "Thank you, we have received your request. A manager will call you at the time you chose."
+      }
+    },
+    "developer": {
+      "label": "Developer",
+      "title": "Project Developer",
+      "paragraphs": {
+        "experience": "Alliance Novobud has been developing residential projects in Kyiv and the Kyiv metropolitan area for over 18 years. The company’s approach is centred on architecture, functionality, quality of execution, and environments that remain relevant over time.",
+        "project": "Montreal House continues this approach in the business-class segment: a prime central location, distinctive architecture, and a well-designed lifestyle for residents."
+      },
+      "stats": {
+        "experience": {
+          "value": "18+",
+          "label": "years of experience"
+        },
+        "familiesAndInvestors": {
+          "value": "12,000",
+          "label": "families and investors"
+        },
+        "completedArea": {
+          "value": "600,000+",
+          "label": "m² of completed residential property"
+        },
+        "areaUnderConstruction": {
+          "value": "220,000+",
+          "label": "m² of residential property under construction"
+        },
+        "completedBuildings": {
+          "value": "38",
+          "label": "completed buildings and car parks"
+        }
+      },
+      "moreAboutDeveloper": "More About Alliance Novobud",
+      "imageAlt": "Montreal House facade with vertical fins"
+    },
+    "footer": {
+      "copyright": "© 2026 Montreal House"
+    },
+    "hero": {
+      "titlePrefix": "Montreal House.",
+      "titleFirstLine": "Your Address",
+      "titleSecondLine": "in the Heart of Capital",
+      "chooseApartment": "Choose an Apartment",
+      "requestCall": "Request a Call",
+      "address": "83 Antonovycha Street",
+      "logoLabel": "Montreal House",
+      "scenes": {
+        "label": "Views of the residence",
+        "previous": "Previous view",
+        "next": "Next view",
+        "building": {
+          "alt": "Montreal House on Antonovycha Street at dusk"
+        },
+        "courtyard": {
+          "title": "Private Inner Courtyard",
+          "alt": "The courtyard and terraces from above"
+        },
+        "lobby": {
+          "title": "Lobby",
+          "alt": "Lobby with a copper column and concierge desk"
+        },
+        "terraces": {
+          "title": "Rooftop Terraces",
+          "alt": "Roof terrace overlooking Kyiv"
+        }
+      }
+    },
+    "lifestyle": {
+      "label": "Lifestyle",
+      "title": "A Lifestyle That Converts into Value",
+      "paragraphs": {
+        "centralAddress": "A central address offers more than comfort. It gives you time back, expands opportunities, and remains in demand regardless of changing life circumstances.",
+        "dailyRoutes": "A business meeting, workout, dinner, theatre, or a walk through the city centre — the city’s main routes begin right outside your home.",
+        "ownerAndInvestor": "For the owner, it means the freedom to live at their own pace. For the investor, it is a clear asset in a location with naturally limited supply, high walkability, and an urban lifestyle scenario that is understood internationally.",
+        "longTermValue": "Montreal House is a space for living today and capital designed for the future."
+      },
+      "tiles": {
+        "business": {
+          "label": "Business",
+          "alt": "A woman with a laptop in the lobby by the copper column"
+        },
+        "culture": {
+          "label": "Culture",
+          "alt": "A neo-Gothic facade inspired by St. Nicholas Church"
+        },
+        "gastronomy": {
+          "label": "Gastronomy",
+          "alt": "A dinner table on the terrace overlooking the city"
+        },
+        "sports": {
+          "label": "Sports",
+          "alt": "A runner on the plaza by the sports arena"
+        },
+        "urbanRoutes": {
+          "label": "Urban Routes",
+          "alt": "A walking route along the stone facade and copper canopies"
+        },
+        "privacy": {
+          "label": "Privacy",
+          "alt": "A planted inner courtyard between the residential sections"
+        }
+      }
+    },
+    "lobby": {
+      "label": "Lobby",
+      "title": "A Lobby That Sets the Standard",
+      "paragraphs": {
+        "firstImpression": "The Montreal House lobby creates the first impression of the home: spacious, bright, and representative.",
+        "arrival": "A ceiling height of more than 9 metres emphasises the volume of the space. A unique circular driveway leads to the main entrance, designed according to the principles of the finest five-star hotels: the car stops directly in front of the lobby, ensuring a comfortable and private arrival for residents and guests. The only hotel in Kyiv with a comparable arrival experience is Hilton Kyiv.",
+        "interior": "Panoramic glazing, clean lines, stone, glass, and metal create a timeless interior without ostentatious luxury."
+      },
+      "imageAlt": "The Montreal House lobby by day: a copper column, the concierge desk, a woman with a dachshund"
+    },
+    "location": {
+      "label": "Location",
+      "title": "At the Centre of Urban Capital",
+      "paragraphs": {
+        "walkability": "Montreal House is located in the heart of Kyiv’s business, cultural, and culinary scene. Thanks to its high level of walkability, the city’s key destinations are easily accessible on foot, without relying on a car.",
+        "landmarks": "Nearby landmarks include St. Nicholas Roman Catholic Cathedral, Ukraine Palace, the Olympic National Sports Complex, metro stations, theatres, restaurants, business centres, and universities. At the same time, the complex is set away from busy thoroughfares, ensuring privacy and tranquillity.",
+        "investment": "For international buyers and investors, walkability is a significant advantage that enhances everyday comfort, increases rental appeal, and supports property liquidity. At Montreal House, a central location is more than just an address — it is an integral part of the property’s investment value."
+      },
+      "openLocation": "Open Location",
+      "map": {
+        "interactiveLabel": "Interactive map: Montreal House, 83 Antonovycha Street, St. Nicholas Church, the metro and the Olympic National Sports Complex",
+        "diagramLabel": "Location diagram: Montreal House on Antonovycha Street, St. Nicholas Church, Olimpiiska and Palats Ukraina metro stations, the Olympic National Sports Complex, the Ukraine Palace of Arts",
+        "innerRadius": "500 m",
+        "outerRadius": "1 km",
+        "olympicSportsComplex": "Olympic Sports Complex",
+        "ukrainePalace": "Ukraine Palace of Arts",
+        "stNicholasChurch": "St. Nicholas Church",
+        "antonovychaStreet": "Antonovycha St.",
+        "velykaVasylkivskaStreet": "Velyka Vasylkivska St.",
+        "metroMarker": "M",
+        "olimpiiskaStation": "Olimpiiska",
+        "palatsUkrainaStation": "Palats Ukraina",
+        "buildingName": "Montreal House",
+        "buildingAddress": "83 Antonovycha St."
+      }
+    },
+    "news": {
+      "blockNumber": "06",
+      "label": "News",
+      "title": "Montreal House News and Offers",
+      "allNews": "All news",
+      "sliderLabel": "Latest news",
+      "previousArticle": "Previous article",
+      "nextArticle": "Next article"
+    },
+    "parking": {
+      "label": "Parking",
+      "title": "Two-Level Underground Parking",
+      "paragraphs": {
+        "capacity": "At Montreal House, comfort begins with the details. The two-level underground parking facility, featuring 197 parking spaces, is an essential part of the building’s thoughtfully designed infrastructure, offering residents convenience, privacy, and an additional level of comfort.",
+        "dailyUse": "It is a space where every car has its designated place, allowing daily journeys to begin and end without unnecessary hassle.",
+        "shelter": "Special attention has been given to safety: a designated shelter will be provided within the parking facility, offering residents additional protection and greater peace of mind under any circumstances.",
+        "conclusion": "Montreal House is where architecture, comfort, and infrastructure come together, with every detail carefully considered to meet the demands of modern urban living."
+      },
+      "diagram": {
+        "staticLabel": "Diagram of the two underground parking levels",
+        "interactiveLabel": "3D diagram of the two-level underground car park: a straight ramp from Antonovycha Street leads to level −2, an internal ramp between the rows of spaces leads up to level −1 and the exit",
+        "courtyardLevel": "0 · courtyard",
+        "upperParkingLevel": "−1 · level",
+        "lowerParkingLevel": "−2 · level",
+        "caption": "Indicative diagram",
+        "parkingImageAlt": "Underground parking at Montreal House"
+      },
+      "shelterImageAlt": "Visualisation of the shelter in the car park: a lounge with sofas, tables and a children’s corner"
+    },
+    "terms": {
+      "label": "Purchase Terms",
+      "title": "Terms for a Well-Considered Investment",
+      "intro": "Montreal House makes it possible to enter a nearly completed project in the centre of Kyiv by choosing a convenient financial scenario. Flexible payment terms and personalised support help align the purchase with your investment strategy. You choose a specific apartment and parking space within an asset whose actual condition can already be assessed.",
+      "installments": {
+        "title": "Installment Plan",
+        "duration": "up to {months} months",
+        "initialPayment": "from {percent}% initial payment"
+      },
+      "fullPayment": {
+        "title": "Benefit for Full Payment",
+        "benefit": "up to {percent}%"
+      },
+      "personalised": {
+        "title": "Personalised Terms",
+        "description": "for investment purchases"
+      }
+    },
+    "terraces": {
+      "label": "Rooftop Terraces",
+      "title": "Kyiv from a Private Perspective",
+      "description": "The rooftop terraces at Montreal House reveal the city from a perspective available to few. Here, you can hold a morning meeting, relax after a busy day, or spend time alone with the panorama of Kyiv. Thoughtful landscaping and a private format turn the roof into a fully fledged space for residents.",
+      "requestOffer": "Get an Offer",
+      "imageAlt": "A Montreal House rooftop terrace in the evening, a couple looking over the lights of Kyiv"
+    }
+  },
   "Errors": {
     "unexpected": "Something went wrong",
     "retry": "Try again",
