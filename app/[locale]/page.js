@@ -38,7 +38,10 @@ export default async function Home() {
 
   return (
     <>
-      <a className="sr-only focus:not-sr-only focus:underline" href="#main">
+      <a
+        className="sr-only bg-paper text-ink focus:not-sr-only focus:fixed focus:inset-s-brand-8 focus:inset-bs-brand-8 focus:z-100 focus:px-brand-16 focus:py-brand-12 focus:underline"
+        href="#main"
+      >
         {translateLanding('skipToContent')}
       </a>
       <main id="main" tabIndex={-1}>
