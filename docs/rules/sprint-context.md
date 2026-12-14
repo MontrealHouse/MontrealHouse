@@ -8,13 +8,15 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 12 December 2026
+## Current handoff — 14 December 2026
 
-- **State:** #1–#5 are merged into `dev`; #5 is closed (PR #12). #7 (`blocked`) waits for the client's names of the news section and its types.
-- **#13 in progress** on `13-feat-add-rich-text-editor`, not pushed: the news text editor on TipTap and the format of the stored text. Order: the admin frame and its spec, the document schema, the "Text" field of the content card on `/admin/news/new`, the public renderer. "Зберегти" still validates and writes nothing until the news schema.
-- **Decided for #13:** the formatting set of the previous project — paragraph, headings 2 and 3, bold, link, bulleted and numbered list, quote with attribution; no italic, no images in the text. Links are `https://` or a site path without a language prefix; `tel:` is reconsidered with the news migration. The public renderer is written now, and Knip ignores its folder until the public news page uses it. The news text format gets its own decision row.
+- **State:** #1–#5 and #13 are merged into `dev`. #13 went in without its last two commits (the public renderer and its docs); they stay on the local branch `13-feat-add-rich-text-editor` until #24 takes the renderer. The design source is the design team's repository, prototype V3.
+- **Plan:** work runs 15–25 December; Sprints 2–4 are on the board (#15–#41), milestone dates unchanged. Everything about the admin, the callback form and the news is Lesia's; the landing sections, the integrations and the page weight are Viktor's; each section's animation ships with its section.
+- **In progress:** #15 (Lesia) — documents brought in line with `dev`. Next: #16 tokens and buttons, then #17 the callback form (Lesia); #18 the landing skeleton (Viktor).
+- **Decided on 14 December:** one callback form; "interested in" is apartment or parking and picks the CRM lead source; one submission makes one lead.
+- **Blocked:** #7 waits for the names of the news types; the integrations and the launch tasks wait for the client.
+- **Not done:** the browser check of the editor on `/admin/news/new`; the review findings of #13 are #39.
 - **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account and revisit the parameter before connecting it.
-- **Later:** #7 after the client answers; the clean-up issue after the schema; a token task restyles #4 and the shared components, then checks 375, 768 and 1440 px; the public news page removes the Knip exception. `messages/en.json` gets the new `Errors.*` keys with the public forms.
 
 ## Where the project is
 
@@ -30,13 +32,14 @@ Drop a row when it is answered.
 | What | Blocks |
 | --- | --- |
 | Confirmation that the client's hosting runs a permanent Node.js 26 LTS process with SSH and TLS | Hosting decision (O4), the deployment |
-| English texts of all pages and the date they arrive | The English version |
+| English texts of the legal documents and the news, and the date they arrive | The English legal pages and news |
 | The final list of analytics events | Analytics |
 | The address of the 3D floor-plan module and how it opens | The "Choose an apartment" block |
 | Visual materials, rights and web licences of the brand fonts | The design, every UI task |
 | The news items to migrate; confirmation of the locale scheme, of the redirect of old `/ru/*` addresses to the Ukrainian pages and of the news slug map (decision E1) | The redirects issue and the migration |
-| The CRM API token, over a secure channel | Switching on the CRM delivery (F1) |
-| Design approval of the concept and of the home page | The home page, the remaining pages |
+| The CRM API token, over a secure channel, and the CRM integration document | Switching on the CRM delivery (F1), #40 |
+| The Binotel, G+ widget and analytics scripts or identifiers | #28, #29, #30 |
+| Design approval of the home page | The home page, the remaining pages |
 | The name of the news section and its types in the design | The schema names and the types screen (B1) |
 
 ## Known facts easy to forget

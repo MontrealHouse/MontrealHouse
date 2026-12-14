@@ -1,20 +1,20 @@
 # Design sources
 
-Where the design lives, what we take from it, and how to notice it changed. Every other document links here instead of repeating URLs. **Skeleton:** the table and the access section are filled when the client hands over the design (open question O3 in [../architecture/decisions.md](../architecture/decisions.md)); the procedure below is the one the team already works by.
+Where the design lives, what we take from it, and how to notice it changed. Every other document links here instead of repeating URLs. What is still open about the design is open question O3 in [../architecture/decisions.md](../architecture/decisions.md); the procedure below is the one the team works by.
 
 ## The places
 
 | What | Where | Use it for |
 | --- | --- | --- |
-| **Final design, deployed or shared** | `<URL of the deployed design, or the Figma file>` | Every page, layout, interaction and form as they must look and behave |
-| **Design-system catalogue** | `<URL or Figma page, if one exists>` | Tokens, typography, component states — the source of truth for the token layer and the base components |
-| **Reference implementation** | `<repository, if one exists>` | Reading the code behind a behaviour: component logic, copy, content shapes |
+| **Final design, deployed or shared** | The design team's repository `dobzha/montreal`, branch `main`, folder `prototype/v3/` — the prototype the client chose as the base; each plan names the commit it read. The deployed address of the prototype is to be confirmed with the design team | Every page, layout, interaction and form as they must look and behave |
+| **Design-system catalogue** | None. The prototype keeps a few variables in its stylesheet and writes every other value inline; the token layer is derived from it, and the mapping "prototype value → token" lives in [design-tokens.md](design-tokens.md) | Tokens, typography, component states — the source of truth for the token layer and the base components |
+| **Reference implementation** | The same repository: `prototype/v3/` (`index.html`, `style.css`, `site.js`, and `NOTES.md`, whose newest notes override earlier ones) and the design team's `docs/`. Another stack: read, never ported | Reading the code behind a behaviour: component logic, copy, content shapes |
 
 **The current design, not a local checkout or an older export, is what we implement against.** If two deployments or two files exist, the client says which one is canonical; until then say which one you treat as canonical and why.
 
 ## Access
 
-`<How access is granted and checked: a Figma invitation, `gh repo view <owner>/<repo>`, a staging password.>` Without access to a reference repository the deployed design and its catalogue are still fully usable; reading a file from the repository is a convenience, never a prerequisite.
+The repository is private. The design team grants access per GitHub account; check it with `gh repo view dobzha/montreal`. Without access to a reference repository the deployed design and its catalogue are still fully usable; reading a file from the repository is a convenience, never a prerequisite.
 
 ## What we take, and what we do not
 
