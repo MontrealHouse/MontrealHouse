@@ -4,6 +4,9 @@
     "languageSwitcher": "Мова сайту",
     "home": "На головну"
   },
+  "Landing": {
+    "skipToContent": "Перейти до вмісту"
+  },
   "Errors": {
     "unexpected": "Щось пішло не так",
     "retry": "Спробувати ще раз",

@@ -4,6 +4,9 @@
     "languageSwitcher": "Site language",
     "home": "Back to home"
   },
+  "Landing": {
+    "skipToContent": "Skip to content"
+  },
   "Errors": {
     "unexpected": "Something went wrong",
     "retry": "Try again",
