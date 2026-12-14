@@ -269,6 +269,15 @@
         "buildingAddress": "83 Antonovycha St."
       }
     },
+    "news": {
+      "blockNumber": "06",
+      "label": "News",
+      "title": "Montreal House News and Offers",
+      "allNews": "All news",
+      "sliderLabel": "Latest news",
+      "previousArticle": "Previous article",
+      "nextArticle": "Next article"
+    },
     "parking": {
       "label": "Parking",
       "title": "Two-Level Underground Parking",

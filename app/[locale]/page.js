@@ -9,6 +9,7 @@ import { Hero } from '@/components/home/hero/hero';
 import { Lifestyle } from '@/components/home/lifestyle/lifestyle';
 import { Lobby } from '@/components/home/lobby/lobby';
 import { Location } from '@/components/home/location/location';
+import { News } from '@/components/home/news/news';
 import { Parking } from '@/components/home/parking/parking';
 import { Terms } from '@/components/home/terms/terms';
 import { Terraces } from '@/components/home/terraces/terraces';
@@ -51,6 +52,7 @@ export default async function Home() {
         <Parking />
         <Terms />
         <Developer />
+        <News />
       </main>
     </>
   );

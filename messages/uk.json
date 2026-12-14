@@ -269,6 +269,15 @@
         "buildingAddress": "вул. Антоновича, 83"
       }
     },
+    "news": {
+      "blockNumber": "06",
+      "label": "Новини",
+      "title": "Новини та пропозиції Montreal House",
+      "allNews": "Усі новини",
+      "sliderLabel": "Останні новини",
+      "previousArticle": "Попередня новина",
+      "nextArticle": "Наступна новина"
+    },
     "parking": {
       "label": "Паркінг",
       "title": "Дворівневий підземний паркінг",
