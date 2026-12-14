@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { Heading2 } from '@/components/ui/heading-2';
 import { Section } from '@/components/ui/section/section';
 
 import { CONTACTS_BLOCK_NUMBER, CONTACTS_PHONE } from './contacts-data';
@@ -14,9 +15,9 @@ async function Contacts() {
       <RevealBlock>
         {CONTACTS_BLOCK_NUMBER} {translate('label')}
       </RevealBlock>
-      <h2 id="contacts-title">
+      <Heading2 id="contacts-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
+      </Heading2>
       <a
         className="underline"
         href={`tel:${CONTACTS_PHONE.replaceAll(' ', '')}`}

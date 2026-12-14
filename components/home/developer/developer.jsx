@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { Heading2 } from '@/components/ui/heading-2';
 import { Section } from '@/components/ui/section/section';
 
 import {
@@ -19,9 +20,9 @@ async function Developer() {
       <RevealBlock>
         {DEVELOPER_BLOCK_NUMBER} {translate('label')}
       </RevealBlock>
-      <h2 id="dev-title">
+      <Heading2 id="dev-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
+      </Heading2>
       <RevealBlock>{translate('paragraphs.experience')}</RevealBlock>
       <RevealBlock>{translate('paragraphs.project')}</RevealBlock>
       <dl>

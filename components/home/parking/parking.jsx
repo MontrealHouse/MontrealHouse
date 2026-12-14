@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { Heading2 } from '@/components/ui/heading-2';
 import { Section } from '@/components/ui/section/section';
 
 async function Parking() {
@@ -10,9 +11,9 @@ async function Parking() {
   return (
     <Section id="parking" titleId="parking-title">
       <RevealBlock>{translate('label')}</RevealBlock>
-      <h2 id="parking-title">
+      <Heading2 id="parking-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
+      </Heading2>
       <RevealBlock>{translate('paragraphs.capacity')}</RevealBlock>
       <RevealBlock>{translate('paragraphs.dailyUse')}</RevealBlock>
       <RevealBlock as="figure">

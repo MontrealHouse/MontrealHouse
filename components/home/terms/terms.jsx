@@ -2,6 +2,8 @@ import { getTranslations } from 'next-intl/server';
 
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { Heading2 } from '@/components/ui/heading-2';
+import { Heading3 } from '@/components/ui/heading-3';
 import { Section } from '@/components/ui/section/section';
 
 import { PURCHASE_TERMS, TERMS_BLOCK_NUMBER } from './terms-data';
@@ -14,11 +16,11 @@ async function Terms() {
       <RevealBlock>
         {TERMS_BLOCK_NUMBER} {translate('label')}
       </RevealBlock>
-      <h2 id="terms-title">
+      <Heading2 id="terms-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
+      </Heading2>
       <RevealBlock>{translate('intro')}</RevealBlock>
-      <h3>{translate('installments.title')}</h3>
+      <Heading3>{translate('installments.title')}</Heading3>
       <RevealBlock>
         {translate('installments.duration', {
           months: PURCHASE_TERMS.installmentMonths,

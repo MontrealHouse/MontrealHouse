@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { Heading2 } from '@/components/ui/heading-2';
 import { Section } from '@/components/ui/section/section';
 
 async function News() {
@@ -8,9 +9,9 @@ async function News() {
 
   return (
     <Section id="news" titleId="news-title">
-      <h2 id="news-title">
+      <Heading2 id="news-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
+      </Heading2>
     </Section>
   );
 }

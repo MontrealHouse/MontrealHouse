@@ -4,6 +4,9 @@ import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { Heading2 } from '@/components/ui/heading-2';
+import { Heading3 } from '@/components/ui/heading-3';
+import { Paragraph } from '@/components/ui/paragraph';
 import { Section } from '@/components/ui/section/section';
 
 import {
@@ -20,11 +23,11 @@ async function Apartments() {
       <RevealBlock>
         {APARTMENTS_BLOCK_NUMBER} {translate('label')}
       </RevealBlock>
-      <h2 id="apts-title">
+      <Heading2 id="apts-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
+      </Heading2>
       <RevealBlock>{translate('intro')}</RevealBlock>
-      <h3>{translate('layoutsTitle')}</h3>
+      <Heading3>{translate('layoutsTitle')}</Heading3>
       <ul id="apt-cols" role="list">
         {APARTMENTS_TILES.map(({ key, number, roomType, section }) => (
           <RevealBlock as="li" key={key}>
@@ -39,13 +42,13 @@ async function Apartments() {
               </>
             ) : (
               <>
-                <p>
+                <Paragraph>
                   {number} {translate(`roomTypes.${roomType}`)}
-                </p>
+                </Paragraph>
                 <div data-slot="apartment-layout-media" />
-                <p>
+                <Paragraph>
                   {translate(`plans.${key}.area`)} {translate('areaUnit')}
-                </p>
+                </Paragraph>
                 <dl>
                   <dt>{translate('facts.section')}</dt>
                   <dd>{section}</dd>

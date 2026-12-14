@@ -1,9 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 
+import { Paragraphs } from '@/components/home/shared/paragraphs';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { Heading2 } from '@/components/ui/heading-2';
+import { Heading3 } from '@/components/ui/heading-3';
+import { Paragraph } from '@/components/ui/paragraph';
 import { Section } from '@/components/ui/section/section';
 
 import {
@@ -17,22 +21,25 @@ async function Architecture() {
   return (
     <Section id="architecture" titleId="arch-title">
       <RevealBlock>{translate('label')}</RevealBlock>
-      <h2 id="arch-title">
+      <Heading2 id="arch-title">
         <RevealLine>{translate('title')}</RevealLine>
-      </h2>
-      {ARCHITECTURE_PARAGRAPH_KEYS.map(key => (
-        <RevealBlock key={key}>{translate(`paragraphs.${key}`)}</RevealBlock>
-      ))}
+      </Heading2>
+      <Paragraphs
+        paragraphKeys={ARCHITECTURE_PARAGRAPH_KEYS}
+        translate={translate}
+      />
       <Button variant={ButtonVariant.OUTLINE} disabled>
         {translate('requestConsultation')}
       </Button>
       <div id="mosaic" data-slot="architecture-mosaic" />
-      <h3>{translate('recognition.title')}</h3>
+      <Heading3>{translate('recognition.title')}</Heading3>
       <ul role="list">
         {ARCHITECTURE_AWARD_KEYS.map(key => (
           <RevealBlock as="li" key={key}>
             <div data-slot="award-mark" />
-            <p>{translate(`recognition.awards.${key}.label`)}</p>
+            <Paragraph>
+              {translate(`recognition.awards.${key}.label`)}
+            </Paragraph>
           </RevealBlock>
         ))}
       </ul>

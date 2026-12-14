@@ -1,6 +1,8 @@
+import { Paragraph } from '@/components/ui/paragraph';
+
 import styles from './reveal.module.css';
 
-function RevealBlock({ as: Element = 'p', children }) {
+function RevealBlock({ as: Element = Paragraph, children }) {
   return <Element className={styles.fade}>{children}</Element>;
 }
 

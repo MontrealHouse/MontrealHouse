@@ -4,6 +4,7 @@ import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { Heading1 } from '@/components/ui/heading-1';
 import { Section } from '@/components/ui/section/section';
 
 async function Hero() {
@@ -11,11 +12,11 @@ async function Hero() {
 
   return (
     <Section id="top" titleId="hero-title">
-      <h1 id="hero-title">
+      <Heading1 id="hero-title">
         <span className="sr-only">{translate('titlePrefix')}</span>{' '}
         <RevealLine>{translate('titleFirstLine')}</RevealLine>{' '}
         <RevealLine>{translate('titleSecondLine')}</RevealLine>
-      </h1>
+      </Heading1>
       <div className="flex flex-wrap gap-brand-8">
         <a
           className="inline-flex min-h-layout-44 items-center text-button underline"
