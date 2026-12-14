@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { About } from '@/components/home/about/about';
 import { Hero } from '@/components/home/hero/hero';
 import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
@@ -29,6 +30,7 @@ export default async function Home() {
       </a>
       <main id="main" tabIndex={-1}>
         <Hero />
+        <About />
       </main>
     </>
   );

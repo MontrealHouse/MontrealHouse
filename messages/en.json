@@ -6,6 +6,18 @@
   },
   "Landing": {
     "skipToContent": "Skip to content",
+    "about": {
+      "label": "About the Complex",
+      "title": "A Rare Address in the Heart of Kyiv",
+      "address": "83 Antonovycha Street",
+      "paragraphs": {
+        "primeLocation": "In major cities, the greatest value lies in assets that cannot be replicated: a prime central location, distinctive architecture, and limited supply.",
+        "projectProgress": "Montreal House is a business-class residential complex located at 83 Antonovycha Street, in the heart of Kyiv. The project is already at an advanced stage of construction, allowing its quality and investment potential to be assessed today.",
+        "investment": "This is an investment guided by the same principles as Manhattan real estate: a prestigious address, a shortage of high-quality properties in the city centre, and the potential for long-term capital preservation. The name Montreal House reflects the philosophy of Montreal — a combination of contemporary architecture, comfort, green spaces, and privacy.",
+        "availability": "Despite being in the final stages of development, the complex still offers apartments and underground parking spaces — a rare opportunity for a project of this calibre."
+      },
+      "imageAlt": "The main entrance of Montreal House: a woman steps out of a car beneath the copper canopy"
+    },
     "hero": {
       "titlePrefix": "Montreal House.",
       "titleFirstLine": "Your Address",
