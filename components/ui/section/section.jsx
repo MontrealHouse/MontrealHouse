@@ -14,7 +14,7 @@ const SURFACE_CLASSES = {
 
 const SPACING_CLASSES = {
   [SectionSpacing.REGULAR]: 'px-(--page-padding) py-section',
-  [SectionSpacing.MEDIA]: 'px-(--page-padding) pb-(--page-padding)',
+  [SectionSpacing.MEDIA]: 'md:px-(--page-padding) md:pb-(--page-padding)',
   [SectionSpacing.NONE]: '',
 };
 

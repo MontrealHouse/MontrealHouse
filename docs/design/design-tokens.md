@@ -294,7 +294,7 @@ Weights 300, 400, 500, 600 come with the roles. Letter spacing: negative values 
 | `--header-h` 68 / 60 / 58 | `h-header`, `scroll-mt-header` |
 | `calc(var(--x) * n)` | the multiple table under "The step of the prototype" |
 | section padding 8x (phones 56px); `.terms` 9x top, `.news` 7x top, `.apts` 6x bottom (phones `.terms` 64px top) | `Section spacing="regular"` (`py-section`) |
-| `.adv`, `.pano` padding `0 var(--m) var(--m)`, phones `0` | `Section spacing="media"` (the page padding stays on phones) |
+| `.adv`, `.pano` padding `0 var(--m) var(--m)`, phones `0` | `Section spacing="media"`; the text and the cards inside keep the page padding on phones (`.adv-head`, `.adv-intro`, `.adv-rail`, `.pano-copy` use `var(--m)`) |
 | `.section-head` margin 5x (phones 28px) | `mb-section-heading` |
 | `.label` margin 2.5x | `mb-eyebrow-heading` |
 | heading → paragraph 1.5x | `mb-heading-text` |

@@ -35,14 +35,13 @@
 - The focus ring: one global ring for the site and the admin, 1 px of the text colour at 4 px.
 - The admin moves onto the site's tokens (decision J2, 15 December): brown text, mauve secondary text, copper accents, square corners, the site's buttons and font; status colours stay. The admin's article editor shows the news text with the site's roles: `text-article`, a heading 2 as `text-h3`, a heading 3 as `text-panel-title` — to be checked on screen.
 - The font: Inter Tight from the Google Fonts repository, cut to the weights 300–600 and the Latin and Cyrillic subsets, served by `next/font/local`.
-- `Section` has three spacing variants: `regular`, `media` (no top padding; the page padding at the sides and the bottom at every width — the advantages and the panorama; the prototype drops the padding on phones, which the sections task may restore) and `none` (the hero). The apartments section (6x bottom) and the terms section on phones (64 px top) take `regular`.
+- `Section` has three spacing variants: `regular`, `media` (no top padding; the page padding at the sides and the bottom from 768 px, none on phones, so the photograph runs edge to edge there — the advantages and the panorama, as in the prototype; the text and the cards over the photograph keep the page padding inside the section) and `none` (the hero). The apartments section (6x bottom) and the terms section on phones (64 px top) take `regular`.
 
 ### Deliberate deviations from the prototype
 
 - The apartments section ends with the regular section padding, not 6x; the terms section on phones starts with 56 px, not 64 px. The apartments task checks on screen that the call-to-action tile does not press against the section's end.
 - On phones a fluid role keeps its minimum: the section heading is 32 px where the prototype shows 28.8 px at 320 px wide. Headings with long words are checked at 320 px.
 - The lines in a blush section are 25 % (the prototype has 26 %); the hairlines of 14–26 % are one `line` token.
-- The `media` sections keep the page padding on phones, where the prototype has none.
 - Button variants are named by their look: `SOLID`, `OUTLINE`, `LIGHT`, `TEXT`, `ICON`, `ICON_LIGHT` (the prototype’s `.btn-solid`, `.btn-line`, `.btn-invert`, `.text-link`, `.square-btn`, `.square-btn-light`). The arrow also moves on keyboard focus, not only on hover; the focus ring of a button takes the section’s text colour, so it stays visible on a filled outline button. The admin uses the same buttons.
 
 ### Button states — checked 15 December 2026
