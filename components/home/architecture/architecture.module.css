@@ -1,0 +1,52 @@
+@reference '../../../app/globals.css';
+
+.copy {
+  --architecture-copy-offset: var(--spacing-layout-36);
+  inset-block-start: calc(
+    var(--spacing-header) + var(--architecture-copy-offset)
+  );
+}
+
+.tile {
+  --reveal-clip-start: inset(100% 0 0);
+  --reveal-delay: var(--tile-mobile-delay);
+}
+
+.ribbon {
+  --award-mark-width: 41%;
+}
+
+.seal {
+  --award-mark-width: 82%;
+}
+
+@media (width >= --theme(--breakpoint-md)) {
+  .tile {
+    --reveal-delay: var(--tile-desktop-delay);
+  }
+
+  .ribbon {
+    --award-mark-width: 25%;
+  }
+
+  .seal {
+    --award-mark-width: 62%;
+  }
+}
+
+@media (width >= --theme(--breakpoint-xl)) {
+  .copy {
+    --architecture-copy-offset: var(--spacing-layout-48);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .caption {
+    opacity: 0;
+    transition: opacity var(--transition-duration-control) var(--ease-smooth);
+  }
+
+  .imageTile:hover .caption {
+    opacity: 1;
+  }
+}

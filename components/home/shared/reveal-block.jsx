@@ -8,10 +8,15 @@ function RevealBlock({
   children,
   className,
   hasClip = false,
+  style,
 }) {
   const revealClass = hasClip ? styles.clip : styles.fade;
 
-  return <Element className={cn(revealClass, className)}>{children}</Element>;
+  return (
+    <Element className={cn(revealClass, className)} style={style}>
+      {children}
+    </Element>
+  );
 }
 
 export { RevealBlock };
