@@ -43,7 +43,7 @@ The full list is in `docs/rules/code-conventions.md`, "Data (Prisma)". The ones 
 
 ### Entities of the first migration
 
-The migration `admin_schema` enables the `citext` extension and creates the administrator part of the model. The news, news type, media and form submission tables come in the next migration (the news schema task) and will not change these four.
+The migration `admin_schema` enables the `citext` extension and creates the administrator part of the model. The news, news type and media tables come with the news schema task; the leads table has its own migration (below). Neither changes these four.
 
 | Table | Purpose | Columns and rules |
 | --- | --- | --- |
@@ -53,6 +53,16 @@ The migration `admin_schema` enables the `citext` extension and creates the admi
 | `AuditLog` | Who changed what | `id` (uuid, database default), `userId`, `entity`, `entityId`, `locale` (nullable, `varchar(8)`), `action` (`AuditAction`: `create`, `update`, `delete`), `diff` (`jsonb`, nullable), `createdAt`; indexes on `(entity, entityId)` and `userId`; an administrator with audit records cannot be deleted (`onDelete: Restrict`) |
 
 Enum types: `AdminRole` and `AuditAction`, both stored lower-case.
+
+### Entities of the leads migration
+
+The migration `add_lead` creates the table that stores a visitor's callback request before it is delivered anywhere (decision F1). It adds no foreign key and does not change the administrator tables.
+
+| Table | Purpose | Columns and rules |
+| --- | --- | --- |
+| `Lead` | A visitor's callback request, stored before any delivery | `id` (uuid, database default). Form fields: `firstName`, `lastName` (nullable), `phone` (E.164, `+380…`), `callTime` (`LeadCallTime`), `purpose` (`LeadPurpose`), `interest` (`LeadInterest`, which picks the CRM lead source at delivery). Context: `entry` (`LeadEntry`, the button that opened the form), `locale` (`varchar(8)`), `pageUrl` and `utmSource`, `utmMedium`, `utmCampaign`, `utmContent`, `utmTerm` (all nullable). Delivery, one set per destination: `crmStatus` / `mailStatus` (`DeliveryStatus`, default `pending`), `crmAttempts` / `mailAttempts` (default `0`), `crmAttemptedAt` / `mailAttemptedAt` (nullable), `crmLastError` / `mailLastError` (nullable; a code, a status and an opaque id, never a response body). `createdAt`, `updatedAt`. An empty optional input is stored as `null`. Both statuses start as `pending`; only the delivery changes them. Indexes on `crmStatus` and `mailStatus` |
+
+Enum types, all stored lower-case: `LeadInterest` (`apartment`, `parking`), `LeadEntry` (`callback`, `consultation`, `offer`, `parking`), `LeadPurpose` (`living`, `investment`), `LeadCallTime` (`any`, `09-12`, `12-15`, `15-19`), `DeliveryStatus` (`pending`, `sending`, `sent`, `failed`).
 
 ## Admin authentication
 
