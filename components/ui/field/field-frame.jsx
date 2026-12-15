@@ -1,6 +1,8 @@
 import { getFieldDescription } from '@/components/ui/field-description';
+import { FieldInlineError } from '@/components/ui/field/field-inline-error';
 import { FieldLabel } from '@/components/ui/field/field-label';
 import { FieldMessages } from '@/components/ui/field/field-messages';
+import { FieldVariant } from '@/components/ui/field/field-variant';
 import { cn } from '@/lib/cn';
 
 function FieldFrame({
@@ -13,8 +15,28 @@ function FieldFrame({
   isFormField = true,
   label,
   requirementLabel,
+  variant = FieldVariant.BOXED,
 }) {
-  const { labelId } = getFieldDescription({ id });
+  const { errorId, labelId } = getFieldDescription({ id });
+
+  if (variant === FieldVariant.UNDERLINE) {
+    return (
+      <div className={cn('flex flex-col gap-layout-6', className)}>
+        <div className="flex min-h-layout-18 flex-wrap items-baseline gap-x-layout-6">
+          <FieldLabel
+            id={labelId}
+            htmlFor={id}
+            isFormField={isFormField}
+            className="text-label uppercase"
+          >
+            {label}
+          </FieldLabel>
+          <FieldInlineError id={errorId} errorText={errorText} />
+        </div>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>

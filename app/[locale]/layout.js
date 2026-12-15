@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { LocaleSwitcher } from '@/components/layout/locale-switcher';
+import { VisitEntryRecorder } from '@/components/layout/visit-entry-recorder';
 import { interTight } from '@/lib/fonts';
 import { getEnabledLocale } from '@/lib/i18n/locales';
 import { routing } from '@/lib/i18n/routing';
@@ -47,6 +48,7 @@ export default async function LocaleLayout({ children, params }) {
             <LocaleSwitcher />
           </Suspense>
           {children}
+          <VisitEntryRecorder />
         </NextIntlClientProvider>
       </body>
     </html>

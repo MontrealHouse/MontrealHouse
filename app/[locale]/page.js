@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { LeadEntryProvider } from '@/components/forms/lead-form/lead-entry-provider';
 import { About } from '@/components/home/about/about';
 import { Advantages } from '@/components/home/advantages/advantages';
 import { Apartments } from '@/components/home/apartments/apartments';
@@ -46,20 +47,22 @@ export default async function Home() {
       </a>
       <main id="main" tabIndex={-1}>
         <Reveal>
-          <Hero />
-          <About />
-          <Location />
-          <Lifestyle />
-          <Architecture />
-          <Lobby />
-          <Advantages />
-          <Terraces />
-          <Apartments />
-          <Parking />
-          <Terms />
-          <Developer />
-          <News />
-          <Contacts />
+          <LeadEntryProvider>
+            <Hero />
+            <About />
+            <Location />
+            <Lifestyle />
+            <Architecture />
+            <Lobby />
+            <Advantages />
+            <Terraces />
+            <Apartments />
+            <Parking />
+            <Terms />
+            <Developer />
+            <News />
+            <Contacts />
+          </LeadEntryProvider>
         </Reveal>
       </main>
     </>
