@@ -110,6 +110,10 @@
   --text-display--line-height: 1;
   --text-display--font-weight: 300;
   --text-display--letter-spacing: -0.035em;
+  --text-display-title: clamp(2rem, 20vw, 4.75rem);
+  --text-display-title--line-height: 1;
+  --text-display-title--font-weight: 600;
+  --text-display-title--letter-spacing: -0.04em;
   --text-number: clamp(1.75rem, 0.3654rem + 2.8846vw, 3.25rem);
   --text-number--line-height: 1;
   --text-number--font-weight: 300;
@@ -199,6 +203,8 @@
 @media (width >= --theme(--breakpoint-md)) {
   :root {
     --spacing-header: 60px;
+    --text-display-title: clamp(2rem, 8.125vw, 11.875rem);
+    --text-display-title--line-height: 0.98;
   }
 }
 
