@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { StatusMessage } from '@/components/admin/layout/status-message';
 import { Button } from '@/components/ui/button/button';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 
 function RenderError({ error, retry }) {
@@ -21,7 +22,11 @@ function RenderError({ error, retry }) {
       {error.digest ? (
         <p>{translate('digest', { digest: error.digest })}</p>
       ) : null}
-      <Button className="self-start" onClick={handleRetry}>
+      <Button
+        variant={ButtonVariant.OUTLINE}
+        className="self-start"
+        onClick={handleRetry}
+      >
         {translate('retry')}
       </Button>
     </StatusMessage>

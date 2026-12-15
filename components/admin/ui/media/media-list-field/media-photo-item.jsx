@@ -117,7 +117,7 @@ function MediaPhotoItem({
       fallback={<MediaThumbnailPlaceholder />}
       image={pointer}
       sizes={THUMBNAIL_SIZES}
-      className="h-section-80 w-section-120 shrink-0 rounded-8 bg-brand-light object-cover"
+      className="h-layout-80 w-layout-120 shrink-0 bg-grey object-cover"
     />
   );
 

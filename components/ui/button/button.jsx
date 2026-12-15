@@ -1,37 +1,18 @@
-import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { cn } from '@/lib/cn';
-import { requireEntry } from '@/lib/helpers/require-entry';
-
-const DEFAULT_CLASS =
-  'inline-flex min-h-11 items-center justify-center border px-4 disabled:cursor-not-allowed disabled:opacity-60';
-const VARIANT_BASE_CLASS =
-  'inline-flex min-h-layout-44 appearance-none items-center justify-center gap-brand-8 rounded-pill border-0 bg-transparent font-sans text-button transition-[color,background-color,border-color,box-shadow,scale] duration-control ease-smooth active:not-disabled:scale-97 disabled:cursor-not-allowed disabled:opacity-45';
-
-const VARIANT_CLASSES = {
-  [ButtonVariant.OUTLINE]:
-    'border border-line px-brand-16 text-ink hover:border-blue hover:text-blue',
-  [ButtonVariant.TEXT]:
-    '-mx-brand-8 px-brand-8 text-ink hover:text-blue focus-visible:outline-offset-0',
-  [ButtonVariant.ICON]:
-    'size-layout-44 border border-line bg-white p-0 text-ink hover:border-button-icon-hover-border hover:bg-info-surface',
-};
-
-const getVariantClass = variant => {
-  if (variant === undefined) {
-    return DEFAULT_CLASS;
-  }
-
-  return cn(
-    VARIANT_BASE_CLASS,
-    requireEntry(VARIANT_CLASSES, variant, 'button variant')
-  );
-};
+import {
+  ARROW_CLASS,
+  getButtonClasses,
+} from '@/components/ui/button/button-classes';
+import { ButtonSize } from '@/components/ui/button/button-size';
+import { Icon } from '@/components/ui/icon/icon';
+import { IconName } from '@/components/ui/icon/icon-name';
 
 function Button({
   children,
   className,
   disabled,
+  hasArrow = false,
   isPending = false,
+  size = ButtonSize.REGULAR,
   type = 'button',
   variant,
   ...props
@@ -44,9 +25,10 @@ function Button({
       type={type}
       disabled={isDisabled}
       aria-busy={isPending}
-      className={cn(getVariantClass(variant), className)}
+      className={getButtonClasses({ className, size, variant })}
     >
       {children}
+      {hasArrow ? <Icon name={IconName.ARROW} className={ARROW_CLASS} /> : null}
     </button>
   );
 }

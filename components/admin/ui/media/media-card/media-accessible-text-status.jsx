@@ -24,13 +24,13 @@ function MediaAccessibleTextStatus({ statuses }) {
     .join(DETAILS_SEPARATOR);
 
   return (
-    <p className="flex h-brand-48 items-center gap-brand-16 text-button text-filter-chip-text">
+    <p className="flex h-layout-48 items-center gap-layout-16 text-button text-muted">
       <span className="sr-only">{translate('status.alt', { details })}</span>
       {locales.map(({ code, shortLabel }) => (
         <span
           key={code}
           aria-hidden="true"
-          className="inline-flex items-center gap-brand-8"
+          className="inline-flex items-center gap-layout-8"
         >
           {shortLabel}
           <LocaleMark status={statuses[code]} />

@@ -1,10 +1,10 @@
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
 const OPTION_CLASS =
-  'flex min-h-layout-36 cursor-pointer items-center justify-between gap-brand-8 rounded-12 px-brand-12 py-brand-8 text-control-small hover:bg-brand-light';
+  'flex min-h-layout-36 cursor-pointer items-center justify-between gap-layout-8 px-layout-12 py-layout-8 text-functional hover:bg-grey';
 
 function SelectOption({
   id,
@@ -42,8 +42,8 @@ function SelectOption({
       tabIndex={-1}
       className={cn(
         OPTION_CLASS,
-        isActive && 'bg-brand-light',
-        isSelected && 'bg-blue text-white hover:bg-blue',
+        isActive && 'bg-grey',
+        isSelected && 'bg-primary text-white hover:bg-primary',
         option.disabled && 'cursor-not-allowed opacity-50'
       )}
       onMouseMove={handleMouseMove}
@@ -52,7 +52,7 @@ function SelectOption({
     >
       <span>{option.label}</span>
       {isSelected ? (
-        <Icon name={IconName.CIRCLE_CHECK} size={IconSize.SIZE_16} />
+        <AdminIcon name={AdminIconName.CIRCLE_CHECK} size={IconSize.SIZE_16} />
       ) : null}
     </div>
   );

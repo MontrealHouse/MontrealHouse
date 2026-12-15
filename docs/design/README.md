@@ -45,9 +45,9 @@ Inside a catalogue, the **token tables and the component examples are the specif
 
 The acceptance criteria of a design task carry this check as their first item, so a pull request cannot close the issue without it.
 
-## No component catalogue page
+## The design page in the admin
 
-This project builds no catalogue page of its own components. The states a component must have are confirmed against the reference catalogue and the design directly, in the task that builds or restyles the component, and recorded in `admin-design-findings.md` once the token layer exists.
+The admin has one page that shows the site's own components in every state on the four section surfaces: `/admin/design`, in the "System" group, for the superadmin only (permission `VIEW_DESIGN`). It started with the buttons (15 December 2026). It helps to check a component's states and to design the admin from the site's components; whether it stays after the launch is decided later. A component's states are still confirmed against the design in the task that builds or restyles it and recorded in `site-design-findings.md` or `admin-design-findings.md`; a component that has states worth seeing side by side is added to the page in that task.
 
 ## Our tokens and the findings
 

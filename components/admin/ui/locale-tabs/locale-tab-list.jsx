@@ -30,7 +30,7 @@ function LocaleTabList({
   return (
     <div
       aria-label={translate('label')}
-      className="flex flex-wrap gap-brand-8"
+      className="flex flex-wrap gap-layout-8"
       role="tablist"
       onKeyDown={handleKeyDown}
     >

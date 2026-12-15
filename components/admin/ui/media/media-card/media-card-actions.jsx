@@ -1,9 +1,9 @@
 import { MediaRemoveButton } from '@/components/admin/ui/media/media-remove-button';
 import { Tooltip } from '@/components/admin/ui/tooltip';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 function MediaCardActions({
@@ -15,7 +15,7 @@ function MediaCardActions({
   toggleLabel,
 }) {
   return (
-    <div className="flex h-brand-48 items-center gap-brand-16">
+    <div className="flex h-layout-48 items-center gap-layout-16">
       <MediaRemoveButton
         disabled={isDisabled}
         label={removeLabel}
@@ -30,8 +30,8 @@ function MediaCardActions({
           aria-label={toggleLabel}
           onClick={onToggle}
         >
-          <Icon
-            name={IconName.CHEVRON_DOWN}
+          <AdminIcon
+            name={AdminIconName.CHEVRON_DOWN}
             size={IconSize.SIZE_18}
             className="transition-transform duration-control ease-smooth group-aria-expanded:rotate-180"
           />

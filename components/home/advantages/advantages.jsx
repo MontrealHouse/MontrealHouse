@@ -4,6 +4,7 @@ import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { Section } from '@/components/ui/section/section';
+import { SectionSpacing } from '@/components/ui/section/section-spacing';
 
 import { ADVANTAGES_BLOCK_NUMBER, ADVANTAGES_CARDS } from './advantages-data';
 
@@ -11,7 +12,7 @@ async function Advantages() {
   const translate = await getTranslations('Landing.advantages');
 
   return (
-    <Section id="advantages" titleId="adv-title">
+    <Section id="advantages" titleId="adv-title" spacing={SectionSpacing.MEDIA}>
       <RevealBlock>
         {ADVANTAGES_BLOCK_NUMBER} {translate('label')}
       </RevealBlock>

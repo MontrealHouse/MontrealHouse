@@ -16,4 +16,13 @@ const ICON_SIZE_CLASSES = {
   [IconSize.SIZE_24]: 'size-icon-24',
 };
 
-export { ICON_SIZE_CLASSES, IconSize };
+const ICON_SIZE_PIXELS = {
+  [IconSize.SIZE_14]: 14,
+  [IconSize.SIZE_16]: 16,
+  [IconSize.SIZE_18]: 18,
+  [IconSize.SIZE_20]: 20,
+  [IconSize.SIZE_22]: 22,
+  [IconSize.SIZE_24]: 24,
+};
+
+export { ICON_SIZE_CLASSES, ICON_SIZE_PIXELS, IconSize };

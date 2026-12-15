@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 import { Tooltip } from '@/components/admin/ui/tooltip';
-import { Icon } from '@/components/ui/icon/icon';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 function ToolbarButton({
@@ -27,14 +27,14 @@ function ToolbarButton({
         aria-haspopup={ariaHasPopup}
         aria-labelledby={tooltipId}
         aria-pressed={isPressed}
-        className="inline-flex size-layout-36 items-center justify-center rounded-8 text-ink transition-colors duration-control ease-smooth hover:bg-paper inert:text-muted aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:hover:bg-transparent aria-pressed:bg-brand-light"
+        className="inline-flex size-layout-36 items-center justify-center text-foreground transition-colors duration-control ease-smooth hover:bg-grey inert:text-muted aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:hover:bg-transparent aria-pressed:bg-grey"
         data-toolbar-item
         tabIndex={tabIndex}
         type="button"
         onClick={onClick}
         onFocus={onFocus}
       >
-        <Icon name={iconName} size={IconSize.SIZE_18} />
+        <AdminIcon name={iconName} size={IconSize.SIZE_18} />
       </button>
     </Tooltip>
   );

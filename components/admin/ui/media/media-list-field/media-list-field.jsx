@@ -10,14 +10,14 @@ import { useOpenRows } from '@/components/admin/ui/media/media-list-field/use-op
 import { MediaSourceButton } from '@/components/admin/ui/media/media-source-button';
 import { useMediaSource } from '@/components/admin/ui/media/use-media-source';
 import { useNewFailedSubmit } from '@/components/admin/ui/use-new-failed-submit';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { FieldLabel } from '@/components/ui/field/field-label';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { toMediaName } from '@/lib/cloudinary/media-name';
@@ -164,19 +164,19 @@ function MediaListField({
       description={translate('description')}
       meta={counter}
     >
-      <div className="sticky top-0 z-1 flex flex-col gap-brand-16 border-b border-line bg-white pt-brand-8 pb-brand-16">
+      <div className="sticky top-0 z-1 flex flex-col gap-layout-16 border-b border-line bg-white pt-layout-8 pb-layout-16">
         <input {...fileInputProps} accept={IMAGE_FILE_POLICY.accept} />
         <div
           role="group"
           aria-labelledby={imagesLabelId}
-          className="flex flex-col gap-brand-8"
+          className="flex flex-col gap-layout-8"
         >
           <FieldLabel id={imagesLabelId}>{translate('images')}</FieldLabel>
-          <div className="flex flex-wrap items-center gap-brand-16">
+          <div className="flex flex-wrap items-center gap-layout-16">
             <MediaSourceButton
               className="w-auto flex-1"
               disabled={isFull}
-              icon={IconName.UPLOAD}
+              icon={AdminIconName.UPLOAD}
               label={translate('upload')}
               note={translate('accepted', {
                 maxMebibytes: IMAGE_FILE_POLICY.maxMebibytes,
@@ -193,8 +193,8 @@ function MediaListField({
                 aria-label={collapseAllLabel}
                 onClick={handleCollapseAll}
               >
-                <Icon
-                  name={IconName.CHEVRON_DOWN}
+                <AdminIcon
+                  name={AdminIconName.CHEVRON_DOWN}
                   size={IconSize.SIZE_18}
                   className="transition-transform duration-control ease-smooth group-aria-expanded:rotate-180"
                 />
@@ -215,12 +215,12 @@ function MediaListField({
           </div>
         </div>
         {isFull ? (
-          <p className="text-field-message text-muted">
+          <p className="text-fine text-muted">
             {translate('full', { max: maxItems })}
           </p>
         ) : null}
         {listErrorText ? (
-          <p role="alert" className="text-field-message text-error">
+          <p role="alert" className="text-fine text-error">
             {listErrorText}
           </p>
         ) : null}
@@ -258,11 +258,11 @@ function MediaListField({
         </Alert>
       ) : null}
       {isEmpty ? (
-        <p className="rounded-12 bg-paper p-brand-24 text-admin-body text-muted">
+        <p className="bg-grey p-layout-24 text-functional text-muted">
           {translate('empty')}
         </p>
       ) : (
-        <ul role="list" className="flex flex-col gap-brand-12">
+        <ul role="list" className="flex flex-col gap-layout-12">
           {items.map((item, index) => (
             <MediaPhotoItem
               key={item.key}

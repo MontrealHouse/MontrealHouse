@@ -33,7 +33,7 @@ async function Apartments() {
           <RevealBlock as="li" key={key}>
             {key === APARTMENTS_ACTIONS_KEY ? (
               <>
-                <Button variant={ButtonVariant.OUTLINE} disabled>
+                <Button variant={ButtonVariant.LIGHT} disabled>
                   {translate('label')}
                 </Button>
                 <Button variant={ButtonVariant.OUTLINE} disabled>

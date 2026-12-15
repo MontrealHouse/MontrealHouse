@@ -1,19 +1,19 @@
 'use client';
 
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { getFieldDescription } from '@/components/ui/field-description';
 import { FieldFrame } from '@/components/ui/field/field-frame';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { SelectMenu } from '@/components/ui/select/select-menu';
 import { useSelectControl } from '@/components/ui/select/use-select-control';
 import { cn } from '@/lib/cn';
 
 const TRIGGER_CLASS =
-  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-brand-4 rounded-12 border border-control-border bg-white ps-brand-12 pe-brand-8 text-start font-sans text-control-small text-ink transition-colors duration-control ease-smooth hover:border-muted focus:border-blue focus:shadow-control-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50';
-const OPEN_TRIGGER_CLASS = 'border-blue shadow-control-focus hover:border-blue';
+  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-line-strong bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
+const OPEN_TRIGGER_CLASS = 'border-primary hover:border-primary';
 const INVALID_TRIGGER_CLASS =
-  'border-error shadow-none ring-1 ring-error hover:border-error focus:border-error focus:shadow-none';
+  'border-error ring-1 ring-error hover:border-error focus:border-error';
 
 function Select({
   'aria-describedby': describedBy,
@@ -114,7 +114,10 @@ function Select({
           <span className="min-w-0 text-start wrap-anywhere">
             {triggerLabel}
           </span>
-          <Icon name={IconName.CHEVRON_DOWN} size={IconSize.SIZE_16} />
+          <AdminIcon
+            name={AdminIconName.CHEVRON_DOWN}
+            size={IconSize.SIZE_16}
+          />
         </button>
         <SelectMenu
           ref={menuRef}

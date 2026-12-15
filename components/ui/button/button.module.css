@@ -1,0 +1,54 @@
+.fill,
+.underline {
+  --arrow-shift: 3px;
+  --underline-offset: 4px;
+}
+
+.fill::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-duration-spatial) var(--ease-smooth);
+  content: '';
+}
+
+.fill:hover:not(:disabled)::before,
+.fill:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.underline {
+  background: linear-gradient(currentColor, currentColor) 0
+    calc(100% - var(--underline-offset)) / 100% 1px no-repeat;
+  transition: background-size var(--transition-duration-spatial)
+    var(--ease-smooth);
+}
+
+.underline:hover:not(:disabled),
+.underline:focus-visible {
+  background-position: 100% calc(100% - var(--underline-offset));
+  background-size: 0 1px;
+}
+
+.arrow {
+  transition: transform var(--transition-duration-spatial) var(--ease-smooth);
+}
+
+.fill:hover:not(:disabled) .arrow,
+.fill:focus-visible .arrow,
+.underline:hover:not(:disabled) .arrow,
+.underline:focus-visible .arrow {
+  transform: translate(var(--arrow-shift), calc(var(--arrow-shift) * -1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill:hover:not(:disabled) .arrow,
+  .fill:focus-visible .arrow,
+  .underline:hover:not(:disabled) .arrow,
+  .underline:focus-visible .arrow {
+    transform: none;
+  }
+}

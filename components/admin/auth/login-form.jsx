@@ -5,6 +5,7 @@ import { useActionState } from 'react';
 
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { Button } from '@/components/ui/button/button';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
@@ -39,7 +40,11 @@ function LoginForm({ next }) {
       />
       <input type="hidden" name={fields[LoginField.NEXT].name} value={next} />
       <FormErrorAlert errorCode={formErrorCode} />
-      <Button type="submit" isPending={isPending}>
+      <Button
+        variant={ButtonVariant.OUTLINE}
+        type="submit"
+        isPending={isPending}
+      >
         {translate('submit')}
       </Button>
       <p role="status" className="sr-only">

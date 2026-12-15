@@ -47,7 +47,7 @@ const VISITOR_FILE_MODULES = [
   'lib/outbox/send-submission.js',
 ];
 const CRM_ADAPTER_USERS = ['lib/crm/**', 'lib/outbox/deliver-to-crm.js'];
-const ICON_REGISTRY_FILES = ['components/ui/icon/icon.jsx'];
+const ICON_REGISTRY_FILES = ['components/ui/admin-icon/admin-icon.jsx'];
 const LibraryPattern = {
   TIPTAP: {
     group: ['@tiptap/*'],
@@ -93,7 +93,7 @@ const LibraryPattern = {
   LUCIDE: {
     regex: '^lucide-react(?:/|$)',
     message:
-      'The lucide-react package is used only by components/ui/icon/icon.jsx: render Icon with an IconName (decision J1, A8).',
+      'The lucide-react package is used only by components/ui/admin-icon/admin-icon.jsx: render AdminIcon with an AdminIconName (decision J1, A8).',
   },
 };
 const LIBRARY_ZONES = [

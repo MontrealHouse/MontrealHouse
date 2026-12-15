@@ -6,7 +6,7 @@ import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
 
 const TAB_CLASS =
-  'group inline-flex min-h-layout-44 items-center gap-brand-8 rounded-8 border border-line bg-white px-brand-16 text-button text-filter-chip-text transition-colors duration-control ease-smooth hover:not-aria-selected:border-blue hover:not-aria-selected:text-blue inert:opacity-42 aria-selected:border-navy aria-selected:bg-navy aria-selected:text-white';
+  'group inline-flex min-h-layout-44 items-center gap-layout-8 border border-line bg-white px-layout-16 text-button text-muted transition-colors duration-control ease-smooth hover:not-aria-selected:border-primary hover:not-aria-selected:text-primary inert:opacity-45 aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-white';
 const IN_PREPARATION_CLASS = 'border-dashed bg-transparent text-muted';
 
 const getMarkStatus = ({ hasErrors, isIncomplete }) => {

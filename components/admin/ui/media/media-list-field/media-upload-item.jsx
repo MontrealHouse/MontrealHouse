@@ -6,10 +6,10 @@ import { getUploadErrorText } from '@/components/admin/ui/media/upload-error-tex
 import { UploadProgress } from '@/components/admin/ui/media/upload-progress';
 import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
 import { Tooltip } from '@/components/admin/ui/tooltip';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
@@ -87,7 +87,7 @@ function MediaUploadItem({
   return (
     <li
       className={cn(
-        'flex items-center gap-brand-16 rounded-12 border bg-white p-brand-12',
+        'flex items-center gap-layout-16 border bg-white p-layout-12',
         borderColorClassName
       )}
     >
@@ -95,26 +95,29 @@ function MediaUploadItem({
         aria-hidden="true"
         className="size-layout-44 shrink-0 pointer-coarse:hidden"
       />
-      <div className="flex h-brand-64 w-brand-96 shrink-0 items-center justify-center rounded-8 bg-paper text-ink">
-        <Icon name={IconName.IMAGE} size={IconSize.SIZE_24} />
+      <div className="flex h-layout-64 w-layout-96 shrink-0 items-center justify-center bg-grey text-foreground">
+        <AdminIcon name={AdminIconName.IMAGE} size={IconSize.SIZE_24} />
       </div>
       {isFailed ? (
         <>
-          <div className="flex min-w-0 flex-1 flex-col gap-brand-8">
-            <span className="min-w-0 truncate text-functional text-ink">
+          <div className="flex min-w-0 flex-1 flex-col gap-layout-8">
+            <span className="min-w-0 truncate text-functional text-foreground">
               {file.name}
             </span>
             <p
               role="alert"
-              className="flex gap-brand-8 text-admin-body text-error"
+              className="flex gap-layout-8 text-functional text-error"
             >
-              <span className="flex h-lh shrink-0 items-center text-ink">
-                <Icon name={IconName.CIRCLE_X} size={IconSize.SIZE_16} />
+              <span className="flex h-lh shrink-0 items-center text-foreground">
+                <AdminIcon
+                  name={AdminIconName.CIRCLE_X}
+                  size={IconSize.SIZE_16}
+                />
               </span>
               {errorText}
             </p>
           </div>
-          <div className="flex items-center gap-brand-8">
+          <div className="flex items-center gap-layout-8">
             {canRetry ? (
               <Button variant={ButtonVariant.OUTLINE} onClick={handleRetry}>
                 {translate('retry')}
@@ -138,7 +141,7 @@ function MediaUploadItem({
                 aria-label={translateMediaFile('cancelUpload')}
                 onClick={handleCancel}
               >
-                <Icon name={IconName.CLOSE} size={IconSize.SIZE_18} />
+                <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_18} />
               </Button>
             </Tooltip>
           )}

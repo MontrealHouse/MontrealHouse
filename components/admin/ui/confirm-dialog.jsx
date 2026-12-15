@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { Button } from '@/components/ui/button/button';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Modal } from '@/components/ui/modal/modal';
 import { AdminMessages } from '@/lib/admin/messages';
 
@@ -31,10 +32,16 @@ function ConfirmDialog({
         {children}
       </div>
       <div className="flex flex-wrap justify-end gap-3">
-        <Button data-modal-initial-focus onClick={onClose}>
+        <Button
+          variant={ButtonVariant.OUTLINE}
+          data-modal-initial-focus
+          onClick={onClose}
+        >
           {translateConfirm('cancel')}
         </Button>
-        <Button onClick={onConfirm}>{confirmLabel}</Button>
+        <Button variant={ButtonVariant.OUTLINE} onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
       </div>
     </Modal>
   );

@@ -1,10 +1,10 @@
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { Tooltip } from '@/components/admin/ui/tooltip';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { BYTES_PER_MEBIBYTE } from '@/lib/helpers/byte-units';
@@ -27,9 +27,12 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
 
   return (
     <>
-      <div className="flex min-w-0 flex-1 flex-col text-admin-body">
-        <p className="flex gap-brand-8">
-          <span id={fileNameId} className="min-w-0 flex-1 truncate text-ink">
+      <div className="flex min-w-0 flex-1 flex-col text-functional">
+        <p className="flex gap-layout-8">
+          <span
+            id={fileNameId}
+            className="min-w-0 flex-1 truncate text-foreground"
+          >
             {upload.fileName}
           </span>
           <span className="text-muted">{fileSize}</span>
@@ -39,19 +42,19 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
           <progress
             value={upload.progress}
             aria-labelledby={fileNameId}
-            className="h-layout-6 w-full appearance-none overflow-hidden rounded-pill bg-brand-light [&::-moz-progress-bar]:rounded-pill [&::-moz-progress-bar]:bg-blue [&::-webkit-progress-bar]:bg-brand-light [&::-webkit-progress-value]:rounded-pill [&::-webkit-progress-value]:bg-blue"
+            className="h-layout-6 w-full appearance-none overflow-hidden bg-grey [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-grey [&::-webkit-progress-value]:bg-primary"
           />
         </div>
       </div>
       {onCancel ? (
         <Tooltip label={translate('cancelUpload')}>
           <Button
-            variant={ButtonVariant.TEXT}
+            variant={ButtonVariant.ICON}
             aria-label={translate('cancelUpload')}
-            className="mx-0 text-error hover:text-button-destructive-hover"
+            className="border-0 text-error hover:not-disabled:bg-transparent hover:not-disabled:text-button-destructive-hover"
             onClick={onCancel}
           >
-            <Icon name={IconName.CLOSE} size={IconSize.SIZE_20} />
+            <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_20} />
           </Button>
         </Tooltip>
       ) : null}
