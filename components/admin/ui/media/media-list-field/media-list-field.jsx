@@ -187,7 +187,7 @@ function MediaListField({
             />
             {hasCollapseAll ? (
               <Button
-                variant={ButtonVariant.ICON}
+                variant={ButtonVariant.OUTLINE}
                 className="group"
                 aria-expanded={hasOpen}
                 aria-label={collapseAllLabel}

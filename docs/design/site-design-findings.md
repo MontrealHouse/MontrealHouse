@@ -62,3 +62,11 @@ Every variant on the four section surfaces, at rest, hovered, focused from the k
 - The small size (`ButtonSize.SMALL`) is 44 px high with 12 px text.
 - With reduced motion the fill appears at once and the arrow does not move.
 - `LinkButton` renders the same classes: an anchor as `<a>`, an external address with `target="_blank"` and `rel="noopener"`.
+
+### Open: "A React form was unexpectedly submitted" — 15 December 2026
+
+- Seen once by the developer in the admin, signed in as the marketing account, after pressing Save (the second screenshot of the session shows `/admin/news/new` with four photographs). The message is React's: the browser submitted a form on its own, which happens when no handler stopped the submit event (a manual `form.submit()`, a `stopPropagation()` in a submit handler, or a submit event that never reached React).
+- Not reproduced: Save on an empty news form works; the password-reset dialog on `/admin/accounts/<id>` (the only modal in the admin) submits correctly after "Reset password" — the submit event is stopped by the form's handlers, the server action runs, the panel shows "Saved".
+- Not checked: Save on the news form with photographs, because it needs an upload to the development Cloudinary account.
+- Nothing in this branch touched the form submission code (`use-app-form.js`, `account-form.jsx`, `news-form.jsx`); only the buttons' look changed, their `type` did not.
+- Next time it appears: note the page, what was pressed, and whether photographs were in the form; then reproduce with the submit-event log and fix in a task of its own.
