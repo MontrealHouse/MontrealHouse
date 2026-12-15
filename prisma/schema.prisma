@@ -18,6 +18,37 @@ enum AuditAction {
   DELETE @map("delete")
 }
 
+enum LeadInterest {
+  APARTMENT @map("apartment")
+  PARKING   @map("parking")
+}
+
+enum LeadEntry {
+  CALLBACK     @map("callback")
+  CONSULTATION @map("consultation")
+  OFFER        @map("offer")
+  PARKING      @map("parking")
+}
+
+enum LeadPurpose {
+  LIVING     @map("living")
+  INVESTMENT @map("investment")
+}
+
+enum LeadCallTime {
+  ANY       @map("any")
+  MORNING   @map("09-12")
+  MIDDAY    @map("12-15")
+  AFTERNOON @map("15-19")
+}
+
+enum DeliveryStatus {
+  PENDING @map("pending")
+  SENDING @map("sending")
+  SENT    @map("sent")
+  FAILED  @map("failed")
+}
+
 model AdminUser {
   id           String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
   email        String     @unique @db.Citext
@@ -61,4 +92,35 @@ model AuditLog {
 
   @@index([entity, entityId])
   @@index([userId])
+}
+
+model Lead {
+  id              String         @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  firstName       String
+  lastName        String?
+  phone           String
+  callTime        LeadCallTime
+  purpose         LeadPurpose
+  interest        LeadInterest
+  entry           LeadEntry
+  locale          String         @db.VarChar(8)
+  pageUrl         String?
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  utmContent      String?
+  utmTerm         String?
+  crmStatus       DeliveryStatus @default(PENDING)
+  crmAttempts     Int            @default(0)
+  crmAttemptedAt  DateTime?      @db.Timestamptz(3)
+  crmLastError    String?
+  mailStatus      DeliveryStatus @default(PENDING)
+  mailAttempts    Int            @default(0)
+  mailAttemptedAt DateTime?      @db.Timestamptz(3)
+  mailLastError   String?
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([crmStatus])
+  @@index([mailStatus])
 }

@@ -200,6 +200,20 @@ Read the error of the specific ESLint or Prettier task, fix the file and stage i
 
 A session ends 24 hours after sign-in, when the account is deactivated, or when its password is set anew — on the accounts screen or with `pnpm admin:account`; the next request then lands on `/admin/session-expired`, which clears the cookie and opens the sign-in page with the original address in `next`. Signing in again returns the user to that address. If sign-in itself answers «Забагато спроб», wait fifteen minutes: the attempt counter for that e-mail or address is full.
 
+### A visitor sees «Забагато спроб» under the callback form
+
+The callback form accepts 10 valid requests from one network address in 10 minutes. The counter is a row in the `AttemptWindow` table, and the block lifts 10 minutes after the first request in the window. Several visitors behind one office or mobile network share the counter, and a request without a forwarded address counts as `unknown`. To lift the block without waiting, delete the counter of that address in the database of that environment:
+
+```sql
+DELETE FROM "AttemptWindow"
+WHERE "key" = encode(
+  sha256(convert_to('lead-address:' || '203.0.113.7', 'UTF8')),
+  'hex'
+);
+```
+
+The limit is a constant in `lib/validation/leads/lead-attempt-policy.js`; changing it is a code change. Expired counters are removed after each stored request.
+
 ### Knip reports unused code
 
 Look at unused files first, then exports and dependencies: one unreachable entry point causes several findings further down. If a file is used by convention or through a dynamic import, correct the Knip entry points before deleting code.

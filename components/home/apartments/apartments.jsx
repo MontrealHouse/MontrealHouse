@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { LeadFormLink } from '@/components/forms/lead-form/lead-form-link';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { Button } from '@/components/ui/button/button';
@@ -8,6 +9,7 @@ import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { Heading3 } from '@/components/ui/heading-3/heading-3';
 import { Paragraph } from '@/components/ui/paragraph/paragraph';
 import { Section } from '@/components/ui/section/section';
+import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 
 import {
   APARTMENTS_ACTIONS_KEY,
@@ -36,9 +38,12 @@ async function Apartments() {
                 <Button variant={ButtonVariant.LIGHT} disabled>
                   {translate('label')}
                 </Button>
-                <Button variant={ButtonVariant.OUTLINE} disabled>
+                <LeadFormLink
+                  entry={LeadEntry.PARKING}
+                  variant={ButtonVariant.OUTLINE}
+                >
                   {translate('chooseParking')}
-                </Button>
+                </LeadFormLink>
               </>
             ) : (
               <>

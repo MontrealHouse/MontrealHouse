@@ -162,7 +162,14 @@
         "openGoogleMaps": "Google Maps"
       },
       "form": {
+        "title": {
+          "callback": "Замовити дзвінок",
+          "consultation": "Отримати консультацію",
+          "offer": "Отримати пропозицію",
+          "parking": "Обрати паркомісце"
+        },
         "requestCall": "Замовити дзвінок",
+        "submitting": "Надсилаємо заявку",
         "firstName": "Ім’я",
         "lastName": "Прізвище",
         "phone": "Телефон",
@@ -184,7 +191,6 @@
           "parking": "Паркомісце"
         },
         "consent": "Погоджуюся з обробкою персональних даних",
-        "demoNote": "Демо-форма: дані нікуди не надсилаються.",
         "success": "Дякуємо, ми отримали заявку. Менеджер зателефонує у вибраний час."
       }
     },
@@ -412,7 +418,14 @@
       "mediaLimitExceeded": "Не більше {mediaMax} фото.",
       "formInvalid": "Дані форми пошкоджені. Оновіть сторінку й спробуйте ще раз.",
       "bodyInvalid": "Текст не вдалося прочитати. Оновіть сторінку й спробуйте ще раз.",
-      "bodyRequiredToPublish": "Напишіть текст, щоб опублікувати."
+      "bodyRequiredToPublish": "Напишіть текст, щоб опублікувати.",
+      "firstNameRequired": "обов’язкове поле",
+      "firstNameTooLong": "не більше {nameMax} символів",
+      "lastNameTooLong": "не більше {nameMax} символів",
+      "phoneRequired": "обов’язкове поле",
+      "phoneInvalid": "перевірте номер",
+      "consentRequired": "підтвердьте згоду",
+      "optionInvalid": "оберіть варіант зі списку"
     }
   },
   "Admin": {

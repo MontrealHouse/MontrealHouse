@@ -43,7 +43,7 @@ The full list is in `docs/rules/code-conventions.md`, "Data (Prisma)". The ones 
 
 ### Entities of the first migration
 
-The migration `admin_schema` enables the `citext` extension and creates the administrator part of the model. The news, news type, media and form submission tables come in the next migration (the news schema task) and will not change these four.
+The migration `admin_schema` enables the `citext` extension and creates the administrator part of the model. The news, news type and media tables come with the news schema task; the leads table has its own migration (below). Neither changes these four.
 
 | Table | Purpose | Columns and rules |
 | --- | --- | --- |
@@ -53,6 +53,16 @@ The migration `admin_schema` enables the `citext` extension and creates the admi
 | `AuditLog` | Who changed what | `id` (uuid, database default), `userId`, `entity`, `entityId`, `locale` (nullable, `varchar(8)`), `action` (`AuditAction`: `create`, `update`, `delete`), `diff` (`jsonb`, nullable), `createdAt`; indexes on `(entity, entityId)` and `userId`; an administrator with audit records cannot be deleted (`onDelete: Restrict`) |
 
 Enum types: `AdminRole` and `AuditAction`, both stored lower-case.
+
+### Entities of the leads migration
+
+The migration `add_lead` creates the table that stores a visitor's callback request before it is delivered anywhere (decision F1). It adds no foreign key and does not change the administrator tables.
+
+| Table | Purpose | Columns and rules |
+| --- | --- | --- |
+| `Lead` | A visitor's callback request, stored before any delivery | `id` (uuid, database default). Form fields: `firstName`, `lastName` (nullable), `phone` (E.164, `+380…`), `callTime` (`LeadCallTime`), `purpose` (`LeadPurpose`), `interest` (`LeadInterest`, which picks the CRM lead source at delivery). Context: `entry` (`LeadEntry`, the button that opened the form), `locale` (`varchar(8)`), `pageUrl` and `utmSource`, `utmMedium`, `utmCampaign`, `utmContent`, `utmTerm` (all nullable). Delivery, one set per destination: `crmStatus` / `mailStatus` (`DeliveryStatus`, default `pending`), `crmAttempts` / `mailAttempts` (default `0`), `crmAttemptedAt` / `mailAttemptedAt` (nullable), `crmLastError` / `mailLastError` (nullable; a code, a status and an opaque id, never a response body). `createdAt`, `updatedAt`. An empty optional input is stored as `null`. Both statuses start as `pending`; only the delivery changes them. Indexes on `crmStatus` and `mailStatus` |
+
+Enum types, all stored lower-case: `LeadInterest` (`apartment`, `parking`), `LeadEntry` (`callback`, `consultation`, `offer`, `parking`), `LeadPurpose` (`living`, `investment`), `LeadCallTime` (`any`, `09-12`, `12-15`, `15-19`), `DeliveryStatus` (`pending`, `sending`, `sent`, `failed`).
 
 ## Admin authentication
 
@@ -73,6 +83,21 @@ How the code applies it:
 - **Forms.** Admin forms use Conform through `components/ui/form/` (`useAppForm`, `FormField`) and the server wrapper `lib/server/with-form-action.js`: one zod schema validates in the browser and again on the server, and a refusal comes back as field or form errors with the typed values kept and the password hidden.
 - **Accounts screen.** `/admin/accounts` (`app/admin/(with-sidebar)/accounts/`) requires `Permission.MANAGE_ACCOUNTS` on its three pages and in both actions (`lib/accounts/create-account-action.js`, `lib/accounts/update-account-action.js`). It manages `marketing` accounts only: create sets the role on the server, and the update action refuses a `superadmin` record with `FORBIDDEN` whatever the form sent, so a superadmin changes only from the command line. An update that deactivates an account or sets a new password deletes that account's sessions in the same transaction, writes an audit row with only the changed fields (`password: true`, never the value) and returns the record without `passwordHash` (`ACCOUNT_SELECT` in `lib/accounts/queries.js`). The pages are built from the shared admin blocks in `components/admin/ui/` and the field layer in `components/ui/field/`; dates go through `next-intl` with the named formats of `lib/i18n/date-time-format.js` and the `Europe/Kyiv` time zone set in `lib/i18n/request.js`.
 - **Accounts from the command line.** `scripts/admin-account.js` (`pnpm admin:account`) creates an administrator of either role — the only way to create a `superadmin` — or sets a new password, which ends that account's sessions. It connects through `prisma/cli-client.js` on `DATABASE_URL_UNPOOLED` and refuses a database that is not local unless `--allow-remote` is passed.
+
+## Public forms
+
+The site has one callback form, in the contacts section of the landing page (decision F1). Its Server Action, `lib/leads/submit-lead-action.js`, works with and without JavaScript and checks a submission in this order:
+
+- **The locale** must be one of the enabled locales.
+- **The trap field** `dayOfWeek`, hidden from people, must be empty. A filled one gets the same thank-you answer as a real request and writes nothing.
+- **The shared zod schema** `lib/validation/leads/lead-form-schema.js` validates the fields, in the browser after submit and again on the server. The phone is parsed with `libphonenumber-js` (Ukrainian by default, any country with `+`) and stored as E.164; control characters are removed; an empty optional value becomes `null`.
+- **The limit per network address**, 10 requests in 10 minutes, counts only valid requests, in `AttemptWindow` like the sign-in attempts. Over the limit the visitor sees a message and nothing is written.
+
+Then the action stores one `Lead` row with both delivery statuses `pending` and sends nothing; delivery to the CRM and the e-mail copy is a separate step. After the response, `after()` removes expired `AttemptWindow` rows.
+
+The page address and the five UTM tags come from one source as a set, never mixed. With JavaScript, the browser keeps the tags of the page where the visit entered the site in `sessionStorage` (`lib/leads/visit-entry.js`, recorded on every public page) and the form sends them with the current page address in hidden fields. Without JavaScript the server takes both from the `Referer` header. A page address that is not `http` or `https` is stored as `null`.
+
+A malformed request — arguments that are not a form, or a broken Conform service field — is refused as invalid by the form wrapper `lib/server/with-form-action.js`, and only the event and the code reach the log.
 
 ## Media
 

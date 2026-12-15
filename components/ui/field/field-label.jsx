@@ -1,10 +1,14 @@
-function FieldLabel({ children, htmlFor, id, isFormField }) {
+function FieldLabel({ children, className, htmlFor, id, isFormField }) {
   if (!isFormField) {
-    return <span id={id}>{children}</span>;
+    return (
+      <span id={id} className={className}>
+        {children}
+      </span>
+    );
   }
 
   return (
-    <label id={id} htmlFor={htmlFor}>
+    <label id={id} htmlFor={htmlFor} className={className}>
       {children}
     </label>
   );

@@ -1,0 +1,31 @@
+.sign {
+  --draw-duration: 1400ms;
+  --letter-delay: 500ms;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.thankYouText {
+  max-inline-size: 30ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signFrame,
+  .signLetter {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-sign var(--draw-duration) var(--ease-sweep) forwards;
+  }
+
+  .signLetter {
+    animation-delay: var(--letter-delay);
+  }
+}
+
+@keyframes draw-sign {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -277,8 +277,8 @@ For an agent or a developer who builds a landing section from the prototype: fin
 | `.post-body h2` `calc(var(--text) * 1.3)`; `.post-body h3` 1.1em | `text-h3`; `text-panel-title` |
 | `.menu-phone` 1.5rem | `text-panel-title` |
 | 9px, 10px, 11px, 12px (labels, captions, numbers, map labels; phones 10px) | `text-label` with `uppercase`; plain small text `text-fine` |
-| 13px (`.btn`, `.text-link`, chips, `.dock-btn span`); phones 11–12px | `text-button` with `uppercase`; the small button `text-button-small` |
-| 13px plain (tile labels, advantage panel text, consent, statistics captions) | `text-functional` |
+| 13px (`.btn`, `.text-link`, `.dock-btn span`); phones 11–12px | `text-button` with `uppercase`; the small button `text-button-small` |
+| 13px plain (tile labels, advantage panel text, consent, form chips, statistics captions) | `text-functional` |
 | 14px (header phone, dialog facts, lightbox) | `text-functional` |
 | 15px (awards, advantage names, footer columns, post date; the phone `body`) | `text-body` |
 | 16px (`body`, about and panorama copy, terms intro) | `text-body` |

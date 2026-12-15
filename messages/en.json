@@ -162,7 +162,14 @@
         "openGoogleMaps": "Google Maps"
       },
       "form": {
+        "title": {
+          "callback": "Request a Call",
+          "consultation": "Get a Consultation",
+          "offer": "Get an Offer",
+          "parking": "Choose a Parking Space"
+        },
         "requestCall": "Request a Call",
+        "submitting": "Sending your request",
         "firstName": "First Name",
         "lastName": "Last Name",
         "phone": "Phone",
@@ -184,7 +191,6 @@
           "parking": "Parking space"
         },
         "consent": "I agree to the processing of my personal data",
-        "demoNote": "Demo form: nothing is sent.",
         "success": "Thank you, we have received your request. A manager will call you at the time you chose."
       }
     },
@@ -388,6 +394,17 @@
   "Errors": {
     "unexpected": "Something went wrong",
     "retry": "Try again",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "RATE_LIMITED": "Too many attempts. Please try again in {attemptWindowMinutes} minutes.",
+    "INTERNAL_SERVER_ERROR": "Something went wrong. Please try again.",
+    "fields": {
+      "firstNameRequired": "required",
+      "firstNameTooLong": "no more than {nameMax} characters",
+      "lastNameTooLong": "no more than {nameMax} characters",
+      "phoneRequired": "required",
+      "phoneInvalid": "check the number",
+      "consentRequired": "confirm your consent",
+      "optionInvalid": "choose an option from the list"
+    }
   }
 }
