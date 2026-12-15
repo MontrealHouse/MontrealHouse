@@ -2,7 +2,12 @@
   "Common": {
     "siteName": "Montreal",
     "languageSwitcher": "Site language",
-    "home": "Back to home"
+    "home": "Back to home",
+    "brandHome": "Montreal House — back to the top of the homepage",
+    "mainNavigation": "Main navigation",
+    "mobileMenu": "Mobile menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "Landing": {
     "skipToContent": "Skip to content",
@@ -216,7 +221,13 @@
       "imageAlt": "Montreal House facade with vertical fins"
     },
     "footer": {
-      "copyright": "© 2026 Montreal House"
+      "menu": "Menu",
+      "social": "Social Media",
+      "documents": "Documents",
+      "copyright": "© 2026 Montreal House",
+      "privacyPolicy": "Privacy Policy",
+      "personalDataConsent": "Consent to the Processing of Personal Data",
+      "disclaimer": "Floor areas are design areas and are confirmed by the technical passport. Visualisations of the residential complex are not an architectural solution or the final product of the project."
     },
     "hero": {
       "titlePrefix": "Montreal House.",

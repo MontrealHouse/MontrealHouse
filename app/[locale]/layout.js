@@ -1,10 +1,7 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 
-import { LocaleSwitcher } from '@/components/layout/locale-switcher';
-import { interTight } from '@/lib/fonts';
+import { SiteShell } from '@/components/layout/site-shell';
 import { getEnabledLocale } from '@/lib/i18n/locales';
 import { routing } from '@/lib/i18n/routing';
 
@@ -30,25 +27,5 @@ export default async function LocaleLayout({ children, params }) {
     notFound();
   }
 
-  const { Common, Errors } = await getMessages();
-
-  return (
-    <html
-      lang={language.code}
-      dir={language.dir}
-      className={interTight.variable}
-    >
-      <body className="bg-background text-body text-foreground antialiased">
-        <NextIntlClientProvider
-          locale={language.code}
-          messages={{ Common, Errors }}
-        >
-          <Suspense>
-            <LocaleSwitcher />
-          </Suspense>
-          {children}
-        </NextIntlClientProvider>
-      </body>
-    </html>
-  );
+  return <SiteShell language={language}>{children}</SiteShell>;
 }

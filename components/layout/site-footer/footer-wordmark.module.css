@@ -1,0 +1,23 @@
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .artwork {
+      view-timeline: --footer-artwork block;
+    }
+
+    .photo {
+      animation: terrace-parallax linear both;
+      animation-timeline: --footer-artwork;
+      animation-range: entry;
+    }
+  }
+}
+
+@keyframes terrace-parallax {
+  from {
+    transform: translateY(-10%);
+  }
+
+  to {
+    transform: translateY(8%);
+  }
+}

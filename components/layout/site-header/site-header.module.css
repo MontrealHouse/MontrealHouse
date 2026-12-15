@@ -1,0 +1,8 @@
+.logo {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--transition-duration-reveal) var(--ease-smooth);
+}
+
+.header[data-hero-visible='true'] .logo {
+  clip-path: inset(0 79.6% 0 0);
+}

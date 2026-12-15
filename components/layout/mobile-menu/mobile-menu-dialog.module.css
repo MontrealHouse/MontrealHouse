@@ -1,0 +1,21 @@
+.curtain {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path var(--transition-duration-reveal) var(--ease-sweep),
+    display var(--transition-duration-reveal) allow-discrete,
+    overlay var(--transition-duration-reveal) allow-discrete;
+}
+
+.curtain[open] {
+  clip-path: inset(0);
+}
+
+.curtain:not([open]) {
+  pointer-events: none;
+}
+
+@starting-style {
+  .curtain[open] {
+    clip-path: inset(0 0 100% 0);
+  }
+}
