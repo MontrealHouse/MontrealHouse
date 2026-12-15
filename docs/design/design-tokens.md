@@ -142,18 +142,18 @@ One class, a value that changes with the screen (redefined in `:root` under the 
 
 ## Breakpoints
 
-Tailwind's default breakpoints, unchanged: `sm` 40rem (640 px), `md` 48rem (768 px), `lg` 64rem (1024 px), `xl` 80rem (1280 px), `2xl` 96rem (1536 px). There are no custom breakpoints. Styles are mobile-first: the class without a prefix is the phone, a prefix adds the wider screen.
+Tailwind's default breakpoints, unchanged: `sm` 40rem (640 px), `md` 48rem (768 px), `lg` 64rem (1024 px), `xl` 80rem (1280 px), `2xl` 96rem (1536 px). The public navigation also uses `nav-language` 47.5rem (760 px), `nav-phone` 97.5rem (1560 px), and `nav-action` 112.5rem (1800 px). Styles are mobile-first: the class without a prefix is the phone, a prefix adds the wider screen.
 
 The prototype is written desktop-first with `max-width` queries. Translate them so:
 
 | In the prototype | Here |
 | --- | --- |
-| `@media (max-width: 759px)` | the phone value is the class without a prefix; the wider value takes `md:` |
+| `@media (max-width: 759px)` | the phone value is the class without a prefix; the wider value takes `md:`, or `nav-language:` for navigation language controls and the header logo width |
 | `@media (max-width: 1023px)` | the value below 1024 is the class without a prefix (or `md:`); the desktop value takes `lg:` |
 | `@media (max-width: 1279px)` | the value from 1280 takes `xl:` |
-| `@media (max-width: 1559px)` | the value from 1536 takes `2xl:` (the prototype switches at 1560) |
+| `@media (max-width: 1559px)` | the header phone shows its number from 1560 with `nav-phone:` |
 | `@media (max-width: 1151px)` (the widget dock) | `lg:` — the page padding reaches 24 px at 1024, which is what the dock needs |
-| `@media (min-width: 1800px)` (the header button) | decided by the header task |
+| `@media (min-width: 1800px)` (the header button) | the button appears from 1800 with `nav-action:` |
 | `@media (hover: hover) and (pointer: fine)` | nothing: Tailwind 4 applies `hover:` only where hover exists |
 | `@media (prefers-reduced-motion: reduce)` | nothing: the duration tokens are zero under reduced motion |
 
@@ -163,7 +163,7 @@ One class sets the size, the line height, the weight and, where the role has one
 
 ### Fluid roles
 
-The size grows in a straight line between two anchor widths, **768 and 1600 px**, the same for every fluid role: below 768 the role keeps its minimum, from 1600 its maximum. The minimum and maximum are multiples of 4 (of 2 for the article text) taken from the prototype; the form is `clamp(min, min − 768·k + k·100vw, max)` with `k = (max − min) / 832`, written in rem. This is the one place where a text role reads `vw`.
+The fluid roles in the table grow between **768 and 1600 px**. Below 768 the role keeps its minimum, and from 1600 it keeps its maximum. The form is `clamp(min, min − 768·k + k·100vw, max)` with `k = (max − min) / 832`, written in rem.
 
 | Class | px, 768 → 1600 | Line height / weight / letter spacing | Use |
 | --- | --- | --- | --- |
@@ -174,13 +174,14 @@ The size grows in a straight line between two anchor widths, **768 and 1600 px**
 | `text-page-title` | 28 → 60 | 1.08 / 500 / −0.025em | The title of a news page |
 | `text-h2` | 32 → 56 | 1.08 / 500 / −0.025em | Section headings (`Heading2`); "All news" at the end of a news page |
 | `text-kicker` | 20 → 44 | 1.05 / 400 / −0.02em | The hero line above the large word |
-| `text-menu-item` | 28 → 40 | 1.1 / 500 / −0.02em | Items of the full-screen menu |
 | `text-card-title-large` | 24 → 40 | 1.15 / 500 / −0.01em | The floor-plan dialog title; a wide tile's title |
 | `text-h3` | 24 → 32 | 1.1 / 500 / −0.01em | Sub-section headings (`Heading3`): awards, plans; a heading 2 inside a news text |
 | `text-panel-title` | 20 → 24 | 1.15 / 500 / −0.01em | The form title, the advantages panel; a heading 3 inside a news text |
 | `text-card-title` | 16 → 24 | 1.15 / 500 / −0.01em | Titles of tiles, news cards, terms, the call-to-action tile |
 | `text-figure-caption` | 16 → 24 | 1.3 / 400 | The caption under the large figure |
 | `text-article` | 18 → 20 | 1.6 / 400 | The text of a news article and of the editor |
+
+The full-screen menu uses the approved V3 role `text-menu-item`: `clamp(1.8rem, 7vw, 2.6rem)` (28.8–41.6 px), line height 1.45, weight 500 and letter spacing −0.02em.
 
 ### Fixed roles
 
@@ -191,10 +192,13 @@ The size grows in a straight line between two anchor widths, **768 and 1600 px**
 | `text-button` | 14 px / 1 / 500 / 0.08em | Buttons and text links — with `uppercase` |
 | `text-button-small` | 12 px / 1 / 500 / 0.08em | The small button size |
 | `text-functional` | 14 px / 1.3 / 400 | Functional text: the header phone, dialog facts, admin text |
+| `text-menu-phone` | 24 px / 1.45 / 300 | Sales phone in the full-screen menu |
 | `text-body` | 16 px / 1.45 / 400 | Body text (set on the public `<body>`) |
 | `text-input` | 18 px / 1.4 / 400 | The text inside a field |
 
-The large hero word is not a role yet: the prototype fits it to the width with a script (`6.6vw`, weight 600); the hero task decides it.
+### Fitted display title
+
+The large line of the hero uses `text-display-title` at weight 600 and letter spacing −0.04em. Its initial size is 20vw within 2–4.75rem, with a line height of 1. From 768 px it starts at 8.125vw within 2–11.875rem, with a line height of 0.98. The hero fits the localized text to the available width when it can measure the line. See the [hero design findings](site-design-findings.md#hero-and-about-the-complex-20--15-december-2026).
 
 ## Motion
 
@@ -262,7 +266,7 @@ For an agent or a developer who builds a landing section from the prototype: fin
 | `.ctile-plan.ratio-43 .ctile-area` `clamp(1.35rem, 1.85vw, 2.05rem)` (below 1280 `clamp(1.8rem, 2.6vw, 2.8rem)`, phones 1.6rem) | `text-number-small` |
 | `.big-figure` `clamp(9rem, 24vw, 24rem)` (phones 44vw) | `text-figure` |
 | `.hero-kicker` `clamp(1.35rem, 2.6vw, 2.8rem)` (phones `clamp(1.2rem, 5.6vw, 1.6rem)`) | `text-kicker` |
-| `.hero-big` `var(--big, 6.6vw)` | not a role yet — the hero task |
+| `.hero-big` `var(--big, 6.6vw)` with measured text fitting | `text-display-title` with measured text fitting |
 | `.menu-nav b` `clamp(1.8rem, 7vw, 2.6rem)` | `text-menu-item` |
 | `.plan-dialog-info h2` `clamp(1.6rem, 2.4vw, 2.4rem)`; `.tile-wide.tile-point .tile-title` `clamp(1.4rem, 2.3vw, 2.4rem)` | `text-card-title-large` |
 | `.awards-title`, `.plans-h` `clamp(1.4rem, 2vw, 2rem)` | `text-h3` |

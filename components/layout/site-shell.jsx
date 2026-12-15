@@ -1,0 +1,43 @@
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
+
+import { SiteFooter } from '@/components/layout/site-footer/site-footer';
+import { SiteHeader } from '@/components/layout/site-header/site-header';
+import { VisitEntryRecorder } from '@/components/layout/visit-entry-recorder';
+import { interTight } from '@/lib/fonts';
+
+async function SiteShell({ children, language }) {
+  const { Common, Errors } = await getMessages({ locale: language.code });
+  const translate = await getTranslations({
+    locale: language.code,
+    namespace: 'Landing',
+  });
+
+  return (
+    <html
+      lang={language.code}
+      dir={language.dir}
+      className={interTight.variable}
+    >
+      <body className="bg-background text-body text-foreground antialiased">
+        <NextIntlClientProvider
+          locale={language.code}
+          messages={{ Common, Errors }}
+        >
+          <a
+            className="sr-only bg-grey text-foreground focus:not-sr-only focus:fixed focus:inset-s-layout-8 focus:inset-bs-layout-8 focus:z-100 focus:px-layout-16 focus:py-layout-12 focus:underline"
+            href="#main"
+          >
+            {translate('skipToContent')}
+          </a>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <VisitEntryRecorder />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
+
+export { SiteShell };

@@ -5,7 +5,7 @@ import { LinkButton } from '@/components/ui/link-button/link-button';
 
 const LEAD_FORM_ANCHOR = '#contacts';
 
-function LeadFormLink({ children, entry, hasArrow, variant }) {
+function LeadFormLink({ children, className, entry, hasArrow, variant }) {
   const { open } = useLeadEntry();
 
   const handleClick = () => {
@@ -14,6 +14,7 @@ function LeadFormLink({ children, entry, hasArrow, variant }) {
 
   return (
     <LinkButton
+      className={className}
       href={LEAD_FORM_ANCHOR}
       variant={variant}
       hasArrow={hasArrow}

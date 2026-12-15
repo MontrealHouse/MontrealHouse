@@ -26,6 +26,15 @@
     animation: fade-into-view var(--transition-duration-enter)
       var(--ease-smooth) both;
   }
+
+  .clip.awaitingView {
+    clip-path: var(--reveal-clip-start);
+  }
+
+  .clip.entering {
+    animation: clip-into-view var(--transition-duration-enter)
+      var(--ease-smooth) both;
+  }
 }
 
 @keyframes rise-into-view {
@@ -45,5 +54,15 @@
 
   to {
     opacity: 1;
+  }
+}
+
+@keyframes clip-into-view {
+  from {
+    clip-path: var(--reveal-clip-start);
+  }
+
+  to {
+    clip-path: inset(0);
   }
 }
