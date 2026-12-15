@@ -9,6 +9,7 @@ const NUMBER_WIDTH = 2;
 async function SiteNavigation({
   label,
   className,
+  heading,
   isNumbered = false,
   listClassName,
   linkClassName,
@@ -18,6 +19,7 @@ async function SiteNavigation({
 
   return (
     <nav aria-label={label} className={className}>
+      {heading}
       <List className={listClassName}>
         {NAVIGATION_ITEMS.map(({ hash, label: labelKey }, index) => (
           <li key={hash}>

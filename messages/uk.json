@@ -221,7 +221,13 @@
       "imageAlt": "Фасад Montreal House з вертикальними ламелями"
     },
     "footer": {
-      "copyright": "© 2026 ЖК «Montreal House»"
+      "menu": "Меню",
+      "social": "Соцмережі",
+      "documents": "Документи",
+      "copyright": "© 2026 ЖК «Montreal House»",
+      "privacyPolicy": "Політика конфіденційності",
+      "personalDataConsent": "Згода на обробку персональних даних",
+      "disclaimer": "Площа квартир є проєктною та уточнюється за даними технічного паспорта. Візуалізації житлового комплексу не є архітектурним рішенням і кінцевим продуктом проєкту."
     },
     "hero": {
       "titlePrefix": "ЖК Montreal House.",
