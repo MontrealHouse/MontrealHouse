@@ -34,7 +34,9 @@ const ARROW_CLASS = styles.arrow;
 
 const getVariantClasses = (variant, size) => {
   const variantClass = requireEntry(VARIANT_CLASSES, variant, 'button variant');
-  const sizeClass = FILLED_VARIANTS.has(variant) ? SIZE_CLASSES[size] : '';
+  const sizeClass = FILLED_VARIANTS.has(variant)
+    ? requireEntry(SIZE_CLASSES, size, 'button size')
+    : '';
 
   return cn(variantClass, sizeClass);
 };

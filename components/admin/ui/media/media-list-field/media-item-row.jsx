@@ -19,9 +19,9 @@ const COVER_INDEX = 0;
 
 const DROP_LINE_CLASSES = {
   [DropPosition.BEFORE]:
-    'before:absolute before:s before:border-t-2 before:border-primary',
+    'before:absolute before:start-0 before:end-0 before:-top-[7px] before:border-t-2 before:border-primary',
   [DropPosition.AFTER]:
-    'after:absolute after:s after:border-t-2 after:border-primary',
+    'after:absolute after:start-0 after:end-0 after:-bottom-[7px] after:border-t-2 after:border-primary',
 };
 
 const HANDLE_ICON = (

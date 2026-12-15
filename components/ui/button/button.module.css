@@ -1,3 +1,9 @@
+.fill,
+.underline {
+  --arrow-shift: 3px;
+  --underline-offset: 4px;
+}
+
 .fill::before {
   position: absolute;
   inset: 0;
@@ -15,15 +21,15 @@
 }
 
 .underline {
-  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) /
-    100% 1px no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0
+    calc(100% - var(--underline-offset)) / 100% 1px no-repeat;
   transition: background-size var(--transition-duration-spatial)
     var(--ease-smooth);
 }
 
 .underline:hover:not(:disabled),
 .underline:focus-visible {
-  background-position: 100% calc(100% - 4px);
+  background-position: 100% calc(100% - var(--underline-offset));
   background-size: 0 1px;
 }
 
@@ -35,7 +41,7 @@
 .fill:focus-visible .arrow,
 .underline:hover:not(:disabled) .arrow,
 .underline:focus-visible .arrow {
-  transform: translate(3px, -3px);
+  transform: translate(var(--arrow-shift), calc(var(--arrow-shift) * -1));
 }
 
 @media (prefers-reduced-motion: reduce) {

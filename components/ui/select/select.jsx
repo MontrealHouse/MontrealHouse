@@ -13,7 +13,7 @@ const TRIGGER_CLASS =
   'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-line-strong bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
 const OPEN_TRIGGER_CLASS = 'border-primary hover:border-primary';
 const INVALID_TRIGGER_CLASS =
-  'border-error shadow-none ring-1 ring-error hover:border-error focus:border-error focus:shadow-none';
+  'border-error ring-1 ring-error hover:border-error focus:border-error';
 
 function Select({
   'aria-describedby': describedBy,

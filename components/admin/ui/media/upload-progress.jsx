@@ -42,7 +42,7 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
           <progress
             value={upload.progress}
             aria-labelledby={fileNameId}
-            className="[&::-moz-progress [&::-webkit-progress h-layout-6 w-full appearance-none overflow-hidden bg-grey [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-grey [&::-webkit-progress-value]:bg-primary"
+            className="h-layout-6 w-full appearance-none overflow-hidden bg-grey [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-grey [&::-webkit-progress-value]:bg-primary"
           />
         </div>
       </div>

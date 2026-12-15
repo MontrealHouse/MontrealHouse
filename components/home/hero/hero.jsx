@@ -7,12 +7,13 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Section } from '@/components/ui/section/section';
+import { SectionSpacing } from '@/components/ui/section/section-spacing';
 
 async function Hero() {
   const translate = await getTranslations('Landing.hero');
 
   return (
-    <Section id="top" titleId="hero-title">
+    <Section id="top" titleId="hero-title" spacing={SectionSpacing.NONE}>
       <Heading1 id="hero-title">
         <span className="sr-only">{translate('titlePrefix')}</span>{' '}
         <RevealLine>{translate('titleFirstLine')}</RevealLine>{' '}
