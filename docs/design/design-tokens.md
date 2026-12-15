@@ -196,7 +196,9 @@ The full-screen menu uses the approved V3 role `text-menu-item`: `clamp(1.8rem, 
 | `text-body` | 16 px / 1.45 / 400 | Body text (set on the public `<body>`) |
 | `text-input` | 18 px / 1.4 / 400 | The text inside a field |
 
-The large hero word is not a role yet: the prototype fits it to the width with a script (`6.6vw`, weight 600); the hero task decides it.
+### Fitted display title
+
+The large line of the hero uses `text-display-title` at weight 600 and letter spacing −0.04em. Its initial size is 20vw within 2–4.75rem, with a line height of 1. From 768 px it starts at 8.125vw within 2–11.875rem, with a line height of 0.98. The hero fits the localized text to the available width when it can measure the line. See the [hero design findings](site-design-findings.md#hero-and-about-the-complex-20--15-december-2026).
 
 ## Motion
 
@@ -264,7 +266,7 @@ For an agent or a developer who builds a landing section from the prototype: fin
 | `.ctile-plan.ratio-43 .ctile-area` `clamp(1.35rem, 1.85vw, 2.05rem)` (below 1280 `clamp(1.8rem, 2.6vw, 2.8rem)`, phones 1.6rem) | `text-number-small` |
 | `.big-figure` `clamp(9rem, 24vw, 24rem)` (phones 44vw) | `text-figure` |
 | `.hero-kicker` `clamp(1.35rem, 2.6vw, 2.8rem)` (phones `clamp(1.2rem, 5.6vw, 1.6rem)`) | `text-kicker` |
-| `.hero-big` `var(--big, 6.6vw)` | not a role yet — the hero task |
+| `.hero-big` `var(--big, 6.6vw)` with measured text fitting | `text-display-title` with measured text fitting |
 | `.menu-nav b` `clamp(1.8rem, 7vw, 2.6rem)` | `text-menu-item` |
 | `.plan-dialog-info h2` `clamp(1.6rem, 2.4vw, 2.4rem)`; `.tile-wide.tile-point .tile-title` `clamp(1.4rem, 2.3vw, 2.4rem)` | `text-card-title-large` |
 | `.awards-title`, `.plans-h` `clamp(1.4rem, 2vw, 2rem)` | `text-h3` |

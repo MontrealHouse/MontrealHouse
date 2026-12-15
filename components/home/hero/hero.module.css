@@ -1,0 +1,204 @@
+@reference '../../../app/globals.css';
+
+.stage {
+  grid-template-rows: auto min(122vw, 600px);
+  padding-block-end: var(--page-padding);
+}
+
+.head,
+.notch {
+  opacity: var(--hero-head-opacity, 1);
+  pointer-events: var(--hero-head-events, auto);
+}
+
+.head {
+  transform: translateY(var(--hero-head-lift, 0px));
+}
+
+.head:focus-within,
+.notch:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.head:focus-within {
+  transform: none;
+}
+
+.media {
+  clip-path: var(
+    --hero-cut,
+    polygon(
+      var(--page-padding) 38%,
+      calc(100% - var(--page-padding)) 38%,
+      calc(100% - var(--page-padding)) calc(100% - var(--page-padding)),
+      58% calc(100% - var(--page-padding)),
+      58% calc(100% - var(--page-padding) - 86px),
+      var(--page-padding) calc(100% - var(--page-padding) - 86px)
+    )
+  );
+}
+
+.frame {
+  opacity: var(--hero-frame-opacity, 1);
+}
+
+.notch {
+  inline-size: var(--hero-notch-width, 48%);
+  block-size: var(--hero-notch-height, 74px);
+}
+
+@media (width >= --theme(--breakpoint-md)) {
+  .stage {
+    grid-template-rows: auto 1fr;
+    min-block-size: calc(max(100svh, 680px) - var(--spacing-header));
+  }
+
+  .media {
+    clip-path: var(
+      --hero-cut,
+      polygon(
+        var(--page-padding) 32%,
+        calc(100% - var(--page-padding)) 32%,
+        calc(100% - var(--page-padding)) calc(100% - var(--page-padding)),
+        26% calc(100% - var(--page-padding)),
+        26% calc(100% - var(--page-padding) - 130px),
+        var(--page-padding) calc(100% - var(--page-padding) - 130px)
+      )
+    );
+  }
+
+  .notch {
+    inline-size: var(--hero-notch-width, 22%);
+    block-size: var(--hero-notch-height, 106px);
+  }
+}
+
+@media (width >= --theme(--breakpoint-lg)) and (height >= 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Reserve the pin distance before the browser lays out fragment targets. */
+  .pin {
+    min-block-size: calc(max(100svh, 680px) - var(--spacing-header) + 85vh);
+  }
+
+  .isMeasured .stage {
+    position: sticky;
+    inset-block-start: var(--spacing-header);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introLine {
+    animation: line-rise var(--transition-duration-enter) var(--ease-smooth);
+  }
+
+  .introImage {
+    animation: image-rise var(--transition-duration-enter) var(--ease-sweep);
+  }
+
+  .frameLine {
+    animation: draw-frame var(--transition-duration-enter) var(--ease-smooth);
+  }
+
+  .sceneWipe {
+    animation: scene-wipe var(--transition-duration-enter) var(--ease-sweep);
+  }
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes image-rise {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes draw-frame {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scene-wipe {
+  from {
+    clip-path: polygon(
+      0 100%,
+      12.5% 100%,
+      12.5% 100%,
+      25% 100%,
+      25% 100%,
+      37.5% 100%,
+      37.5% 100%,
+      50% 100%,
+      50% 100%,
+      62.5% 100%,
+      62.5% 100%,
+      75% 100%,
+      75% 100%,
+      87.5% 100%,
+      87.5% 100%,
+      100% 100%,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  55% {
+    clip-path: polygon(
+      0 12%,
+      12.5% 12%,
+      12.5% 20%,
+      25% 20%,
+      25% 28%,
+      37.5% 28%,
+      37.5% 36%,
+      50% 36%,
+      50% 44%,
+      62.5% 44%,
+      62.5% 52%,
+      75% 52%,
+      75% 60%,
+      87.5% 60%,
+      87.5% 68%,
+      100% 68%,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  to {
+    clip-path: polygon(
+      0 0,
+      12.5% 0,
+      12.5% 0,
+      25% 0,
+      25% 0,
+      37.5% 0,
+      37.5% 0,
+      50% 0,
+      50% 0,
+      62.5% 0,
+      62.5% 0,
+      75% 0,
+      75% 0,
+      87.5% 0,
+      87.5% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+}
