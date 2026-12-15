@@ -2,7 +2,11 @@ import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { LocaleSwitcher } from '@/components/layout/locale-switcher';
-import { SiteLogo } from '@/components/layout/shared/site-logo';
+import { MobileMenu } from '@/components/layout/mobile-menu/mobile-menu';
+import {
+  SITE_BAR_LOGO_CLASS,
+  SiteLogo,
+} from '@/components/layout/shared/site-logo';
 import { SiteNavigation } from '@/components/layout/shared/site-navigation';
 import {
   APARTMENTS_HREF,
@@ -32,9 +36,7 @@ async function SiteHeader() {
         aria-label={translate('Common.brandHome')}
         className="inline-flex min-h-layout-44 shrink-0 items-center"
       >
-        <SiteLogo
-          className={cn(styles.logo, 'h-auto w-[132px] nav-language:w-[152px]')}
-        />
+        <SiteLogo className={cn(styles.logo, SITE_BAR_LOGO_CLASS)} />
       </Link>
       <SiteNavigation
         label={translate('Common.mainNavigation')}
@@ -60,6 +62,7 @@ async function SiteHeader() {
         >
           {translate('Landing.apartments.label')}
         </LinkButton>
+        <MobileMenu />
       </div>
     </SiteHeaderFrame>
   );

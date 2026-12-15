@@ -9,7 +9,7 @@ import { Link, usePathname } from '@/lib/i18n/navigation';
 
 const enabledLocales = locales.filter(locale => locale.isEnabled);
 
-function LocaleSwitcher({ className }) {
+function LocaleSwitcher({ className, linkClassName }) {
   const activeLocale = useLocale();
   const translate = useTranslations('Common');
   const pathname = usePathname();
@@ -36,7 +36,10 @@ function LocaleSwitcher({ className }) {
                 locale={targetLocale}
                 aria-current={ariaCurrent}
                 aria-label={`${shortLabel} · ${label}`}
-                className="inline-flex min-h-layout-44 items-center px-layout-6 text-button-small underline-offset-4 opacity-55 transition-opacity duration-control ease-smooth hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:underline aria-[current=page]:opacity-100"
+                className={cn(
+                  'inline-flex min-h-layout-44 items-center px-layout-6 text-button-small underline-offset-4 opacity-55 transition-opacity duration-control ease-smooth hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:underline aria-[current=page]:opacity-100',
+                  linkClassName
+                )}
               >
                 {shortLabel}
               </Link>

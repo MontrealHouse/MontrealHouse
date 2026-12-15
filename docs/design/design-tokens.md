@@ -163,7 +163,7 @@ One class sets the size, the line height, the weight and, where the role has one
 
 ### Fluid roles
 
-The size grows in a straight line between two anchor widths, **768 and 1600 px**, the same for every fluid role: below 768 the role keeps its minimum, from 1600 its maximum. The minimum and maximum are multiples of 4 (of 2 for the article text) taken from the prototype; the form is `clamp(min, min − 768·k + k·100vw, max)` with `k = (max − min) / 832`, written in rem. This is the one place where a text role reads `vw`.
+The fluid roles in the table grow between **768 and 1600 px**. Below 768 the role keeps its minimum, and from 1600 it keeps its maximum. The form is `clamp(min, min − 768·k + k·100vw, max)` with `k = (max − min) / 832`, written in rem.
 
 | Class | px, 768 → 1600 | Line height / weight / letter spacing | Use |
 | --- | --- | --- | --- |
@@ -174,13 +174,14 @@ The size grows in a straight line between two anchor widths, **768 and 1600 px**
 | `text-page-title` | 28 → 60 | 1.08 / 500 / −0.025em | The title of a news page |
 | `text-h2` | 32 → 56 | 1.08 / 500 / −0.025em | Section headings (`Heading2`); "All news" at the end of a news page |
 | `text-kicker` | 20 → 44 | 1.05 / 400 / −0.02em | The hero line above the large word |
-| `text-menu-item` | 28 → 40 | 1.1 / 500 / −0.02em | Items of the full-screen menu |
 | `text-card-title-large` | 24 → 40 | 1.15 / 500 / −0.01em | The floor-plan dialog title; a wide tile's title |
 | `text-h3` | 24 → 32 | 1.1 / 500 / −0.01em | Sub-section headings (`Heading3`): awards, plans; a heading 2 inside a news text |
 | `text-panel-title` | 20 → 24 | 1.15 / 500 / −0.01em | The form title, the advantages panel; a heading 3 inside a news text |
 | `text-card-title` | 16 → 24 | 1.15 / 500 / −0.01em | Titles of tiles, news cards, terms, the call-to-action tile |
 | `text-figure-caption` | 16 → 24 | 1.3 / 400 | The caption under the large figure |
 | `text-article` | 18 → 20 | 1.6 / 400 | The text of a news article and of the editor |
+
+The full-screen menu uses the approved V3 role `text-menu-item`: `clamp(1.8rem, 7vw, 2.6rem)` (28.8–41.6 px), line height 1.45, weight 500 and letter spacing −0.02em.
 
 ### Fixed roles
 
@@ -191,6 +192,7 @@ The size grows in a straight line between two anchor widths, **768 and 1600 px**
 | `text-button` | 14 px / 1 / 500 / 0.08em | Buttons and text links — with `uppercase` |
 | `text-button-small` | 12 px / 1 / 500 / 0.08em | The small button size |
 | `text-functional` | 14 px / 1.3 / 400 | Functional text: the header phone, dialog facts, admin text |
+| `text-menu-phone` | 24 px / 1.45 / 300 | Sales phone in the full-screen menu |
 | `text-body` | 16 px / 1.45 / 400 | Body text (set on the public `<body>`) |
 | `text-input` | 18 px / 1.4 / 400 | The text inside a field |
 

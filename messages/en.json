@@ -4,7 +4,10 @@
     "languageSwitcher": "Site language",
     "home": "Back to home",
     "brandHome": "Montreal House — back to the top of the homepage",
-    "mainNavigation": "Main navigation"
+    "mainNavigation": "Main navigation",
+    "mobileMenu": "Mobile menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "Landing": {
     "skipToContent": "Skip to content",

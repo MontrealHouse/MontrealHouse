@@ -4,7 +4,10 @@
     "languageSwitcher": "Мова сайту",
     "home": "На головну",
     "brandHome": "Montreal House — на початок головної сторінки",
-    "mainNavigation": "Основна навігація"
+    "mainNavigation": "Основна навігація",
+    "mobileMenu": "Мобільне меню",
+    "openMenu": "Відкрити меню",
+    "closeMenu": "Закрити меню"
   },
   "Landing": {
     "skipToContent": "Перейти до вмісту",
