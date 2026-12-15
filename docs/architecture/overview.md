@@ -84,6 +84,21 @@ How the code applies it:
 - **Accounts screen.** `/admin/accounts` (`app/admin/(with-sidebar)/accounts/`) requires `Permission.MANAGE_ACCOUNTS` on its three pages and in both actions (`lib/accounts/create-account-action.js`, `lib/accounts/update-account-action.js`). It manages `marketing` accounts only: create sets the role on the server, and the update action refuses a `superadmin` record with `FORBIDDEN` whatever the form sent, so a superadmin changes only from the command line. An update that deactivates an account or sets a new password deletes that account's sessions in the same transaction, writes an audit row with only the changed fields (`password: true`, never the value) and returns the record without `passwordHash` (`ACCOUNT_SELECT` in `lib/accounts/queries.js`). The pages are built from the shared admin blocks in `components/admin/ui/` and the field layer in `components/ui/field/`; dates go through `next-intl` with the named formats of `lib/i18n/date-time-format.js` and the `Europe/Kyiv` time zone set in `lib/i18n/request.js`.
 - **Accounts from the command line.** `scripts/admin-account.js` (`pnpm admin:account`) creates an administrator of either role — the only way to create a `superadmin` — or sets a new password, which ends that account's sessions. It connects through `prisma/cli-client.js` on `DATABASE_URL_UNPOOLED` and refuses a database that is not local unless `--allow-remote` is passed.
 
+## Public forms
+
+The site has one callback form, in the contacts section of the landing page (decision F1). Its Server Action, `lib/leads/submit-lead-action.js`, works with and without JavaScript and checks a submission in this order:
+
+- **The locale** must be one of the enabled locales.
+- **The trap field** `dayOfWeek`, hidden from people, must be empty. A filled one gets the same thank-you answer as a real request and writes nothing.
+- **The shared zod schema** `lib/validation/leads/lead-form-schema.js` validates the fields, in the browser after submit and again on the server. The phone is parsed with `libphonenumber-js` (Ukrainian by default, any country with `+`) and stored as E.164; control characters are removed; an empty optional value becomes `null`.
+- **The limit per network address**, 10 requests in 10 minutes, counts only valid requests, in `AttemptWindow` like the sign-in attempts. Over the limit the visitor sees a message and nothing is written.
+
+Then the action stores one `Lead` row with both delivery statuses `pending` and sends nothing; delivery to the CRM and the e-mail copy is a separate step. After the response, `after()` removes expired `AttemptWindow` rows.
+
+The page address and the five UTM tags come from one source as a set, never mixed. With JavaScript, the browser keeps the tags of the page where the visit entered the site in `sessionStorage` (`lib/leads/visit-entry.js`, recorded on every public page) and the form sends them with the current page address in hidden fields. Without JavaScript the server takes both from the `Referer` header. A page address that is not `http` or `https` is stored as `null`.
+
+A malformed request — arguments that are not a form, or a broken Conform service field — is refused as invalid by the form wrapper `lib/server/with-form-action.js`, and only the event and the code reach the log.
+
 ## Media
 
 What the decisions fix (the news model B1, one Cloudinary account per environment K1, the clean-up sweep K2, the `cloudinary` SDK K3):

@@ -69,3 +69,34 @@ Every variant on the four section surfaces, at rest, hovered, focused from the k
 - Not checked: Save on the news form with photographs, because it needs an upload to the development Cloudinary account.
 - Nothing in this branch touched the form submission code (`use-app-form.js`, `account-form.jsx`, `news-form.jsx`); only the buttons' look changed, their `type` did not.
 - Next time it appears: note the page, what was pressed, and whether photographs were in the form; then reproduce with the submit-event log and fix in a task of its own.
+
+## Callback form (#17) — 15 December 2026
+
+- Reference: design commit `1a1450c` (`prototype/v3/index.html` 581–614, `style.css` 604–635 and 699–715, `site.js` 565–628, `NOTES.md`). The form is unchanged since `e1706bd`, the commit read for #16; the newer commits add the admin news prototype and a footer link only.
+- Differences from the issue snapshot: the prototype stores the interest as `flat` and `parking`, the code as `APARTMENT` and `PARKING`; the prototype has a demo note under the button, which is not carried over; the issue wireframe drew a phone placeholder, the prototype has none.
+
+### Decisions (the developer, 15 December 2026)
+
+- A field error stands in the label row after « · », as in the prototype. The consent error is text too; the prototype only underlines the consent label. The admin keeps its errors under the field.
+- Errors use the section's text colour, as the prototype's `currentColor` does; the error red cannot be read on the primary colour.
+- The fields are checked after submit, as in the prototype, not on leaving a field; each error clears while its field is corrected.
+- Chips use `text-functional` (14 px, weight 400) instead of `text-button`; the prototype has 13 px.
+- Gaps: the consent box and its label `gap-layout-12` (the prototype's 10 px has no token); the thank-you block `gap-layout-12 lg:gap-layout-18 xl:gap-layout-24` (1.5 steps); the thank-you text at most 30ch.
+- The phone field has no placeholder: the prototype has none, and the form accepts numbers of other countries.
+- The contacts section takes the primary surface in this task, to compare the form with the prototype; its two-column layout and the drawn frame stay with the contacts section task.
+- The parking button selects «Паркомісце» each time it opens the form; the other buttons leave the choice alone, as in the prototype.
+
+### Deliberate deviations from the prototype
+
+- The underline field has no focus ring; the line shows the focus, as the prototype's `outline: none`. The field draws both of its lines itself, as two backgrounds. A focus line on the wrapper over the field's border was rounded differently from the border at 125 % scale and looked twice as thick after the animation.
+- The consent box is a separate element, not `::after` on the `<input>`.
+- The keyboard ring of a chip and of the consent box uses the section's text colour, so it stays visible on a selected chip.
+- Field labels use the label role (0.1em letter spacing, weight 500) and the field text 18 px, as decided for #16; the prototype has 0.06em, weight 400 and 17 px.
+
+### Texts that are ours, not the client's
+
+- «Надсилаємо заявку» / «Sending your request» for screen readers, «підтвердьте згоду», «оберіть варіант зі списку», «не більше 120 символів», and the English field errors other than «required» and «check the number». To confirm with the client.
+
+### Checked — 15 December 2026
+
+- Chrome, production build, on the primary surface: the form at rest, in focus and with errors; at 125 % scale the line takes one device pixel at rest, during and after the focus animation, as in the prototype; no horizontal scroll at 375, 768 and 1440 px; keyboard; reduced motion.
