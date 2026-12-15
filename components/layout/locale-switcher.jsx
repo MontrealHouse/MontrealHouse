@@ -3,12 +3,13 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 
+import { cn } from '@/lib/cn';
 import { locales } from '@/lib/i18n/locales';
 import { Link, usePathname } from '@/lib/i18n/navigation';
 
 const enabledLocales = locales.filter(locale => locale.isEnabled);
 
-function LocaleSwitcher() {
+function LocaleSwitcher({ className }) {
   const activeLocale = useLocale();
   const translate = useTranslations('Common');
   const pathname = usePathname();
@@ -18,17 +19,16 @@ function LocaleSwitcher() {
   return (
     <nav
       aria-label={translate('languageSwitcher')}
-      className="flex justify-end"
+      className={cn('flex', className)}
     >
       <ul className="flex flex-wrap items-center">
-        {enabledLocales.map(({ code, label, shortLabel }, index) => {
+        {enabledLocales.map(({ code, label, shortLabel }) => {
           const isCurrent = code === activeLocale;
           const ariaCurrent = isCurrent ? 'page' : undefined;
           const targetLocale = isCurrent ? undefined : code;
 
           return (
             <li key={code} className="flex items-center">
-              {index > 0 ? <span aria-hidden="true">|</span> : null}
               <Link
                 href={href}
                 hrefLang={code}
@@ -36,7 +36,7 @@ function LocaleSwitcher() {
                 locale={targetLocale}
                 aria-current={ariaCurrent}
                 aria-label={`${shortLabel} · ${label}`}
-                className="inline-flex min-h-11 items-center px-2 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 aria-[current=page]:underline"
+                className="inline-flex min-h-layout-44 items-center px-layout-6 text-button-small underline-offset-4 opacity-55 transition-opacity duration-control ease-smooth hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:underline aria-[current=page]:opacity-100"
               >
                 {shortLabel}
               </Link>

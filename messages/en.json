@@ -2,7 +2,9 @@
   "Common": {
     "siteName": "Montreal",
     "languageSwitcher": "Site language",
-    "home": "Back to home"
+    "home": "Back to home",
+    "brandHome": "Montreal House — back to the top of the homepage",
+    "mainNavigation": "Main navigation"
   },
   "Landing": {
     "skipToContent": "Skip to content",

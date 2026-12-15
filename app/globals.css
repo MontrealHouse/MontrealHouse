@@ -89,6 +89,10 @@
   --spacing-icon-22: 22px;
   --spacing-icon-24: 24px;
 
+  --breakpoint-nav-language: 47.5rem;
+  --breakpoint-nav-phone: 97.5rem;
+  --breakpoint-nav-action: 112.5rem;
+
   --shadow-floating: 0 16px 40px rgb(from var(--color-brown) r g b / 0.22);
 
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);

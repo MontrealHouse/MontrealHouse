@@ -1,5 +1,3 @@
-import { getTranslations } from 'next-intl/server';
-
 import { About } from '@/components/home/about/about';
 import { Advantages } from '@/components/home/advantages/advantages';
 import { Apartments } from '@/components/home/apartments/apartments';
@@ -33,35 +31,25 @@ export const metadata = {
   },
 };
 
-export default async function Home() {
-  const translateLanding = await getTranslations('Landing');
-
+export default function Home() {
   return (
-    <>
-      <a
-        className="sr-only bg-grey text-foreground focus:not-sr-only focus:fixed focus:inset-s-layout-8 focus:inset-bs-layout-8 focus:z-100 focus:px-layout-16 focus:py-layout-12 focus:underline"
-        href="#main"
-      >
-        {translateLanding('skipToContent')}
-      </a>
-      <main id="main" tabIndex={-1}>
-        <Reveal>
-          <Hero />
-          <About />
-          <Location />
-          <Lifestyle />
-          <Architecture />
-          <Lobby />
-          <Advantages />
-          <Terraces />
-          <Apartments />
-          <Parking />
-          <Terms />
-          <Developer />
-          <News />
-          <Contacts />
-        </Reveal>
-      </main>
-    </>
+    <main id="main" tabIndex={-1} className="scroll-mt-header">
+      <Reveal>
+        <Hero />
+        <About />
+        <Location />
+        <Lifestyle />
+        <Architecture />
+        <Lobby />
+        <Advantages />
+        <Terraces />
+        <Apartments />
+        <Parking />
+        <Terms />
+        <Developer />
+        <News />
+        <Contacts />
+      </Reveal>
+    </main>
   );
 }

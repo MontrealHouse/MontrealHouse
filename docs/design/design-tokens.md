@@ -142,18 +142,18 @@ One class, a value that changes with the screen (redefined in `:root` under the 
 
 ## Breakpoints
 
-Tailwind's default breakpoints, unchanged: `sm` 40rem (640 px), `md` 48rem (768 px), `lg` 64rem (1024 px), `xl` 80rem (1280 px), `2xl` 96rem (1536 px). There are no custom breakpoints. Styles are mobile-first: the class without a prefix is the phone, a prefix adds the wider screen.
+Tailwind's default breakpoints, unchanged: `sm` 40rem (640 px), `md` 48rem (768 px), `lg` 64rem (1024 px), `xl` 80rem (1280 px), `2xl` 96rem (1536 px). The public navigation also uses `nav-language` 47.5rem (760 px), `nav-phone` 97.5rem (1560 px), and `nav-action` 112.5rem (1800 px). Styles are mobile-first: the class without a prefix is the phone, a prefix adds the wider screen.
 
 The prototype is written desktop-first with `max-width` queries. Translate them so:
 
 | In the prototype | Here |
 | --- | --- |
-| `@media (max-width: 759px)` | the phone value is the class without a prefix; the wider value takes `md:` |
+| `@media (max-width: 759px)` | the phone value is the class without a prefix; the wider value takes `md:`, or `nav-language:` for navigation language controls and the header logo width |
 | `@media (max-width: 1023px)` | the value below 1024 is the class without a prefix (or `md:`); the desktop value takes `lg:` |
 | `@media (max-width: 1279px)` | the value from 1280 takes `xl:` |
-| `@media (max-width: 1559px)` | the value from 1536 takes `2xl:` (the prototype switches at 1560) |
+| `@media (max-width: 1559px)` | the header phone shows its number from 1560 with `nav-phone:` |
 | `@media (max-width: 1151px)` (the widget dock) | `lg:` — the page padding reaches 24 px at 1024, which is what the dock needs |
-| `@media (min-width: 1800px)` (the header button) | decided by the header task |
+| `@media (min-width: 1800px)` (the header button) | the button appears from 1800 with `nav-action:` |
 | `@media (hover: hover) and (pointer: fine)` | nothing: Tailwind 4 applies `hover:` only where hover exists |
 | `@media (prefers-reduced-motion: reduce)` | nothing: the duration tokens are zero under reduced motion |
 
