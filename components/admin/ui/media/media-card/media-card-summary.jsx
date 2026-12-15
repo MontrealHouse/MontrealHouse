@@ -39,14 +39,14 @@ function MediaCardSummary({
   const detailLine = isStatusShown ? (
     <MediaAccessibleTextStatus statuses={toTextStatuses(textFields)} />
   ) : (
-    <p className="flex h-brand-48 items-center text-admin-body text-muted">
+    <p className="flex h-layout-48 items-center text-functional text-muted">
       {detail}
     </p>
   );
 
   const lineUnderName = changeNotice ? (
     <p
-      className="flex h-brand-48 items-center gap-brand-8 text-field-message text-info"
+      className="flex h-layout-48 items-center gap-layout-8 text-fine text-primary"
       role="status"
     >
       <Icon name={IconName.INFO} size={IconSize.SIZE_16} />
@@ -57,15 +57,15 @@ function MediaCardSummary({
   );
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-brand-4 self-start">
-      <p className="flex min-w-0 items-center gap-brand-8">
-        <span className="min-w-0 truncate text-functional text-ink">
+    <div className="flex min-w-0 flex-1 flex-col gap-layout-4 self-start">
+      <p className="flex min-w-0 items-center gap-layout-8">
+        <span className="min-w-0 truncate text-functional text-foreground">
           {name}
         </span>
         {nameBadge}
       </p>
       {uploadLine ? (
-        <div className="flex h-brand-48 items-center gap-brand-12">
+        <div className="flex h-layout-48 items-center gap-layout-12">
           {uploadLine}
         </div>
       ) : (

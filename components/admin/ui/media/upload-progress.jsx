@@ -27,9 +27,12 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
 
   return (
     <>
-      <div className="flex min-w-0 flex-1 flex-col text-admin-body">
-        <p className="flex gap-brand-8">
-          <span id={fileNameId} className="min-w-0 flex-1 truncate text-ink">
+      <div className="flex min-w-0 flex-1 flex-col text-functional">
+        <p className="flex gap-layout-8">
+          <span
+            id={fileNameId}
+            className="min-w-0 flex-1 truncate text-foreground"
+          >
             {upload.fileName}
           </span>
           <span className="text-muted">{fileSize}</span>
@@ -39,7 +42,7 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
           <progress
             value={upload.progress}
             aria-labelledby={fileNameId}
-            className="h-layout-6 w-full appearance-none overflow-hidden rounded-pill bg-brand-light [&::-moz-progress-bar]:rounded-pill [&::-moz-progress-bar]:bg-blue [&::-webkit-progress-bar]:bg-brand-light [&::-webkit-progress-value]:rounded-pill [&::-webkit-progress-value]:bg-blue"
+            className="[&::-moz-progress [&::-webkit-progress h-layout-6 w-full appearance-none overflow-hidden bg-grey [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-grey [&::-webkit-progress-value]:bg-primary"
           />
         </div>
       </div>

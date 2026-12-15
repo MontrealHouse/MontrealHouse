@@ -27,7 +27,7 @@ function ToolbarButton({
         aria-haspopup={ariaHasPopup}
         aria-labelledby={tooltipId}
         aria-pressed={isPressed}
-        className="inline-flex size-layout-36 items-center justify-center rounded-8 text-ink transition-colors duration-control ease-smooth hover:bg-paper inert:text-muted aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:hover:bg-transparent aria-pressed:bg-brand-light"
+        className="inline-flex size-layout-36 items-center justify-center text-foreground transition-colors duration-control ease-smooth hover:bg-grey inert:text-muted aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:hover:bg-transparent aria-pressed:bg-grey"
         data-toolbar-item
         tabIndex={tabIndex}
         type="button"

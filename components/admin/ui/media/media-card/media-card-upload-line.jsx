@@ -24,10 +24,7 @@ function MediaCardUploadLine({
   }
 
   return (
-    <p
-      role="alert"
-      className="min-w-0 flex-1 text-field-message text-field-error"
-    >
+    <p role="alert" className="min-w-0 flex-1 text-fine text-field-error">
       <FailedUpload
         fileName={failedFileName}
         reason={failureReason}

@@ -33,12 +33,12 @@ function Tooltip({ children, id, label }) {
       <span
         id={id}
         className={cn(
-          'absolute inset-x-0 top-full z-1 mx-auto w-max pt-brand-4',
+          'absolute inset-x-0 top-full z-1 mx-auto w-max pt-layout-4',
           visibilityClassName
         )}
         role="tooltip"
       >
-        <span className="block rounded-8 bg-ink px-brand-8 py-brand-4 text-admin-badge whitespace-nowrap text-white">
+        <span className="block bg-foreground px-layout-8 py-layout-4 text-label whitespace-nowrap text-white">
           {label}
         </span>
       </span>

@@ -58,7 +58,7 @@ function RichTextEditor({
       'aria-multiline': 'true',
       class: cn(
         styles.content,
-        'p-layout-20 text-admin-body text-ink inert:text-muted'
+        'p-layout-20 text-article text-foreground inert:text-muted'
       ),
     };
 
@@ -105,7 +105,7 @@ function RichTextEditor({
     >
       <div
         className={cn(
-          'rounded-8 border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-blue hover:border-muted inert:bg-paper',
+          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-muted inert:bg-grey',
           isInvalid &&
             'border-error focus-within:border-error hover:border-error'
         )}
@@ -116,7 +116,7 @@ function RichTextEditor({
           {isEmpty ? (
             <p
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 p-layout-20 text-admin-body text-muted"
+              className="pointer-events-none absolute inset-x-0 top-0 p-layout-20 text-article text-muted"
             >
               {placeholderText}
             </p>

@@ -17,7 +17,7 @@ async function Hero() {
         <RevealLine>{translate('titleFirstLine')}</RevealLine>{' '}
         <RevealLine>{translate('titleSecondLine')}</RevealLine>
       </Heading1>
-      <div className="flex flex-wrap gap-brand-8">
+      <div className="flex flex-wrap gap-layout-8">
         <a
           className="inline-flex min-h-layout-44 items-center text-button underline"
           href="#apartments"

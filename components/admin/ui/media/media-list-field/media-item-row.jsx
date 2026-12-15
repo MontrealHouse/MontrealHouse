@@ -19,9 +19,9 @@ const COVER_INDEX = 0;
 
 const DROP_LINE_CLASSES = {
   [DropPosition.BEFORE]:
-    'before:absolute before:start-0 before:end-0 before:-top-[7px] before:rounded-pill before:border-t-2 before:border-blue',
+    'before:absolute before:s before:border-t-2 before:border-primary',
   [DropPosition.AFTER]:
-    'after:absolute after:start-0 after:end-0 after:-bottom-[7px] after:rounded-pill after:border-t-2 after:border-blue',
+    'after:absolute after:s after:border-t-2 after:border-primary',
 };
 
 const HANDLE_ICON = (
@@ -64,7 +64,7 @@ function MediaItemRow({
   const isFrozen = isUploading || isLocked;
   const handleProps = isFrozen ? undefined : dragHandleProps;
   const dragBorderClassName = isDragging
-    ? 'border-dashed border-blue'
+    ? 'border-dashed border-primary'
     : undefined;
 
   const handlePositionChange = position => {
@@ -84,11 +84,11 @@ function MediaItemRow({
       {...handleProps}
       aria-hidden="true"
       className={cn(
-        'flex w-layout-44 shrink-0 cursor-grab justify-center self-stretch text-ink active:cursor-grabbing pointer-coarse:hidden',
+        'flex w-layout-44 shrink-0 cursor-grab justify-center self-stretch text-foreground active:cursor-grabbing pointer-coarse:hidden',
         isFrozen && 'cursor-not-allowed opacity-45'
       )}
     >
-      <span className="flex h-section-80 items-center">{HANDLE_ICON}</span>
+      <span className="flex h-layout-80 items-center">{HANDLE_ICON}</span>
     </span>
   );
 
@@ -97,7 +97,7 @@ function MediaItemRow({
   ) : null;
 
   const notice = hiddenErrorText ? (
-    <p role="alert" className="text-field-message text-field-error">
+    <p role="alert" className="text-fine text-field-error">
       {hiddenErrorText}
     </p>
   ) : null;
@@ -116,7 +116,7 @@ function MediaItemRow({
     <PositionSelect
       id={`${item.id}-position`}
       label={translate('position')}
-      className="w-brand-64"
+      className="w-layout-64"
       disabled={isFrozen}
       count={count}
       value={index + FIRST_POSITION}

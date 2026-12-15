@@ -58,7 +58,7 @@ function TranslationFields({
       <div
         key={code}
         {...getPanelProps(code)}
-        className="flex flex-col gap-brand-8"
+        className="flex flex-col gap-layout-8"
       >
         {translationFields.map(renderField)}
       </div>

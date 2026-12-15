@@ -15,3 +15,30 @@
 - The message files cover 167 interface and copy occurrences from `data-en` across the fourteen sections, all 29 image alternatives from `data-alt-en`, and all 15 accessible labels from `data-label-en`. They also carry the skip link and footer copyright. The English copyright, map and parking-scheme captions, and placeholder notes remain on the client review list.
 - Chrome rendered all fourteen anchors in order and scrolled to `#parking` on both locale routes at 375, 768 and 1440 px without horizontal overflow. The page also displayed the content with JavaScript disabled, with reduced motion, and without `IntersectionObserver`.
 - The shared reveal used a temporary entry-duration value during browser verification. It revealed offscreen blocks once and restored their static state when reduced motion was enabled. The checked-in styles take their duration from `--transition-duration-enter`. The animation remains dormant until an approved token provides that value.
+
+## Public tokens and buttons (#16) — 14–15 December 2026
+
+- Reference: prototype V3, design commit `e1706bd` (`prototype/v3/style.css`, `dock.css`, `news-post.css`, `index.html`, `news-post.html`, `NOTES.md`); the deployed prototype matches that commit. The prototype has no design-system catalogue: it declares 24 variables and writes every other value inline. The resulting tokens and the table "prototype value → token" are in [design-tokens.md](design-tokens.md).
+- Differences from the task's snapshot: six breakpoints, not five (the widget dock switches at 1152); 46 font sizes and 24 `clamp()` formulas, not about 40; about 70 transparent colours, not 30; the spacing step `x` is fluid (`clamp(8px, 1.05vw, 16px)`), which the px rule for spacing does not allow; the focus ring is global, so it reaches the admin; both layouts import one stylesheet, so the font and the ring cannot be public-only without extra code.
+
+### Decisions (the developer, 14–15 December 2026)
+
+- Section colours are four roles (background, foreground, muted, line, plus a stronger line for controls), redefined by `surface-blush`, `surface-dark` and `surface-primary`; the prototype's word "world" is not used.
+- Spacing is fixed px on breakpoints. The step `x` has three levels, 8 / 12 / 16 px from 0 / 1024 / 1280; the fixed off-grid values 6, 10, 14, 18, 26 px are tied to the step levels; rare multiples are rounded to the ten main ones (0.5 … 8). One spacing scale, `layout-*`.
+- Tailwind's default breakpoints, no custom ones: the dock switches at `lg`; the header button at 1800 px is left to the header task.
+- Text: fixed roles for small text in even pixels (13 → 14, 17 → 18, 11 → 12, 15 → 16); fluid roles for headings in one form, `clamp()` between the anchors 768 and 1600 px, with the minimum and maximum rounded to multiples of 4 and no rounding in between; thirteen fluid roles grouped by the type of element, not by the prototype's 24 formulas. No phone-only overrides; the button has a small size (12 px, 44 px high) for tight places. Letter spacing: 0.08em for buttons, 0.1em for labels.
+- Colours: the palette by name plus the roles `primary` and `on-primary`; one muted shade on dark, `#D8C2C1`; five transparent tokens (`line` 25 %, `line-strong` 40 %, three overlays 45 / 55 / 80 %), everything else in the component on a grid of 5; secondary text by colour, never by opacity; the disabled state 45 % for the site and the admin.
+- Motion: `control` 300 ms (the admin's 200 ms raised to it), `spatial` 500 ms, `enter` 1100 ms, `reveal` 800 ms; easing `smooth` (kept, the prototype's `--ease` is visually the same) and `sweep`.
+- Spacing roles: page padding, grid gap, section padding, section heading, label → heading, heading → text, button inline padding (symmetric instead of 20 / 18 px), header height 58 / 60 / 68 px (from 768 and 1024).
+- The square button stays 46 × 46 px as in the prototype.
+- The news article text is fluid, 18 → 20 px.
+- The focus ring: one global ring for the site and the admin, 1 px of the text colour at 4 px.
+- The admin moves onto the site's tokens (decision J2, 15 December): brown text, mauve secondary text, copper accents, square corners, the site's buttons and font; status colours stay. The admin's article editor shows the news text with the site's roles: `text-article`, a heading 2 as `text-h3`, a heading 3 as `text-panel-title` — to be checked on screen.
+- The font: Inter Tight from the Google Fonts repository, cut to the weights 300–600 and the Latin and Cyrillic subsets, served by `next/font/local`.
+- `Section` has three spacing variants: `regular`, `media` (no top padding, 2x bottom, no side padding on phones — the advantages and the panorama) and `none` (the hero). The apartments section (6x bottom) and the terms section on phones (64 px top) take `regular`.
+
+### Deliberate deviations from the prototype
+
+- The apartments section ends with the regular section padding, not 6x; the terms section on phones starts with 56 px, not 64 px. The apartments task checks on screen that the call-to-action tile does not press against the section's end.
+- On phones a fluid role keeps its minimum: the section heading is 32 px where the prototype shows 28.8 px at 320 px wide. Headings with long words are checked at 320 px.
+- The lines in a blush section are 25 % (the prototype has 26 %); the hairlines of 14–26 % are one `line` token.

@@ -16,7 +16,7 @@ function MediaCardPreview({
   const hasActions = areActionsShown && Boolean(onUpload);
 
   return (
-    <div className="flex shrink-0 flex-col items-center gap-brand-8">
+    <div className="flex shrink-0 flex-col items-center gap-layout-8">
       {thumbnail}
       {hasActions ? (
         <Tooltip label={uploadTooltip}>

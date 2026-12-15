@@ -3,16 +3,33 @@
 
 @theme static {
   --color-white: #ffffff;
-  --color-paper: #f5f5f1;
-  --color-ink: #111722;
-  --color-muted: #68717c;
-  --color-blue: #3161c4;
-  --color-info: var(--color-blue);
-  --color-navy: #060b25;
-  --color-indigo: #0d1760;
-  --color-brand-light: #dde2ea;
-  --color-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
-  --color-info-surface: #e8efff;
+  --color-copper: #ba503e;
+  --color-teal: #037275;
+  --color-grey: #eaeaea;
+  --color-blush: #f7e3e2;
+  --color-blush-muted: #d8c2c1;
+  --color-mauve: #7a4d4d;
+  --color-brown: #392526;
+  --color-on-primary: #fff6f5;
+  --color-primary: var(--color-copper);
+
+  --color-background: var(--color-grey);
+  --color-foreground: var(--color-brown);
+  --color-muted: var(--color-mauve);
+  --color-line: color-mix(in srgb, var(--color-brown) 25%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-brown) 40%, transparent);
+  --color-overlay-light: color-mix(
+    in srgb,
+    var(--color-brown) 45%,
+    transparent
+  );
+  --color-overlay: color-mix(in srgb, var(--color-brown) 55%, transparent);
+  --color-overlay-strong: color-mix(
+    in srgb,
+    var(--color-brown) 80%,
+    transparent
+  );
+
   --color-success: #174f3a;
   --color-success-surface: #e3f1e8;
   --color-warning: #895c16;
@@ -20,43 +37,48 @@
   --color-error: #b83232;
   --color-error-surface: #fbe9e9;
   --color-field-error: var(--color-error);
-  --color-filter-chip-text: color-mix(
-    in srgb,
-    var(--color-muted) 68%,
-    var(--color-ink)
-  );
   --color-admin-marker-on-selected: #f5c542;
-  --color-button-icon-hover-border: color-mix(
-    in srgb,
-    var(--color-brand-light) 72%,
-    var(--color-blue)
-  );
   --color-button-destructive-hover: color-mix(
     in srgb,
     var(--color-error) 82%,
-    var(--color-ink)
-  );
-  --color-control-border: color-mix(
-    in srgb,
-    var(--color-brand-light) 72%,
-    var(--color-blue)
+    var(--color-brown)
   );
 
-  --spacing-brand-4: 4px;
-  --spacing-brand-8: 8px;
-  --spacing-brand-12: 12px;
-  --spacing-brand-16: 16px;
-  --spacing-brand-24: 24px;
-  --spacing-brand-48: 48px;
-  --spacing-brand-64: 64px;
-  --spacing-brand-96: 96px;
+  --spacing-layout-4: 4px;
   --spacing-layout-6: 6px;
+  --spacing-layout-8: 8px;
+  --spacing-layout-12: 12px;
+  --spacing-layout-16: 16px;
+  --spacing-layout-18: 18px;
   --spacing-layout-20: 20px;
+  --spacing-layout-24: 24px;
+  --spacing-layout-28: 28px;
+  --spacing-layout-30: 30px;
+  --spacing-layout-32: 32px;
   --spacing-layout-36: 36px;
+  --spacing-layout-40: 40px;
   --spacing-layout-44: 44px;
+  --spacing-layout-46: 46px;
+  --spacing-layout-48: 48px;
+  --spacing-layout-52: 52px;
+  --spacing-layout-56: 56px;
+  --spacing-layout-60: 60px;
+  --spacing-layout-64: 64px;
+  --spacing-layout-72: 72px;
+  --spacing-layout-80: 80px;
+  --spacing-layout-96: 96px;
+  --spacing-layout-120: 120px;
+  --spacing-layout-128: 128px;
+
+  --spacing-grid: 16px;
+  --spacing-section: 56px;
+  --spacing-section-heading: 28px;
+  --spacing-eyebrow-heading: 20px;
+  --spacing-heading-text: 12px;
+  --spacing-control-inline: 12px;
+  --spacing-header: 58px;
+
   --spacing-alert-inset: 20px;
-  --spacing-section-80: 80px;
-  --spacing-section-120: 120px;
   --spacing-admin-editor: 200px;
   --spacing-admin-link-field: 420px;
 
@@ -67,46 +89,173 @@
   --spacing-icon-22: 22px;
   --spacing-icon-24: 24px;
 
-  --radius-8: 8px;
-  --radius-12: 12px;
-  --radius-16: 16px;
-  --radius-pill: 999px;
-
-  --shadow-floating: 0 16px 40px rgb(from var(--color-navy) r g b / 0.22);
-  --shadow-control-focus: 0 0 0 3px rgb(from var(--color-blue) r g b / 0.15);
+  --shadow-floating: 0 16px 40px rgb(from var(--color-brown) r g b / 0.22);
 
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-duration-control: 200ms;
+  --ease-sweep: cubic-bezier(0.77, 0, 0.18, 1);
+  --transition-duration-control: 300ms;
+  --transition-duration-spatial: 500ms;
+  --transition-duration-enter: 1100ms;
+  --transition-duration-reveal: 800ms;
 
-  --text-h3: 1.125rem;
-  --text-h3--line-height: 1.3;
-  --text-h3--font-weight: 600;
-  --text-control: 1rem;
-  --text-control--line-height: 1.45;
-  --text-control--font-weight: 500;
-  --text-functional: 0.875rem;
-  --text-functional--line-height: 1.45;
-  --text-functional--font-weight: 600;
-  --text-field-message: 0.75rem;
-  --text-field-message--line-height: 1rem;
-  --text-field-message--font-weight: 400;
-  --text-field-message--letter-spacing: 0.025rem;
-  --text-control-small: 0.875rem;
-  --text-control-small--line-height: 1.45;
-  --text-control-small--font-weight: 500;
+  --text-figure: clamp(9rem, -4.8462rem + 28.8462vw, 24rem);
+  --text-figure--line-height: 0.78;
+  --text-figure--font-weight: 300;
+  --text-figure--letter-spacing: -0.07em;
+  --text-display: clamp(2rem, -0.3077rem + 4.8077vw, 4.5rem);
+  --text-display--line-height: 1;
+  --text-display--font-weight: 300;
+  --text-display--letter-spacing: -0.035em;
+  --text-number: clamp(1.75rem, 0.3654rem + 2.8846vw, 3.25rem);
+  --text-number--line-height: 1;
+  --text-number--font-weight: 300;
+  --text-number--letter-spacing: -0.04em;
+  --text-number-small: clamp(1.25rem, 0.5577rem + 1.4423vw, 2rem);
+  --text-number-small--line-height: 1;
+  --text-number-small--font-weight: 300;
+  --text-number-small--letter-spacing: -0.03em;
+  --text-page-title: clamp(1.75rem, -0.0962rem + 3.8462vw, 3.75rem);
+  --text-page-title--line-height: 1.08;
+  --text-page-title--font-weight: 500;
+  --text-page-title--letter-spacing: -0.025em;
+  --text-h2: clamp(2rem, 0.6154rem + 2.8846vw, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--font-weight: 500;
+  --text-h2--letter-spacing: -0.025em;
+  --text-kicker: clamp(1.25rem, -0.1346rem + 2.8846vw, 2.75rem);
+  --text-kicker--line-height: 1.05;
+  --text-kicker--font-weight: 400;
+  --text-kicker--letter-spacing: -0.02em;
+  --text-menu-item: clamp(1.75rem, 1.0577rem + 1.4423vw, 2.5rem);
+  --text-menu-item--line-height: 1.1;
+  --text-menu-item--font-weight: 500;
+  --text-menu-item--letter-spacing: -0.02em;
+  --text-card-title-large: clamp(1.5rem, 0.5769rem + 1.9231vw, 2.5rem);
+  --text-card-title-large--line-height: 1.15;
+  --text-card-title-large--font-weight: 500;
+  --text-card-title-large--letter-spacing: -0.01em;
+  --text-h3: clamp(1.5rem, 1.0385rem + 0.9615vw, 2rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--font-weight: 500;
+  --text-h3--letter-spacing: -0.01em;
+  --text-panel-title: clamp(1.25rem, 1.0192rem + 0.4808vw, 1.5rem);
+  --text-panel-title--line-height: 1.15;
+  --text-panel-title--font-weight: 500;
+  --text-panel-title--letter-spacing: -0.01em;
+  --text-card-title: clamp(1rem, 0.5385rem + 0.9615vw, 1.5rem);
+  --text-card-title--line-height: 1.15;
+  --text-card-title--font-weight: 500;
+  --text-card-title--letter-spacing: -0.01em;
+  --text-figure-caption: clamp(1rem, 0.5385rem + 0.9615vw, 1.5rem);
+  --text-figure-caption--line-height: 1.3;
+  --text-figure-caption--font-weight: 400;
+  --text-article: clamp(1.125rem, 1.0096rem + 0.2404vw, 1.25rem);
+  --text-article--line-height: 1.6;
+  --text-article--font-weight: 400;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0.1em;
+  --text-fine: 0.75rem;
+  --text-fine--line-height: 1.45;
+  --text-fine--font-weight: 400;
   --text-button: 0.875rem;
   --text-button--line-height: 1;
-  --text-button--font-weight: 700;
-  --text-admin-body: 0.875rem;
-  --text-admin-body--line-height: 1.43;
-  --text-admin-body--font-weight: 400;
-  --text-admin-badge: 0.75rem;
-  --text-admin-badge--line-height: 1.667;
-  --text-admin-badge--font-weight: 600;
+  --text-button--font-weight: 500;
+  --text-button--letter-spacing: 0.08em;
+  --text-button-small: 0.75rem;
+  --text-button-small--line-height: 1;
+  --text-button-small--font-weight: 500;
+  --text-button-small--letter-spacing: 0.08em;
+  --text-functional: 0.875rem;
+  --text-functional--line-height: 1.3;
+  --text-functional--font-weight: 400;
+  --text-body: 1rem;
+  --text-body--line-height: 1.45;
+  --text-body--font-weight: 400;
+  --text-input: 1.125rem;
+  --text-input--line-height: 1.4;
+  --text-input--font-weight: 400;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter-tight);
+}
+
+:root {
+  --page-padding: 16px;
+  --focus-ring-width: 1px;
+  --focus-ring-offset: 4px;
+}
+
+@media (width >= --theme(--breakpoint-md)) {
+  :root {
+    --spacing-header: 60px;
+  }
+}
+
+@media (width >= --theme(--breakpoint-lg)) {
+  :root {
+    --page-padding: 24px;
+    --spacing-grid: 24px;
+    --spacing-section: 96px;
+    --spacing-section-heading: 60px;
+    --spacing-eyebrow-heading: 30px;
+    --spacing-heading-text: 18px;
+    --spacing-control-inline: 18px;
+    --spacing-header: 68px;
+  }
+}
+
+@media (width >= --theme(--breakpoint-xl)) {
+  :root {
+    --page-padding: 32px;
+    --spacing-grid: 32px;
+    --spacing-section: 128px;
+    --spacing-section-heading: 80px;
+    --spacing-eyebrow-heading: 40px;
+    --spacing-heading-text: 24px;
+    --spacing-control-inline: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition-duration-control: 0ms;
+    --transition-duration-spatial: 0ms;
+    --transition-duration-enter: 0ms;
+    --transition-duration-reveal: 0ms;
   }
+}
+
+@layer base {
+  :focus-visible {
+    outline: var(--focus-ring-width) solid currentColor;
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@utility surface-blush {
+  --color-background: var(--color-blush);
+}
+
+@utility surface-dark {
+  --color-background: var(--color-brown);
+  --color-foreground: var(--color-blush);
+  --color-muted: var(--color-blush-muted);
+  --color-line: color-mix(in srgb, var(--color-blush) 25%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-blush) 40%, transparent);
+}
+
+@utility surface-primary {
+  --color-background: var(--color-primary);
+  --color-foreground: var(--color-on-primary);
+  --color-muted: var(--color-on-primary);
+  --color-line: color-mix(in srgb, var(--color-on-primary) 40%, transparent);
+  --color-line-strong: color-mix(
+    in srgb,
+    var(--color-on-primary) 40%,
+    transparent
+  );
 }

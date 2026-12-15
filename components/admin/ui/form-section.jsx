@@ -18,7 +18,7 @@ function FormSection({
       className="flex min-w-0 flex-col gap-4 border p-4"
     >
       <header className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-brand-8">
+        <div className="flex flex-wrap items-center gap-layout-8">
           <h2 id={titleId}>{title}</h2>
           {meta}
           {scope ? <Badge variant={scopeVariant}>{scope}</Badge> : null}

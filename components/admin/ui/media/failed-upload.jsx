@@ -13,7 +13,7 @@ function FailedUpload({ fileName, onDismiss, reason }) {
   const dismissLabel = translate('dismissFailedUpload', { fileName });
 
   return (
-    <span className="flex items-center gap-brand-4">
+    <span className="flex items-center gap-layout-4">
       <span className="flex min-w-0 flex-1 flex-col">
         <span title={fileName} className="min-w-0 truncate">
           {fileName}
@@ -26,7 +26,7 @@ function FailedUpload({ fileName, onDismiss, reason }) {
         <Button
           variant={ButtonVariant.TEXT}
           aria-label={dismissLabel}
-          className="mx-0 -my-brand-4 size-icon-24 min-h-0 shrink-0 p-0 text-error hover:text-button-destructive-hover"
+          className="mx-0 -my-layout-4 size-icon-24 min-h-0 shrink-0 p-0 text-error hover:text-button-destructive-hover"
           onClick={onDismiss}
         >
           <Icon name={IconName.CLOSE} size={IconSize.SIZE_14} />

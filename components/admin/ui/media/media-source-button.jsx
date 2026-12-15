@@ -3,7 +3,7 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
 const BUTTON_CLASS =
-  'group flex min-h-brand-48 w-full items-center gap-brand-12 rounded-16 border border-line bg-white px-brand-16 py-brand-12 text-start transition-colors duration-control ease-smooth hover:border-muted disabled:cursor-not-allowed disabled:border-line disabled:bg-paper disabled:text-muted';
+  'group flex min-h-layout-48 w-full items-center gap-layout-12 border border-line bg-white px-layout-16 py-layout-12 text-start transition-colors duration-control ease-smooth hover:border-muted disabled:cursor-not-allowed disabled:border-line disabled:bg-grey disabled:text-muted';
 const ERROR_CLASS = 'border-error hover:border-error';
 
 function MediaSourceButton({
@@ -17,7 +17,7 @@ function MediaSourceButton({
   noteId,
   onClick,
 }) {
-  const iconClassName = hasError ? 'text-error' : 'text-blue';
+  const iconClassName = hasError ? 'text-error' : 'text-primary';
 
   return (
     <button
@@ -37,7 +37,7 @@ function MediaSourceButton({
         <span
           id={noteId}
           aria-hidden
-          className="ms-auto min-w-0 truncate text-field-message text-muted"
+          className="ms-auto min-w-0 truncate text-fine text-muted"
         >
           {note}
         </span>

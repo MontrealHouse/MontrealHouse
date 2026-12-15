@@ -26,17 +26,17 @@ function MediaCard({
   return (
     <div
       className={cn(
-        'flex items-start gap-brand-16 rounded-12 border border-line bg-white p-brand-12',
+        'flex items-start gap-layout-16 border border-line bg-white p-layout-12',
         className
       )}
     >
       {leading}
       {preview}
-      <div className="flex min-w-0 flex-1 flex-col gap-brand-12">
-        <div className="flex flex-wrap items-end gap-brand-16">
+      <div className="flex min-w-0 flex-1 flex-col gap-layout-12">
+        <div className="flex flex-wrap items-end gap-layout-16">
           {summary}
           {controls}
-          <div className="flex flex-col items-end justify-between gap-brand-8 self-stretch">
+          <div className="flex flex-col items-end justify-between gap-layout-8 self-stretch">
             <Badge variant={MEDIA_TYPE_BADGE_VARIANTS[mediaType]}>
               {translate(`type.${mediaType}`)}
             </Badge>
@@ -44,7 +44,7 @@ function MediaCard({
           </div>
         </div>
         {children ? (
-          <div hidden={!isOpen} className="flex flex-col gap-brand-12">
+          <div hidden={!isOpen} className="flex flex-col gap-layout-12">
             {children}
           </div>
         ) : null}

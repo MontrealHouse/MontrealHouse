@@ -164,15 +164,15 @@ function MediaListField({
       description={translate('description')}
       meta={counter}
     >
-      <div className="sticky top-0 z-1 flex flex-col gap-brand-16 border-b border-line bg-white pt-brand-8 pb-brand-16">
+      <div className="sticky top-0 z-1 flex flex-col gap-layout-16 border-b border-line bg-white pt-layout-8 pb-layout-16">
         <input {...fileInputProps} accept={IMAGE_FILE_POLICY.accept} />
         <div
           role="group"
           aria-labelledby={imagesLabelId}
-          className="flex flex-col gap-brand-8"
+          className="flex flex-col gap-layout-8"
         >
           <FieldLabel id={imagesLabelId}>{translate('images')}</FieldLabel>
-          <div className="flex flex-wrap items-center gap-brand-16">
+          <div className="flex flex-wrap items-center gap-layout-16">
             <MediaSourceButton
               className="w-auto flex-1"
               disabled={isFull}
@@ -215,12 +215,12 @@ function MediaListField({
           </div>
         </div>
         {isFull ? (
-          <p className="text-field-message text-muted">
+          <p className="text-fine text-muted">
             {translate('full', { max: maxItems })}
           </p>
         ) : null}
         {listErrorText ? (
-          <p role="alert" className="text-field-message text-error">
+          <p role="alert" className="text-fine text-error">
             {listErrorText}
           </p>
         ) : null}
@@ -258,11 +258,11 @@ function MediaListField({
         </Alert>
       ) : null}
       {isEmpty ? (
-        <p className="rounded-12 bg-paper p-brand-24 text-admin-body text-muted">
+        <p className="bg-grey p-layout-24 text-functional text-muted">
           {translate('empty')}
         </p>
       ) : (
-        <ul role="list" className="flex flex-col gap-brand-12">
+        <ul role="list" className="flex flex-col gap-layout-12">
           {items.map((item, index) => (
             <MediaPhotoItem
               key={item.key}

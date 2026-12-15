@@ -87,7 +87,7 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
     <div
       ref={ref}
       aria-label={translate('link.label')}
-      className="fixed inset-auto m-0 w-admin-link-field max-w-[calc(100vw-24px)] flex-col gap-brand-12 rounded-12 border border-line bg-white p-brand-12 text-ink shadow-floating open:flex"
+      className="fixed inset-auto m-0 w-admin-link-field max-w-[calc(100vw-24px)] flex-col gap-layout-12 border border-line bg-white p-layout-12 text-foreground shadow-floating open:flex"
       id={id}
       popover="auto"
       role="dialog"
@@ -104,7 +104,7 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
         onChange={handleChange}
         onKeyDown={handleKeyDown}
       />
-      <div className="flex gap-brand-8">
+      <div className="flex gap-layout-8">
         <Button onClick={handleApply}>{translate('link.apply')}</Button>
         {isOnLink ? (
           <Button variant={ButtonVariant.OUTLINE} onClick={handleRemove}>

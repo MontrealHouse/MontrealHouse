@@ -5,15 +5,15 @@ import { requireEntry } from '@/lib/helpers/require-entry';
 const DEFAULT_CLASS =
   'inline-flex min-h-11 items-center justify-center border px-4 disabled:cursor-not-allowed disabled:opacity-60';
 const VARIANT_BASE_CLASS =
-  'inline-flex min-h-layout-44 appearance-none items-center justify-center gap-brand-8 rounded-pill border-0 bg-transparent font-sans text-button transition-[color,background-color,border-color,box-shadow,scale] duration-control ease-smooth active:not-disabled:scale-97 disabled:cursor-not-allowed disabled:opacity-45';
+  'inline-flex min-h-layout-44 appearance-none items-center justify-center gap-layout-8 border-0 bg-transparent font-sans text-button transition-[color,background-color,border-color,box-shadow,scale] duration-control ease-smooth active:not-disabled:scale-97 disabled:cursor-not-allowed disabled:opacity-45';
 
 const VARIANT_CLASSES = {
   [ButtonVariant.OUTLINE]:
-    'border border-line px-brand-16 text-ink hover:border-blue hover:text-blue',
+    'border border-line px-layout-16 text-foreground hover:border-primary hover:text-primary',
   [ButtonVariant.TEXT]:
-    '-mx-brand-8 px-brand-8 text-ink hover:text-blue focus-visible:outline-offset-0',
+    '-mx-layout-8 px-layout-8 text-foreground hover:text-primary focus-visible:outline-offset-0',
   [ButtonVariant.ICON]:
-    'size-layout-44 border border-line bg-white p-0 text-ink hover:border-button-icon-hover-border hover:bg-info-surface',
+    'size-layout-44 border border-line bg-white p-0 text-foreground hover:border-line-strong hover:bg-blush',
 };
 
 const getVariantClass = variant => {

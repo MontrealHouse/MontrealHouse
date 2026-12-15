@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { LocaleSwitcher } from '@/components/layout/locale-switcher';
+import { interTight } from '@/lib/fonts';
 import { getEnabledLocale } from '@/lib/i18n/locales';
 import { routing } from '@/lib/i18n/routing';
 
@@ -32,8 +33,12 @@ export default async function LocaleLayout({ children, params }) {
   const { Common, Errors } = await getMessages();
 
   return (
-    <html lang={language.code} dir={language.dir}>
-      <body>
+    <html
+      lang={language.code}
+      dir={language.dir}
+      className={interTight.variable}
+    >
+      <body className="bg-background text-body text-foreground antialiased">
         <NextIntlClientProvider
           locale={language.code}
           messages={{ Common, Errors }}

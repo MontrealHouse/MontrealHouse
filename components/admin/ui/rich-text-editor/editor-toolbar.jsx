@@ -171,7 +171,7 @@ function EditorToolbar({ editor }) {
     <>
       <div
         aria-label={translate('toolbarLabel')}
-        className="sticky top-0 z-1 flex flex-wrap items-center gap-brand-4 rounded-t-8 border-b border-line bg-white p-brand-8 inert:bg-paper"
+        className="sticky top-0 z-1 flex flex-wrap items-center gap-layout-4 border-b border-line bg-white p-layout-8 inert:bg-grey"
         role="toolbar"
         onKeyDown={handleKeyDown}
       >

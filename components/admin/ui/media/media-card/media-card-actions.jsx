@@ -15,7 +15,7 @@ function MediaCardActions({
   toggleLabel,
 }) {
   return (
-    <div className="flex h-brand-48 items-center gap-brand-16">
+    <div className="flex h-layout-48 items-center gap-layout-16">
       <MediaRemoveButton
         disabled={isDisabled}
         label={removeLabel}

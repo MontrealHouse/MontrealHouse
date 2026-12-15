@@ -25,9 +25,7 @@ function LocaleMark({ className, status }) {
         />
       ) : null}
       {status === LocaleMarkStatus.MISSING ? (
-        <span
-          className={cn('size-brand-8 rounded-pill bg-warning', className)}
-        />
+        <span className={cn('size-layout-8 bg-warning', className)} />
       ) : null}
     </span>
   );
