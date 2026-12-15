@@ -70,7 +70,7 @@
   --spacing-layout-120: 120px;
   --spacing-layout-128: 128px;
 
-  --spacing-grid: 16px;
+  --spacing-gutter: 16px;
   --spacing-section: 56px;
   --spacing-section-heading: 28px;
   --spacing-eyebrow-heading: 20px;
@@ -198,7 +198,7 @@
 @media (width >= --theme(--breakpoint-lg)) {
   :root {
     --page-padding: 24px;
-    --spacing-grid: 24px;
+    --spacing-gutter: 24px;
     --spacing-section: 96px;
     --spacing-section-heading: 60px;
     --spacing-eyebrow-heading: 30px;
@@ -211,7 +211,7 @@
 @media (width >= --theme(--breakpoint-xl)) {
   :root {
     --page-padding: 32px;
-    --spacing-grid: 32px;
+    --spacing-gutter: 32px;
     --spacing-section: 128px;
     --spacing-section-heading: 80px;
     --spacing-eyebrow-heading: 40px;

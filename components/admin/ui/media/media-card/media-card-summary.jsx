@@ -1,7 +1,7 @@
 import { LocaleMarkStatus } from '@/components/admin/ui/locale-tabs/locale-mark-status';
 import { MediaAccessibleTextStatus } from '@/components/admin/ui/media/media-card/media-accessible-text-status';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { locales } from '@/lib/i18n/locales';
 
@@ -49,7 +49,7 @@ function MediaCardSummary({
       className="flex h-layout-48 items-center gap-layout-8 text-fine text-primary"
       role="status"
     >
-      <Icon name={IconName.INFO} size={IconSize.SIZE_16} />
+      <AdminIcon name={AdminIconName.INFO} size={IconSize.SIZE_16} />
       {changeNotice}
     </p>
   ) : (

@@ -1,6 +1,6 @@
 import { LocaleMarkStatus } from '@/components/admin/ui/locale-tabs/locale-mark-status';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
@@ -11,16 +11,16 @@ function LocaleMark({ className, status }) {
       className="flex size-icon-14 items-center justify-center"
     >
       {status === LocaleMarkStatus.WRITTEN ? (
-        <Icon
+        <AdminIcon
           className={cn('text-success', className)}
-          name={IconName.CIRCLE_CHECK}
+          name={AdminIconName.CIRCLE_CHECK}
           size={IconSize.SIZE_14}
         />
       ) : null}
       {status === LocaleMarkStatus.ERROR ? (
-        <Icon
+        <AdminIcon
           className={cn('text-error', className)}
-          name={IconName.TRIANGLE_ALERT}
+          name={AdminIconName.TRIANGLE_ALERT}
           size={IconSize.SIZE_14}
         />
       ) : null}

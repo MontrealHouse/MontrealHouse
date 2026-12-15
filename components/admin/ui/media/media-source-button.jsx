@@ -1,4 +1,4 @@
-import { Icon } from '@/components/ui/icon/icon';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
@@ -27,7 +27,7 @@ function MediaSourceButton({
       onClick={onClick}
       className={cn(BUTTON_CLASS, hasError && ERROR_CLASS, className)}
     >
-      <Icon
+      <AdminIcon
         name={icon}
         size={IconSize.SIZE_20}
         className={cn(iconClassName, 'group-disabled:text-muted')}

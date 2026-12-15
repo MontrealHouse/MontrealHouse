@@ -5,10 +5,10 @@ import { MediaCardActions } from '@/components/admin/ui/media/media-card/media-c
 import { MediaCardSummary } from '@/components/admin/ui/media/media-card/media-card-summary';
 import { DropPosition } from '@/components/admin/ui/media/media-list-field/drop-position';
 import { PositionSelect } from '@/components/admin/ui/position/position-select';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Badge } from '@/components/ui/badge/badge';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
@@ -25,7 +25,7 @@ const DROP_LINE_CLASSES = {
 };
 
 const HANDLE_ICON = (
-  <Icon name={IconName.ELLIPSIS_VERTICAL} size={IconSize.SIZE_24} />
+  <AdminIcon name={AdminIconName.ELLIPSIS_VERTICAL} size={IconSize.SIZE_24} />
 );
 
 function MediaItemRow({

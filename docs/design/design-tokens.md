@@ -120,7 +120,7 @@ One class, a value that changes with the screen (redefined in `:root` under the 
 | Token | Below 768 / 768 / 1024 / 1280 | Class | Role |
 | --- | --- | --- | --- |
 | `--page-padding` (`:root`) | 16 / 16 / 24 / 32 | `px-(--page-padding)` | The side padding of the page, the header and the footer (the prototype's `--m`, 2x) |
-| `--spacing-grid` | 16 / 16 / 24 / 32 | `gap-grid` | The column gap of the eight-column grid (`--gap`, 2x) |
+| `--spacing-gutter` | 16 / 16 / 24 / 32 | `gap-gutter` | The column gap of the eight-column grid (`--gap`, 2x). Not `grid`: Tailwind reads `inline-grid` as `inline-size: var(--spacing-grid)` |
 | `--spacing-section` | 56 / 56 / 96 / 128 | `py-section` | The vertical padding of a section (8x; 56 px on phones as in the prototype) — set by `Section`, never on a `<section>` |
 | `--spacing-section-heading` | 28 / 28 / 60 / 80 | `mb-section-heading` | From a section's head to its content (5x; 28 px on phones) |
 | `--spacing-eyebrow-heading` | 20 / 20 / 30 / 40 | `mb-eyebrow-heading` | From the label above a heading to the heading (2.5x) |
@@ -138,7 +138,7 @@ One class, a value that changes with the screen (redefined in `:root` under the 
 
 ### Icon sizes
 
-`--spacing-icon-14`, `-16`, `-18`, `-20`, `-22`, `-24` (px), read as `size-icon-14` and so on through `IconSize` (`components/ui/icon/icon-size.js`). A component passes `size={IconSize.SIZE_18}`, never a class.
+`--spacing-icon-14`, `-16`, `-18`, `-20`, `-22`, `-24` (px), read as `size-icon-14` and so on through `IconSize` (`components/ui/icon/icon-size.js`). A component passes `size={IconSize.SIZE_18}`, never a class. Both icon components read it: `Icon` (the site, the design team's sprite) and `AdminIcon` (the admin, lucide).
 
 ## Breakpoints
 
@@ -290,11 +290,11 @@ Weights 300, 400, 500, 600 come with the roles. Letter spacing: negative values 
 | --- | --- |
 | `--x` `clamp(8px, 1.05vw, 16px)` | the three step levels: 8 / 12 / 16 px |
 | `--m` (2x) | `px-(--page-padding)` |
-| `--gap` (2x) | `gap-grid` |
+| `--gap` (2x) | `gap-gutter` |
 | `--header-h` 68 / 60 / 58 | `h-header`, `scroll-mt-header` |
 | `calc(var(--x) * n)` | the multiple table under "The step of the prototype" |
 | section padding 8x (phones 56px); `.terms` 9x top, `.news` 7x top, `.apts` 6x bottom (phones `.terms` 64px top) | `Section spacing="regular"` (`py-section`) |
-| `.adv`, `.pano` padding `0 var(--m) var(--m)`, phones `0` | `Section spacing="media"` |
+| `.adv`, `.pano` padding `0 var(--m) var(--m)`, phones `0` | `Section spacing="media"` (the page padding stays on phones) |
 | `.section-head` margin 5x (phones 28px) | `mb-section-heading` |
 | `.label` margin 2.5x | `mb-eyebrow-heading` |
 | heading → paragraph 1.5x | `mb-heading-text` |
@@ -303,6 +303,20 @@ Weights 300, 400, 500, 600 come with the roles. Letter spacing: negative values 
 | fixed 4, 8, 12, 16, 20, 24, 28, 30, 32, 36, 40, 44, 48, 52, 56, 64, 120 px | the scale value of the same size |
 | fixed 6, 10, 14, 18, 26 px | tied to the step: 6 → 0.5x, 10 and 14 → 1x, 18 → 1.5x, 26 → 2x |
 | widths and heights bound to a layout (104, 132, 140, 160, 200 … 680 px, `max-width` in `ch`) | in the component: a geometry value, written where the layout needs it |
+
+### Buttons
+
+| Prototype | Here |
+| --- | --- |
+| `.btn.btn-solid` | `Button` / `LinkButton` with `variant={ButtonVariant.SOLID}` |
+| `.btn.btn-line` | `ButtonVariant.OUTLINE` |
+| `.btn.btn-invert` | `ButtonVariant.LIGHT` |
+| `.text-link` | `ButtonVariant.TEXT` |
+| `.square-btn` | `ButtonVariant.ICON` with an `Icon` inside and an `aria-label` |
+| `.square-btn.square-btn-light` | `ButtonVariant.ICON_LIGHT` |
+| the arrow `<svg class="icon"><use href="#i-arrow"/></svg>` after the text | `hasArrow` |
+| the phone-size `.btn` (12px, 44px high) | `size={ButtonSize.SMALL}` |
+| `<a class="btn …">` | `LinkButton`: `#anchor` → `<a>`, a site route → the locale `Link`, `https://…` → a new tab with `rel="noopener"` |
 
 ### Motion
 

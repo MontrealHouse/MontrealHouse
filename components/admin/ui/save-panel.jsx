@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useId } from 'react';
 
 import { Button } from '@/components/ui/button/button';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 
 const NO_DATES = [];
@@ -28,6 +29,7 @@ function SavePanel({
       <h2 id={titleId}>{title}</h2>
       {children}
       <Button
+        variant={ButtonVariant.OUTLINE}
         type="submit"
         form={formId}
         isPending={isPending}

@@ -18,7 +18,7 @@ async function Terraces() {
         <RevealLine>{translate('title')}</RevealLine>
       </Heading2>
       <RevealBlock>{translate('description')}</RevealBlock>
-      <Button variant={ButtonVariant.OUTLINE} disabled>
+      <Button variant={ButtonVariant.LIGHT} disabled>
         {translate('requestOffer')}
       </Button>
     </Section>

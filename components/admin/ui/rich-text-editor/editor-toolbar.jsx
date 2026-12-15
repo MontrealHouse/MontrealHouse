@@ -6,7 +6,7 @@ import { EditorMarkType } from '@/components/admin/ui/rich-text-editor/editor-ma
 import { EditorNodeType } from '@/components/admin/ui/rich-text-editor/editor-node-type';
 import { LinkField } from '@/components/admin/ui/rich-text-editor/link-field';
 import { ToolbarButton } from '@/components/admin/ui/rich-text-editor/toolbar-button';
-import { IconName } from '@/components/ui/icon/icon-name';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { AdminMessages } from '@/lib/admin/messages';
 import { findItemForKey } from '@/lib/ui/focus';
 import { getPopoverPosition } from '@/lib/ui/popover';
@@ -20,20 +20,20 @@ const TOOLBAR_GROUPS = [
   [
     {
       key: 'bold',
-      iconName: IconName.BOLD,
+      iconName: AdminIconName.BOLD,
       isActive: editor => editor.isActive(EditorMarkType.BOLD),
       run: chain => chain.toggleBold(),
     },
     {
       key: LINK_ITEM_KEY,
-      iconName: IconName.LINK,
+      iconName: AdminIconName.LINK,
       isActive: editor => editor.isActive(EditorMarkType.LINK),
     },
   ],
   [
     {
       key: 'heading2',
-      iconName: IconName.HEADING_2,
+      iconName: AdminIconName.HEADING_2,
       isActive: editor =>
         editor.isActive(EditorNodeType.HEADING, {
           level: RichTextHeadingLevel.H2,
@@ -42,7 +42,7 @@ const TOOLBAR_GROUPS = [
     },
     {
       key: 'heading3',
-      iconName: IconName.HEADING_3,
+      iconName: AdminIconName.HEADING_3,
       isActive: editor =>
         editor.isActive(EditorNodeType.HEADING, {
           level: RichTextHeadingLevel.H3,
@@ -53,19 +53,19 @@ const TOOLBAR_GROUPS = [
   [
     {
       key: 'bulletList',
-      iconName: IconName.LIST,
+      iconName: AdminIconName.LIST,
       isActive: editor => editor.isActive(EditorNodeType.BULLET_LIST),
       run: chain => chain.toggleBulletList(),
     },
     {
       key: 'orderedList',
-      iconName: IconName.LIST_ORDERED,
+      iconName: AdminIconName.LIST_ORDERED,
       isActive: editor => editor.isActive(EditorNodeType.ORDERED_LIST),
       run: chain => chain.toggleOrderedList(),
     },
     {
       key: 'quote',
-      iconName: IconName.TEXT_QUOTE,
+      iconName: AdminIconName.TEXT_QUOTE,
       isActive: editor => editor.isActive(EditorNodeType.QUOTE),
       run: chain => chain.toggleBlockquote(),
     },

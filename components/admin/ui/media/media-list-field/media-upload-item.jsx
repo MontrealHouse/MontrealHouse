@@ -6,10 +6,10 @@ import { getUploadErrorText } from '@/components/admin/ui/media/upload-error-tex
 import { UploadProgress } from '@/components/admin/ui/media/upload-progress';
 import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
 import { Tooltip } from '@/components/admin/ui/tooltip';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
@@ -96,7 +96,7 @@ function MediaUploadItem({
         className="size-layout-44 shrink-0 pointer-coarse:hidden"
       />
       <div className="flex h-layout-64 w-layout-96 shrink-0 items-center justify-center bg-grey text-foreground">
-        <Icon name={IconName.IMAGE} size={IconSize.SIZE_24} />
+        <AdminIcon name={AdminIconName.IMAGE} size={IconSize.SIZE_24} />
       </div>
       {isFailed ? (
         <>
@@ -109,7 +109,10 @@ function MediaUploadItem({
               className="flex gap-layout-8 text-functional text-error"
             >
               <span className="flex h-lh shrink-0 items-center text-foreground">
-                <Icon name={IconName.CIRCLE_X} size={IconSize.SIZE_16} />
+                <AdminIcon
+                  name={AdminIconName.CIRCLE_X}
+                  size={IconSize.SIZE_16}
+                />
               </span>
               {errorText}
             </p>
@@ -138,7 +141,7 @@ function MediaUploadItem({
                 aria-label={translateMediaFile('cancelUpload')}
                 onClick={handleCancel}
               >
-                <Icon name={IconName.CLOSE} size={IconSize.SIZE_18} />
+                <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_18} />
               </Button>
             </Tooltip>
           )}

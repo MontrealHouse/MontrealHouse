@@ -105,7 +105,9 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
         onKeyDown={handleKeyDown}
       />
       <div className="flex gap-layout-8">
-        <Button onClick={handleApply}>{translate('link.apply')}</Button>
+        <Button variant={ButtonVariant.OUTLINE} onClick={handleApply}>
+          {translate('link.apply')}
+        </Button>
         {isOnLink ? (
           <Button variant={ButtonVariant.OUTLINE} onClick={handleRemove}>
             {translate('link.remove')}

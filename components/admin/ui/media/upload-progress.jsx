@@ -1,10 +1,10 @@
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { Tooltip } from '@/components/admin/ui/tooltip';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { BYTES_PER_MEBIBYTE } from '@/lib/helpers/byte-units';
@@ -49,12 +49,12 @@ function UploadProgress({ fileNameId, onCancel, upload }) {
       {onCancel ? (
         <Tooltip label={translate('cancelUpload')}>
           <Button
-            variant={ButtonVariant.TEXT}
+            variant={ButtonVariant.ICON}
             aria-label={translate('cancelUpload')}
-            className="mx-0 text-error hover:text-button-destructive-hover"
+            className="border-0 text-error hover:not-disabled:bg-transparent hover:not-disabled:text-button-destructive-hover"
             onClick={onCancel}
           >
-            <Icon name={IconName.CLOSE} size={IconSize.SIZE_20} />
+            <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_20} />
           </Button>
         </Tooltip>
       ) : null}

@@ -35,10 +35,30 @@
 - The focus ring: one global ring for the site and the admin, 1 px of the text colour at 4 px.
 - The admin moves onto the site's tokens (decision J2, 15 December): brown text, mauve secondary text, copper accents, square corners, the site's buttons and font; status colours stay. The admin's article editor shows the news text with the site's roles: `text-article`, a heading 2 as `text-h3`, a heading 3 as `text-panel-title` — to be checked on screen.
 - The font: Inter Tight from the Google Fonts repository, cut to the weights 300–600 and the Latin and Cyrillic subsets, served by `next/font/local`.
-- `Section` has three spacing variants: `regular`, `media` (no top padding, 2x bottom, no side padding on phones — the advantages and the panorama) and `none` (the hero). The apartments section (6x bottom) and the terms section on phones (64 px top) take `regular`.
+- `Section` has three spacing variants: `regular`, `media` (no top padding; the page padding at the sides and the bottom at every width — the advantages and the panorama; the prototype drops the padding on phones, which the sections task may restore) and `none` (the hero). The apartments section (6x bottom) and the terms section on phones (64 px top) take `regular`.
 
 ### Deliberate deviations from the prototype
 
 - The apartments section ends with the regular section padding, not 6x; the terms section on phones starts with 56 px, not 64 px. The apartments task checks on screen that the call-to-action tile does not press against the section's end.
 - On phones a fluid role keeps its minimum: the section heading is 32 px where the prototype shows 28.8 px at 320 px wide. Headings with long words are checked at 320 px.
 - The lines in a blush section are 25 % (the prototype has 26 %); the hairlines of 14–26 % are one `line` token.
+- The `media` sections keep the page padding on phones, where the prototype has none.
+- Button variants are named by their look: `SOLID`, `OUTLINE`, `LIGHT`, `TEXT`, `ICON`, `ICON_LIGHT` (the prototype’s `.btn-solid`, `.btn-line`, `.btn-invert`, `.text-link`, `.square-btn`, `.square-btn-light`). The arrow also moves on keyboard focus, not only on hover; the focus ring of a button takes the section’s text colour, so it stays visible on a filled outline button. The admin uses the same buttons.
+
+### Button states — checked 15 December 2026
+
+Every variant on the four section surfaces, at rest, hovered, focused from the keyboard and disabled, in Chrome at 1482 px on a local page that is not committed.
+
+| Variant | Rest (light / dark / primary section) | Hover and keyboard focus | Disabled |
+| --- | --- | --- | --- |
+| `SOLID` | brown with grey text / blush with brown text / on-primary with copper text; 52 px high, 14 px uppercase | the section background slides in from the left (500 ms), the text takes the section's text colour, the arrow moves 3 px up and right | 45 % opacity, default cursor, no fill |
+| `OUTLINE` | a 1 px border and text in the section's text colour | the section's text colour slides in, the text takes the background colour | 45 %, no fill |
+| `LIGHT` | a blush plate with brown text on every section | brown slides in, the text turns blush | 45 %, no fill |
+| `TEXT` | uppercase text with a 1 px underline in the text colour | the underline retracts to the right, the arrow moves | 45 %, no animation (fixed during the check: the disabled text button had no state) |
+| `ICON` | 46 × 46, a border in the section's `line` colour | fills with the section's text colour, the icon takes the background colour | 45 %, no fill |
+| `ICON_LIGHT` | 46 × 46, blush border at 45 %, blush icon — for photographs and dark sections; invisible on a light section by design | fills blush, the icon turns brown | 45 %, no fill |
+
+- The focus ring of every variant is the section's text colour, 1 px at 4 px, visible on all four surfaces (measured after the 300 ms colour transition; the ring fades in with it).
+- The small size (`ButtonSize.SMALL`) is 44 px high with 12 px text.
+- With reduced motion the fill appears at once and the arrow does not move.
+- `LinkButton` renders the same classes: an anchor as `<a>`, an external address with `target="_blank"` and `rel="noopener"`.

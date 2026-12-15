@@ -28,7 +28,7 @@ async function Architecture() {
         paragraphKeys={ARCHITECTURE_PARAGRAPH_KEYS}
         translate={translate}
       />
-      <Button variant={ButtonVariant.OUTLINE} disabled>
+      <Button variant={ButtonVariant.LIGHT} disabled>
         {translate('requestConsultation')}
       </Button>
       <div id="mosaic" data-slot="architecture-mosaic" />

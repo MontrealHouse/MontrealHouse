@@ -10,14 +10,14 @@ import { useOpenRows } from '@/components/admin/ui/media/media-list-field/use-op
 import { MediaSourceButton } from '@/components/admin/ui/media/media-source-button';
 import { useMediaSource } from '@/components/admin/ui/media/use-media-source';
 import { useNewFailedSubmit } from '@/components/admin/ui/use-new-failed-submit';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { FieldLabel } from '@/components/ui/field/field-label';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { toMediaName } from '@/lib/cloudinary/media-name';
@@ -176,7 +176,7 @@ function MediaListField({
             <MediaSourceButton
               className="w-auto flex-1"
               disabled={isFull}
-              icon={IconName.UPLOAD}
+              icon={AdminIconName.UPLOAD}
               label={translate('upload')}
               note={translate('accepted', {
                 maxMebibytes: IMAGE_FILE_POLICY.maxMebibytes,
@@ -187,14 +187,14 @@ function MediaListField({
             />
             {hasCollapseAll ? (
               <Button
-                variant={ButtonVariant.OUTLINE}
+                variant={ButtonVariant.ICON}
                 className="group"
                 aria-expanded={hasOpen}
                 aria-label={collapseAllLabel}
                 onClick={handleCollapseAll}
               >
-                <Icon
-                  name={IconName.CHEVRON_DOWN}
+                <AdminIcon
+                  name={AdminIconName.CHEVRON_DOWN}
                   size={IconSize.SIZE_18}
                   className="transition-transform duration-control ease-smooth group-aria-expanded:rotate-180"
                 />

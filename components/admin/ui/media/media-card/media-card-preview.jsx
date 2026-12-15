@@ -1,8 +1,8 @@
 import { Tooltip } from '@/components/admin/ui/tooltip';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 function MediaCardPreview({
@@ -26,7 +26,7 @@ function MediaCardPreview({
             disabled={isDisabled}
             onClick={onUpload}
           >
-            <Icon name={IconName.UPLOAD} size={IconSize.SIZE_20} />
+            <AdminIcon name={AdminIconName.UPLOAD} size={IconSize.SIZE_20} />
           </Button>
         </Tooltip>
       ) : null}

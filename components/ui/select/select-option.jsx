@@ -1,5 +1,5 @@
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
@@ -52,7 +52,7 @@ function SelectOption({
     >
       <span>{option.label}</span>
       {isSelected ? (
-        <Icon name={IconName.CIRCLE_CHECK} size={IconSize.SIZE_16} />
+        <AdminIcon name={AdminIconName.CIRCLE_CHECK} size={IconSize.SIZE_16} />
       ) : null}
     </div>
   );

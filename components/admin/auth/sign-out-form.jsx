@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { Button } from '@/components/ui/button/button';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 import { logoutAction } from '@/lib/auth/logout-action';
 
@@ -9,7 +10,9 @@ async function SignOutForm() {
 
   return (
     <form action={logoutAction}>
-      <Button type="submit">{translate('signOut')}</Button>
+      <Button variant={ButtonVariant.OUTLINE} type="submit">
+        {translate('signOut')}
+      </Button>
     </form>
   );
 }

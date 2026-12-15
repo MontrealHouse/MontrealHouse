@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 import { Tooltip } from '@/components/admin/ui/tooltip';
-import { Icon } from '@/components/ui/icon/icon';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 function ToolbarButton({
@@ -34,7 +34,7 @@ function ToolbarButton({
         onClick={onClick}
         onFocus={onFocus}
       >
-        <Icon name={iconName} size={IconSize.SIZE_18} />
+        <AdminIcon name={iconName} size={IconSize.SIZE_18} />
       </button>
     </Tooltip>
   );
