@@ -1,5 +1,12 @@
 # Public site design findings
 
+## Lobby (#21) — 16 December 2026
+
+- The deployed HTML and CSS match design commit `613c961`. The section was checked at 375 × 812, 768 × 1024 and 1440 × 900. V3 has no design-system catalogue. Use the approved [project tokens](design-tokens.md) on the blush section surface. [Deployed V3](https://montreal-kohl.vercel.app/v3/) · [Design commit](https://github.com/dobzha/montreal/tree/613c9616083531416e87e58b7e84d7be22554df2/prototype/v3)
+- **Composition and photo.** Keep three paragraphs on the left and the portrait on the right from 1024 px, with the two columns vertically centred. Below 1024 px the photo follows the copy with a 40 px gap, compared with approximately 40–40.3 px in V3 at the checked widths. Keep the original 941 × 1671 daytime photograph in a 4:5 frame with `50% 28%` object position. The local WebP matches the design commit and uses the existing localized image alternatives.
+- **Tokens and motion.** At 375, 768 and 1440 px use vertical section padding of 56, 56 and 128 px and page insets of 16, 16 and 32 px. V3 uses about 56, 65 and 121 px vertically and 16, 16.1 and 30.2 px inline. Use the shared heading, label and body roles. The photo uses the approved 1100 ms clip reveal shared with About. V3 uses a 1300 ms clip and a separate 1800 ms image settle. The shared reveal shows the stationary photo with reduced motion or without JavaScript.
+- **Browser verification.** Both locales showed all three paragraphs, localized image alternatives and the same crop at all checked widths, with no horizontal overflow. The photo measured 343 × 429, 736 × 920 and 672 × 840 px, compared with 343 × 429, 736 × 920 and 675 × 843 px in V3. On scroll the image moved from fully clipped to visible and remained visible on returning to the section. Reduced motion was not emulated in the browser.
+
 ## Architecture and Recognition (#21) — 16 December 2026
 
 - The deployed HTML and CSS match design commit `613c961`. The section was checked at 375 × 812, 768 × 1024 and 1440 × 900. V3 has no design-system catalogue. Use the approved [project tokens](design-tokens.md) on the primary section surface. [Deployed V3](https://montreal-kohl.vercel.app/v3/) · [Design commit](https://github.com/dobzha/montreal/tree/613c9616083531416e87e58b7e84d7be22554df2/prototype/v3)
