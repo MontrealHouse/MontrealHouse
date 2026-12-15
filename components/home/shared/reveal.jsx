@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 import styles from './reveal.module.css';
 
-const REVEAL_SELECTOR = `.${styles.line}, .${styles.fade}`;
+const REVEAL_SELECTOR = `.${styles.line}, .${styles.fade}, .${styles.clip}`;
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
 const updateReveal = (entry, observer) => {

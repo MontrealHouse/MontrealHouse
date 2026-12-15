@@ -1,4 +1,5 @@
 const IconName = {
+  SIGN: 'sign',
   ARROW: 'i-arrow',
   EAST: 'i-east',
   WEST: 'i-west',
