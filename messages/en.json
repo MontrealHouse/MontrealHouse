@@ -320,8 +320,8 @@
       },
       "openLocation": "Open Location",
       "map": {
-        "interactiveLabel": "Interactive map: Montreal House, 83 Antonovycha Street, St. Nicholas Church, the metro and the Olympic National Sports Complex",
-        "diagramLabel": "Location diagram: Montreal House on Antonovycha Street, St. Nicholas Church, Olimpiiska and Palats Ukraina metro stations, the Olympic National Sports Complex, the Ukraine Palace of Arts",
+        "interactiveLabel": "Interactive map: Montreal House, 83 Antonovycha Street, St. Nicholas Church, Olimpiiska and Palats Ukraina metro stations, the Olympic National Sports Complex and the Ukraine Palace of Arts. Walking rings at 500 m and 1 km.",
+        "diagramLabel": "Location diagram: Montreal House on Antonovycha Street, St. Nicholas Church, Olimpiiska and Palats Ukraina metro stations, the Olympic National Sports Complex, the Ukraine Palace of Arts. The diagram shows routes to the metro and rings at 500 m and 1 km.",
         "innerRadius": "500 m",
         "outerRadius": "1 km",
         "olympicSportsComplex": "Olympic Sports Complex",
@@ -333,7 +333,19 @@
         "olimpiiskaStation": "Olimpiiska",
         "palatsUkrainaStation": "Palats Ukraina",
         "buildingName": "Montreal House",
-        "buildingAddress": "83 Antonovycha St."
+        "buildingAddress": "83 Antonovycha St.",
+        "interactiveAddress": "83 Antonovycha Street",
+        "olympicSportsComplexFull": "Olympic National Sports Complex",
+        "mapCanvas": "Map",
+        "ukrainePalaceShort": "Ukraine Palace",
+        "ukrainePalaceNote": "National Palace of Arts",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "resetBearing": "Reset bearing to north",
+        "attribution": "Map data sources",
+        "gestureWindows": "Use Ctrl + scroll to zoom the map",
+        "gestureMac": "Use ⌘ + scroll to zoom the map",
+        "gestureMobile": "Use two fingers to move the map"
       }
     },
     "news": {

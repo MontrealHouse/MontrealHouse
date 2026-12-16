@@ -77,6 +77,7 @@
   --spacing-heading-text: 12px;
   --spacing-control-inline: 12px;
   --spacing-header: 58px;
+  --spacing-location-step: clamp(8px, 1.05vw, 16px);
 
   --spacing-alert-inset: 20px;
   --spacing-admin-editor: 200px;
@@ -130,6 +131,13 @@
   --text-h2--line-height: 1.08;
   --text-h2--font-weight: 500;
   --text-h2--letter-spacing: -0.025em;
+  --text-location-h2: clamp(2rem, 3.5vw, 3.5rem);
+  --text-location-h2-narrow: clamp(1.8rem, 8.4vw, 2.4rem);
+  --text-location-copy-narrow: 0.9375rem;
+  --text-location-button: 0.8125rem;
+  --text-location-map-detail: 0.65625rem;
+  --text-location-map-address: 0.59375rem;
+  --text-location-map-metro: 0.625rem;
   --text-kicker: clamp(1.25rem, -0.1346rem + 2.8846vw, 2.75rem);
   --text-kicker--line-height: 1.05;
   --text-kicker--font-weight: 400;

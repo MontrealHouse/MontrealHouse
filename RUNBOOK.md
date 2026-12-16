@@ -75,6 +75,10 @@ curl -s -i -X POST -H "Content-Type: application/json" -d '{"folder":"news"}' ht
 
 The answer is `401` with `"ok":false` and `"code":"UNAUTHENTICATED"` in the body.
 
+### Public Location map (OpenFreeMap)
+
+The visitor's browser loads public OpenFreeMap tiles and glyphs when the Location section approaches the viewport. It needs no credentials. If those requests fail or WebGL is unavailable, the section displays the local SVG diagram and keeps the Google Maps link available.
+
 ---
 
 ## 4. Local development

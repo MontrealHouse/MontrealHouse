@@ -24,7 +24,7 @@
 
   .fade.entering {
     animation: fade-into-view var(--transition-duration-enter)
-      var(--ease-smooth) both;
+      var(--ease-smooth) var(--reveal-delay, 0ms) both;
   }
 
   .clip.awaitingView {
@@ -33,7 +33,7 @@
 
   .clip.entering {
     animation: clip-into-view var(--transition-duration-enter)
-      var(--ease-smooth) both;
+      var(--ease-smooth) var(--reveal-delay, 0ms) both;
   }
 }
 
