@@ -314,7 +314,7 @@
       },
       "openLocation": "Відкрити локацію",
       "map": {
-        "interactiveLabel": "Інтерактивна карта: Montreal House, вул. Антоновича, 83, костел Святого Миколая, метро і НСК «Олімпійський»",
+        "interactiveLabel": "Інтерактивна карта: Montreal House, вул. Антоновича, 83, костел Святого Миколая, станції метро «Олімпійська» і «Палац Україна», НСК «Олімпійський» і Палац «Україна»",
         "diagramLabel": "Схема розташування: Montreal House на вулиці Антоновича, костел Святого Миколая, метро «Олімпійська» і «Палац Україна», НСК «Олімпійський», Палац «Україна»",
         "innerRadius": "500 м",
         "outerRadius": "1 км",
@@ -327,7 +327,19 @@
         "olimpiiskaStation": "Олімпійська",
         "palatsUkrainaStation": "Палац Україна",
         "buildingName": "Montreal House",
-        "buildingAddress": "вул. Антоновича, 83"
+        "buildingAddress": "вул. Антоновича, 83",
+        "interactiveAddress": "вул. Антоновича, 83",
+        "olympicSportsComplexFull": "НСК «Олімпійський»",
+        "mapCanvas": "Карта",
+        "ukrainePalaceShort": "Палац «Україна»",
+        "ukrainePalaceNote": "Національний палац мистецтв",
+        "zoomIn": "Наблизити",
+        "zoomOut": "Віддалити",
+        "resetBearing": "Повернути на північ",
+        "attribution": "Джерела даних карти",
+        "gestureWindows": "Щоб змінити масштаб, тримайте Ctrl і прокручуйте",
+        "gestureMac": "Щоб змінити масштаб, тримайте ⌘ і прокручуйте",
+        "gestureMobile": "Рухайте карту двома пальцями"
       }
     },
     "news": {

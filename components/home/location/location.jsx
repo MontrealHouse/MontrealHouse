@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Paragraphs } from '@/components/home/shared/paragraphs';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
@@ -10,6 +10,8 @@ import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Section } from '@/components/ui/section/section';
+import { SectionSpacing } from '@/components/ui/section/section-spacing';
+import { cn } from '@/lib/cn';
 
 import {
   LOCATION_MAP_LABEL_KEYS,
@@ -18,8 +20,13 @@ import {
 } from './location-data';
 import { LocationMap } from './location-map';
 
+import styles from './location-map.module.css';
+
 async function Location() {
-  const translate = await getTranslations('Landing.location');
+  const [translate, locale] = await Promise.all([
+    getTranslations('Landing.location'),
+    getLocale(),
+  ]);
   const mapLabels = Object.fromEntries(
     LOCATION_MAP_LABEL_KEYS.map(key => [key, translate(`map.${key}`)])
   );
@@ -28,10 +35,15 @@ async function Location() {
     <Section
       id="location"
       titleId="loc-title"
-      className="grid gap-y-layout-40 lg:grid-cols-8 lg:gap-x-gutter lg:gap-y-0"
+      spacing={SectionSpacing.NONE}
+      className={cn(styles.section, 'grid lg:grid-cols-8')}
     >
-      <div className="grid min-w-0 content-start gap-layout-16 lg:col-span-3 lg:gap-layout-24 xl:gap-layout-32">
-        <RevealBlock className="flex items-center gap-layout-8 text-label uppercase">
+      <div
+        className={cn(styles.copy, 'grid min-w-0 content-start lg:col-span-3')}
+      >
+        <RevealBlock
+          className={cn(styles.label, 'flex items-center text-label uppercase')}
+        >
           <Icon
             name={IconName.SIGN}
             size={IconSize.SIZE_14}
@@ -39,11 +51,11 @@ async function Location() {
           />
           {translate('label')}
         </RevealBlock>
-        <Heading2 id="loc-title" className="mb-heading-text">
+        <Heading2 id="loc-title" className={styles.heading}>
           <RevealLine>{translate('title')}</RevealLine>
         </Heading2>
         <div
-          className="grid gap-layout-16 text-body lg:gap-layout-24 xl:gap-layout-32"
+          className={cn(styles.copy, 'grid text-body')}
           style={{ maxInlineSize: '46ch' }}
         >
           <Paragraphs
@@ -55,12 +67,12 @@ async function Location() {
           href={LOCATION_MAP_URL}
           variant={ButtonVariant.OUTLINE}
           hasArrow
-          className="mt-layout-8 justify-self-start lg:mt-layout-12 xl:mt-layout-16"
+          className={cn(styles.action, 'justify-self-start')}
         >
           {translate('openLocation')}
         </LinkButton>
       </div>
-      <LocationMap labels={mapLabels} />
+      <LocationMap labels={mapLabels} locale={locale} />
     </Section>
   );
 }
