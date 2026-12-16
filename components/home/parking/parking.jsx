@@ -48,14 +48,6 @@ async function Parking() {
         <RevealBlock className={styles.paragraph}>
           {translate('paragraphs.dailyUse')}
         </RevealBlock>
-        <ParkingDiagram
-          labels={{
-            title: translate('diagram.staticLabel'),
-            courtyard: translate('diagram.courtyardLevel'),
-            upper: translate('diagram.upperParkingLevel'),
-            lower: translate('diagram.lowerParkingLevel'),
-          }}
-        />
       </div>
       <ParkingModel
         labels={{
@@ -71,7 +63,16 @@ async function Parking() {
             charging: translate('diagram.charging'),
           },
         }}
-      />
+      >
+        <ParkingDiagram
+          labels={{
+            title: translate('diagram.staticLabel'),
+            courtyard: translate('diagram.courtyardLevel'),
+            upper: translate('diagram.upperParkingLevel'),
+            lower: translate('diagram.lowerParkingLevel'),
+          }}
+        />
+      </ParkingModel>
       <RevealBlock
         as="figure"
         hasClip

@@ -17,11 +17,11 @@ import styles from './apartments.module.css';
 
 const CONTACTS_ANCHOR = '#contacts';
 
-function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, plan }) {
+function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, opener, plan }) {
   const shouldOpenCallback = useRef(false);
   const { open } = useLeadEntry();
 
-  const requestCallback = () => {
+  const handleRequestCallback = () => {
     shouldOpenCallback.current = true;
     onClose();
   };
@@ -48,6 +48,7 @@ function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, plan }) {
       closeLabel={labels.close}
       onClose={onClose}
       onClosed={handleClosed}
+      opener={opener}
       className={cn(
         styles.dialog,
         'm-auto max-w-none overflow-auto border-0 bg-brown text-grey surface-dark'
@@ -99,7 +100,7 @@ function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, plan }) {
           <Button
             variant={ButtonVariant.LIGHT}
             hasArrow
-            onClick={requestCallback}
+            onClick={handleRequestCallback}
           >
             {labels.requestCall}
           </Button>

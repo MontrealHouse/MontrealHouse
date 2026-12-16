@@ -20,7 +20,7 @@ const LEVELS = [
   { y: 230, mark: 'lower' },
 ];
 
-function ParkingDiagram({ labels, className }) {
+function ParkingDiagram({ labels }) {
   const diagramRef = useRef(null);
 
   useEffect(() => {
@@ -49,12 +49,10 @@ function ParkingDiagram({ labels, className }) {
   return (
     <svg
       ref={diagramRef}
-      className={cn(
-        styles.diagram,
-        'mt-auto w-full overflow-visible text-brown',
-        className
-      )}
+      className="block size-full min-h-0 min-w-0 text-brown"
       viewBox="-115 30 431 368"
+      width="431"
+      height="368"
       role="img"
       aria-label={labels.title}
     >

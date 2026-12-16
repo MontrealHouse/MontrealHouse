@@ -19,6 +19,7 @@ function Modal({
   lockScroll,
   onClose,
   onClosed,
+  opener,
   title,
   titleClassName,
 }) {
@@ -30,7 +31,7 @@ function Modal({
     handleKeyDown,
     handlePointerCancel,
     handlePointerDown,
-  } = useDialog({ isOpen, lockScroll, onClose });
+  } = useDialog({ isOpen, lockScroll, onClose, opener });
 
   return (
     <dialog

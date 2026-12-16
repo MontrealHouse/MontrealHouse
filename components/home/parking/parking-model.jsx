@@ -14,7 +14,7 @@ import styles from './parking.module.css';
 
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
-function ParkingModel({ labels }) {
+function ParkingModel({ children, labels }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const animatorRef = useRef(null);
@@ -97,11 +97,13 @@ function ParkingModel({ labels }) {
     };
   }, []);
 
-  const toggleMotion = () => {
+  const handleToggleMotion = () => {
     pausedRef.current = !pausedRef.current;
     setIsPaused(pausedRef.current);
     syncRef.current?.();
   };
+  const photoAlt = isReady ? '' : labels.photoAlt;
+  const readyAttribute = isReady || undefined;
 
   return (
     <figure
@@ -109,16 +111,26 @@ function ParkingModel({ labels }) {
         styles.viewer,
         'relative overflow-clip border border-line bg-background'
       )}
-      data-parking-ready={isReady || undefined}
+      data-parking-ready={readyAttribute}
     >
       <div ref={containerRef} className="absolute inset-0">
         <Image
           {...PARKING_PHOTO}
-          alt={isReady ? '' : labels.photoAlt}
+          alt={photoAlt}
           fill
           loading="lazy"
           className={cn('object-cover', isReady && 'invisible')}
         />
+        {!isReady ? (
+          <div
+            className={cn(
+              styles.fallback,
+              'absolute grid place-items-center bg-grey/85'
+            )}
+          >
+            {children}
+          </div>
+        ) : null}
         <div
           role="img"
           aria-label={labels.model}
@@ -193,7 +205,7 @@ function ParkingModel({ labels }) {
           size={ButtonSize.SMALL}
           variant={ButtonVariant.OUTLINE}
           className="absolute inset-s-layout-12 inset-be-layout-12 bg-grey motion-reduce:hidden lg:inset-s-auto lg:inset-e-layout-24 lg:inset-be-layout-24"
-          onClick={toggleMotion}
+          onClick={handleToggleMotion}
         >
           {isPaused ? labels.resume : labels.pause}
         </Button>

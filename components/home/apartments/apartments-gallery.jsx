@@ -18,13 +18,15 @@ import { APARTMENTS_ACTIONS_KEY } from './apartments-data';
 import styles from './apartments.module.css';
 
 function ApartmentsGallery({ labels, moduleUrl, tiles }) {
-  const [activePlan, setActivePlan] = useState(null);
+  const [selection, setSelection] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  const openPlan = plan => {
-    setActivePlan(plan);
+  const handleOpenPlan = (plan, opener) => {
+    setSelection({ plan, opener });
     setIsOpen(true);
   };
+
+  const handleClosePlan = () => setIsOpen(false);
 
   return (
     <>
@@ -81,20 +83,23 @@ function ApartmentsGallery({ labels, moduleUrl, tiles }) {
                 <ApartmentCard
                   plan={tile}
                   labels={labels}
-                  onOpen={() => openPlan(tile)}
+                  onOpen={({ currentTarget }) =>
+                    handleOpenPlan(tile, currentTarget)
+                  }
                 />
               )}
             </li>
           );
         })}
       </ul>
-      {activePlan ? (
+      {selection ? (
         <ApartmentDialog
           isOpen={isOpen}
           labels={labels}
           moduleUrl={moduleUrl}
-          onClose={() => setIsOpen(false)}
-          plan={activePlan}
+          onClose={handleClosePlan}
+          opener={selection.opener}
+          plan={selection.plan}
         />
       ) : null}
     </>

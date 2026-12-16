@@ -19,13 +19,12 @@
   margin-block-start: calc(var(--parking-step) * 2);
 }
 
-.diagram {
-  max-inline-size: 380px;
-  padding-block-start: calc(var(--parking-step) * 4);
-}
-
-.section:has(.viewer[data-parking-ready]) .diagram {
-  display: none;
+.fallback {
+  inset-inline: var(--spacing-layout-12);
+  inset-block: var(--spacing-layout-12) var(--spacing-layout-52);
+  max-inline-size: 440px;
+  margin-inline: auto;
+  padding: var(--spacing-layout-8);
 }
 
 .viewer {
@@ -85,8 +84,8 @@
     margin-block-end: 0;
   }
 
-  .diagram {
-    max-inline-size: 440px;
+  .fallback {
+    inset-block: var(--spacing-layout-24) var(--spacing-layout-64);
   }
 
   .viewer {
