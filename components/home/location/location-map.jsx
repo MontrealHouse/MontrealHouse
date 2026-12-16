@@ -1,16 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
+import { SiteMap } from '@/components/home/shared/site-map/site-map';
 import { cn } from '@/lib/cn';
-
-import { mountLocationMap } from './location-map-engine';
 
 import styles from './location-map.module.css';
 
-import 'maplibre-gl/dist/maplibre-gl.css';
-
-function LocationDiagram({ labels, hidden }) {
+function LocationDiagram({ labels }) {
   const mapRef = useRef(null);
 
   useEffect(() => {
@@ -50,11 +47,10 @@ function LocationDiagram({ labels, hidden }) {
       ref={mapRef}
       role="img"
       aria-label={labels.diagramLabel}
-      aria-hidden={hidden}
       viewBox="0 0 600 520"
       width="600"
       height="520"
-      className={styles.diagram}
+      className="block size-full"
     >
       <g fill="none" className="stroke-line">
         <path d="M90 0L222 520M400 0L532 520M30 0L162 520M494 0L600 417" />
@@ -193,60 +189,6 @@ function LocationDiagram({ labels, hidden }) {
 }
 
 function LocationMap({ labels, locale }) {
-  const frameRef = useRef(null);
-  const canvasRef = useRef(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let removed = false;
-    let dispose;
-    const frame = frameRef.current;
-    const container = canvasRef.current;
-    const loadMap = async () => {
-      try {
-        const library = await import('maplibre-gl');
-        if (!removed) {
-          dispose = mountLocationMap({
-            library,
-            frame,
-            container,
-            locale,
-            labels,
-            onReady: setReady,
-          });
-        }
-      } catch {
-        if (!removed) {
-          setReady(false);
-        }
-      }
-    };
-
-    if (
-      typeof IntersectionObserver !== 'function' ||
-      typeof ResizeObserver !== 'function'
-    ) {
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          void loadMap();
-        }
-      },
-      { rootMargin: '600px 0px' }
-    );
-    observer.observe(frame);
-
-    return () => {
-      removed = true;
-      observer.disconnect();
-      dispose?.();
-    };
-  }, [labels, locale]);
-
   return (
     <figure
       className={cn(
@@ -254,16 +196,9 @@ function LocationMap({ labels, locale }) {
         'flex min-w-0 flex-col lg:col-span-4 lg:col-start-5'
       )}
     >
-      <div ref={frameRef} className={cn(styles.map, ready && styles.ready)}>
-        <div
-          ref={canvasRef}
-          className={styles.canvas}
-          role="region"
-          aria-label={labels.interactiveLabel}
-          inert={!ready}
-        />
-        <LocationDiagram labels={labels} hidden={ready} />
-      </div>
+      <SiteMap className={styles.map} labels={labels} locale={locale}>
+        <LocationDiagram labels={labels} />
+      </SiteMap>
     </figure>
   );
 }

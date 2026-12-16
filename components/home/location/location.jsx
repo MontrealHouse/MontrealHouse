@@ -3,6 +3,10 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Paragraphs } from '@/components/home/shared/paragraphs';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { SectionLabel } from '@/components/home/shared/section-label';
+import {
+  SITE_MAP_LABEL_KEYS,
+  SITE_MAP_URL,
+} from '@/components/home/shared/site-map/site-map-data';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { LinkButton } from '@/components/ui/link-button/link-button';
@@ -10,11 +14,7 @@ import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { cn } from '@/lib/cn';
 
-import {
-  LOCATION_MAP_LABEL_KEYS,
-  LOCATION_MAP_URL,
-  LOCATION_PARAGRAPH_KEYS,
-} from './location-data';
+import { LOCATION_PARAGRAPH_KEYS } from './location-data';
 import { LocationMap } from './location-map';
 
 import styles from './location-map.module.css';
@@ -25,7 +25,7 @@ async function Location() {
     getLocale(),
   ]);
   const mapLabels = Object.fromEntries(
-    LOCATION_MAP_LABEL_KEYS.map(key => [key, translate(`map.${key}`)])
+    SITE_MAP_LABEL_KEYS.map(key => [key, translate(`map.${key}`)])
   );
 
   return (
@@ -54,7 +54,7 @@ async function Location() {
           />
         </div>
         <LinkButton
-          href={LOCATION_MAP_URL}
+          href={SITE_MAP_URL}
           variant={ButtonVariant.OUTLINE}
           hasArrow
           className={cn(styles.action, 'justify-self-start')}

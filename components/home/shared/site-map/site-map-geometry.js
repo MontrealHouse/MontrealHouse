@@ -1,4 +1,4 @@
-import reference from './location-map-reference.json';
+import reference from './site-map-reference.json';
 
 // V3's camera is unchanged. The pin and walking distances use 83 Antonovycha Street.
 const {

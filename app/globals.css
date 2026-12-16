@@ -204,6 +204,10 @@
   --text-functional: 0.875rem;
   --text-functional--line-height: 1.3;
   --text-functional--font-weight: 400;
+  --text-contact-phone: clamp(2rem, 4.2vw, 4.4rem);
+  --text-contact-phone--line-height: 1;
+  --text-contact-phone--font-weight: 300;
+  --text-contact-phone--letter-spacing: -0.035em;
   --text-menu-phone: 1.5rem;
   --text-menu-phone--line-height: 1.45;
   --text-menu-phone--font-weight: 300;

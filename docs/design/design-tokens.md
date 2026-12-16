@@ -171,6 +171,7 @@ The fluid roles in the table grow between **768 and 1600 px**. Below 768 the rol
 | `text-number` | 28 → 52 | 1 / 300 / −0.04em | Figures in tiles, terms and developer statistics; the apartment area |
 | `text-developer-stat` | 28.8 → 49.6 | 1 / 300 / −0.04em | Developer figures in V3, capped to the cell for long values |
 | `text-developer-caption` | 13 | 1.45 / 400 | Developer figure descriptions in V3 |
+| `text-contact-phone` | 32 → 70.4 | 1 / 300 / −0.035em | Contacts telephone link in V3 |
 | `text-number-small` | 20 → 32 | 1 / 300 / −0.03em | The area in a 4 : 3 plan tile |
 | `text-page-title` | 28 → 60 | 1.08 / 500 / −0.025em | The title of a news page |
 | `text-h2` | 32 → 56 | 1.08 / 500 / −0.025em | Section headings (`Heading2`); "All news" at the end of a news page |
