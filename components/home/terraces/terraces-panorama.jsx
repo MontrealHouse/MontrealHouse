@@ -52,7 +52,7 @@ function TerracesPanorama({ alt }) {
     };
   }, []);
 
-  const finish = ({ target, currentTarget }) => {
+  const handleAnimationEnd = ({ target, currentTarget }) => {
     if (target.hasAttribute('data-louvre-last')) {
       currentTarget.classList.remove(styles.opening);
     }
@@ -66,22 +66,31 @@ function TerracesPanorama({ alt }) {
         'relative aspect-4/5 overflow-clip md:absolute md:inset-0 md:aspect-auto'
       )}
       style={{ '--terraces-clip': `url("#${clipId}")` }}
-      onAnimationEnd={finish}
+      onAnimationEnd={handleAnimationEnd}
     >
-      <svg className="pointer-events-none absolute size-0" aria-hidden="true">
+      <svg
+        className="pointer-events-none absolute size-0"
+        aria-hidden="true"
+        width="0"
+        height="0"
+      >
         <defs>
           <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-            {TERRACES_FINS.map(({ start, width, delay, isLast }) => (
-              <rect
-                key={start}
-                className={styles.fin}
-                x={start}
-                width={width}
-                height="1"
-                style={{ '--louvre-delay': delay }}
-                data-louvre-last={isLast ? '' : undefined}
-              />
-            ))}
+            {TERRACES_FINS.map(({ start, width, delay, isLast }) => {
+              const lastFin = isLast ? '' : undefined;
+
+              return (
+                <rect
+                  key={start}
+                  className={styles.fin}
+                  x={start}
+                  width={width}
+                  height="1"
+                  style={{ '--louvre-delay': delay }}
+                  data-louvre-last={lastFin}
+                />
+              );
+            })}
           </clipPath>
         </defs>
       </svg>

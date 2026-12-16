@@ -108,11 +108,12 @@ function AdvantagesStage({
   useEffect(() => {
     const rail = railRef.current;
     const panel = panelRef.current;
-    positionPanel(rail, panel, active);
-    keepCardInView(rail, active);
-    const observer = new ResizeObserver(() =>
-      positionPanel(rail, panel, active)
-    );
+    const syncRail = () => {
+      positionPanel(rail, panel, active);
+      keepCardInView(rail, active);
+    };
+    syncRail();
+    const observer = new ResizeObserver(syncRail);
     observer.observe(rail);
     observer.observe(panel);
 
@@ -168,11 +169,7 @@ function AdvantagesStage({
       setIsHovered(true);
     }
   };
-  const handleFocus = ({ target }) => {
-    if (target.matches(':focus-visible')) {
-      setHasFocus(true);
-    }
-  };
+  const handleFocus = () => setHasFocus(true);
   const handleBlur = ({ currentTarget, relatedTarget }) => {
     if (!currentTarget.contains(relatedTarget)) {
       setHasFocus(false);
@@ -182,6 +179,8 @@ function AdvantagesStage({
     onPointerEnter: handlePointerEnter,
     onPointerLeave: () => setIsHovered(false),
   };
+  const photoDirection = direction === NEXT ? 'forward' : 'backward';
+  const playbackLabel = isPaused ? resumeLabel : pauseLabel;
 
   return (
     <div
@@ -197,16 +196,18 @@ function AdvantagesStage({
         {cards.map(({ alt, number, phonePosition, src }, index) => {
           const isActive = active === index;
           const isPrevious = previous === index;
+          const photoAlt = isActive ? alt : '';
+          const loading = isActive ? 'eager' : 'lazy';
 
           return (
             <Image
               key={number}
               src={src}
-              alt={isActive ? alt : ''}
+              alt={photoAlt}
               aria-hidden={!isActive}
               fill
               sizes={IMAGE_SIZES}
-              loading={isActive ? 'eager' : 'lazy'}
+              loading={loading}
               className={cn(
                 styles.photo,
                 'object-cover',
@@ -217,7 +218,7 @@ function AdvantagesStage({
                   loaded[active] &&
                   styles.incoming
               )}
-              data-direction={direction === NEXT ? 'forward' : 'backward'}
+              data-direction={photoDirection}
               style={{ '--photo-phone-position': phonePosition }}
               onLoad={() =>
                 setLoaded(current => ({ ...current, [index]: true }))
@@ -249,28 +250,33 @@ function AdvantagesStage({
         className="relative z-3 col-span-full row-start-2 -mt-(--advantages-rail-overlap) flex snap-x snap-mandatory scroll-ps-(--page-padding) [scrollbar-width:none] gap-layout-8 overflow-x-auto overscroll-x-contain px-(--page-padding) pb-layout-12 motion-safe:scroll-smooth md:row-start-3 md:mt-0 md:grid md:snap-none md:scroll-ps-0 md:grid-cols-3 md:overflow-visible md:p-0 lg:grid-cols-6 lg:gap-layout-12 xl:gap-layout-16"
         {...interactionProps}
       >
-        {cards.map(({ icon, label, number }, index) => (
-          <button
-            key={number}
-            type="button"
-            aria-pressed={index === active}
-            aria-describedby={index === active ? 'adv-note' : undefined}
-            onClick={() => select(index)}
-            className="relative flex min-h-(--advantages-card-height) min-w-0 shrink-0 basis-(--advantages-card-width) snap-start flex-col items-start justify-between gap-layout-8 border border-blush/20 bg-overlay-light p-layout-12 text-start backdrop-blur-lg backdrop-saturate-110 transition-colors duration-spatial ease-smooth hover:bg-brown/60 focus-visible:-outline-offset-4 aria-pressed:border-blush aria-pressed:bg-blush/15 aria-pressed:inset-ring aria-pressed:inset-ring-blush xl:p-layout-20"
-          >
-            <Icon
-              name={icon}
-              size={IconSize.SIZE_22}
-              stroke={IconStroke.THIN}
-            />
-            <span className="absolute inset-e-layout-12 inset-bs-layout-12 text-label text-blush/75 tabular-nums xl:inset-e-layout-20 xl:inset-bs-layout-20">
-              {number}
-            </span>
-            <span className="max-w-full text-body wrap-break-word">
-              {label}
-            </span>
-          </button>
-        ))}
+        {cards.map(({ icon, label, number }, index) => {
+          const isActive = index === active;
+          const noteId = isActive ? 'adv-note' : undefined;
+
+          return (
+            <button
+              key={number}
+              type="button"
+              aria-pressed={isActive}
+              aria-describedby={noteId}
+              onClick={() => select(index)}
+              className="relative flex min-h-(--advantages-card-height) min-w-0 shrink-0 basis-(--advantages-card-width) snap-start flex-col items-start justify-between gap-layout-8 border border-blush/20 bg-overlay-light p-layout-12 text-start backdrop-blur-lg backdrop-saturate-110 transition-colors duration-spatial ease-smooth hover:bg-brown/60 focus-visible:-outline-offset-4 aria-pressed:border-blush aria-pressed:bg-blush/15 aria-pressed:inset-ring aria-pressed:inset-ring-blush xl:p-layout-20"
+            >
+              <Icon
+                name={icon}
+                size={IconSize.SIZE_22}
+                stroke={IconStroke.THIN}
+              />
+              <span className="absolute inset-e-layout-12 inset-bs-layout-12 text-label text-blush/75 tabular-nums xl:inset-e-layout-20 xl:inset-bs-layout-20">
+                {number}
+              </span>
+              <span className="max-w-full text-body wrap-break-word">
+                {label}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <div
@@ -282,6 +288,7 @@ function AdvantagesStage({
       >
         {cards.map(({ label, note, number }, index) => {
           const isActive = index === active;
+          const noteId = isActive ? 'adv-note' : undefined;
 
           return (
             <div
@@ -296,10 +303,7 @@ function AdvantagesStage({
                 {number} / {String(cards.length).padStart(COUNT_DIGITS, '0')}
               </span>
               <p className="text-panel-title">{label}</p>
-              <p
-                id={isActive ? 'adv-note' : undefined}
-                className="text-functional text-mauve"
-              >
+              <p id={noteId} className="text-functional text-mauve">
                 {note}
               </p>
             </div>
@@ -321,7 +325,7 @@ function AdvantagesStage({
             className="motion-reduce:hidden"
             onClick={() => setIsPaused(current => !current)}
           >
-            {isPaused ? resumeLabel : pauseLabel}
+            {playbackLabel}
           </Button>
           <Button
             variant={ButtonVariant.ICON_LIGHT}
