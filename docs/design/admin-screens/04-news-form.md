@@ -31,7 +31,7 @@ Both fields are optional in a draft and required by the publication guard (#24).
 2. Draft — the type archived: "Акції (архівовано)" in the field.
 3. Type — the list open: the placeholder, three active types (the chosen one with the `background` fill and ✓), the archived current type in `muted`.
 4. Error — the type is no longer available: the copper edge and square, the message in `foreground`.
-5. Marketing — no "Новий тип" and no note.
+5. Removed on 16 Dec 2026: both roles manage the news types, so every user sees "Новий тип" and its note; the variant without the link in the Figma frame is out of date.
 
 ## Keyboard and screen reader
 
