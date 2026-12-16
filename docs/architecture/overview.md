@@ -4,7 +4,7 @@ What the project is, what it is built with, how the code is laid out and what th
 
 ## What we build
 
-The website of the Montreal residential complex in Kyiv: a landing page of ten blocks, a news section (a list and a publication page, the latest items also in a slider on the landing page) and an admin in Ukrainian where the client's team manages news of three types — news, promotions and purchase offers — with a cover, a gallery and Ukrainian and English text (the news model, decision B1). Two locales, Ukrainian by default without a prefix and English under `/en` (decision E1). Form submissions are written to our database first and then delivered to the client's CRM and by e-mail (decision F1). The admin has two roles checked as permissions (decision C1).
+The website of the Montreal residential complex in Kyiv: a landing page of ten blocks, a news section (a publication page, with the latest items in a slider on the landing page) and an admin in Ukrainian where the client's team manages news with types it manages itself, with a cover, a gallery and Ukrainian and English text (the news model, decision B1). Two locales, Ukrainian by default without a prefix and English under `/en` (decision E1). Form submissions are written to our database first and then delivered to the client's CRM and by e-mail (decision F1). The admin has two roles checked as permissions (decision C1).
 
 ## Stack
 

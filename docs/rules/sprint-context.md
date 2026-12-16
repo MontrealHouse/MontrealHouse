@@ -8,14 +8,15 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 15 December 2026
+## Current handoff — 16 December 2026
 
-- **State:** #1–#5, #13, #15, #16 and #18 are merged into `dev`; #17, the callback form stored as a lead, is in a pull request. The renderer of #13 waits on the local branch `13-feat-add-rich-text-editor` for #24.
-- **Plan:** work runs 15–25 December. Lesia next: #23, delivery to the CRM and by e-mail (choose the mail library first), then #7, #24, #27. Viktor: #19–#22, #25–#26, #31.
-- **Decided on 15 December:** one token layer for the site and the admin; site icons from the designers' sprite, admin icons from lucide. The form stops spam with a trap field and a limit per address, without a time check, and checks its fields on submit, as in the prototype.
-- **Check at the start of the next task:** autofill leaves the form's trap field empty; a screen reader reads the form errors; an unreachable database shows the general error.
-- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); the browser check of the editor on `/admin/news/new`; #39.
-- **Blocked:** #7 waits for the names of the news types; the integrations and the launch tasks wait for the client.
+- **State:** #1–#5, #13 and #15–#21 are merged into `dev`. #7 is in progress on `7-feat-add-news-schema-and-admin-list`. The renderer of #13 waits on local branch `13-feat-add-rich-text-editor` for #24.
+- **Plan:** work runs 15–25 December. Lesia: #7, then #23 (choose the mail library first), #24, #37, #27. Viktor: #22, #25–#26, #31.
+- **Decided on 15 December:** one token layer for the site and the admin; site icons from the designers' sprite, admin icons from lucide. The form stops spam with a trap field and a limit per address, without a time check, and checks its fields on submit.
+- **Decided on 16 December:** the news types are a dictionary the superadmin manages in the admin (the screen is in #7), so #7 waits for nothing; no public news list page — the landing slider is the list (#37, moved to Sprint 3); from the designers' admin prototype only the look is taken, carried into Figma with its variables bound to the site's tokens.
+- **Check at the start of #7:** autofill leaves the form's trap field empty; a screen reader reads the form errors; an unreachable database shows the general error.
+- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); the browser check of the editor on `/admin/news/new`; #39; what the admin "Огляд" page shows.
+- **Blocked:** the integrations and the launch tasks wait for the client.
 - **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account before connecting it.
 
 ## Where the project is
@@ -40,7 +41,6 @@ Drop a row when it is answered.
 | The CRM API token, over a secure channel, and the CRM integration document | Switching on the CRM delivery (F1), #40 |
 | The Binotel, G+ widget and analytics scripts or identifiers | #28, #29, #30 |
 | Design approval of the home page | The home page, the remaining pages |
-| The name of the news section and its types in the design | The schema names and the types screen (B1) |
 
 ## Known facts easy to forget
 

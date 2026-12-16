@@ -1,6 +1,6 @@
 # MontrealHouse
 
-The website of the Montreal residential complex in Kyiv: a landing page, a news section and an admin where the client's team manages news, promotions and purchase offers in Ukrainian and English.
+The website of the Montreal residential complex in Kyiv: a landing page, a news section and an admin where the client's team manages news of the types it manages itself, in Ukrainian and English.
 
 Next.js 16 (App Router), React 19, plain JavaScript, Tailwind CSS 4, Prisma 7 on PostgreSQL, Cloudinary, `next-intl`.
 
