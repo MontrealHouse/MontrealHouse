@@ -229,6 +229,17 @@ Inter Tight, the prototype's font, served from our origin by `next/font/local` (
 
 There are no radius tokens: the design has square corners everywhere, the admin included.
 
+## Figma
+
+The admin Figma file "MontrealHouse Admin Panel" mirrors this token layer (16 Dec 2026, #7):
+
+- **Variables:** the collection "Tokens" with one mode "Desktop". Colours (27) as `color/<name>`, the five colours with a percentage as colours with that alpha, and the tokens that point to another token (`primary`, `background`, `foreground`, `muted`, `field-error`) as aliases. Spacing (42) as `spacing/<name>`, breakpoints (3) as `breakpoint/<name>` in px, durations (4) as `duration/<name>`, easings (2) as `ease/<name>`. A fluid token (`clamp()`) holds its value at 1440 px and keeps the formula in its description.
+- **Text styles:** one per text role, `text/<role>`, in Inter Tight at the role's size at 1440 px, line height, weight and letter spacing; the formula is in the description. `text/button` and `text/label` are uppercase, as every use of these roles in the admin. The seven `location-*` roles have a size only, as in code.
+- **Effect style:** `shadow/floating`.
+- **Binding a colour with alpha:** Figma copies the variable's alpha into the paint's opacity when the paint is bound. A bound paint of `line`, `line-strong` or an overlay must keep that opacity; setting it to 100 % draws the line in solid brown.
+
+When a token changes in `globals.css`, the variable or the style of the same name changes in the same task.
+
 ## Landing: prototype value → token
 
 For an agent or a developer who builds a landing section from the prototype: find the value here before writing a class. A value the table does not have is added through the developer's decision, never invented. The prototype's breakpoints are translated in "Breakpoints" above.

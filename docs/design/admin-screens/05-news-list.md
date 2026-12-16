@@ -1,0 +1,100 @@
+# 05. News list — spec
+
+The written half of the Figma frame "05. Усі новини — список (#7)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `24:3416`; the screen `24:3420`, the states `24:3860`). The frame shows the list at 1440 with six items and four states. This file holds what the frame cannot show. Together they are the brief for the list part of issue #7.
+
+- Route: `/admin/news`, for both roles (`Permission.MANAGE_NEWS`); the trash button for the superadmin only (`Permission.DELETE_NEWS`). Issue #7; "Open on the site" works from #24.
+- Status: **drawn and approved 16 Dec 2026.**
+- Style: the admin look of [../admin-design-findings.md](../admin-design-findings.md) on the file's variables and text styles.
+- Source of the pattern: the previous project's data table as built — the toolbar with the search and a row of labelled filter selects, the result count, the table, the seven-slot pagination, the empty and no-result rows.
+
+## Page
+
+| Area | Content |
+| --- | --- |
+| Header | "УСІ НОВИНИ" and the description "Новини сайту в порядку дати публікації: найновіша зверху, чернетки без дати — над усіма."; the main action "Нова публікація" (copper) → `/admin/news/new` |
+| Search | the field "Пошук новин" with the placeholder "Пошук за заголовком" and the button "Шукати"; a GET form with `role="search"`; it searches the titles in every locale |
+| Filters | a row of labelled selects under the search: "Тип" ("Усі типи", the types, "Без типу") and "Переклади" ("Усі", "Повні", "Бракує"). A change applies the filter at once and moves focus to the result count. "Очистити фільтри" appears when a search or a filter is applied |
+| Result count | "6 публікацій", with a search "0 публікацій за запитом «паркінг»", with several pages "160 публікацій · Сторінка 5 з 8"; `role="status"`, the focus target after a filter, a page change or a deletion |
+| Table | white, border and row lines `line`, the header `blush` |
+| Pagination | 20 rows a page; at the end of the table (`justify-end`); "Попередня сторінка", seven slots (first, last, the current with its neighbours, gaps "…"), "Наступна сторінка"; the current page is a brown button with `aria-current="page"`; an arrow at the first or last page is unavailable; no pagination when everything fits one page |
+
+Order: the publication date, newest first; an item without a date comes first, by its creation date; ties are broken by the creation date and then the id, so the pages are stable.
+
+The search, the filters and the page live in the address (`?q=&type=&translations=&page=`) and survive a reload. `type=none` selects the items without a type.
+
+## Columns
+
+| Column | Content |
+| --- | --- |
+| Заголовок | the title in Ukrainian, otherwise in the first locale that has one, otherwise "Без заголовка"; at most two lines, cut with an ellipsis (`line-clamp-2`), the whole title in `title`; a link to `/admin/news/[id]` with the pencil icon; the row header (`th scope="row"`) |
+| Тип | the type's name in Ukrainian as `text/functional` in `muted`; none — a muted dash |
+| Дата | the publication date (`DateTimeFormat.DATE`); none — a muted dash |
+| Переклади | a badge: "Повні" (`brand`) when every enabled locale has a title and a text, "Бракує EN" (`warning`) naming the missing locales |
+| Статус | "Чернетка" (`neutral`); the publication states come with #24 |
+| Збережено | the date and time of the last save and under it who saved (`text/fine`, `muted`) |
+| Actions | two square icon buttons: "Відкрити на сайті" ↗ (a link in a new tab for a published item; unavailable for a draft with the reason "Ще не на сайті") and "Видалити" 🗑 (superadmin only) |
+
+An empty value is a dash hidden from screen readers with the words "Без типу" / "Без дати" for them, as the previous project's empty value.
+
+## States in the frame
+
+1. Many items — page 5 of 8: the count with the page, the pagination at the end.
+2. No items yet: the header row and one row "Новин ще немає / Створіть першу публікацію, щоб показати її на сайті." with the outline action "Нова публікація" (the copper one stays in the page header).
+3. Nothing found: the search "паркінг", the type "Пропозиція", "Очистити фільтри"; one row "Жодна публікація не відповідає фільтрам / Змініть пошук або фільтри, чи очистьте їх." with "Очистити фільтри".
+4. Delete — the confirmation: "Видалити публікацію?", "Публікація: <title>", "Публікацію буде видалено назавжди разом із перекладами. Фото лишаться в медіатеці до автоматичного прибирання.", "Скасувати" and the brown "Видалити".
+
+## Behaviour
+
+- **Delete a draft** (#7): the trash opens the confirmation; focus starts on "Скасувати"; Escape and "Скасувати" close it and return focus to the trash. "Видалити" deletes the draft with its translations and media rows; the row is gone and focus moves to the count. A row whose item changed meanwhile is refused with the conflict message and the list reloads. A published item cannot be deleted (#24: "Спершу зніміть з публікації").
+- **Marketing** sees no trash button; the action answers "forbidden".
+- **Hover** on a row: `background`.
+
+## Keyboard and screen reader
+
+- Tab order: the main action → the search → "Шукати" → the filters → "Очистити фільтри" → per row: the title link, "Відкрити на сайті", "Видалити" → the pagination.
+- The table region is focusable and scrolls sideways at narrow widths; the header row has `scope="col"`.
+- The icon buttons have names: "Відкрити на сайті: <title>", "Видалити: <title>".
+
+## Narrow screens
+
+- 768 and 375: the table scrolls inside its region with the title first; the page does not scroll sideways. The search takes the full width; the filters wrap.
+
+## Copy — proposed
+
+Under `Admin.news` (list) and `Admin.table`:
+
+| Key | Text |
+| --- | --- |
+| `list.title` / `list.description` | Усі новини / Новини сайту в порядку дати публікації: найновіша зверху, чернетки без дати — над усіма. |
+| `list.newItem` | Нова публікація |
+| `list.count` | {count, plural, one {# публікація} few {# публікації} many {# публікацій} other {# публікації}} |
+| `list.countMatching` | {count, plural, …} за запитом «{query}» |
+| `list.emptyTitle` / `list.emptyText` | Новин ще немає / Створіть першу публікацію, щоб показати її на сайті. |
+| `list.noResultsTitle` / `list.noResultsText` | Жодна публікація не відповідає фільтрам / Змініть пошук або фільтри, чи очистьте їх. |
+| `list.columns.*` | Заголовок / Тип / Дата / Переклади / Статус / Збережено |
+| `list.noType` / `list.noDate` / `list.noTitle` | Без типу / Без дати / Без заголовка |
+| `list.openOnSite` / `list.notOnSite` | Відкрити на сайті: {title} / Ще не на сайті |
+| `list.delete` | Видалити: {title} |
+| `table.search` / `table.searchPlaceholder` / `table.searchSubmit` | Пошук новин / Пошук за заголовком / Шукати |
+| `table.clearFilters` | Очистити фільтри |
+| `table.countWithPage` | {count} · Сторінка {page} з {pageCount} |
+| `table.previousPage` / `table.nextPage` | Попередня сторінка / Наступна сторінка |
+| `translations.complete` / `translations.missing` | Повні / Бракує {locales} |
+| `confirm.deleteNewsTitle` / `.newsName` / `.deleteNewsConsequence` | Видалити публікацію? / Публікація: {title} / Публікацію буде видалено назавжди разом із перекладами. Фото лишаться в медіатеці до автоматичного прибирання. |
+
+## Components and folders — proposed
+
+The shared table of the previous project, ported for this list and the types screen (plan of #7, step 4): `components/admin/ui/table/` (`table-section`, `data-table`, `shared-columns`, `translations-badge`, `table-result-count`, `table-toolbar/`, `table-filter-list/`, `table-pagination/`, `publication-row-actions/delete-row-dialog`), and for this list `components/admin/news/news-columns.jsx`, `lib/news/queries.js`, `lib/news/delete-news-action.js`.
+
+## Token usage
+
+- Table: `white`, border and lines `line`, header `blush`, labels `text/label`; cells `text/functional`; the saved-by line `text/fine` `muted`; row padding `spacing/layout-8` vertical, `spacing/layout-16` horizontal; gaps `spacing/layout-16`.
+- Badges: `brand`, `warning`, `neutral` of the `Badge` master.
+- Icon buttons: the `Button` `icon` variant, 44 × 44, white with `overlay` border; "Відкрити на сайті" at 45 % when unavailable.
+- Pagination: `Button` `outline` and `secondary` at 44 × 44, `spacing/layout-8` gaps; gap marks `muted`.
+
+## System gaps and overrides
+
+- New icons in the `Icon` master: `arrowUpRight` and `chevronRight` (lucide `ArrowUpRight`, `ChevronRight`); `AdminIconName` gains them in code.
+- No pagination master: the bar is composed of `Button` instances.
+- The title cut to two lines is a text property of the frame (`maxLines`), not a text style.

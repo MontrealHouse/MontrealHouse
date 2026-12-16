@@ -1,0 +1,109 @@
+# 06. News types — spec
+
+The written half of the Figma frame "06. Типи новин — список і сторінки (#7)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `24:4697`; the list `24:4701`, the new type page `24:5215`, the edit page `24:5720`, the states `24:6255`). This file holds what the frame cannot show. Together they are the brief for the types screen of issue #7.
+
+- Routes: `/admin/news/types` (list), `/admin/news/types/new`, `/admin/news/types/[id]`; every page and action needs `Permission.MANAGE_NEWS_TYPES` (the superadmin). Issue #7.
+- Status: **drawn and approved 16 Dec 2026.**
+- Style: the admin look of [../admin-design-findings.md](../admin-design-findings.md) on the file's variables and text styles.
+- Source of the pattern: the previous project's topics screen as built (its spec 05, "As built", and the position control of its frame 05b): a page per record, archiving instead of deleting a used type, the position with a confirm button.
+
+## What a type is
+
+- A reference list, not published content: no status, no draft, no version.
+- A name in every enabled locale is required to create it; a disabled locale is optional. The name is unique per locale regardless of letter case and of spaces at the edges (the database refuses a duplicate; the form shows which locale is taken).
+- `isActive`: an archived type is not offered in the news form; the news that have it keep it and stay as they are. Archiving is how a used type leaves the list of choices, because a type with news cannot be deleted.
+- The slug is generated from the English name on create (`-2`, `-3` on a collision), never changes on rename and is never shown.
+- The order here is the order of the type select of the news form.
+
+## List — `/admin/news/types`
+
+| Area | Content |
+| --- | --- |
+| Header | "ТИПИ" and "Типи, які можна вибрати для публікації. Порядок тут — порядок у списку вибору у формі."; the main action "Новий тип" (copper) → `/admin/news/types/new` |
+| Toolbar | the search "Пошук типів" ("Пошук за назвою") with "Шукати"; filters "Переклади" (Усі / Повні / Бракує), "Активність" (Усі / Активні / Архівовані), "Використання" (Усі / Використовуються / Не використовуються) |
+| Result count | "4 типи", `role="status"`, the focus target after a filter, a move or a deletion |
+| Table | as the news list (frame 05): white, the header `blush`; every type in position order; no pagination (the list is short) |
+
+| Column | Content |
+| --- | --- |
+| Назва | the name in Ukrainian, a link with the pencil to the edit page; the row header |
+| Переклади | "Повні" (`brand`) or "Бракує EN" (`warning`) |
+| Новин | the number of news items with the type in their row or in their unpublished changes, drafts included; one item counts once |
+| Активність | "Активний" (`brand`) or "Архівовано" (`neutral`) |
+| Збережено | the date and time and who saved |
+| Позиція | a compact position select (72 × 44, the label "Позиція: <назва>" for screen readers) and the confirm button ✓, unavailable while the number equals the current position |
+| Delete | 🗑; unavailable for a type with news, still focusable, the reason "Використовується в {count} новинах. Архівуйте його." through `aria-describedby` and a tooltip |
+
+## Pages
+
+| Area | New type — `/admin/news/types/new` | Edit type — `/admin/news/types/[id]` |
+| --- | --- | --- |
+| Header | "← Типи"; "НОВИЙ ТИП" | "← Типи"; "РЕДАГУВАННЯ ТИПУ" with the type's name under it |
+| Card "Назви" + "Кожною мовою" | "Назва потрібна кожною мовою. Вона показується на бейджі новини на сайті й у списку вибору у формі."; "Назва — UA", "Назва — EN", each "Обов'язкове", up to 60 characters; placeholders "Наприклад, Динаміка будівництва" / "For example, Construction progress" | the same, filled |
+| Card "Доступність" | — | "Архівований тип не пропонується у формі публікації. Новини з ним його зберігають і лишаються на сайті."; the checkbox "Активний — пропонується у формі публікації" |
+| Panel "Тип" | "Збережіть, щоб додати тип у список."; Save (copper); "Скасувати" | created and saved dates with who; Save (copper), unavailable while nothing changed; the result "Зміни збережено" / "Немає змін для збереження" in the blush note |
+| On success | the list opens with the new type last | the page stays; a rename keeps the slug |
+
+## Behaviour
+
+- **Move**: choosing a position enables ✓; ✓ moves the type. The whole list is renumbered in one serializable transaction whatever the filter, with one audit row; the other types' "Збережено" does not change. Then "Переміщено на позицію {position} з {count}." is announced and focus returns to the select. A move against an order that changed meanwhile is dropped and the list reloads.
+- **Delete**: the confirmation "Видалити тип?", "Тип: <назва>", "Тип буде видалено назавжди разом із назвами. Жодна новина його не має.", "Скасувати" (focused first) and the brown "Видалити". The server checks the usage again; a type that gained a news item meanwhile is refused with the conflict message in the dialog. After the deletion focus moves to the result count.
+- **Refusals on the pages**: an empty required name — "Введіть назву." under the field; a name another type has in the same locale — "Тип з такою назвою вже є." under that locale's field; an expired session — the session alert above the form, the values kept.
+- **From the news form**: "Новий тип" under the type select opens the new type page in a new tab; the form reloads the types when its tab is visible again (frame 04).
+
+## States in the frame
+
+1. The position changed — ✓ ready.
+2. Delete unavailable — the type is used: the tooltip with the reason.
+3. Delete — the confirmation.
+4. New type — the name is taken in UA.
+
+## Keyboard and screen reader
+
+- List tab order: the main action → the search → the filters → per row: the name link, the position select, ✓, 🗑.
+- The confirm button's name: "Перемістити «<назва>» на позицію {position}"; the trash: "Видалити: <назва>".
+- Pages: the back link → the names → (edit) the checkbox → Save → Cancel; the panel follows the form in the DOM.
+
+## Narrow screens
+
+- The table scrolls inside its region with the name first; the page does not scroll sideways.
+- The pages stack the panel under the cards; the two name fields stack at 375.
+
+## Copy — proposed
+
+Under `Admin.newsTypes`:
+
+| Key | Text |
+| --- | --- |
+| `title` / `description` / `newType` | Типи / Типи, які можна вибрати для публікації. Порядок тут — порядок у списку вибору у формі. / Новий тип |
+| `count` | {count, plural, one {# тип} few {# типи} many {# типів} other {# типу}} |
+| `search` / `searchPlaceholder` | Пошук типів / Пошук за назвою |
+| `columns.name` / `.translations` / `.items` / `.active` / `.saved` / `.position` | Назва / Переклади / Новин / Активність / Збережено / Позиція |
+| `badges.active` / `badges.archived` | Активний / Архівовано |
+| `filters.active.*` / `filters.usage.*` | Активні, Архівовані / Використовуються, Не використовуються |
+| `positionLabel` / `move` / `moved` | Позиція: {name} / Перемістити «{name}» на позицію {position} / Переміщено на позицію {position} з {count}. |
+| `usedBy` | Використовується в {count, plural, one {# новині} other {# новинах}}. Архівуйте його. |
+| `newTitle` / `editTitle` / `back` | Новий тип / Редагування типу / Типи |
+| `names.title` / `.scope` / `.description` | Назви / Кожною мовою / Назва потрібна кожною мовою. Вона показується на бейджі новини на сайті й у списку вибору у формі. |
+| `nameLabel` / `namePlaceholder.uk` / `namePlaceholder.en` | Назва — {locale} / Наприклад, Динаміка будівництва / For example, Construction progress |
+| `availability.title` / `.description` / `active` | Доступність / Архівований тип не пропонується у формі публікації. Новини з ним його зберігають і лишаються на сайті. / Активний — пропонується у формі публікації |
+| `panel.title` / `panel.newNote` | Тип / Збережіть, щоб додати тип у список. |
+| `deleteTitle` / `typeName` / `deleteConsequence` | Видалити тип? / Тип: {name} / Тип буде видалено назавжди разом із назвами. Жодна новина його не має. |
+| `Errors.fields.typeNameTaken` / `.catalogNameRequired` / `.catalogNameTooLong` | Тип з такою назвою вже є. / Введіть назву. / Не більше {nameMax} символів. |
+
+## Components and folders — proposed
+
+As the plan of #7, step 4: the shared catalog pattern `components/admin/ui/catalog/` and `lib/admin/catalog/`, the position control `components/admin/ui/position/position-control.jsx`, and for this screen `lib/news-types/` (`type-catalog`, `create-type-action`, `update-type-action`, `move-type-action`, `delete-type-action`) with the pages under `app/admin/(with-sidebar)/news/types/`.
+
+## Token usage
+
+- Table, badges and icon buttons as frame 05.
+- The position select: `white`, border `overlay`, 72 × 44, `spacing/layout-12` padding, `text/functional`, the chevron 16 px; ✓ the `Button` `icon` variant, unavailable at 45 %.
+- Pages: cards without fill with border `line`; the inputs and the checkbox masters; the panel with the copper Save.
+- Tooltip: the `Tooltip` master (`foreground` fill, `white` `text/label`).
+
+## System gaps and overrides
+
+- No compact position select master: the select of the table is composed from tokens (the previous project had `PositionSelect` size small).
+- The row has one action button (🗑): edit is the name link, as in the news list; no row menu.
+- "Archived" uses the `neutral` badge (`blush-muted`), the same look as "Вимкнений" of the accounts.

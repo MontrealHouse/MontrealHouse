@@ -1,0 +1,80 @@
+# 04. News form — spec
+
+The written half of the Figma frame "04. Нова публікація — повна сторінка з карткою «Деталі публікації» (#7)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `24:2416`; the screen `24:2420`, the states `24:3173`). The frame shows the whole page of a new news item at 1440: the new card "Деталі публікації" with the type and the publication date, then the cards "Медіа" and "Зміст" of frames 02 and 03, and the publication panel. This file holds what the frame cannot show. Together they are the brief for the form part of issue #7.
+
+- Routes: `/admin/news/new` and `/admin/news/[id]`, for both roles (`Permission.MANAGE_NEWS`). Issue #7.
+- Status: **drawn and approved 16 Dec 2026.** A copy of frame 03 with the new card; frame 03 stays as the record of #13.
+- Style: the admin look of [../admin-design-findings.md](../admin-design-findings.md), "The admin look from the prototype (#7)", on the variables and text styles of the file ([../design-tokens.md](../design-tokens.md), "Figma").
+- Source of the pattern: the previous project's news form as built (its spec 04, "As built"): the type select with a link to the types page under it, and the date in the same card.
+
+## The card "Деталі публікації"
+
+| Field | Content |
+| --- | --- |
+| Header | "Деталі публікації" + the badge "Усі мови"; description "Тип і дата однакові для обох мов. Обидва поля можна заповнити пізніше — вони потрібні лише для публікації." |
+| Тип | `Select` (admin look), "Необов'язкове". Options: the active types in the order of the types screen, and the item's current type even when archived, shown "Назва (архівовано)". A new item shows the placeholder "Оберіть тип" |
+| Новий тип | under the select, only with `Permission.MANAGE_NEWS_TYPES`: the text link "Новий тип" with the `plus` icon and under it the note "Відкриється в новій вкладці. Поверніться сюди, щоб вибрати його." tied to the link by `aria-describedby`. It opens `/admin/news/types/new` in a new tab; when the form's tab becomes visible again the form asks the server for the types again |
+| Дата публікації | a date input, "Необов'язкове", today's date in Europe/Kyiv for a new item; the helper "Показується на сайті; за нею впорядковано список." Any date is accepted, a future one too: the date is a label and an order; publication is a manual action of #24 |
+
+Both fields are optional in a draft and required by the publication guard (#24). Two columns from the card's width up; one under the other on a narrow screen.
+
+## Behaviour
+
+- **Save of a new item** writes the draft and opens `/admin/news/[id]`; the panel shows "Чернетка · ще не на сайті", the created and saved dates and the result "Збережено".
+- **Type refused:** a type archived while the form was open and chosen again is refused on Save with "Цей тип більше недоступний. Оберіть інший." under the select; every other value stays. The item's current archived type is accepted.
+- **Empty type and date** are stored as `null`; the list shows "Без типу" and "Без дати" and orders an item without a date first.
+- **Stale form:** a Save against an older version is refused with the conflict message and keeps the values (the version rule of #7).
+
+## States in the frame
+
+1. New item — "Оберіть тип", today's date.
+2. Draft — the type archived: "Акції (архівовано)" in the field.
+3. Type — the list open: the placeholder, three active types (the chosen one with the `background` fill and ✓), the archived current type in `muted`.
+4. Error — the type is no longer available: the copper edge and square, the message in `foreground`.
+5. Marketing — no "Новий тип" and no note.
+
+## Keyboard and screen reader
+
+- Tab order: the back link → the type select → "Новий тип" → the date → the media card → the content card → Save → Cancel.
+- The select is the site's `Select`: a button with `role="combobox"` and a `listbox` popover; ↑ ↓, Home, End, Enter, Esc and typeahead; the chosen option has `aria-selected="true"`.
+- The error of a field is announced through `aria-describedby` of the field; the panel's state line is `role="status"`.
+
+## Narrow screens
+
+- 768: the sidebar above the content, the panel under the cards at full width; the two fields of "Деталі публікації" side by side.
+- 375: the two fields one under the other; the link and its note under the select; inputs stay at 16 px; no sideways scroll of the page.
+
+## Copy — proposed
+
+New strings for `messages/uk.json` under `Admin.news.form`:
+
+| Key | Text |
+| --- | --- |
+| `details.title` / `details.scope` / `details.description` | Деталі публікації / Усі мови / Тип і дата однакові для обох мов. Обидва поля можна заповнити пізніше — вони потрібні лише для публікації. |
+| `fields.type` / `fields.typePlaceholder` / `fields.typeArchivedOption` | Тип / Оберіть тип / {name} (архівовано) |
+| `fields.newType` / `fields.newTypeHint` | Новий тип / Відкриється в новій вкладці. Поверніться сюди, щоб вибрати його. |
+| `fields.publishedOn` / `fields.publishedOnHelper` | Дата публікації / Показується на сайті; за нею впорядковано список. |
+| `panel.draft` | Чернетка · ще не на сайті |
+| `Errors.fields.typeUnavailable` | Цей тип більше недоступний. Оберіть інший. |
+
+## Components and folders — proposed
+
+| Name | Path | What it is |
+| --- | --- | --- |
+| `NewsDetailsFields` | `components/admin/news/news-details-fields.jsx` | the card: the type select, the link, the date |
+| `SelectFormField` | `components/ui/form/select-form-field.jsx` | the Conform field over the site's `Select` (the form layer zone) |
+| `CatalogNewEntryLink` | `components/admin/ui/catalog/catalog-new-entry-link.jsx` | the link with the note, refreshes on return |
+
+## Token usage
+
+- Card: no fill, border `line`, padding and gaps `spacing/layout-24`; title `text/panel-title`; description `text/functional`.
+- Fields: the `Select` and `Input` masters (white, border `overlay`), labels `text/label`, helpers `text/fine` in `muted`.
+- Link: `ButtonLink` `text` with the `plus` icon (`text/button`); note `text/fine` `muted`.
+- Open list (state 3): `white`, border `line`, `shadow/floating`, rows 44 px with `spacing/layout-12` padding, `text/functional`.
+- Panel: the main action in `primary`, the state line `text/functional` `muted`.
+
+## System gaps and overrides
+
+- No master for a single-select menu: the open list is drawn from tokens. Offered change, not made: a `SelectMenu` master for the single select.
+- The `Select` master has no filled error variant: state 4 sets the archived value on the placeholder variant, so the value reads in `muted`.
+- The sample text of the editor keeps a SemiBold override for bold; no text role has a bold variant.
