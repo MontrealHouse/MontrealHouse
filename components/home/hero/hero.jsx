@@ -1,12 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 
+import { LeadFormLink } from '@/components/forms/lead-form/lead-form-link';
 import { SiteLogo } from '@/components/layout/shared/site-logo';
-import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
+import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 
 import { HERO_SCENES } from './hero-data';
 import { HeroStage } from './hero-stage';
@@ -71,13 +72,13 @@ async function Hero() {
           >
             {translate('chooseApartment')}
           </LinkButton>
-          <Button
+          <LeadFormLink
             className="min-w-0 text-start max-md:gap-layout-8 max-md:text-button-small max-md:whitespace-normal"
+            entry={LeadEntry.CALLBACK}
             variant={ButtonVariant.OUTLINE}
-            disabled
           >
             {translate('requestCall')}
-          </Button>
+          </LeadFormLink>
         </div>
       </HeroStage>
     </Section>

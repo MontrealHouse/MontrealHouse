@@ -233,6 +233,18 @@ There are no radius tokens: the design has square corners everywhere, the admin 
 
 For an agent or a developer who builds a landing section from the prototype: find the value here before writing a class. A value the table does not have is added through the developer's decision, never invented. The prototype's breakpoints are translated in "Breakpoints" above.
 
+### Location overrides
+
+| V3 value | Location token or geometry |
+| --- | --- |
+| `clamp(8px, 1.05vw, 16px)` with an 8 px step below 760 px | `--spacing-location-step` with `--spacing-layout-8` on phones |
+| `clamp(2rem, 3.5vw, 3.5rem)` and `clamp(1.8rem, 8.4vw, 2.4rem)` below 760 px | `--text-location-h2` and `--text-location-h2-narrow` |
+| 15 px phone copy and 13 px button text | `--text-location-copy-narrow` and `--text-location-button` |
+| 10.5 px map details, 9.5 px address and 10 px metro symbol | `--text-location-map-detail`, `--text-location-map-address` and `--text-location-map-metro` |
+| 10 px label gap, 0.14em label tracking and 10 px phone map padding | Local V3 section geometry and label tracking |
+| 1 px map frame border at 24% brown and control lines at 22% brown | Local mixes from the shared `brown` colour |
+| 360 px map canvas minimum from 1024 px and 600:520 canvas below it | Local map frame geometry |
+
 ### Colours
 
 | Prototype | Where | Here |
@@ -277,8 +289,8 @@ For an agent or a developer who builds a landing section from the prototype: fin
 | `.post-body h2` `calc(var(--text) * 1.3)`; `.post-body h3` 1.1em | `text-h3`; `text-panel-title` |
 | `.menu-phone` 1.5rem | `text-panel-title` |
 | 9px, 10px, 11px, 12px (labels, captions, numbers, map labels; phones 10px) | `text-label` with `uppercase`; plain small text `text-fine` |
-| 13px (`.btn`, `.text-link`, chips, `.dock-btn span`); phones 11–12px | `text-button` with `uppercase`; the small button `text-button-small` |
-| 13px plain (tile labels, advantage panel text, consent, statistics captions) | `text-functional` |
+| 13px (`.btn`, `.text-link`, `.dock-btn span`); phones 11–12px | `text-button` with `uppercase`; the small button `text-button-small` |
+| 13px plain (tile labels, advantage panel text, consent, form chips, statistics captions) | `text-functional` |
 | 14px (header phone, dialog facts, lightbox) | `text-functional` |
 | 15px (awards, advantage names, footer columns, post date; the phone `body`) | `text-body` |
 | 16px (`body`, about and panorama copy, terms intro) | `text-body` |

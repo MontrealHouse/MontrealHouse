@@ -34,6 +34,8 @@ const brandPin = () => {
   const icon = document.createElementNS(SVG_NS, 'svg');
   const path = document.createElementNS(SVG_NS, 'path');
   icon.setAttribute('viewBox', '0 0 26 26');
+  icon.setAttribute('width', '22');
+  icon.setAttribute('height', '22');
   path.setAttribute('d', 'M6.5 20V6.5h5V18h3V6.5h5V20');
   icon.append(path);
   pin.append(icon);
@@ -215,6 +217,12 @@ function mountLocationMap({
     onReady(hasTiles);
     return hasTiles;
   };
+  let initialTilesLoaded = false;
+  map.on('error', () => {
+    if (!initialTilesLoaded) {
+      onReady(false);
+    }
+  });
   map.on('webglcontextlost', () => onReady(false));
   map.on('webglcontextrestored', () => map.once('idle', showLoadedMap));
 
@@ -222,7 +230,8 @@ function mountLocationMap({
     addMapLayers(map, colors, makeMapGeometry(labels));
     addMarkers(map, Marker, labels);
     map.once('idle', () => {
-      if (showLoadedMap() && !motion.matches) {
+      initialTilesLoaded = showLoadedMap();
+      if (initialTilesLoaded && !motion.matches) {
         entrance.observe(frame);
       }
     });

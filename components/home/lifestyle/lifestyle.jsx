@@ -4,10 +4,8 @@ import Image from 'next/image';
 import { Paragraphs } from '@/components/home/shared/paragraphs';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { SectionLabel } from '@/components/home/shared/section-label';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
-import { IconSize } from '@/components/ui/icon/icon-size';
 import { Paragraph } from '@/components/ui/paragraph/paragraph';
 import { Section } from '@/components/ui/section/section';
 import { SectionSurface } from '@/components/ui/section/section-surface';
@@ -28,14 +26,9 @@ async function Lifestyle() {
     <Section id="lifestyle" titleId="life-title" surface={SectionSurface.DARK}>
       <div className="mb-section-heading grid gap-y-layout-24 lg:grid-cols-2 lg:gap-x-gutter">
         <div>
-          <RevealBlock className="mb-eyebrow-heading flex items-center gap-layout-8 text-label uppercase">
-            <Icon
-              name={IconName.SIGN}
-              size={IconSize.SIZE_14}
-              className="fill-current stroke-none"
-            />
+          <SectionLabel className="mb-eyebrow-heading">
             {translate('label')}
-          </RevealBlock>
+          </SectionLabel>
           <Heading2 id="life-title">
             <RevealLine>{translate('title')}</RevealLine>
           </Heading2>

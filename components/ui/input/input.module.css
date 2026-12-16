@@ -1,0 +1,26 @@
+.underline {
+  --underline-base: var(--color-line);
+
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--underline-base), var(--underline-base));
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0 1px,
+    100% 1px;
+  transition: background-size var(--transition-duration-spatial)
+    var(--ease-smooth);
+}
+
+.underline:focus {
+  background-size:
+    100% 1px,
+    100% 1px;
+}
+
+.invalid {
+  --underline-base: currentColor;
+}

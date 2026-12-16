@@ -1,6 +1,17 @@
 import { getFieldDescription } from '@/components/ui/field-description';
 import { FieldFrame } from '@/components/ui/field/field-frame';
+import { FieldVariant } from '@/components/ui/field/field-variant';
 import { useControlId } from '@/components/ui/use-control-id';
+import { cn } from '@/lib/cn';
+import { requireEntry } from '@/lib/helpers/require-entry';
+
+import styles from './input.module.css';
+
+const INPUT_CLASSES = {
+  [FieldVariant.BOXED]: 'min-h-11 border px-3',
+  [FieldVariant.UNDERLINE]:
+    'min-h-layout-44 w-full bg-transparent py-layout-6 text-input text-foreground outline-none placeholder:text-muted',
+};
 
 function Input({
   'aria-describedby': describedBy,
@@ -11,33 +22,42 @@ function Input({
   isErrorSpaceReserved,
   label,
   requirementLabel,
+  variant = FieldVariant.BOXED,
   ...props
 }) {
   const controlId = useControlId(id);
+  const isUnderline = variant === FieldVariant.UNDERLINE;
+  const supportedHelperText = isUnderline ? undefined : helperText;
   const { descriptionIds } = getFieldDescription({
     describedBy,
     errorText,
-    helperText,
+    helperText: supportedHelperText,
     id: controlId,
   });
   const isInvalid = errorText ? true : undefined;
+  const inputClassName = cn(
+    requireEntry(INPUT_CLASSES, variant, 'field variant'),
+    isUnderline && styles.underline,
+    isUnderline && isInvalid && styles.invalid
+  );
 
   return (
     <FieldFrame
       className={className}
       id={controlId}
       errorText={errorText}
-      helperText={helperText}
+      helperText={supportedHelperText}
       isErrorSpaceReserved={isErrorSpaceReserved}
       label={label}
       requirementLabel={requirementLabel}
+      variant={variant}
     >
       <input
         {...props}
         id={controlId}
         aria-invalid={isInvalid}
         aria-describedby={descriptionIds}
-        className="min-h-11 border px-3"
+        className={inputClassName}
       />
     </FieldFrame>
   );

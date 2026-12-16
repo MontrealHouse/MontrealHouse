@@ -3,6 +3,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 
 import { SiteFooter } from '@/components/layout/site-footer/site-footer';
 import { SiteHeader } from '@/components/layout/site-header/site-header';
+import { VisitEntryRecorder } from '@/components/layout/visit-entry-recorder';
 import { interTight } from '@/lib/fonts';
 
 async function SiteShell({ children, language }) {
@@ -32,6 +33,7 @@ async function SiteShell({ children, language }) {
           <SiteHeader />
           {children}
           <SiteFooter />
+          <VisitEntryRecorder />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -1,17 +1,15 @@
 import { getTranslations } from 'next-intl/server';
 
+import { LeadFormLink } from '@/components/forms/lead-form/lead-form-link';
 import { Paragraphs } from '@/components/home/shared/paragraphs';
-import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
-import { Button } from '@/components/ui/button/button';
+import { SectionLabel } from '@/components/home/shared/section-label';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
-import { IconSize } from '@/components/ui/icon/icon-size';
 import { Section } from '@/components/ui/section/section';
 import { SectionSurface } from '@/components/ui/section/section-surface';
 import { cn } from '@/lib/cn';
+import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 
 import { ArchitectureAwards } from './architecture-awards';
 import { ARCHITECTURE_PARAGRAPH_KEYS } from './architecture-data';
@@ -35,14 +33,7 @@ async function Architecture() {
           'grid min-w-0 gap-layout-16 self-start lg:sticky lg:col-span-3 lg:gap-layout-24 xl:gap-layout-32'
         )}
       >
-        <RevealBlock className="flex items-center gap-layout-8 text-label uppercase">
-          <Icon
-            name={IconName.SIGN}
-            size={IconSize.SIZE_14}
-            className="fill-current stroke-none"
-          />
-          {translate('label')}
-        </RevealBlock>
+        <SectionLabel>{translate('label')}</SectionLabel>
         <Heading2 id="arch-title" className="mb-heading-text">
           <RevealLine>{translate('title')}</RevealLine>
         </Heading2>
@@ -55,14 +46,14 @@ async function Architecture() {
             translate={translate}
           />
         </div>
-        <Button
+        <LeadFormLink
+          entry={LeadEntry.CONSULTATION}
           variant={ButtonVariant.LIGHT}
           hasArrow
-          disabled
           className="mt-layout-8 justify-self-start lg:mt-layout-12 xl:mt-layout-16"
         >
           {translate('requestConsultation')}
-        </Button>
+        </LeadFormLink>
       </div>
       <div className="grid min-w-0 gap-y-layout-40 lg:col-span-5 lg:gap-y-layout-60 xl:gap-y-layout-80">
         <ArchitectureMosaic translate={translate} />

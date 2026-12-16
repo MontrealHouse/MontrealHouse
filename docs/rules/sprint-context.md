@@ -8,15 +8,15 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 14 December 2026
+## Current handoff — 15 December 2026
 
-- **State:** #1–#5 and #13 are merged into `dev`. #13 went in without its last two commits (the public renderer and its docs); they stay on the local branch `13-feat-add-rich-text-editor` until #24 takes the renderer. The design source is the design team's repository, prototype V3.
-- **Plan:** work runs 15–25 December; Sprints 2–4 are on the board (#15–#41), milestone dates unchanged. Everything about the admin, the callback form and the news is Lesia's; the landing sections, the integrations and the page weight are Viktor's; each section's animation ships with its section.
-- **In progress:** #15 (Lesia) — documents brought in line with `dev`. Next: #16 tokens and buttons, then #17 the callback form (Lesia); #18 the landing skeleton (Viktor).
-- **Decided on 14 December:** one callback form; "interested in" is apartment or parking and picks the CRM lead source; one submission makes one lead.
+- **State:** #1–#5, #13, #15, #16 and #18 are merged into `dev`; #17, the callback form stored as a lead, is in a pull request. The renderer of #13 waits on the local branch `13-feat-add-rich-text-editor` for #24.
+- **Plan:** work runs 15–25 December. Lesia next: #23, delivery to the CRM and by e-mail (choose the mail library first), then #7, #24, #27. Viktor: #19–#22, #25–#26, #31.
+- **Decided on 15 December:** one token layer for the site and the admin; site icons from the designers' sprite, admin icons from lucide. The form stops spam with a trap field and a limit per address, without a time check, and checks its fields on submit, as in the prototype.
+- **Check at the start of the next task:** autofill leaves the form's trap field empty; a screen reader reads the form errors; an unreachable database shows the general error.
+- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); the browser check of the editor on `/admin/news/new`; #39.
 - **Blocked:** #7 waits for the names of the news types; the integrations and the launch tasks wait for the client.
-- **Not done:** the browser check of the editor on `/admin/news/new`; the review findings of #13 are #39.
-- **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account and revisit the parameter before connecting it.
+- **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account before connecting it.
 
 ## Where the project is
 

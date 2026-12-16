@@ -1,3 +1,4 @@
+import { LeadEntryProvider } from '@/components/forms/lead-form/lead-entry-provider';
 import { About } from '@/components/home/about/about';
 import { Advantages } from '@/components/home/advantages/advantages';
 import { Apartments } from '@/components/home/apartments/apartments';
@@ -35,20 +36,22 @@ export default function Home() {
   return (
     <main id="main" tabIndex={-1} className="scroll-mt-header">
       <Reveal>
-        <Hero />
-        <About />
-        <Location />
-        <Lifestyle />
-        <Architecture />
-        <Lobby />
-        <Advantages />
-        <Terraces />
-        <Apartments />
-        <Parking />
-        <Terms />
-        <Developer />
-        <News />
-        <Contacts />
+        <LeadEntryProvider>
+          <Hero />
+          <About />
+          <Location />
+          <Lifestyle />
+          <Architecture />
+          <Lobby />
+          <Advantages />
+          <Terraces />
+          <Apartments />
+          <Parking />
+          <Terms />
+          <Developer />
+          <News />
+          <Contacts />
+        </LeadEntryProvider>
       </Reveal>
     </main>
   );

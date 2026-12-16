@@ -1,18 +1,32 @@
-import { getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
 
+import { LeadForm } from '@/components/forms/lead-form/lead-form';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
 import { SitePhone } from '@/components/layout/shared/site-phone';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { Section } from '@/components/ui/section/section';
+import { SectionSurface } from '@/components/ui/section/section-surface';
 
 import { CONTACTS_BLOCK_NUMBER } from './contacts-data';
 
 async function Contacts() {
   const translate = await getTranslations('Landing.contacts');
+  const messages = await getMessages();
+  const errorMessages = messages.Errors;
+  const landingMessages = messages.Landing;
+  const formMessages = {
+    Errors: errorMessages,
+    Landing: { contacts: { form: landingMessages.contacts.form } },
+  };
 
   return (
-    <Section id="contacts" titleId="contacts-title">
+    <Section
+      id="contacts"
+      titleId="contacts-title"
+      surface={SectionSurface.PRIMARY}
+    >
       <RevealBlock>
         {CONTACTS_BLOCK_NUMBER} {translate('label')}
       </RevealBlock>
@@ -31,7 +45,9 @@ async function Contacts() {
         </dd>
       </RevealBlock>
       <div data-slot="contacts-map" />
-      <div data-slot="contacts-form" />
+      <NextIntlClientProvider messages={formMessages}>
+        <LeadForm />
+      </NextIntlClientProvider>
     </Section>
   );
 }

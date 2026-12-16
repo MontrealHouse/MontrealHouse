@@ -4,10 +4,8 @@ import Image from 'next/image';
 import { Paragraphs } from '@/components/home/shared/paragraphs';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { SectionLabel } from '@/components/home/shared/section-label';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
-import { IconSize } from '@/components/ui/icon/icon-size';
 import { Section } from '@/components/ui/section/section';
 import { SectionSurface } from '@/components/ui/section/section-surface';
 import { cn } from '@/lib/cn';
@@ -27,14 +25,7 @@ async function Lobby() {
       className="grid gap-y-layout-40 lg:grid-cols-8 lg:items-center lg:gap-x-gutter lg:gap-y-0"
     >
       <div className="grid min-w-0 gap-layout-16 lg:col-span-3 lg:gap-layout-24 xl:gap-layout-32">
-        <RevealBlock className="flex items-center gap-layout-8 text-label uppercase">
-          <Icon
-            name={IconName.SIGN}
-            size={IconSize.SIZE_14}
-            className="fill-current stroke-none"
-          />
-          {translate('label')}
-        </RevealBlock>
+        <SectionLabel>{translate('label')}</SectionLabel>
         <Heading2 id="lobby-title" className="mb-heading-text">
           <RevealLine>{translate('title')}</RevealLine>
         </Heading2>

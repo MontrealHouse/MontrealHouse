@@ -1,13 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Paragraphs } from '@/components/home/shared/paragraphs';
-import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { SectionLabel } from '@/components/home/shared/section-label';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
-import { IconSize } from '@/components/ui/icon/icon-size';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
@@ -41,16 +38,9 @@ async function Location() {
       <div
         className={cn(styles.copy, 'grid min-w-0 content-start lg:col-span-3')}
       >
-        <RevealBlock
-          className={cn(styles.label, 'flex items-center text-label uppercase')}
-        >
-          <Icon
-            name={IconName.SIGN}
-            size={IconSize.SIZE_14}
-            className="fill-current stroke-none"
-          />
+        <SectionLabel className={styles.label}>
           {translate('label')}
-        </RevealBlock>
+        </SectionLabel>
         <Heading2 id="loc-title" className={styles.heading}>
           <RevealLine>{translate('title')}</RevealLine>
         </Heading2>
