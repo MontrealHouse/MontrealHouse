@@ -1,0 +1,67 @@
+.stage {
+  --terraces-description-width: 46ch;
+}
+
+.photo {
+  object-position: 74% 50%;
+}
+
+@media (width >= 48rem) {
+  .stage {
+    --terraces-copy-width: min(560px, 46%);
+
+    min-block-size: max(620px, calc(100svh - var(--page-padding)));
+  }
+
+  .photo {
+    object-position: 60% 50%;
+  }
+
+  .panorama::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-brown) 85%, transparent) 0%,
+        color-mix(in srgb, var(--color-brown) 60%, transparent) 40%,
+        transparent 70%
+      ),
+      linear-gradient(0deg, var(--color-overlay-light) 0%, transparent 55%);
+    pointer-events: none;
+    content: '';
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .awaiting .photo,
+  .opening .photo {
+    clip-path: var(--terraces-clip);
+  }
+
+  .awaiting .fin,
+  .opening .fin {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .awaiting .fin {
+    transform: scaleY(0);
+  }
+
+  .opening .fin {
+    animation: open-fin calc(var(--transition-duration-enter) / 2)
+      var(--ease-sweep)
+      calc(var(--transition-duration-enter) * var(--louvre-delay)) both;
+  }
+}
+
+@keyframes open-fin {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}

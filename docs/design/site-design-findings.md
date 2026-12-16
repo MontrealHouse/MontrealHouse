@@ -1,5 +1,12 @@
 # Public site design findings
 
+## Rooftop terraces (#22) — 16 December 2026
+
+- The deployed HTML, CSS and JavaScript match V3 design commit `1a1450c`. The 1672 × 941 evening photograph matches the original blob and uses the existing Ukrainian and English alternatives. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#terraces) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
+- **Layout and shade.** The approved V3 phone layout places the copy and CTA below a 4:5 photograph, with no shade and a `74% 50%` crop. The issue snapshot placed them over the photo. From the shared 768 px breakpoint (760 px in V3), the image fills the stage at `60% 50%` and the copy sits over a lower-left shade. The shade uses 85%, 60% and 45% brown in place of V3's 86%, 62% and 45%, with the same gradient stops. At 1440 px the shared section inset is 32 px instead of about 30 px, and the copy inset is 44 px instead of about 45 px. The CTA reuses the light button with its existing arrow and the `offer` form entry.
+- **Motion.** Keep V3's twelve bottom-up fins and its 30% visibility threshold. The shared 1100 ms entrance token takes the place of V3's 1500 ms. The photo is fully visible before enhancement, on direct entry with the photo already in view, and with reduced motion. The clip is removed when the last fin opens.
+- **Browser verification.** Both locales fit at 375, 768 and 1440 px. At 375 px the frame measures 375 × 469 px and the copy is below it. The twelve fins opened in sequence on entry and stayed open on return. Both versions of the CTA scrolled to the contact section and changed the form title to the offer. Reduced motion was not emulated.
+
 ## Advantages (#22) — 16 December 2026
 
 - The deployed HTML, CSS and JavaScript match V3 design commit `1a1450c`. The checked section label is `02`, as in the issue. On desktop the introduction sits in a glass panel to the right of the heading. On phones it follows the progress and controls. V3 has no separate component catalogue. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#advantages) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
