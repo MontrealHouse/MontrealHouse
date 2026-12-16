@@ -17,6 +17,8 @@ const MAX_ZOOM_BACK = 0.6;
 const TALL_ASPECT_RATIO = 1.3;
 const CAMERA_DURATION_MS = 3600;
 const CAMERA_EASE_POWER = 3;
+const BASEMAP_SOURCE_ID = 'omt';
+const TILE_RETRY_DELAY_MS = 10000;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MARKER_OFFSET = { site: -15, metro: -12, landmark: -6, above: 5 };
 
@@ -211,33 +213,80 @@ function mountLocationMap({
   };
   motion.addEventListener('change', reduceMotion, { once: true });
 
-  const showLoadedMap = () => {
-    const hasTiles =
-      map.querySourceFeatures('omt', { sourceLayer: 'building' }).length > 0;
-    onReady(hasTiles);
-    return hasTiles;
+  let hasShownMap = false;
+  let needsReadinessCheck = true;
+  let hasTileFailure = false;
+  let hasContext = true;
+  let retryTimer;
+
+  const checkReadiness = () => {
+    if (
+      !needsReadinessCheck ||
+      !hasContext ||
+      hasTileFailure ||
+      !map.areTilesLoaded()
+    ) {
+      return;
+    }
+
+    const hasBuildings =
+      map.querySourceFeatures(BASEMAP_SOURCE_ID, { sourceLayer: 'building' })
+        .length > 0;
+    needsReadinessCheck = !hasBuildings;
+    onReady(hasBuildings);
+    if (hasBuildings && !hasShownMap) {
+      hasShownMap = true;
+      if (!motion.matches) {
+        entrance.observe(frame);
+      }
+    }
   };
-  let initialTilesLoaded = false;
-  map.on('error', () => {
-    if (!initialTilesLoaded) {
+
+  const scheduleRetry = () => {
+    if (!hasContext || retryTimer !== undefined) {
+      return;
+    }
+
+    retryTimer = window.setTimeout(() => {
+      retryTimer = undefined;
+      hasTileFailure = false;
+      map.refreshTiles(BASEMAP_SOURCE_ID);
+      map.triggerRepaint();
+    }, TILE_RETRY_DELAY_MS);
+  };
+
+  map.on('error', ({ sourceId, tile }) => {
+    if (sourceId === BASEMAP_SOURCE_ID && tile) {
+      hasTileFailure = true;
+      needsReadinessCheck = true;
+      scheduleRetry();
+      onReady(false);
+    } else if (!hasShownMap) {
       onReady(false);
     }
   });
-  map.on('webglcontextlost', () => onReady(false));
-  map.on('webglcontextrestored', () => map.once('idle', showLoadedMap));
+  map.on('webglcontextlost', () => {
+    hasContext = false;
+    needsReadinessCheck = true;
+    window.clearTimeout(retryTimer);
+    retryTimer = undefined;
+    onReady(false);
+  });
+  map.on('webglcontextrestored', () => {
+    hasContext = true;
+    if (hasTileFailure) {
+      scheduleRetry();
+    }
+  });
 
   map.once('load', () => {
     addMapLayers(map, colors, makeMapGeometry(labels));
     addMarkers(map, Marker, labels);
-    map.once('idle', () => {
-      initialTilesLoaded = showLoadedMap();
-      if (initialTilesLoaded && !motion.matches) {
-        entrance.observe(frame);
-      }
-    });
+    map.on('idle', checkReadiness);
   });
 
   return () => {
+    window.clearTimeout(retryTimer);
     resize.disconnect();
     entrance.disconnect();
     motion.removeEventListener('change', reduceMotion);
