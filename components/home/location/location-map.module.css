@@ -1,9 +1,9 @@
 @reference '../../../app/globals.css';
 
 .section {
-  --location-step: var(--spacing-location-step);
-  --text-h2: var(--text-location-h2);
-  --text-button: var(--text-location-button);
+  --location-step: var(--spacing-reference-step);
+  --text-h2: var(--text-reference-h2);
+  --text-button: var(--text-reference-link);
   --text-label--letter-spacing: 0.14em;
   column-gap: calc(var(--location-step) * 2);
   padding-inline: calc(var(--location-step) * 2);
@@ -147,7 +147,7 @@
 }
 
 .site .tag b {
-  font-size: var(--text-location-button);
+  font-size: var(--text-reference-link);
   font-weight: var(--text-label--font-weight);
 }
 
@@ -214,7 +214,7 @@
 @media (width < 760px) {
   .section {
     --location-step: var(--spacing-layout-8);
-    --text-h2: var(--text-location-h2-narrow);
+    --text-h2: var(--text-reference-h2-narrow);
     --text-body: var(--text-location-copy-narrow);
     padding-block: var(--spacing-layout-56);
   }

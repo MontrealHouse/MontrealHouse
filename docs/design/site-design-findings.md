@@ -1,5 +1,11 @@
 # Public site design findings
 
+## Developer (#26) — 16 December 2026
+
+- **Composition.** The approved V3 layout uses the light surface, the existing `tower.webp` from Architecture, and a two-column layout from 760 px. The façade stretches with the copy on wider screens and sits above it in a 4:5 frame on phones. The crop stays at `50% 30%`. The section shares the fluid spacing, heading and text link tokens with Location. The statistics divider uses the shared 25% brown line, compared with 24% in V3. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#developer) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
+- **Motion.** One image uses a polygon mask with ten fins, 3 px gaps and the V3 starting offsets. The fins settle as the image travels from the 85% viewport line to its centre reaching the 45% line. Browsers without the scroll animation and visitors who prefer reduced motion get the settled fins. [CSS view timeline insets](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-timeline-inset)
+- **Browser verification.** At 375, 768 and 1440 px the Ukrainian façade matches the V3 frame at approximately 343 × 429, 360 × 713 and 675 × 757 px. The English layout keeps the same column widths and caps `600,000+` and `220,000+` in narrow cells. Both locales showed all five statistics and no section overflow. The Alliance Novobud link has `_blank` and `noopener`. The fins moved from the initial offsets to the settled position during scrolling, with no warnings or errors in the browser console. Reduced motion was not emulated.
+
 ## Purchase terms (#26) — 16 December 2026
 
 - The deployed V3 HTML, CSS and JavaScript match design commit `1a1450c`. The approved layout uses the dark surface, a two-part desktop layout and a stacked layout below 1024 px. Both locales match the 345.6, 184.32 and 165 px headline figure at 1440, 768 and 375 px. The shared dark border uses 25% blush in place of 26% in V3. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#terms) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)

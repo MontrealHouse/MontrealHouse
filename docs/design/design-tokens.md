@@ -169,6 +169,8 @@ The fluid roles in the table grow between **768 and 1600 px**. Below 768 the rol
 | --- | --- | --- | --- |
 | `text-display` | 32 → 72 | 1 / 300 / −0.035em | The phone in contacts; the area in the floor-plan dialog |
 | `text-number` | 28 → 52 | 1 / 300 / −0.04em | Figures in tiles, terms and developer statistics; the apartment area |
+| `text-developer-stat` | 28.8 → 49.6 | 1 / 300 / −0.04em | Developer figures in V3, capped to the cell for long values |
+| `text-developer-caption` | 13 | 1.45 / 400 | Developer figure descriptions in V3 |
 | `text-number-small` | 20 → 32 | 1 / 300 / −0.03em | The area in a 4 : 3 plan tile |
 | `text-page-title` | 28 → 60 | 1.08 / 500 / −0.025em | The title of a news page |
 | `text-h2` | 32 → 56 | 1.08 / 500 / −0.025em | Section headings (`Heading2`); "All news" at the end of a news page |
@@ -246,9 +248,9 @@ For an agent or a developer who builds a landing section from the prototype: fin
 
 | V3 value | Location token or geometry |
 | --- | --- |
-| `clamp(8px, 1.05vw, 16px)` with an 8 px step below 760 px | `--spacing-location-step` with `--spacing-layout-8` on phones |
-| `clamp(2rem, 3.5vw, 3.5rem)` and `clamp(1.8rem, 8.4vw, 2.4rem)` below 760 px | `--text-location-h2` and `--text-location-h2-narrow` |
-| 15 px phone copy and 13 px button text | `--text-location-copy-narrow` and `--text-location-button` |
+| `clamp(8px, 1.05vw, 16px)` with an 8 px step below 760 px | `--spacing-reference-step` with `--spacing-layout-8` on phones |
+| `clamp(2rem, 3.5vw, 3.5rem)` and `clamp(1.8rem, 8.4vw, 2.4rem)` below 760 px | `--text-reference-h2` and `--text-reference-h2-narrow` |
+| 15 px phone copy and 13 px button text | `--text-location-copy-narrow` and `--text-reference-link` |
 | 10.5 px map details, 9.5 px address and 10 px metro symbol | `--text-location-map-detail`, `--text-location-map-address` and `--text-location-map-metro` |
 | 10 px label gap, 0.14em label tracking and 10 px phone map padding | Local V3 section geometry and label tracking |
 | 1 px map frame border at 24% brown and control lines at 22% brown | Local mixes from the shared `brown` colour |

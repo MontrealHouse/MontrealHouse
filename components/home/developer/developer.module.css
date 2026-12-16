@@ -1,0 +1,122 @@
+.section {
+  --developer-step: var(--spacing-layout-8);
+  --text-h2: var(--text-reference-h2-narrow);
+  --text-button: var(--text-reference-link);
+  --label-gap: calc(var(--spacing-layout-20) / 2);
+
+  padding-block: var(--spacing-layout-56);
+  padding-inline: calc(var(--developer-step) * 2);
+}
+
+.facade {
+  --fin-half-gap: 1.5px;
+
+  aspect-ratio: 4 / 5;
+  margin-block-end: var(--spacing-layout-32);
+}
+
+.facadeImage {
+  object-position: 50% 30%;
+  clip-path: var(--fin-mask-settled);
+}
+
+.copy {
+  row-gap: calc(var(--developer-step) * 2);
+}
+
+.label {
+  gap: var(--label-gap);
+  margin-block-end: calc(var(--developer-step) * 2.5);
+  line-height: var(--text-body--line-height);
+  letter-spacing: 0.14em;
+}
+
+.number::after {
+  display: inline-block;
+  inline-size: var(--spacing-layout-18);
+  block-size: 1px;
+  margin-inline-start: var(--label-gap);
+  vertical-align: middle;
+  background: currentColor;
+  opacity: 0.5;
+  content: '';
+}
+
+.paragraph {
+  max-inline-size: 52ch;
+  font-size: var(--text-body-small);
+}
+
+.stats {
+  gap: var(--label-gap);
+  margin-block: calc(var(--developer-step) * 2);
+  padding-block-start: calc(var(--developer-step) * 2);
+}
+
+.stat {
+  container-type: inline-size;
+}
+
+.longValue {
+  font-size: min(var(--text-developer-stat), max(1rem, 24cqi));
+}
+
+.link {
+  gap: var(--label-gap);
+  line-height: var(--text-body--line-height);
+}
+
+@media (width >= 760px) {
+  .section {
+    --developer-step: var(--spacing-reference-step);
+    --text-h2: var(--text-reference-h2);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--developer-step) * 2);
+    padding-block: calc(var(--developer-step) * 8);
+  }
+
+  .facade {
+    align-self: stretch;
+    min-block-size: 520px;
+    aspect-ratio: auto;
+    margin-block-end: 0;
+  }
+
+  .copy {
+    padding-inline-start: calc(var(--developer-step) * 2);
+  }
+
+  .paragraph {
+    font-size: var(--text-body);
+  }
+
+  .stats {
+    gap: calc(var(--developer-step) * 2.5) calc(var(--developer-step) * 2);
+  }
+}
+
+@supports (animation-timeline: view()) and
+  (animation-range: cover 0% exit-crossing 50%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .facade {
+      view-timeline: --developer-facade block 45% 15%;
+    }
+
+    .facadeImage {
+      animation: settle-fins auto cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation-timeline: --developer-facade;
+      animation-range: cover 0% exit-crossing 50%;
+    }
+  }
+}
+
+@keyframes settle-fins {
+  from {
+    clip-path: var(--fin-mask-enter);
+  }
+
+  to {
+    clip-path: var(--fin-mask-settled);
+  }
+}
