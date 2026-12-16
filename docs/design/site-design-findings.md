@@ -1,5 +1,11 @@
 # Public site design findings
 
+## Purchase terms (#26) — 16 December 2026
+
+- The deployed V3 HTML, CSS and JavaScript match design commit `1a1450c`. The approved layout uses the dark surface, a two-part desktop layout and a stacked layout below 1024 px. Both locales match the 345.6, 184.32 and 165 px headline figure at 1440, 768 and 375 px. The shared dark border uses 25% blush in place of 26% in V3. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#terms) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
+- **Content and motion.** The terms are up to 48 months, a first payment from 30%, a benefit of up to 5% for full payment, and individual terms for investment purchases. The final count is available in server markup and to assistive technology. The foreground count starts once on entry and takes two seconds. Architecture keeps its existing 1600 ms timing through the shared counter. Reduced motion keeps the final value.
+- **Browser verification.** Both locales fit 375, 768 and 1440 px without horizontal overflow. The terms use a description list. The visible counter showed an intermediate value and then reached 48. It stayed at 48 on return. Reduced motion was not emulated.
+
 ## Interactive Location map (#21) — 16 December 2026
 
 - The deployed `index.html`, `style.css`, `geo-map.js` and `geo-map.css` match V3 design commit `613c961`. The approved update replaces the primary SVG view with the V3 MapLibre GL JS 5.24.1 map using OpenFreeMap vector tiles. The map keeps the V3 camera, 3D building footprints, label placement, zoom and compass controls, credit panel and touch gestures. The site pin, plot ring and walking rings use the confirmed Google Maps coordinates for 83 Antonovycha Street (`30.5156797, 50.4254306`). V3 placed them at `30.51521, 50.42601`. [Deployed V3](https://montreal-kohl.vercel.app/v3/#location) · [Design commit](https://github.com/dobzha/montreal/tree/613c9616083531416e87e58b7e84d7be22554df2/prototype)

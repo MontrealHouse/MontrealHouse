@@ -167,7 +167,6 @@ The fluid roles in the table grow between **768 and 1600 px**. Below 768 the rol
 
 | Class | px, 768 → 1600 | Line height / weight / letter spacing | Use |
 | --- | --- | --- | --- |
-| `text-figure` | 144 → 384 | 0.78 / 300 / −0.07em | The large figure of the purchase terms |
 | `text-display` | 32 → 72 | 1 / 300 / −0.035em | The phone in contacts; the area in the floor-plan dialog |
 | `text-number` | 28 → 52 | 1 / 300 / −0.04em | Figures in tiles, terms and developer statistics; the apartment area |
 | `text-number-small` | 20 → 32 | 1 / 300 / −0.03em | The area in a 4 : 3 plan tile |
@@ -178,10 +177,19 @@ The fluid roles in the table grow between **768 and 1600 px**. Below 768 the rol
 | `text-h3` | 24 → 32 | 1.1 / 500 / −0.01em | Sub-section headings (`Heading3`): awards, plans; a heading 2 inside a news text |
 | `text-panel-title` | 20 → 24 | 1.15 / 500 / −0.01em | The form title, the advantages panel; a heading 3 inside a news text |
 | `text-card-title` | 16 → 24 | 1.15 / 500 / −0.01em | Titles of tiles, news cards, terms, the call-to-action tile |
-| `text-figure-caption` | 16 → 24 | 1.3 / 400 | The caption under the large figure |
 | `text-article` | 18 → 20 | 1.6 / 400 | The text of a news article and of the editor |
 
 The full-screen menu uses the approved V3 role `text-menu-item`: `clamp(1.8rem, 7vw, 2.6rem)` (28.8–41.6 px), line height 1.45, weight 500 and letter spacing −0.02em.
+
+The purchase terms use these V3 sizes:
+
+| Class | Size | Line height / weight / letter spacing |
+| --- | --- | --- |
+| `text-figure` | `44vw` below 760 px, then `clamp(9rem, 24vw, 24rem)` | 0.78 / 300 / −0.07em |
+| `text-figure-prefix` | `0.13em` of the large figure | 1 / 400 / 0 |
+| `text-figure-caption` | `clamp(1.1rem, 1.5vw, 1.4rem)` | 1.3 / 400 |
+| `text-detail-title` | `clamp(1.1rem, 1.5vw, 1.4rem)` | 1.45 / 500 |
+| `text-detail-value` | `clamp(1.8rem, 3.2vw, 3.2rem)` | 1.45 / 300 / −0.03em |
 
 ### Fixed roles
 
@@ -194,6 +202,7 @@ The full-screen menu uses the approved V3 role `text-menu-item`: `clamp(1.8rem, 
 | `text-functional` | 14 px / 1.3 / 400 | Functional text: the header phone, dialog facts, admin text |
 | `text-menu-phone` | 24 px / 1.45 / 300 | Sales phone in the full-screen menu |
 | `text-body` | 16 px / 1.45 / 400 | Body text (set on the public `<body>`) |
+| `text-body-small` | 15 px / 1.45 / 400 | Secondary copy in the purchase terms |
 | `text-input` | 18 px / 1.4 / 400 | The text inside a field |
 
 ### Fitted display title
