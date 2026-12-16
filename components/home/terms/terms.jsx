@@ -32,12 +32,7 @@ async function Terms() {
     >
       <div className={cn(styles.columns, styles.heading, 'grid items-end')}>
         <div className="lg:col-span-4">
-          <SectionLabel className={styles.eyebrow}>
-            <span>{TERMS_BLOCK_NUMBER}</span>
-            <span
-              className="h-px w-layout-20 bg-current opacity-40"
-              aria-hidden="true"
-            />
+          <SectionLabel className={styles.eyebrow} number={TERMS_BLOCK_NUMBER}>
             <span>{translate('label')}</span>
           </SectionLabel>
           <Heading2 id="terms-title">

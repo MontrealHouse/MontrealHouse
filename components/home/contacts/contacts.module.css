@@ -16,17 +16,6 @@
   line-height: var(--text-body--line-height);
 }
 
-.number::after {
-  display: inline-block;
-  inline-size: var(--spacing-layout-18);
-  block-size: 1px;
-  margin-inline-start: var(--contacts-label-gap);
-  vertical-align: middle;
-  background: currentColor;
-  opacity: 0.5;
-  content: '';
-}
-
 .phone {
   max-inline-size: 100%;
   margin-block: calc(var(--contacts-step) * 4) calc(var(--contacts-step) * 3);

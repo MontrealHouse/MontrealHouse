@@ -168,9 +168,13 @@ function mountSiteMap({
       ? ['coalesce', roadLabel, ['get', 'name']]
       : ['coalesce', roadLabel, ['get', 'name:latin'], ['get', 'name']];
   const { Map, Marker, NavigationControl } = library;
+  const style = createMapStyle(colors, roadName, TILE_ORIGIN);
+  const basemapLayers = style.layers
+    .filter(layer => layer.source === BASEMAP_SOURCE_ID)
+    .map(layer => layer.id);
   const map = new Map({
     container,
-    style: createMapStyle(colors, roadName, TILE_ORIGIN),
+    style,
     center: flat ? BUILDING_PIN : CAMERA_CENTER,
     ...(motion.matches ? end : start),
     maxPitch: flat ? 0 : MAX_PITCH,
@@ -229,33 +233,9 @@ function mountSiteMap({
   motion.addEventListener('change', reduceMotion, { once: true });
 
   let hasShownMap = false;
-  let needsReadinessCheck = true;
   let hasTileFailure = false;
   let hasContext = true;
   let retryTimer;
-
-  const checkReadiness = () => {
-    if (
-      !needsReadinessCheck ||
-      !hasContext ||
-      hasTileFailure ||
-      !map.areTilesLoaded()
-    ) {
-      return;
-    }
-
-    const hasBuildings =
-      map.querySourceFeatures(BASEMAP_SOURCE_ID, { sourceLayer: 'building' })
-        .length > 0;
-    needsReadinessCheck = !hasBuildings;
-    onReady(hasBuildings);
-    if (hasBuildings && !hasShownMap) {
-      hasShownMap = true;
-      if (!flat && !motion.matches) {
-        entrance.observe(frame);
-      }
-    }
-  };
 
   const scheduleRetry = () => {
     if (!hasContext || retryTimer !== undefined) {
@@ -270,10 +250,28 @@ function mountSiteMap({
     }, TILE_RETRY_DELAY_MS);
   };
 
+  const checkReadiness = () => {
+    if (!hasContext || hasTileFailure || !map.areTilesLoaded()) {
+      return;
+    }
+
+    // MapLibre can consider a missing tile settled without emitting an error.
+    const hasBasemap =
+      map.queryRenderedFeatures({ layers: basemapLayers }).length > 0;
+    onReady(hasBasemap);
+    if (!hasBasemap) {
+      scheduleRetry();
+    } else if (!hasShownMap) {
+      hasShownMap = true;
+      if (!flat && !motion.matches) {
+        entrance.observe(frame);
+      }
+    }
+  };
+
   map.on('error', ({ sourceId, tile }) => {
     if (sourceId === BASEMAP_SOURCE_ID && tile) {
       hasTileFailure = true;
-      needsReadinessCheck = true;
       scheduleRetry();
       onReady(false);
     } else if (!hasShownMap) {
@@ -282,7 +280,6 @@ function mountSiteMap({
   });
   map.on('webglcontextlost', () => {
     hasContext = false;
-    needsReadinessCheck = true;
     window.clearTimeout(retryTimer);
     retryTimer = undefined;
     onReady(false);

@@ -19,6 +19,8 @@ import { LocationMap } from './location-map';
 
 import styles from './location-map.module.css';
 
+const MAP_LINK_ID = 'location-map-link';
+
 async function Location() {
   const [translate, locale] = await Promise.all([
     getTranslations('Landing.location'),
@@ -55,6 +57,7 @@ async function Location() {
         </div>
         <LinkButton
           href={SITE_MAP_URL}
+          id={MAP_LINK_ID}
           variant={ButtonVariant.OUTLINE}
           hasArrow
           className={cn(styles.action, 'justify-self-start')}
@@ -62,7 +65,11 @@ async function Location() {
           {translate('openLocation')}
         </LinkButton>
       </div>
-      <LocationMap labels={mapLabels} locale={locale} />
+      <LocationMap
+        fallbackFocusId={MAP_LINK_ID}
+        labels={mapLabels}
+        locale={locale}
+      />
     </Section>
   );
 }

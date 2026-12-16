@@ -10,7 +10,14 @@ import styles from './site-map.module.css';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-function SiteMap({ children, className, flat = false, labels, locale }) {
+function SiteMap({
+  children,
+  className,
+  fallbackFocusId,
+  flat = false,
+  labels,
+  locale,
+}) {
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -20,6 +27,12 @@ function SiteMap({ children, className, flat = false, labels, locale }) {
     let dispose;
     const frame = frameRef.current;
     const container = canvasRef.current;
+    const handleReady = isReady => {
+      if (!isReady && container.contains(document.activeElement)) {
+        document.getElementById(fallbackFocusId)?.focus();
+      }
+      setReady(isReady);
+    };
     const loadMap = async () => {
       try {
         const library = await import('maplibre-gl');
@@ -31,12 +44,12 @@ function SiteMap({ children, className, flat = false, labels, locale }) {
             flat,
             locale,
             labels,
-            onReady: setReady,
+            onReady: handleReady,
           });
         }
       } catch {
         if (!removed) {
-          setReady(false);
+          handleReady(false);
         }
       }
     };
@@ -64,7 +77,7 @@ function SiteMap({ children, className, flat = false, labels, locale }) {
       observer.disconnect();
       dispose?.();
     };
-  }, [flat, labels, locale]);
+  }, [fallbackFocusId, flat, labels, locale]);
 
   return (
     <div

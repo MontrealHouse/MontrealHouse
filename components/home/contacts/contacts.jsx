@@ -23,6 +23,8 @@ import { ContactsDiagram } from './contacts-diagram';
 
 import styles from './contacts.module.css';
 
+const MAP_LINK_ID = 'contacts-map-link';
+
 async function Contacts() {
   const [t, mapTranslations, messages, locale] = await Promise.all([
     getTranslations('Landing.contacts'),
@@ -48,10 +50,7 @@ async function Contacts() {
       className={cn('grid lg:grid-cols-2', styles.section)}
     >
       <div className="flex min-w-0 flex-col">
-        <SectionLabel className={styles.label}>
-          <span className={cn('tabular-nums', styles.number)}>
-            {CONTACTS_BLOCK_NUMBER}
-          </span>
+        <SectionLabel className={styles.label} number={CONTACTS_BLOCK_NUMBER}>
           <span>{t('label')}</span>
         </SectionLabel>
         <Heading2 id="contacts-title">
@@ -87,6 +86,7 @@ async function Contacts() {
         <figure className={styles.mapFigure}>
           <SiteMap
             className="aspect-4/3 border border-line"
+            fallbackFocusId={MAP_LINK_ID}
             flat
             labels={mapLabels}
             locale={locale}
@@ -104,6 +104,7 @@ async function Contacts() {
             <LinkButton
               className={styles.mapLink}
               href={SITE_MAP_URL}
+              id={MAP_LINK_ID}
               hasArrow
               variant={ButtonVariant.TEXT}
             >

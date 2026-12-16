@@ -11,6 +11,10 @@
 }
 
 .eyebrow {
+  --section-label-rule-width: var(--spacing-layout-20);
+  --section-label-rule-gap: var(--spacing-layout-8);
+  --section-label-rule-opacity: 0.4;
+
   margin-block-end: calc(var(--terms-step) * 2.5);
 }
 

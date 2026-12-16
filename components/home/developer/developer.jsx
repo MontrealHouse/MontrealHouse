@@ -32,10 +32,7 @@ async function Developer() {
     >
       <DeveloperFacade alt={t('imageAlt')} />
       <div className={cn('grid min-w-0', styles.copy)}>
-        <SectionLabel className={styles.label}>
-          <span className={cn('tabular-nums', styles.number)}>
-            {DEVELOPER_BLOCK_NUMBER}
-          </span>
+        <SectionLabel className={styles.label} number={DEVELOPER_BLOCK_NUMBER}>
           <span>{t('label')}</span>
         </SectionLabel>
         <Heading2 id="dev-title">

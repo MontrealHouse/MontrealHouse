@@ -5,7 +5,9 @@ import { cn } from '@/lib/cn';
 
 import { RevealBlock } from './reveal-block';
 
-function SectionLabel({ children, className }) {
+import styles from './section-label.module.css';
+
+function SectionLabel({ children, className, number }) {
   return (
     <RevealBlock
       className={cn(
@@ -18,6 +20,9 @@ function SectionLabel({ children, className }) {
         size={IconSize.SIZE_14}
         className="fill-current stroke-none"
       />
+      {number ? (
+        <span className={cn('tabular-nums', styles.number)}>{number}</span>
+      ) : null}
       {children}
     </RevealBlock>
   );

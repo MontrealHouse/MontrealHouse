@@ -188,7 +188,7 @@ function LocationDiagram({ labels }) {
   );
 }
 
-function LocationMap({ labels, locale }) {
+function LocationMap({ fallbackFocusId, labels, locale }) {
   return (
     <figure
       className={cn(
@@ -196,7 +196,12 @@ function LocationMap({ labels, locale }) {
         'flex min-w-0 flex-col lg:col-span-4 lg:col-start-5'
       )}
     >
-      <SiteMap className={styles.map} labels={labels} locale={locale}>
+      <SiteMap
+        className={styles.map}
+        fallbackFocusId={fallbackFocusId}
+        labels={labels}
+        locale={locale}
+      >
         <LocationDiagram labels={labels} />
       </SiteMap>
     </figure>
