@@ -1,0 +1,124 @@
+.section {
+  --parking-step: var(--spacing-layout-8);
+  --parking-inset: calc(var(--parking-step) * 2);
+
+  padding-block: var(--spacing-layout-56);
+  padding-inline: var(--parking-inset);
+}
+
+.copy {
+  margin-block-end: calc(var(--parking-step) * 4);
+}
+
+.eyebrow {
+  margin-block-end: calc(var(--parking-step) * 2.5);
+}
+
+.paragraph {
+  max-inline-size: 40ch;
+  margin-block-start: calc(var(--parking-step) * 2);
+}
+
+.fallback {
+  inset-inline: var(--spacing-layout-12);
+  inset-block: var(--spacing-layout-12) var(--spacing-layout-52);
+  max-inline-size: 440px;
+  margin-inline: auto;
+  padding: var(--spacing-layout-8);
+}
+
+.viewer {
+  aspect-ratio: 4 / 3;
+}
+
+.labelText {
+  transform: translateY(var(--parking-label-shift, -100%));
+  white-space: nowrap;
+}
+
+.upperLabel {
+  --parking-label-shift: calc(-100% - var(--spacing-layout-8));
+}
+
+.lowerLabel {
+  --parking-label-shift: -50%;
+}
+
+.shelter {
+  --reveal-clip-start: inset(100% 0 0);
+
+  margin-block-start: calc(var(--parking-step) * 5);
+  aspect-ratio: 4 / 5;
+}
+
+.shelterCopy {
+  max-inline-size: 42ch;
+  margin-block-start: calc(var(--parking-step) * 3);
+  gap: calc(var(--parking-step) * 2);
+}
+
+@media (width >= 760px) {
+  .section {
+    --parking-step: clamp(
+      var(--spacing-layout-8),
+      1.05vw,
+      var(--spacing-layout-16)
+    );
+
+    padding-block: calc(var(--parking-step) * 8);
+  }
+
+  .shelter {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (width >= 1024px) {
+  .section {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--parking-inset);
+  }
+
+  .copy {
+    grid-column: 1 / 4;
+    margin-block-end: 0;
+  }
+
+  .fallback {
+    inset-block: var(--spacing-layout-24) var(--spacing-layout-64);
+  }
+
+  .viewer {
+    grid-column: 4 / -1;
+    min-block-size: 680px;
+    aspect-ratio: auto;
+  }
+
+  .shelter {
+    grid-column: 1 / 6;
+    margin-block-start: calc(var(--parking-step) * 6);
+  }
+
+  .shelterCopy {
+    grid-column: 6 / -1;
+    margin-block-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawn .line {
+    stroke-dasharray: 1;
+    animation: draw-parking var(--transition-duration-enter) var(--ease-smooth)
+      both;
+  }
+}
+
+@keyframes draw-parking {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
