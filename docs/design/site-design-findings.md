@@ -1,5 +1,27 @@
 # Public site design findings
 
+## Contacts (#26) — 16 December 2026
+
+- The shared map checks for visible basemap features after tiles settle. If the current view has no basemap, the SVG stays available while the map retries. If focus is inside the map when it becomes unavailable, it moves to the corresponding map link.
+
+- The shared map checks rendered basemap layers when the current view settles, including after zoom and pan. If tiles fail or the viewport has no basemap, it shows the SVG. Keyboard focus inside the map moves to the nearby Google Maps link before the canvas becomes inert.
+
+- **Composition.** Use the primary surface, V3 spacing and a two-column layout from 1024 px. The address and hours stack below 760 px. The phone remains text in the call-tracking link. Use a 4:3 map, capped at 520 px. In Ukrainian the map and the top of the form match V3 at 375, 768 and 1440 px. The existing form controls determine the frame height on narrower screens. A one-pixel border above and along both sides of the form follows its container from the first render. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#contacts)
+- **Map.** Contacts reuses the existing MapLibre engine and OpenFreeMap data with a flat north-up camera and zoom controls. The map starts at zoom 15.4 and uses the confirmed position for 83 Antonovycha Street. Google Maps opens the search for that address. The localized SVG is available in the server HTML and stays visible while tiles load or when the interactive map is unavailable. [MapLibre navigation controls](https://maplibre.org/maplibre-gl-js/docs/API/classes/NavigationControl/)
+- **Browser verification.** Both locales fit at 375, 768 and 1440 px without horizontal overflow. The live map showed attribution and localized zoom buttons. Zoom changed landmark positions. Location retained its compass. A local copy with a simulated successful form response showed the thank-you state, moved focus to it and kept the frame aligned after resizing. The database submission was outside this check. The production HTML served with a policy blocking external requests contained the SVG and an inert interactive map. Browser access was interrupted before confirming the hydrated tile-failure state in the production build.
+
+## Developer (#26) — 16 December 2026
+
+- **Composition.** The approved V3 layout uses the light surface, the existing `tower.webp` from Architecture, and a two-column layout from 760 px. The façade stretches with the copy on wider screens and sits above it in a 4:5 frame on phones. The crop stays at `50% 30%`. The section shares the fluid spacing, heading and text link tokens with Location. The statistics divider uses the shared 25% brown line, compared with 24% in V3. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#developer) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
+- **Motion.** One image uses a polygon mask with ten fins, 3 px gaps and the V3 starting offsets. The fins settle as the image travels from the 85% viewport line to its centre reaching the 45% line. Browsers without the scroll animation and visitors who prefer reduced motion get the settled fins. [CSS view timeline insets](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-timeline-inset)
+- **Browser verification.** At 375, 768 and 1440 px the Ukrainian façade matches the V3 frame at approximately 343 × 429, 360 × 713 and 675 × 757 px. The English layout keeps the same column widths and caps `600,000+` and `220,000+` in narrow cells. Both locales showed all five statistics and no section overflow. The Alliance Novobud link has `_blank` and `noopener`. The fins moved from the initial offsets to the settled position during scrolling, with no warnings or errors in the browser console. Reduced motion was not emulated.
+
+## Purchase terms (#26) — 16 December 2026
+
+- The deployed V3 HTML, CSS and JavaScript match design commit `1a1450c`. The approved layout uses the dark surface, a two-part desktop layout and a stacked layout below 1024 px. Both locales match the 345.6, 184.32 and 165 px headline figure at 1440, 768 and 375 px. The shared dark border uses 25% blush in place of 26% in V3. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#terms) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
+- **Content and motion.** The terms are up to 48 months, a first payment from 30%, a benefit of up to 5% for full payment, and individual terms for investment purchases. The final count is available in server markup and to assistive technology. The foreground count starts once on entry and takes two seconds. Architecture keeps its existing 1600 ms timing through the shared counter. Reduced motion keeps the final value.
+- **Browser verification.** Both locales fit 375, 768 and 1440 px without horizontal overflow. The terms use a description list. The visible counter showed an intermediate value and then reached 48. It stayed at 48 on return. Reduced motion was not emulated.
+
 ## Underground parking (#25) — 16 December 2026
 
 - The SVG fallback and 3D canvas use the same viewer frame so switching between them keeps the section height. The fallback sits on a translucent grey panel over the parking photo.

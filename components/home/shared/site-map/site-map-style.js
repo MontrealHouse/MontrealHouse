@@ -1,4 +1,4 @@
-import reference from './location-map-reference.json';
+import reference from './site-map-reference.json';
 
 // MapLibre layers from the Montreal House V3 map.
 function createMapStyle(k, roadName, tileOrigin) {

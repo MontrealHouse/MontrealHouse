@@ -5,14 +5,16 @@ import {
   CAMERA_CENTER,
   makeMapGeometry,
   MAP_POINTS,
-} from './location-map-geometry';
-import { addMapLayers, createMapStyle } from './location-map-style';
+} from './site-map-geometry';
+import { addMapLayers, createMapStyle } from './site-map-style';
 
-import styles from './location-map.module.css';
+import styles from './site-map.module.css';
 
 const TILE_ORIGIN = 'https://tiles.openfreemap.org';
+const FLAT_CAMERA = { zoom: 15.4, pitch: 0, bearing: 0 };
 const INITIAL_CAMERA = { zoom: 14.7, pitch: 30, bearing: -6 };
 const FINAL_CAMERA = { zoom: 15.25, pitch: 56, bearing: -20 };
+const MAX_PITCH = 70;
 const MAX_ZOOM_BACK = 0.6;
 const TALL_ASPECT_RATIO = 1.3;
 const CAMERA_DURATION_MS = 3600;
@@ -95,7 +97,11 @@ const addMarkers = (map, Marker, labels) => {
   });
 };
 
-const cameraForFrame = frame => {
+const cameraForFrame = (frame, flat) => {
+  if (flat) {
+    return { start: FLAT_CAMERA, end: FLAT_CAMERA };
+  }
+
   const aspect = frame.clientHeight / Math.max(1, frame.clientWidth);
   const zoomBack =
     aspect > TALL_ASPECT_RATIO
@@ -143,17 +149,18 @@ const getMapLocale = labels => ({
   'CooperativeGesturesHandler.MobileHelpText': labels.gestureMobile,
 });
 
-function mountLocationMap({
+function mountSiteMap({
   library,
   frame,
   container,
+  flat,
   locale,
   labels,
   onReady,
 }) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const touch = window.matchMedia('(hover: none), (pointer: coarse)');
-  const { start, end } = cameraForFrame(frame);
+  const { start, end } = cameraForFrame(frame, flat);
   const colors = readColors(frame);
   const roadLabel = ['get', `name:${locale}`];
   const roadName =
@@ -161,12 +168,19 @@ function mountLocationMap({
       ? ['coalesce', roadLabel, ['get', 'name']]
       : ['coalesce', roadLabel, ['get', 'name:latin'], ['get', 'name']];
   const { Map, Marker, NavigationControl } = library;
+  const style = createMapStyle(colors, roadName, TILE_ORIGIN);
+  const basemapLayers = style.layers
+    .filter(layer => layer.source === BASEMAP_SOURCE_ID)
+    .map(layer => layer.id);
   const map = new Map({
     container,
-    style: createMapStyle(colors, roadName, TILE_ORIGIN),
-    center: CAMERA_CENTER,
+    style,
+    center: flat ? BUILDING_PIN : CAMERA_CENTER,
     ...(motion.matches ? end : start),
-    maxPitch: 70,
+    maxPitch: flat ? 0 : MAX_PITCH,
+    dragRotate: !flat,
+    pitchWithRotate: !flat,
+    touchPitch: !flat,
     minZoom: 12,
     maxZoom: 18.5,
     attributionControl: { compact: true },
@@ -178,9 +192,14 @@ function mountLocationMap({
     locale: getMapLocale(labels),
   });
   map.addControl(
-    new NavigationControl({ visualizePitch: true }),
+    new NavigationControl({ showCompass: !flat, visualizePitch: !flat }),
     'bottom-right'
   );
+
+  if (flat) {
+    map.touchZoomRotate.disableRotation();
+    map.keyboard.disableRotation();
+  }
 
   const pad = () =>
     map.setPadding({
@@ -214,33 +233,9 @@ function mountLocationMap({
   motion.addEventListener('change', reduceMotion, { once: true });
 
   let hasShownMap = false;
-  let needsReadinessCheck = true;
   let hasTileFailure = false;
   let hasContext = true;
   let retryTimer;
-
-  const checkReadiness = () => {
-    if (
-      !needsReadinessCheck ||
-      !hasContext ||
-      hasTileFailure ||
-      !map.areTilesLoaded()
-    ) {
-      return;
-    }
-
-    const hasBuildings =
-      map.querySourceFeatures(BASEMAP_SOURCE_ID, { sourceLayer: 'building' })
-        .length > 0;
-    needsReadinessCheck = !hasBuildings;
-    onReady(hasBuildings);
-    if (hasBuildings && !hasShownMap) {
-      hasShownMap = true;
-      if (!motion.matches) {
-        entrance.observe(frame);
-      }
-    }
-  };
 
   const scheduleRetry = () => {
     if (!hasContext || retryTimer !== undefined) {
@@ -255,10 +250,28 @@ function mountLocationMap({
     }, TILE_RETRY_DELAY_MS);
   };
 
+  const checkReadiness = () => {
+    if (!hasContext || hasTileFailure || !map.areTilesLoaded()) {
+      return;
+    }
+
+    // MapLibre can consider a missing tile settled without emitting an error.
+    const hasBasemap =
+      map.queryRenderedFeatures({ layers: basemapLayers }).length > 0;
+    onReady(hasBasemap);
+    if (!hasBasemap) {
+      scheduleRetry();
+    } else if (!hasShownMap) {
+      hasShownMap = true;
+      if (!flat && !motion.matches) {
+        entrance.observe(frame);
+      }
+    }
+  };
+
   map.on('error', ({ sourceId, tile }) => {
     if (sourceId === BASEMAP_SOURCE_ID && tile) {
       hasTileFailure = true;
-      needsReadinessCheck = true;
       scheduleRetry();
       onReady(false);
     } else if (!hasShownMap) {
@@ -267,7 +280,6 @@ function mountLocationMap({
   });
   map.on('webglcontextlost', () => {
     hasContext = false;
-    needsReadinessCheck = true;
     window.clearTimeout(retryTimer);
     retryTimer = undefined;
     onReady(false);
@@ -294,4 +306,4 @@ function mountLocationMap({
   };
 }
 
-export { mountLocationMap };
+export { mountSiteMap };
