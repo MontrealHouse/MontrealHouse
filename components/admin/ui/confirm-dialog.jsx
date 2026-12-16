@@ -7,9 +7,14 @@ import { Modal } from '@/components/ui/modal/modal';
 import { AdminMessages } from '@/lib/admin/messages';
 
 function ConfirmDialog({
+  alert,
   children,
   confirmLabel,
+  confirmVariant = ButtonVariant.OUTLINE,
   entityLabel,
+  formId,
+  isConfirmPending = false,
+  isConfirmUnavailable = false,
   isOpen,
   onClose,
   onConfirm,
@@ -18,6 +23,7 @@ function ConfirmDialog({
   const translateConfirm = useTranslations(AdminMessages.CONFIRM.namespace);
   const translateShell = useTranslations(AdminMessages.SHELL.namespace);
   const descriptionId = useId();
+  const confirmType = formId ? 'submit' : 'button';
 
   return (
     <Modal
@@ -31,6 +37,7 @@ function ConfirmDialog({
         <p>{entityLabel}</p>
         {children}
       </div>
+      {alert}
       <div className="flex flex-wrap justify-end gap-3">
         <Button
           variant={ButtonVariant.OUTLINE}
@@ -39,7 +46,14 @@ function ConfirmDialog({
         >
           {translateConfirm('cancel')}
         </Button>
-        <Button variant={ButtonVariant.OUTLINE} onClick={onConfirm}>
+        <Button
+          type={confirmType}
+          form={formId}
+          variant={confirmVariant}
+          disabled={isConfirmUnavailable}
+          isPending={isConfirmPending}
+          onClick={onConfirm}
+        >
           {confirmLabel}
         </Button>
       </div>

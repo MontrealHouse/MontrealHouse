@@ -135,6 +135,8 @@ One class, a value that changes with the screen (redefined in `:root` under the 
 | `--spacing-alert-inset` | 20 px | The padding of an alert |
 | `--spacing-admin-editor` | 200 px | The minimum height of the text area of the rich text editor |
 | `--spacing-admin-link-field` | 420 px | The width of the link field of the rich text editor |
+| `--spacing-admin-search` | 480 px | The maximum width of the search field above an admin table at wide screens; at 768 and 375 it takes the full width. The value of the previous project, chosen by the developer on 16 Dec 2026; to be checked against the frames 05–06 |
+| `--spacing-admin-filter` | 168 px | The width of a filter select under the search of an admin table; the filters wrap at narrow screens. The value of the previous project, chosen by the developer on 16 Dec 2026; to be checked against the frames 05–06 |
 
 ### Icon sizes
 

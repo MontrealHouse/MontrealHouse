@@ -7,9 +7,11 @@ function ListPageHeader({ createHref, createLabel, description, title }) {
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
-      <Link href={createHref} className="underline">
-        {createLabel}
-      </Link>
+      {createHref ? (
+        <Link href={createHref} className="underline">
+          {createLabel}
+        </Link>
+      ) : null}
     </header>
   );
 }

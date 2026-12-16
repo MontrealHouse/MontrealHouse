@@ -462,6 +462,7 @@
       },
       "closeDialog": "Закрити вікно",
       "newNews": "Нова публікація",
+      "newsTypes": "Типи",
       "design": "Дизайн"
     },
     "home": {
@@ -686,6 +687,82 @@
         "attributionPlaceholder": "Хто сказав (необов'язково)",
         "emptyHint": "У цитаті немає тексту: при збереженні її буде прибрано"
       }
+    },
+    "table": {
+      "searchSubmit": "Шукати",
+      "clearSearch": "Очистити пошук",
+      "noResultsText": "Перевірте написання або очистіть пошук.",
+      "countWithPage": "{count} · Сторінка {page} з {pageCount}",
+      "pagination": "Сторінки",
+      "page": "Сторінка {page}",
+      "previousPage": "Попередня сторінка",
+      "nextPage": "Наступна сторінка",
+      "positionLabel": "Позиція: {name}",
+      "moveLabel": "Перемістити «{name}» на позицію {position}",
+      "move": "Підтвердити переміщення",
+      "moveFailed": "Не вдалося перемістити. Список оновлено.",
+      "moved": "Переміщено на позицію {position} з {count}.",
+      "columns": {
+        "translations": "Переклад",
+        "lastSaved": "Збережено",
+        "position": "Позиція",
+        "actions": "Дії"
+      },
+      "filters": {
+        "all": "Усі",
+        "clear": "Очистити фільтри",
+        "clearOne": "Скинути фільтр «{label}»",
+        "noResultsText": "Змініть пошук або фільтри, чи очистіть їх.",
+        "translations": {
+          "label": "Переклад",
+          "complete": "Повний",
+          "missing": "Бракує"
+        },
+        "active": {
+          "label": "Активність",
+          "active": "Активні",
+          "archived": "Архівовані"
+        },
+        "usage": {
+          "label": "Використання",
+          "used": "Задіяні",
+          "unused": "Незадіяні"
+        }
+      }
+    },
+    "rowActions": {
+      "delete": "Видалити"
+    },
+    "translations": {
+      "complete": "Повний",
+      "missing": "Бракує {locales}"
+    },
+    "newsTypes": {
+      "title": "Типи",
+      "description": "Типи, які можна вибрати для публікації. Порядок тут — порядок у списку вибору у формі.",
+      "newType": "Новий тип",
+      "count": "{count, plural, one {# тип} few {# типи} many {# типів} other {# типу}}",
+      "countMatching": "{count, plural, one {# тип} few {# типи} many {# типів} other {# типу}} за запитом «{query}»",
+      "search": "Пошук типів",
+      "searchPlaceholder": "Пошук за назвою",
+      "emptyTitle": "Типів ще немає",
+      "emptyText": "Створіть перший тип, щоб вибирати його у формі публікації.",
+      "noResultsTitle": "Жоден тип не відповідає пошуку",
+      "noFilterResultsTitle": "Жоден тип не відповідає фільтрам",
+      "columns": {
+        "name": "Назва",
+        "items": "Новин",
+        "active": "Активність"
+      },
+      "badges": {
+        "active": "Активний",
+        "archived": "Архівовано"
+      },
+      "usedBy": "Використовується в {count, plural, one {# новині} other {# новинах}}. Архівуйте його.",
+      "deleteLabel": "Видалити: {name}",
+      "deleteTitle": "Видалити тип?",
+      "typeName": "Тип: {name}",
+      "deleteConsequence": "Тип буде видалено назавжди разом із назвами. Жодна новина його не має."
     }
   }
 }

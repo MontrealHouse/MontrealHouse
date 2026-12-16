@@ -2,7 +2,7 @@
 
 The written half of the Figma frame "06. Типи новин — список і сторінки (#7)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `24:4697`; the list `24:4701`, the new type page `24:5215`, the edit page `24:5720`, the states `24:6255`). This file holds what the frame cannot show. Together they are the brief for the types screen of issue #7.
 
-- Routes: `/admin/news/types` (list), `/admin/news/types/new`, `/admin/news/types/[id]`; every page and action needs `Permission.MANAGE_NEWS_TYPES` (the superadmin). Issue #7.
+- Routes: `/admin/news/types` (list), `/admin/news/types/new`, `/admin/news/types/[id]`; every page and action needs `Permission.MANAGE_NEWS_TYPES` (both roles). Issue #7.
 - Status: **drawn and approved 16 Dec 2026.**
 - Style: the admin look of [../admin-design-findings.md](../admin-design-findings.md) on the file's variables and text styles.
 - Source of the pattern: the previous project's topics screen as built (its spec 05, "As built", and the position control of its frame 05b): a page per record, archiving instead of deleting a used type, the position with a confirm button.
@@ -20,19 +20,19 @@ The written half of the Figma frame "06. Типи новин — список і
 | Area | Content |
 | --- | --- |
 | Header | "ТИПИ" and "Типи, які можна вибрати для публікації. Порядок тут — порядок у списку вибору у формі."; the main action "Новий тип" (copper) → `/admin/news/types/new` |
-| Toolbar | the search "Пошук типів" ("Пошук за назвою") with "Шукати"; filters "Переклади" (Усі / Повні / Бракує), "Активність" (Усі / Активні / Архівовані), "Використання" (Усі / Використовуються / Не використовуються) |
+| Toolbar | the search "Пошук типів" ("Пошук за назвою") with "Шукати"; filters "Переклад" (Усі / Повний / Бракує), "Активність" (Усі / Активні / Архівовані), "Використання" (Усі / Задіяні / Незадіяні) |
 | Result count | "4 типи", `role="status"`, the focus target after a filter, a move or a deletion |
 | Table | as the news list (frame 05): white, the header `blush`; every type in position order; no pagination (the list is short) |
 
 | Column | Content |
 | --- | --- |
 | Назва | the name in Ukrainian, a link with the pencil to the edit page; the row header |
-| Переклади | "Повні" (`brand`) or "Бракує EN" (`warning`) |
+| Переклад | "Повний" (`outline`: border `line`, no fill, `text/fine`) or "Бракує EN" (`warning`) |
 | Новин | the number of news items with the type in their row or in their unpublished changes, drafts included; one item counts once |
-| Активність | "Активний" (`brand`) or "Архівовано" (`neutral`) |
+| Активність | text, no badge: "Активний" in `foreground`, "Архівовано" in `muted` (the developer's decision, 16 Dec 2026: three blush fills merged with the blush header) |
 | Збережено | the date and time and who saved |
 | Позиція | a compact position select (72 × 44, the label "Позиція: <назва>" for screen readers) and the confirm button ✓, unavailable while the number equals the current position |
-| Delete | 🗑; unavailable for a type with news, still focusable, the reason "Використовується в {count} новинах. Архівуйте його." through `aria-describedby` and a tooltip |
+| Delete | 🗑; unavailable for a type with news, still focusable, the reason "Використовується в {count} новинах. Архівуйте його." through `aria-describedby` for screen readers only; no tooltip on the button (the developer's decision, 16 Dec 2026) |
 
 ## Pages
 
@@ -54,7 +54,7 @@ The written half of the Figma frame "06. Типи новин — список і
 ## States in the frame
 
 1. The position changed — ✓ ready.
-2. Delete unavailable — the type is used: the tooltip with the reason.
+2. Delete unavailable — the type is used: the faded 🗑 (the tooltip of the frame is out of date: no tooltip since 16 Dec 2026).
 3. Delete — the confirmation.
 4. New type — the name is taken in UA.
 
@@ -78,9 +78,9 @@ Under `Admin.newsTypes`:
 | `title` / `description` / `newType` | Типи / Типи, які можна вибрати для публікації. Порядок тут — порядок у списку вибору у формі. / Новий тип |
 | `count` | {count, plural, one {# тип} few {# типи} many {# типів} other {# типу}} |
 | `search` / `searchPlaceholder` | Пошук типів / Пошук за назвою |
-| `columns.name` / `.translations` / `.items` / `.active` / `.saved` / `.position` | Назва / Переклади / Новин / Активність / Збережено / Позиція |
+| `columns.name` / `.translations` / `.items` / `.active` / `.saved` / `.position` | Назва / Переклад / Новин / Активність / Збережено / Позиція |
 | `badges.active` / `badges.archived` | Активний / Архівовано |
-| `filters.active.*` / `filters.usage.*` | Активні, Архівовані / Використовуються, Не використовуються |
+| `filters.active.*` / `filters.usage.*` | Активні, Архівовані / Задіяні, Незадіяні |
 | `positionLabel` / `move` / `moved` | Позиція: {name} / Перемістити «{name}» на позицію {position} / Переміщено на позицію {position} з {count}. |
 | `usedBy` | Використовується в {count, plural, one {# новині} other {# новинах}}. Архівуйте його. |
 | `newTitle` / `editTitle` / `back` | Новий тип / Редагування типу / Типи |
@@ -100,10 +100,10 @@ As the plan of #7, step 4: the shared catalog pattern `components/admin/ui/catal
 - Table, badges and icon buttons as frame 05.
 - The position select: `white`, border `overlay`, 72 × 44, `spacing/layout-12` padding, `text/functional`, the chevron 16 px; ✓ the `Button` `icon` variant, unavailable at 45 %.
 - Pages: cards without fill with border `line`; the inputs and the checkbox masters; the panel with the copper Save.
-- Tooltip: the `Tooltip` master (`foreground` fill, `white` `text/label`).
+- No tooltip on the row buttons (16 Dec 2026).
 
 ## System gaps and overrides
 
 - No compact position select master: the select of the table is composed from tokens (the previous project had `PositionSelect` size small).
 - The row has one action button (🗑): edit is the name link, as in the news list; no row menu.
-- "Archived" uses the `neutral` badge (`blush-muted`), the same look as "Вимкнений" of the accounts.
+- "Активний" and "Архівовано" are text, not badges (16 Dec 2026); the accounts status badge of the admin look stays as recorded in admin-design-findings.md.

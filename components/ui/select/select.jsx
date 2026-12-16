@@ -10,7 +10,8 @@ import { useSelectControl } from '@/components/ui/select/use-select-control';
 import { cn } from '@/lib/cn';
 
 const TRIGGER_CLASS =
-  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-line-strong bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
+  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-overlay bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
+const END_ACTION_LABEL_CLASS = 'pe-layout-24';
 const OPEN_TRIGGER_CLASS = 'border-primary hover:border-primary';
 const INVALID_TRIGGER_CLASS =
   'border-error ring-1 ring-error hover:border-error focus:border-error';
@@ -21,10 +22,12 @@ function Select({
   className,
   defaultValue,
   disabled,
+  endAction,
   errorText,
   fieldClassName,
   helperText,
   id,
+  isLabelHidden,
   label,
   onChange,
   requirementLabel,
@@ -75,6 +78,7 @@ function Select({
     <FieldFrame
       className={fieldClassName}
       id={controlId}
+      isLabelHidden={isLabelHidden}
       label={label}
       requirementLabel={requirementLabel}
       helperText={helperText}
@@ -111,7 +115,12 @@ function Select({
             isInvalid && INVALID_TRIGGER_CLASS
           )}
         >
-          <span className="min-w-0 text-start wrap-anywhere">
+          <span
+            className={cn(
+              'min-w-0 text-start wrap-anywhere',
+              endAction && END_ACTION_LABEL_CLASS
+            )}
+          >
             {triggerLabel}
           </span>
           <AdminIcon
@@ -119,6 +128,7 @@ function Select({
             size={IconSize.SIZE_16}
           />
         </button>
+        {endAction}
         <SelectMenu
           ref={menuRef}
           id={menuId}

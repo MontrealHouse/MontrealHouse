@@ -1,6 +1,9 @@
 import {
   Bold,
+  Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CircleCheck,
   CircleX,
   CloudUpload,
@@ -12,6 +15,7 @@ import {
   Link,
   List,
   ListOrdered,
+  Pencil,
   Plus,
   TextQuote,
   Trash,
@@ -43,6 +47,10 @@ const ICON_COMPONENTS = {
   [AdminIconName.LIST]: List,
   [AdminIconName.LIST_ORDERED]: ListOrdered,
   [AdminIconName.TEXT_QUOTE]: TextQuote,
+  [AdminIconName.PENCIL]: Pencil,
+  [AdminIconName.CHECK]: Check,
+  [AdminIconName.CHEVRON_LEFT]: ChevronLeft,
+  [AdminIconName.CHEVRON_RIGHT]: ChevronRight,
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;

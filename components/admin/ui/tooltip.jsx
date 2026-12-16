@@ -9,8 +9,8 @@ const ESCAPE_KEY = 'Escape';
 function Tooltip({ children, id, label }) {
   const [isDismissed, setIsDismissed] = useState(false);
   const visibilityClassName = isDismissed
-    ? 'invisible'
-    : 'invisible group-hover/tooltip:visible group-has-focus-visible/tooltip:visible';
+    ? 'hidden'
+    : 'hidden group-hover/tooltip:block group-has-focus-visible/tooltip:block';
 
   const handleKeyDown = event => {
     if (event.key === ESCAPE_KEY) {
