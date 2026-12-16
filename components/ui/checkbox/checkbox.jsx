@@ -45,17 +45,26 @@ function Checkbox({
   }
 
   return (
-    <div className="flex items-start gap-2">
+    <div className="flex items-start gap-layout-12">
       <input
         {...props}
         id={controlId}
         type="checkbox"
         aria-describedby={descriptionIds}
-        className="mt-1 size-4 shrink-0"
+        className="size-4 shrink-0 cursor-pointer accent-foreground"
       />
-      <div className="flex flex-col gap-1">
-        <label htmlFor={controlId}>{label}</label>
-        {description ? <p id={helperId}>{description}</p> : null}
+      <div className="flex flex-col gap-layout-4">
+        <label
+          htmlFor={controlId}
+          className="cursor-pointer text-functional text-foreground"
+        >
+          {label}
+        </label>
+        {description ? (
+          <p id={helperId} className="text-fine text-muted">
+            {description}
+          </p>
+        ) : null}
       </div>
     </div>
   );

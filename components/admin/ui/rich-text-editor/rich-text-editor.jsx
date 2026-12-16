@@ -58,7 +58,7 @@ function RichTextEditor({
       'aria-multiline': 'true',
       class: cn(
         styles.content,
-        'p-layout-20 text-article text-foreground inert:text-muted'
+        'p-layout-20 text-article text-foreground focus-visible:outline-none inert:text-muted'
       ),
     };
 
@@ -105,7 +105,7 @@ function RichTextEditor({
     >
       <div
         className={cn(
-          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-muted inert:bg-grey',
+          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-muted inert:bg-grey has-[[contenteditable]:focus-visible]:outline-(length:--focus-ring-width) has-[[contenteditable]:focus-visible]:outline-offset-(--focus-ring-offset) has-[[contenteditable]:focus-visible]:outline-[color:var(--focus-ring-color,currentColor)] has-[[contenteditable]:focus-visible]:outline-solid',
           isInvalid &&
             'border-s-3 border-primary focus-within:border-primary hover:border-primary'
         )}

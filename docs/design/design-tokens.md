@@ -218,7 +218,7 @@ All four durations are 0 ms under `prefers-reduced-motion: reduce`. A drawing an
 
 ## Focus ring
 
-One rule for the site and the admin, in the base layer of `globals.css`: `:focus-visible { outline: var(--focus-ring-width) solid currentColor; outline-offset: var(--focus-ring-offset) }`, with `--focus-ring-width: 1px` and `--focus-ring-offset: 4px` in `:root`. A component does not remove it (`outline-none`).
+One rule for the site and the admin, in the base layer of `globals.css`: `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color, currentColor); outline-offset: var(--focus-ring-offset) }`, with `--focus-ring-width: 1px` and `--focus-ring-offset: 4px` in `:root`. `--focus-ring-color` is not set on the site, so the ring takes the text colour there; the admin's main area sets it to `primary`. `Button` and the peer ring of a checkbox or chip fall back to `foreground`. A component does not remove the ring (`outline-none`), except a control inside a group that takes the ring on the whole group: the search field with its button, the text editor with its toolbar.
 
 ## Font
 

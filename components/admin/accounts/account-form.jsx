@@ -67,6 +67,7 @@ function AccountForm({ action, record = null }) {
   });
   const keys = isEditing ? EDIT_FORM_KEYS : NEW_FORM_KEYS;
   const isSaved = isEditing && Boolean(state?.ok);
+  const roleHint = isEditing ? undefined : translate('fields.roleHint');
   const activeDescription = isEditing
     ? translate('fields.isActiveHint')
     : undefined;
@@ -149,7 +150,6 @@ function AccountForm({ action, record = null }) {
               id={emailId}
               isFormField={false}
               label={translate('fields.email')}
-              helperText={translate('fields.emailReadOnly')}
             >
               <p className="text-functional text-foreground">
                 {currentRecord.email}
@@ -168,7 +168,7 @@ function AccountForm({ action, record = null }) {
             id={roleId}
             isFormField={false}
             label={translate('fields.role')}
-            helperText={translate('fields.roleHint')}
+            helperText={roleHint}
           >
             <p className="text-functional text-foreground">
               {translate('roles.marketing')}

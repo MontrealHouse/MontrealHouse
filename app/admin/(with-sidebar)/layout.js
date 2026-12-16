@@ -32,7 +32,7 @@ export default async function AdminWithSidebarLayout({ children }) {
           <SignedInUser />
         </Suspense>
       </aside>
-      <main className="min-w-0 flex-1 bg-background p-layout-16 text-foreground md:px-layout-46 md:py-layout-40">
+      <main className="min-w-0 flex-1 bg-background p-layout-16 text-foreground [--focus-ring-color:var(--color-primary)] md:px-layout-46 md:py-layout-40">
         <MediaConfigProvider config={getMediaConfig()}>
           {children}
         </MediaConfigProvider>

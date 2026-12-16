@@ -21,7 +21,7 @@ function TableSearchField({
 }) {
   return (
     <FieldFrame className="w-full max-w-admin-search" id={id} label={label}>
-      <div className="flex min-h-layout-44 border border-overlay bg-white text-foreground has-[input:focus-visible]:outline-(length:--focus-ring-width) has-[input:focus-visible]:outline-offset-(--focus-ring-offset) has-[input:focus-visible]:outline-current has-[input:focus-visible]:outline-solid">
+      <div className="flex min-h-layout-44 border border-overlay bg-white text-foreground has-[input:focus-visible]:outline-(length:--focus-ring-width) has-[input:focus-visible]:outline-offset-(--focus-ring-offset) has-[input:focus-visible]:outline-[color:var(--focus-ring-color,currentColor)] has-[input:focus-visible]:outline-solid">
         <input
           id={id}
           name={name}

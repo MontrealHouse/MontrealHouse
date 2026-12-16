@@ -255,7 +255,7 @@
 
 @layer base {
   :focus-visible {
-    outline: var(--focus-ring-width) solid currentColor;
+    outline: var(--focus-ring-width) solid var(--focus-ring-color, currentColor);
     outline-offset: var(--focus-ring-offset);
   }
 }
