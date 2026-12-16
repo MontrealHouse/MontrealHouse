@@ -30,6 +30,8 @@
       "listLabel": "Residence advantages",
       "previous": "Previous advantage",
       "next": "Next advantage",
+      "pause": "Pause",
+      "resume": "Resume",
       "cards": {
         "concierge": {
           "label": "Concierge Service",
