@@ -38,7 +38,7 @@ export default async function AdminAccountPage({ params }) {
   const isSuperadmin = account.role === AdminRole.SUPERADMIN;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-layout-32">
       <FormPageHeader
         backHref={ADMIN_ACCOUNTS_PATH}
         backLabel={translate('back')}
@@ -46,12 +46,16 @@ export default async function AdminAccountPage({ params }) {
         subtitle={account.email}
       />
       {isSuperadmin ? (
-        <div className="flex flex-col gap-2">
-          <dl>
-            <dt>{translate('fields.role')}</dt>
-            <dd>{translate('roles.superadmin')}</dd>
+        <div className="flex flex-col gap-layout-8">
+          <dl className="flex flex-col gap-layout-8">
+            <dt className="text-label text-foreground uppercase">
+              {translate('fields.role')}
+            </dt>
+            <dd className="text-functional text-foreground">
+              {translate('roles.superadmin')}
+            </dd>
           </dl>
-          <p>{translate('managedByServer')}</p>
+          <p className="text-fine text-muted">{translate('managedByServer')}</p>
         </div>
       ) : (
         <AccountForm action={updateAccountAction} record={account} />

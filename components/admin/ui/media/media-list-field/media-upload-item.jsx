@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { OUTLINE_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { UploadStatus } from '@/components/admin/ui/media/media-list-field/upload-status';
 import { MediaRemoveButton } from '@/components/admin/ui/media/media-remove-button';
 import { getUploadErrorText } from '@/components/admin/ui/media/upload-error-text';
@@ -9,6 +10,7 @@ import { Tooltip } from '@/components/admin/ui/tooltip';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
@@ -119,7 +121,12 @@ function MediaUploadItem({
           </div>
           <div className="flex items-center gap-layout-8">
             {canRetry ? (
-              <Button variant={ButtonVariant.OUTLINE} onClick={handleRetry}>
+              <Button
+                variant={ButtonVariant.OUTLINE}
+                size={ButtonSize.SMALL}
+                className={OUTLINE_ACTION_CLASS}
+                onClick={handleRetry}
+              >
                 {translate('retry')}
               </Button>
             ) : null}

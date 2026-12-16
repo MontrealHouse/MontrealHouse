@@ -29,6 +29,7 @@
     var(--color-brown) 80%,
     transparent
   );
+  --color-backdrop: rgb(0 0 0 / 40%);
 
   --color-success: #174f3a;
   --color-success-surface: #e3f1e8;

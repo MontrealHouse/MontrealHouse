@@ -40,17 +40,24 @@ function FieldFrame({
   }
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div className={cn('flex flex-col gap-layout-8', className)}>
       <div
         className={cn(
-          'flex flex-wrap items-baseline justify-between gap-2',
+          'flex flex-wrap items-baseline justify-between gap-layout-12',
           isLabelHidden && 'sr-only'
         )}
       >
-        <FieldLabel id={labelId} htmlFor={id} isFormField={isFormField}>
+        <FieldLabel
+          id={labelId}
+          htmlFor={id}
+          isFormField={isFormField}
+          className="text-label text-foreground uppercase"
+        >
           {label}
         </FieldLabel>
-        {requirementLabel ? <span>{requirementLabel}</span> : null}
+        {requirementLabel ? (
+          <span className="text-fine text-muted">{requirementLabel}</span>
+        ) : null}
       </div>
       {children}
       <FieldMessages

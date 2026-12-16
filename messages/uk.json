@@ -450,11 +450,10 @@
       "signOut": "Вийти"
     },
     "shell": {
-      "brand": "Адмінпанель ЖК «Монреаль»",
       "navLabel": "Розділи адмінки",
+      "siteLink": "Відкрити сайт",
       "overview": "Огляд",
       "accounts": "Облікові записи",
-      "signedInAs": "Ви увійшли як",
       "backToAdmin": "Повернутися в адмінку",
       "groups": {
         "system": "Система",
@@ -488,7 +487,7 @@
       "save": "Зберегти",
       "saving": "Збереження…",
       "cancel": "Скасувати",
-      "requiredToPublish": "Потрібно для публікації",
+      "requiredToPublish": "Обов'язково для публікації",
       "optional": "Необов'язкове"
     },
     "confirm": {

@@ -1,25 +1,38 @@
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 import { Suspense } from 'react';
 
 import { Sidebar } from '@/components/admin/layout/sidebar/sidebar';
 import { SignedInUser } from '@/components/admin/layout/signed-in-user';
+import {
+  SITE_BAR_LOGO_CLASS,
+  SiteLogo,
+} from '@/components/layout/shared/site-logo';
 import { MediaConfigProvider } from '@/components/ui/media-image/media-config-provider';
 import { AdminMessages } from '@/lib/admin/messages';
 import { getMediaConfig } from '@/lib/media/media-delivery';
+
+const SITE_HOME_PATH = '/';
 
 export default async function AdminWithSidebarLayout({ children }) {
   const translate = await getTranslations(AdminMessages.SHELL);
 
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
-      <aside className="flex flex-col gap-8 border-b p-4 md:w-64 md:shrink-0 md:border-e md:border-b-0">
-        <p>{translate('brand')}</p>
+      <aside className="flex flex-col gap-layout-32 bg-background px-layout-16 py-layout-24 text-foreground surface-dark md:sticky md:top-0 md:h-dvh md:w-64 md:shrink-0">
+        <Link
+          href={SITE_HOME_PATH}
+          aria-label={translate('siteLink')}
+          className="flex self-start px-layout-12"
+        >
+          <SiteLogo className={SITE_BAR_LOGO_CLASS} />
+        </Link>
         <Sidebar />
         <Suspense fallback={null}>
           <SignedInUser />
         </Suspense>
       </aside>
-      <main className="min-w-0 flex-1 p-4">
+      <main className="min-w-0 flex-1 bg-background p-layout-16 text-foreground md:px-layout-46 md:py-layout-40">
         <MediaConfigProvider config={getMediaConfig()}>
           {children}
         </MediaConfigProvider>

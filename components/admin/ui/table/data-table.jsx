@@ -27,7 +27,7 @@ function DataTable({
                 scope="col"
                 className={cn(
                   CELL_CLASSES,
-                  'text-label whitespace-nowrap text-foreground'
+                  'text-label whitespace-nowrap text-foreground uppercase'
                 )}
               >
                 {column.label}

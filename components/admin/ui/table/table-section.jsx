@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
+import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
 import { DataTable } from '@/components/admin/ui/table/data-table';
 import {
   toClearFiltersHref,
@@ -10,13 +11,9 @@ import { getTableHref } from '@/components/admin/ui/table/table-href';
 import { TablePagination } from '@/components/admin/ui/table/table-pagination/table-pagination';
 import { TableResultCount } from '@/components/admin/ui/table/table-result-count';
 import { TableToolbar } from '@/components/admin/ui/table/table-toolbar/table-toolbar';
-import { getButtonClasses } from '@/components/ui/button/button-classes';
-import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 import { FIRST_PAGE } from '@/lib/validation/table/table-query';
 import { TableQueryParam } from '@/lib/validation/table/table-query-param';
-
-const TEXT_LINK_CLASSES = getButtonClasses({ variant: ButtonVariant.TEXT });
 
 const toAppliedFilters = ({ basePath, filters, query, tableT }) =>
   filters.map(filter =>
@@ -95,7 +92,7 @@ async function TableSection({
         })
       : null;
   const tableEmptyAction = narrowedEmptyState ? (
-    <Link href={narrowedEmptyState.actionHref} className={TEXT_LINK_CLASSES}>
+    <Link href={narrowedEmptyState.actionHref} className={TEXT_ACTION_CLASSES}>
       {narrowedEmptyState.actionLabel}
     </Link>
   ) : (

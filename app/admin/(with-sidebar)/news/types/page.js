@@ -30,7 +30,7 @@ export default async function AdminNewsTypesPage({ searchParams }) {
     ]);
 
   return (
-    <div className="flex flex-col gap-layout-16">
+    <div className="flex flex-col gap-layout-32">
       <ListPageHeader title={t('title')} description={t('description')} />
       <TableSection
         basePath={ADMIN_NEWS_TYPES_PATH}

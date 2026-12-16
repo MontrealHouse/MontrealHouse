@@ -21,6 +21,12 @@ const AdminIconName = {
   CHECK: 'check',
   CHEVRON_LEFT: 'chevronLeft',
   CHEVRON_RIGHT: 'chevronRight',
+  DASHBOARD: 'dashboard',
+  TAGS: 'tags',
+  USERS: 'users',
+  PALETTE: 'palette',
+  LOG_OUT: 'logOut',
+  CIRCLE_ALERT: 'circleAlert',
 };
 
 export { AdminIconName };

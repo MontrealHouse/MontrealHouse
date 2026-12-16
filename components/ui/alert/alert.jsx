@@ -9,17 +9,18 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 import { getFocusableElements } from '@/lib/ui/focus';
 
-const DEFAULT_CLASS = 'border px-3 py-2';
 const VARIANT_BASE_CLASS =
   'flex min-h-layout-80 items-start gap-layout-16 border p-alert-inset';
 const KEYBOARD_CLICK_DETAIL = 0;
 
 const VARIANT_CLASSES = {
-  [AlertVariant.WARNING]: 'border-warning/20 bg-warning-surface text-warning',
+  [AlertVariant.WARNING]: 'border-warning bg-warning-surface text-warning',
+  [AlertVariant.ERROR]: 'border-primary bg-blush text-foreground',
 };
 
 const VARIANT_ICONS = {
   [AlertVariant.WARNING]: AdminIconName.TRIANGLE_ALERT,
+  [AlertVariant.ERROR]: AdminIconName.CIRCLE_X,
 };
 
 const moveFocusPast = button => {
@@ -55,14 +56,6 @@ function Alert({
 
   if (isDismissed) {
     return null;
-  }
-
-  if (variant === undefined) {
-    return (
-      <div role="alert" className={cn(DEFAULT_CLASS, className)}>
-        {children}
-      </div>
-    );
   }
 
   return (

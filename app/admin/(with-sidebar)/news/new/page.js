@@ -20,7 +20,7 @@ export default async function AdminNewNewsPage() {
   const translate = await getTranslations(AdminMessages.NEWS);
 
   return (
-    <div className="flex flex-col gap-layout-24">
+    <div className="flex flex-col gap-layout-32">
       <FormPageHeader
         backHref={ADMIN_ROOT}
         backLabel={translate('back')}

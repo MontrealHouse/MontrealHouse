@@ -107,7 +107,7 @@ function RichTextEditor({
         className={cn(
           'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-muted inert:bg-grey',
           isInvalid &&
-            'border-error focus-within:border-error hover:border-error'
+            'border-s-3 border-primary focus-within:border-primary hover:border-primary'
         )}
       >
         <EditorToolbar editor={editor} />

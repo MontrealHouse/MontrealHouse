@@ -3,7 +3,9 @@
 import { useTranslations } from 'next-intl';
 
 import { StatusMessage } from '@/components/admin/layout/status-message';
+import { OUTLINE_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 
@@ -24,7 +26,8 @@ function RenderError({ error, retry }) {
       ) : null}
       <Button
         variant={ButtonVariant.OUTLINE}
-        className="self-start"
+        size={ButtonSize.SMALL}
+        className={`${OUTLINE_ACTION_CLASS} self-start`}
         onClick={handleRetry}
       >
         {translate('retry')}

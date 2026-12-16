@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { getAccountColumns } from '@/components/admin/accounts/account-columns';
 import { ListPageHeader } from '@/components/admin/ui/list-page-header';
 import { DataTable } from '@/components/admin/ui/table/data-table';
+import { TableResultCount } from '@/components/admin/ui/table/table-result-count';
 import { listAccounts } from '@/lib/accounts/queries';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ADMIN_NEW_ACCOUNT_PATH } from '@/lib/admin/routes';
@@ -25,14 +26,16 @@ export default async function AdminAccountsPage() {
   ]);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-layout-32">
       <ListPageHeader
         title={translate('title')}
         description={translate('description')}
         createHref={ADMIN_NEW_ACCOUNT_PATH}
         createLabel={translate('newAccount')}
       />
-      <p role="status">{translate('count', { count: accounts.length })}</p>
+      <TableResultCount>
+        {translate('count', { count: accounts.length })}
+      </TableResultCount>
       <DataTable
         caption={translate('title')}
         columns={getAccountColumns({ format, translate })}

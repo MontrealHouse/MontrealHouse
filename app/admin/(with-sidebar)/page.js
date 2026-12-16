@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { ListPageHeader } from '@/components/admin/ui/list-page-header';
 import { AdminMessages } from '@/lib/admin/messages';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
@@ -15,9 +16,9 @@ export default async function AdminHomePage() {
   const translate = await getTranslations(AdminMessages.HOME);
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1>{translate('title')}</h1>
-      <p>{translate('description')}</p>
-    </div>
+    <ListPageHeader
+      title={translate('title')}
+      description={translate('description')}
+    />
   );
 }

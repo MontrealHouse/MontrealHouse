@@ -14,7 +14,7 @@ const TRIGGER_CLASS =
 const END_ACTION_LABEL_CLASS = 'pe-layout-24';
 const OPEN_TRIGGER_CLASS = 'border-primary hover:border-primary';
 const INVALID_TRIGGER_CLASS =
-  'border-error ring-1 ring-error hover:border-error focus:border-error';
+  'border-s-3 border-primary hover:border-primary focus:border-primary';
 
 function Select({
   'aria-describedby': describedBy,

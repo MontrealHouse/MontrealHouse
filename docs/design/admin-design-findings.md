@@ -37,16 +37,24 @@ Differences between the admin as designed in the Figma file "MontrealHouse Admin
 | Media row header ("Завантажити фото", "Згорнути всі") | the row has no fill |
 | Sample texts of the masters | Ukrainian, the interface strings taken from `messages/uk.json` |
 
-**Status: designed in Figma, not in code yet.** The admin code still has the white sidebar, brown main actions, red errors, filled grey badges and white form cards. What the code has to follow, for the task that restyles the shared admin components:
+**Status: in code (#7, 16 Dec 2026).** The shared admin components follow the rows above and the decisions after them; the public site is unchanged — a shared component the site renders (`Button`, `Input` with `UNDERLINE`, `Checkbox` with `SQUARE`, `SiteLogo`) gets an admin class or keeps its site variant, and no token value changed. Checked in Chrome at 1440 against the frames 01–06; 768 and 375 are part of the manual check of #7.
 
-- the sidebar and its link (rows 1–4), with the logo from the sprite;
-- the page title and the card title (rows 6–7) and the transparent form cards and panel (row 5);
-- the main action in copper on every screen (row 8);
-- the input border, the field error marks and the error alert without red (rows 9–10);
-- the `Badge` variants: `neutral` filled `blush-muted`, a new `outline`, the account status on `brand` (row 11 and the status badge);
-- the cover mark (row 12), the media type badge, the saved note;
-- the data table header and rows;
-- the read-only account values as text.
+- **Sizes come from the code, colours, borders, text roles and spacing from Figma** (the developer's decision, 16 Dec 2026). Fields and text buttons are 44 (`ButtonSize.SMALL`), icon buttons 46, the sidebar 256, a sidebar link 44, a badge as high as its text with 8 on the sides. The Figma file was fitted to these sizes the same day: the field of the `Input` and `Select` masters 44, the icon variants of `Button` 46, `SidebarLink` 44, `Badge` padding 0/8, every text button in the frames `small`, the aside 256.
+- **Sidebar** (rows 1–4): `surface-dark` on the aside, the logo from the sprite linked to the site, a link with an icon, `foreground/10` on hover and for the current page with a 3 px bar; the signed-in block shows the initial, the role and the e-mail and a square sign-out button, without «Ви увійшли як». It stays in place on scroll from `md`.
+- **Page title, card title, cards and panel** (rows 5–7): as in the rows; the main area is `background` with `foreground` text; 32 between the blocks of a page, 48 between a form and its panel, 24 inside a card.
+- **Main action** (row 8): copper through a class over `SOLID` (`components/admin/ui/action-classes.js`), not a new `Button` variant.
+- **Other buttons:** the outline buttons are white with a `line` border; on hover and focus they stay white and the border turns `primary` (the developer's decision, 16 Dec 2026: a grey fill reads as disabled). The text buttons have no underline. Found after the check (the site's `OUTLINE` and `TEXT` differ from the Figma masters); the `outline` hover of the `Button` and `ButtonLink` masters follows.
+- **Dialogs:** centred, white, `shadow-floating`, padding 32, the title `text/panel-title`, the backdrop `overlay` (brown 55 %); the close button turns its border and cross `primary` on hover. A confirmation has a tone, as in the previous project: `ERROR` (an irreversible deletion) — a `circleAlert` icon on `error-surface` and a red confirm button (`error`, hover `button-destructive-hover`); `WARNING` (resetting a password) — `triangleAlert` on `warning-surface` and the copper confirm; `INFO` — `info` on `blush` and the copper confirm. The red confirm is the one exception to «no red» (the developer's decision, 16 Dec 2026; the final confirmation of an irreversible deletion is red at rest in GOV.UK «Warning buttons», Atlassian «Danger», Primer and Carbon — a red shown only on hover reaches no touch user). The `Modal` master has a `toneIcon` slot; the deletion dialogs of the frames 05 and 06 and the password dialog of frame 01 show it.
+- **Fields, errors, alert** (rows 9–10): as in the rows; the error alert is a new `Alert` variant `ERROR`.
+- **Badges, cover mark, saved note, read-only values, media type badge, upload box:** as in the rows and the table of decisions.
+- **Locale marks:** written — the colour of the tab's text, error — `primary`, missing — `warning`; no green.
+- **Data table:** the header row in capitals; the result count `muted` on every list, the accounts list included.
+- **The label of a field needed only to publish** reads «Обов'язково для публікації» (the developer's decision, 16 Dec 2026); a draft still saves without it.
+
+**Open:**
+
+- The media errors stay red (`error`): the upload error texts, the border of a failed upload, the remove buttons of a photo and the error border of «Завантажити фото». The developer decides later.
+- The sign-in page keeps its outline «Увійти»: no frame shows it.
 
 **System gaps** (recorded, not fixed):
 

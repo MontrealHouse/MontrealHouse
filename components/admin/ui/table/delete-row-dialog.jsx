@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useId, useRef } from 'react';
 
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
+import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
 import { focusTableResultCount } from '@/components/admin/ui/table/table-result-count';
 import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
-import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ErrorCode } from '@/lib/errors/error-code';
 
@@ -58,7 +58,7 @@ function DeleteRowDialog({ action, dialog, fields, onClose }) {
       <ConfirmDialog
         alert={deleteAlert}
         confirmLabel={t('delete')}
-        confirmVariant={ButtonVariant.SOLID}
+        tone={ConfirmDialogTone.ERROR}
         entityLabel={dialog.entityLabel}
         formId={formId}
         isConfirmPending={isPending}

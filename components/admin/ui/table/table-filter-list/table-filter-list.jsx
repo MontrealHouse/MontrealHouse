@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
+import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
 import {
   requestFieldFocus,
   requestResultCountFocus,
@@ -10,18 +11,11 @@ import {
 } from '@/components/admin/ui/table/table-filter-list/filter-focus';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
-import { getButtonClasses } from '@/components/ui/button/button-classes';
-import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { Select } from '@/components/ui/select/select';
 
 const CLEAR_ONE_CLASSES =
   'absolute inset-y-0 end-layout-28 my-auto grid size-icon-24 place-items-center text-muted transition-colors duration-control ease-smooth hover:text-foreground';
-
-const CLEAR_ALL_CLASSES = getButtonClasses({
-  className: 'min-h-layout-44',
-  variant: ButtonVariant.TEXT,
-});
 
 const renderClearOne = filter =>
   filter.clearHref ? (
@@ -74,7 +68,7 @@ function TableFilterList({ allLabel, clearHref, clearLabel, filters, query }) {
       {clearHref ? (
         <Link
           href={clearHref}
-          className={CLEAR_ALL_CLASSES}
+          className={TEXT_ACTION_CLASSES}
           onClick={requestResultCountFocus}
         >
           {clearLabel}

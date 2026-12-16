@@ -46,7 +46,7 @@ An empty value is a dash hidden from screen readers with the words "Без ти�
 ## Behaviour
 
 - **Delete a draft** (#7): the trash opens the confirmation; focus starts on "Скасувати"; Escape and "Скасувати" close it and return focus to the trash. "Видалити" deletes the draft with its translations and media rows; the row is gone and focus moves to the count. A row whose item changed meanwhile is refused with the conflict message and the list reloads. A published item cannot be deleted (#24: "Спершу зніміть з публікації").
-- **Marketing** sees no trash button; the action answers "forbidden".
+- **Both roles** see the trash button and delete a draft (`Permission.DELETE_NEWS`; the developer's decision, 16 Dec 2026).
 - **Hover** on a row: `background`.
 
 ## Keyboard and screen reader

@@ -1,14 +1,17 @@
 import Link from 'next/link';
 
+import { OUTLINE_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { getButtonClasses } from '@/components/ui/button/button-classes';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 
 const PAGE_LINK_CLASSES = 'min-w-layout-44 justify-center px-layout-8';
+const OTHER_PAGE_CLASSES = `${PAGE_LINK_CLASSES} ${OUTLINE_ACTION_CLASS}`;
 
 function PageNumberLink({ href, isCurrent, label, number }) {
   const ariaCurrent = isCurrent ? 'page' : undefined;
   const variant = isCurrent ? ButtonVariant.SOLID : ButtonVariant.OUTLINE;
+  const pageClassName = isCurrent ? PAGE_LINK_CLASSES : OTHER_PAGE_CLASSES;
 
   return (
     <Link
@@ -16,7 +19,7 @@ function PageNumberLink({ href, isCurrent, label, number }) {
       aria-current={ariaCurrent}
       aria-label={label}
       className={getButtonClasses({
-        className: PAGE_LINK_CLASSES,
+        className: pageClassName,
         size: ButtonSize.SMALL,
         variant,
       })}

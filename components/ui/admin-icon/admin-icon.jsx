@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  CircleAlert,
   CircleCheck,
   CircleX,
   CloudUpload,
@@ -12,14 +13,19 @@ import {
   Heading3,
   Image,
   Info,
+  LayoutDashboard,
   Link,
   List,
   ListOrdered,
+  LogOut,
+  Palette,
   Pencil,
   Plus,
+  Tags,
   TextQuote,
   Trash,
   TriangleAlert,
+  Users,
   X,
 } from 'lucide-react';
 
@@ -51,6 +57,12 @@ const ICON_COMPONENTS = {
   [AdminIconName.CHECK]: Check,
   [AdminIconName.CHEVRON_LEFT]: ChevronLeft,
   [AdminIconName.CHEVRON_RIGHT]: ChevronRight,
+  [AdminIconName.DASHBOARD]: LayoutDashboard,
+  [AdminIconName.TAGS]: Tags,
+  [AdminIconName.USERS]: Users,
+  [AdminIconName.PALETTE]: Palette,
+  [AdminIconName.LOG_OUT]: LogOut,
+  [AdminIconName.CIRCLE_ALERT]: CircleAlert,
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;

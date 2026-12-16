@@ -53,16 +53,16 @@ function NewsForm({ action }) {
   const isChecked = hasCheckedResult && !form.dirty;
 
   return (
-    <div className="flex flex-col gap-layout-24 lg:flex-row lg:items-start">
+    <div className="flex flex-col gap-layout-48 lg:flex-row lg:items-start">
       <form
         {...formProps}
-        className="flex min-w-0 flex-1 flex-col gap-layout-16"
+        className="flex min-w-0 flex-1 flex-col gap-layout-32"
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
         <fieldset
           disabled={isPending}
           inert={isPending}
-          className="flex min-w-0 flex-col gap-layout-16"
+          className="flex min-w-0 flex-col gap-layout-32"
         >
           <MediaListField
             failedSubmit={failedSubmit}

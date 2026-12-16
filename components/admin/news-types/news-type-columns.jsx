@@ -37,7 +37,7 @@ const getNewsTypeColumns = ({ format, positions, tableT, t }) => [
     className: 'whitespace-nowrap',
     render: type => (
       <div className="flex flex-col">
-        <span>{format.dateTime(type.updatedAt, DateTimeFormat.DATE_TIME)}</span>
+        <span>{format.dateTime(type.updatedAt, DateTimeFormat.DATE)}</span>
         {type.updatedByEmail ? (
           <span className="text-fine text-muted">{type.updatedByEmail}</span>
         ) : null}

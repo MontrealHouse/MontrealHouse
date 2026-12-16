@@ -1,6 +1,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
+import { OUTLINE_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { FormSection } from '@/components/admin/ui/form-section';
 import { MediaPhotoItem } from '@/components/admin/ui/media/media-list-field/media-photo-item';
 import { MediaUploadItem } from '@/components/admin/ui/media/media-list-field/media-upload-item';
@@ -16,6 +17,7 @@ import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { FieldLabel } from '@/components/ui/field/field-label';
 import { IconSize } from '@/components/ui/icon/icon-size';
@@ -164,14 +166,19 @@ function MediaListField({
       description={translate('description')}
       meta={counter}
     >
-      <div className="sticky top-0 z-1 flex flex-col gap-layout-16 border-b border-line bg-white pt-layout-8 pb-layout-16">
+      <div className="sticky top-0 z-1 flex flex-col gap-layout-16 border-b border-line bg-background pt-layout-8 pb-layout-16">
         <input {...fileInputProps} accept={IMAGE_FILE_POLICY.accept} />
         <div
           role="group"
           aria-labelledby={imagesLabelId}
           className="flex flex-col gap-layout-8"
         >
-          <FieldLabel id={imagesLabelId}>{translate('images')}</FieldLabel>
+          <FieldLabel
+            id={imagesLabelId}
+            className="text-label text-foreground uppercase"
+          >
+            {translate('images')}
+          </FieldLabel>
           <div className="flex flex-wrap items-center gap-layout-16">
             <MediaSourceButton
               className="w-auto flex-1"
@@ -188,7 +195,8 @@ function MediaListField({
             {hasCollapseAll ? (
               <Button
                 variant={ButtonVariant.OUTLINE}
-                className="group"
+                size={ButtonSize.SMALL}
+                className={`${OUTLINE_ACTION_CLASS} group`}
                 aria-expanded={hasOpen}
                 aria-label={collapseAllLabel}
                 onClick={handleCollapseAll}

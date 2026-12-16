@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useActionState, useId, useRef, useState } from 'react';
 
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
+import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
 import { SavePanel } from '@/components/admin/ui/save-panel';
@@ -11,7 +12,6 @@ import { FieldFrame } from '@/components/ui/field/field-frame';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
-import { Input } from '@/components/ui/input/input';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ADMIN_ACCOUNTS_PATH } from '@/lib/admin/routes';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
@@ -51,6 +51,7 @@ const toDefaultValue = record =>
 function AccountForm({ action, record = null }) {
   const translate = useTranslations(AdminMessages.ACCOUNTS.namespace);
   const format = useFormatter();
+  const emailId = useId();
   const roleId = useId();
   const formRef = useRef(null);
   const isResetConfirmedRef = useRef(false);
@@ -70,7 +71,7 @@ function AccountForm({ action, record = null }) {
     ? translate('fields.isActiveHint')
     : undefined;
   const lastLogin = currentRecord?.lastLoginAt
-    ? format.dateTime(currentRecord.lastLoginAt, DateTimeFormat.DATE_TIME)
+    ? format.dateTime(currentRecord.lastLoginAt, DateTimeFormat.DATE)
     : translate('neverSignedIn');
   const dates = isEditing
     ? [
@@ -116,13 +117,13 @@ function AccountForm({ action, record = null }) {
   };
 
   return (
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+    <div className="flex flex-col gap-layout-48 lg:flex-row lg:items-start">
       <form
         {...formProps}
         ref={formRef}
         action={formAction}
         onSubmit={handleSubmit}
-        className="flex min-w-0 flex-1 flex-col gap-4"
+        className="flex min-w-0 flex-1 flex-col gap-layout-32"
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
         {isEditing ? (
@@ -144,13 +145,16 @@ function AccountForm({ action, record = null }) {
           description={translate(keys.description)}
         >
           {isEditing ? (
-            <Input
-              type="email"
+            <FieldFrame
+              id={emailId}
+              isFormField={false}
               label={translate('fields.email')}
-              defaultValue={currentRecord.email}
               helperText={translate('fields.emailReadOnly')}
-              disabled
-            />
+            >
+              <p className="text-functional text-foreground">
+                {currentRecord.email}
+              </p>
+            </FieldFrame>
           ) : (
             <FormField
               field={fields[AccountField.EMAIL]}
@@ -166,7 +170,9 @@ function AccountForm({ action, record = null }) {
             label={translate('fields.role')}
             helperText={translate('fields.roleHint')}
           >
-            <p>{translate('roles.marketing')}</p>
+            <p className="text-functional text-foreground">
+              {translate('roles.marketing')}
+            </p>
           </FieldFrame>
           <FormField
             field={fields[AccountField.PASSWORD]}
@@ -193,14 +199,16 @@ function AccountForm({ action, record = null }) {
         {isEditing ? (
           <div role="status">
             {isSaved ? (
-              <>
+              <div className="bg-blush px-layout-16 py-layout-12 text-functional text-foreground">
                 <p>{translate('panel.saved')}</p>
                 <p>{translate('panel.savedNote')}</p>
-              </>
+              </div>
             ) : null}
           </div>
         ) : (
-          <p>{translate('panel.newNote')}</p>
+          <p className="text-functional text-foreground">
+            {translate('panel.newNote')}
+          </p>
         )}
       </SavePanel>
       {isEditing ? (
@@ -213,6 +221,7 @@ function AccountForm({ action, record = null }) {
             email: currentRecord.email,
           })}
           confirmLabel={translate('resetDialog.confirm')}
+          tone={ConfirmDialogTone.WARNING}
         >
           <p>{translate('resetDialog.text')}</p>
         </ConfirmDialog>

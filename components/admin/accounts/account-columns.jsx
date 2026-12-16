@@ -1,13 +1,10 @@
 import Link from 'next/link';
 
+import { Badge } from '@/components/ui/badge/badge';
+import { BadgeVariant } from '@/components/ui/badge/badge-variant';
+import { ROLE_LABEL_KEYS } from '@/lib/admin/role-label-keys';
 import { getAdminAccountPath } from '@/lib/admin/routes';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
-import { AdminRole } from '@/prisma/generated/enums';
-
-const ROLE_LABEL_KEYS = {
-  [AdminRole.SUPERADMIN]: 'roles.superadmin',
-  [AdminRole.MARKETING]: 'roles.marketing',
-};
 
 const PENCIL_ICON = (
   <svg
@@ -35,7 +32,7 @@ const getAccountColumns = ({ format, translate }) => [
     render: account => (
       <Link
         href={getAdminAccountPath(account.id)}
-        className="inline-flex items-center gap-1 whitespace-nowrap underline"
+        className="inline-flex items-center gap-layout-8 text-functional whitespace-nowrap text-foreground"
       >
         {account.email}
         {PENCIL_ICON}
@@ -50,8 +47,17 @@ const getAccountColumns = ({ format, translate }) => [
   {
     id: 'status',
     label: translate('columns.status'),
-    render: account =>
-      translate(account.isActive ? 'status.active' : 'status.inactive'),
+    render: account => {
+      const statusVariant = account.isActive
+        ? BadgeVariant.BRAND
+        : BadgeVariant.NEUTRAL;
+
+      return (
+        <Badge variant={statusVariant}>
+          {translate(account.isActive ? 'status.active' : 'status.inactive')}
+        </Badge>
+      );
+    },
   },
   {
     id: 'lastLogin',
@@ -59,7 +65,7 @@ const getAccountColumns = ({ format, translate }) => [
     className: 'whitespace-nowrap',
     render: account =>
       account.lastLoginAt
-        ? format.dateTime(account.lastLoginAt, DateTimeFormat.DATE_TIME)
+        ? format.dateTime(account.lastLoginAt, DateTimeFormat.DATE)
         : translate('neverSignedIn'),
   },
 ];

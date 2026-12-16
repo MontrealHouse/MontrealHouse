@@ -21,7 +21,7 @@ function TableSearchField({
 }) {
   return (
     <FieldFrame className="w-full max-w-admin-search" id={id} label={label}>
-      <div className="flex min-h-layout-44 border border-overlay bg-white">
+      <div className="flex min-h-layout-44 border border-overlay bg-white text-foreground has-[input:focus-visible]:outline-(length:--focus-ring-width) has-[input:focus-visible]:outline-offset-(--focus-ring-offset) has-[input:focus-visible]:outline-current has-[input:focus-visible]:outline-solid">
         <input
           id={id}
           name={name}
@@ -29,7 +29,7 @@ function TableSearchField({
           defaultValue={defaultValue}
           maxLength={maxLength}
           placeholder={placeholder}
-          className="min-w-0 flex-1 bg-transparent px-layout-16 text-functional text-foreground placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent px-layout-16 text-functional text-foreground placeholder:text-muted focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {clearHref ? (
           <Link

@@ -2,11 +2,18 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useId } from 'react';
 
+import {
+  PRIMARY_ACTION_CLASS,
+  TEXT_ACTION_CLASSES,
+} from '@/components/admin/ui/action-classes';
 import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 
 const NO_DATES = [];
+
+const CANCEL_LINK_CLASSES = `${TEXT_ACTION_CLASSES} self-start`;
 
 function SavePanel({
   cancelHref,
@@ -24,28 +31,34 @@ function SavePanel({
   return (
     <aside
       aria-labelledby={titleId}
-      className="flex w-full flex-col gap-4 border p-4 lg:w-80 lg:shrink-0"
+      className="flex w-full flex-col gap-layout-24 border border-line p-layout-24 lg:w-80 lg:shrink-0"
     >
-      <h2 id={titleId}>{title}</h2>
+      <h2 id={titleId} className="text-panel-title text-foreground">
+        {title}
+      </h2>
       {children}
-      <Button
-        variant={ButtonVariant.OUTLINE}
-        type="submit"
-        form={formId}
-        isPending={isPending}
-        disabled={isSaveDisabled}
-      >
-        {saveLabel}
-      </Button>
-      <Link href={cancelHref} className="self-start underline">
-        {translate('cancel')}
-      </Link>
+      <div className="flex flex-col gap-layout-12">
+        <Button
+          variant={ButtonVariant.SOLID}
+          size={ButtonSize.SMALL}
+          className={PRIMARY_ACTION_CLASS}
+          type="submit"
+          form={formId}
+          isPending={isPending}
+          disabled={isSaveDisabled}
+        >
+          {saveLabel}
+        </Button>
+        <Link href={cancelHref} className={CANCEL_LINK_CLASSES}>
+          {translate('cancel')}
+        </Link>
+      </div>
       {dates.length > 0 ? (
-        <dl className="flex flex-col gap-2">
+        <dl className="flex flex-col gap-layout-8 text-functional">
           {dates.map(({ key, label, value }) => (
             <div key={key}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dt className="text-muted">{label}</dt>
+              <dd className="text-foreground">{value}</dd>
             </div>
           ))}
         </dl>

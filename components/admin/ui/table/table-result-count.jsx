@@ -10,7 +10,7 @@ function TableResultCount({ children }) {
       data-table-result-count
       role="status"
       tabIndex={-1}
-      className="text-functional text-foreground"
+      className="text-functional text-muted"
     >
       {children}
     </p>

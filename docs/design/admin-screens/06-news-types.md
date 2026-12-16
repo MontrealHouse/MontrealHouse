@@ -54,7 +54,7 @@ The written half of the Figma frame "06. Типи новин — список і
 ## States in the frame
 
 1. The position changed — ✓ ready.
-2. Delete unavailable — the type is used: the faded 🗑 (the tooltip of the frame is out of date: no tooltip since 16 Dec 2026).
+2. Delete unavailable — the type is used: the faded 🗑, no tooltip; the reason is read by a screen reader only.
 3. Delete — the confirmation.
 4. New type — the name is taken in UA.
 

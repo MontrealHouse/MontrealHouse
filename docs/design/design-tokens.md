@@ -68,6 +68,7 @@ Brown layers under text over a photograph.
 | `--color-overlay-light` | brown at 45 % | Light glass: the advantages intro, the widget panel |
 | `--color-overlay` | brown at 55 % | Shade: the bottom of the hero, tiles, plan cards, the dialog backdrop |
 | `--color-overlay-strong` | brown at 80 % | Dense glass: the header on scroll, the end of the advantages and panorama gradients |
+| `--color-backdrop` | black at 40 % | The backdrop of an admin dialog: neutral, without the brown tint of `overlay` (the developer's decision, 16 Dec 2026) |
 
 ### Status colours (admin)
 
