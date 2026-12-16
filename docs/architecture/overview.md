@@ -43,7 +43,7 @@ The full list is in `docs/rules/code-conventions.md`, "Data (Prisma)". The ones 
 
 ### Entities of the first migration
 
-The migration `admin_schema` enables the `citext` extension and creates the administrator part of the model. The news, news type and media tables come with the news schema task; the leads table has its own migration (below). Neither changes these four.
+The migration `admin_schema` enables the `citext` extension and creates the administrator part of the model. The news tables and the leads table have their own migrations (below). Neither changes these four.
 
 | Table | Purpose | Columns and rules |
 | --- | --- | --- |
@@ -63,6 +63,23 @@ The migration `add_lead` creates the table that stores a visitor's callback requ
 | `Lead` | A visitor's callback request, stored before any delivery | `id` (uuid, database default). Form fields: `firstName`, `lastName` (nullable), `phone` (E.164, `+380…`), `callTime` (`LeadCallTime`), `purpose` (`LeadPurpose`), `interest` (`LeadInterest`, which picks the CRM lead source at delivery). Context: `entry` (`LeadEntry`, the button that opened the form), `locale` (`varchar(8)`), `pageUrl` and `utmSource`, `utmMedium`, `utmCampaign`, `utmContent`, `utmTerm` (all nullable). Delivery, one set per destination: `crmStatus` / `mailStatus` (`DeliveryStatus`, default `pending`), `crmAttempts` / `mailAttempts` (default `0`), `crmAttemptedAt` / `mailAttemptedAt` (nullable), `crmLastError` / `mailLastError` (nullable; a code, a status and an opaque id, never a response body). `createdAt`, `updatedAt`. An empty optional input is stored as `null`. Both statuses start as `pending`; only the delivery changes them. Indexes on `crmStatus` and `mailStatus` |
 
 Enum types, all stored lower-case: `LeadInterest` (`apartment`, `parking`), `LeadEntry` (`callback`, `consultation`, `offer`, `parking`), `LeadPurpose` (`living`, `investment`), `LeadCallTime` (`any`, `09-12`, `12-15`, `15-19`), `DeliveryStatus` (`pending`, `sending`, `sent`, `failed`).
+
+### Entities of the news migration
+
+The migration `add_news` creates the news, the dictionary of news types, the ordered media list and their translation tables (decision B1). It adds foreign keys to `AdminUser` from the new tables and changes no earlier table.
+
+| Table | Purpose | Columns and rules |
+| --- | --- | --- |
+| `NewsType` | A news type, managed in the admin by `superadmin` | `id` (uuid, database default), `slug` (unique, kept when the type is renamed), `order` (required; the seed sets 1–3, a new type takes the next number), `isActive` (default `true`; `false` archives the type), `createdById` / `updatedById` (nullable, `AdminUser`, `onDelete: Restrict`), `createdAt`, `updatedAt` |
+| `NewsTypeTranslation` | The name of a type in one locale | Key `(typeId, locale)`; `name` (`citext`); unique `(locale, name)` — the database refuses the same name in the same locale in another case, Cyrillic included, and allows the same name in another locale; deleted with its type (`onDelete: Cascade`) |
+| `News` | A news item | `id` (uuid, database default), `slug` (nullable until publication, unique — any number of drafts have none), `status` (`PublishStatus`, default `draft`), `typeId` (nullable in a draft; `onDelete: Restrict` — a type that has news cannot be deleted, only archived), `publishedOn` (`date`, nullable in a draft; the date the site shows and the order of every list), `draft` (`jsonb`, nullable; the unpublished changes of a published item), `version` (default `0`; guards concurrent edits), `firstPublishedAt` and `publishedAt` (nullable; set by publication), `createdById` / `updatedById` (as in `NewsType`), `createdAt`, `updatedAt` |
+| `NewsTranslation` | The texts of a news item in one locale | Key `(newsId, locale)`; `title` (required in the row), `excerpt` and `body` (nullable; `body` is the JSON document of the text format); deleted with the news item |
+| `NewsMedia` | One photo of a news item | `id` (uuid, database default), `newsId`, `order` (default `0`; the position in the list — **the first item is the cover**, there is no cover column), `publicId` (the Cloudinary pointer), `width`, `height`; deleted with the news item |
+| `NewsMediaTranslation` | The alt text of one photo in one locale | Key `(mediaId, locale)`; `accessibleText` (required): a row exists only with a text, so a locale without an alt text has no row; deleted with the photo |
+
+Enum type: `PublishStatus` (`draft`, `published`), stored lower-case.
+
+News have no manual position: lists order them by `publishedOn`, newest first, and an item without a date comes first by `createdAt`. The types are data, not schema: a renamed or added type is a change of data, never a migration, and `pnpm db:seed` creates the three types the design labels (construction progress, offer, news) with Ukrainian and English names, leaving an existing type alone (`RUNBOOK.md`, "Local database and mail"). No column carries an index beyond the primary and unique keys.
 
 ## Admin authentication
 

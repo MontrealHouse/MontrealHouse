@@ -22,6 +22,7 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:migrate:status": "prisma migrate status",
+    "db:seed": "prisma db seed",
     "admin:account": "node --env-file-if-exists=.env.local scripts/admin-account.js",
     "postinstall": "prisma generate",
     "prepare": "husky"
