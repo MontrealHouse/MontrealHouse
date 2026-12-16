@@ -373,6 +373,12 @@
         "upperParkingLevel": "−1 · рівень",
         "lowerParkingLevel": "−2 · рівень",
         "caption": "Схема умовна",
+        "level": "рівень",
+        "entrance": "Вʼїзд з вул. Антоновича",
+        "exit": "Виїзд",
+        "charging": "Зарядні станції",
+        "pause": "Пауза",
+        "resume": "Відновити",
         "parkingImageAlt": "Підземний паркінг Montreal House"
       },
       "shelterImageAlt": "Візуалізація укриття в паркінгу: зона відпочинку з диванами, столами та дитячим куточком"
