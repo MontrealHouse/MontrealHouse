@@ -9,10 +9,10 @@ import { MediaListField } from '@/components/admin/ui/media/media-list-field/med
 import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
 import { RichTextBodyField } from '@/components/admin/ui/rich-text-editor/rich-text-body-field';
 import { SavePanel } from '@/components/admin/ui/save-panel';
+import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
 import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
-import { ADMIN_ROOT } from '@/lib/admin/routes';
 import { UploadFolder } from '@/lib/media/upload-folder';
 import { MAX_NEWS_MEDIA_ITEMS } from '@/lib/validation/media/media-limits';
 import { NewsField } from '@/lib/validation/news/news-field';
@@ -52,6 +52,8 @@ function NewsForm({ action }) {
   const savedMedia = hasCheckedResult ? state.data[NewsField.MEDIA] : NO_MEDIA;
   const isChecked = hasCheckedResult && !form.dirty;
 
+  useUnsavedChangesWarning(form.dirty || isUploading);
+
   return (
     <div className="flex flex-col gap-layout-48 lg:flex-row lg:items-start">
       <form
@@ -89,7 +91,6 @@ function NewsForm({ action }) {
         formId={form.id}
         isPending={isPending}
         isSaveDisabled={isUploading}
-        cancelHref={ADMIN_ROOT}
       >
         <div role="status">
           {isUploading ? <p>{translate('panel.uploading')}</p> : null}

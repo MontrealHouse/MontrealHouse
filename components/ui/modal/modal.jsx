@@ -33,7 +33,7 @@ function Modal({
       ref={dialogRef}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      className="m-auto w-full max-w-lg border-0 bg-white p-0 text-foreground shadow-floating backdrop:bg-backdrop"
+      className="m-auto w-full max-w-lg border-0 bg-white p-0 text-foreground shadow-floating [--focus-ring-color:var(--color-primary)] backdrop:bg-backdrop"
       onCancel={handleCancel}
       onClick={handleBackdropClick}
       onKeyDown={handleKeyDown}

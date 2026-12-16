@@ -59,7 +59,7 @@ The layout of the admin catalog forms: `BackLink` "Облікові записи
 
 Card description: "Адреса електронної пошти — це логін. Пароль задається тут і скидається на сторінці запису."
 
-Panel: the note "Після збереження відкриється сторінка нового запису." in the info colour, `Button` primary "Зберегти" (pending: "Збереження…", `aria-busy`), the text link "Скасувати" → the list.
+Panel: the note "Після збереження відкриється сторінка нового запису." in the info colour, `Button` primary "Зберегти" (pending: "Збереження…", `aria-busy`). No "Скасувати" in the panel, as in the previous project (the developer's decision, 16 Dec 2026): the back link leaves the page; with unsaved changes the back link, a sidebar link and the logo open the dialog «Піти без збереження?» («Скасувати» stays, «Піти» leaves), and the browser asks before a reload or a close.
 
 On success: redirect to `/admin/accounts/<id>` of the new record, replacing the create form in the history; the list is revalidated.
 
@@ -76,7 +76,7 @@ Title "Редагування облікового запису", the e-mail und
 | Скинути пароль | `Input`, optional ("Необов'язкове"), `type="password"`, `autoComplete="new-password"`, empty by default; helper "Введіть новий пароль, щоб скинути старий; порожнє поле нічого не змінює. Від {passwordMin} до {passwordMax} символів." An empty value is normalised to "absent" by the schema (never `""`); a value is validated as on create, hashed, and every session of the account is deleted in the same transaction |
 | Активний — може входити в адмінку | `Checkbox`; description "Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений." Unchecking and saving deletes the sessions in the same transaction |
 
-Panel: after a save, the status note in the success colour — "Збережено" + "Зміни вже діють." (`role="status"`, replaces the info note); `Button` secondary "Зберегти"; "Скасувати" → the list; "Створено" and "Останній вхід" (date only for Створено; "Ще не входив" when null). The page stays after Save.
+Panel: after a save, the status note in the success colour — "Збережено" + "Зміни вже діють." (`role="status"`, replaces the info note); `Button` secondary "Зберегти"; "Створено" and "Останній вхід" (date only for Створено; "Ще не входив" when null). The page stays after Save.
 
 **A page left open while the account changed elsewhere:** the form sends the active flag the page was opened with, and the update action compares it with the database. If they differ — the account was deactivated or reactivated in another tab meanwhile — nothing is written and the form shows "Дані змінилися, поки сторінка була відкрита. Оновіть сторінку й спробуйте ще раз." above the card (`Errors.CONFLICT`, code `CONFLICT`). Without this, a stale tab would quietly reactivate a deactivated account.
 
@@ -87,7 +87,7 @@ Audit: create → `AdminUser` `CREATE` with `{ email, role }`; update → `UPDAT
 ## Interaction and accessibility
 
 - Tab order on the list: sidebar links, sign-out, "Новий обліковий запис", the table region (focusable, so the arrow keys scroll it), then the e-mail links top to bottom. The pencil is decorative (`aria-hidden`); the link's name is the e-mail.
-- Tab order on a page: sidebar, "Облікові записи" back link, the fields in order, "Зберегти", "Скасувати". Every field has a visible label; the helper and the error are tied with `aria-describedby`; `aria-invalid` on a refused field; the first refused field gets focus after a refused submit.
+- Tab order on a page: sidebar, "Облікові записи" back link, the fields in order, "Зберегти". Every field has a visible label; the helper and the error are tied with `aria-describedby`; `aria-invalid` on a refused field; the first refused field gets focus after a refused submit.
 - `Enter` in a field submits; with a value in "Скинути пароль" it opens the confirmation instead, as "Зберегти" does.
 - The confirmation is a modal dialog: focus starts on "Скасувати" and stays inside; `Escape`, the close button or a click outside closes it; focus then returns to what opened it.
 - A pending save disables nothing: the button shows "Збереження…" with `aria-busy`, the fields keep their values.
@@ -103,7 +103,7 @@ The admin is designed for the desktop: the table never turns into cards.
 
 ## Copy — proposed
 
-New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові записи") and `Admin.form.*` ("Зберегти", "Збереження…", "Скасувати", "Обов'язкове поле") exist from part 1.
+New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові записи") and `Admin.form.*` ("Зберегти", "Збереження…", "Обов'язкове поле") exist from part 1.
 
 | Key | Text |
 | --- | --- |

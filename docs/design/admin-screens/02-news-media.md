@@ -56,7 +56,7 @@ The widths are checked in the browser after the token layer, as for frame 01.
 
 ## Copy — proposed
 
-New strings for `messages/uk.json`; `Admin.form.save`, `.saving`, `.cancel` and `Errors.UNAUTHENTICATED` exist. The messages keep the straight `'` of the existing file (the frame writes `’`). `messages/en.json` gets none: the admin is Ukrainian only.
+New strings for `messages/uk.json`; `Admin.form.save`, `.saving` and `Errors.UNAUTHENTICATED` exist. The messages keep the straight `'` of the existing file (the frame writes `’`). `messages/en.json` gets none: the admin is Ukrainian only.
 
 | Key | Text |
 | --- | --- |

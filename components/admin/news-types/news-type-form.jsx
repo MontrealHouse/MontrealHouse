@@ -7,11 +7,11 @@ import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
 import { LocaleTextFields } from '@/components/admin/ui/locale-text-fields';
 import { SavePanel } from '@/components/admin/ui/save-panel';
+import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
-import { ADMIN_NEWS_TYPES_PATH } from '@/lib/admin/routes';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
 import { CatalogField } from '@/lib/validation/catalog/catalog-field';
 import {
@@ -53,6 +53,7 @@ function NewsTypeForm({ action, record = null }) {
   const nameFields = fields[CatalogField.NAMES].getFieldset();
   const [dismissedResult, setDismissedResult] = useState(null);
   const isUnchanged = isEditing && isSameAsRecord(form.value, currentRecord);
+  const hasUnsavedChanges = isEditing ? !isUnchanged : form.dirty;
   const resultKey = state?.data?.hasChanges ? 'panel.saved' : 'panel.noChanges';
   const hasResult =
     isEditing && Boolean(state?.ok) && dismissedResult !== state;
@@ -72,6 +73,8 @@ function NewsTypeForm({ action, record = null }) {
         },
       ]
     : undefined;
+
+  useUnsavedChangesWarning(hasUnsavedChanges);
 
   const handleChange = () => {
     setDismissedResult(state);
@@ -135,7 +138,6 @@ function NewsTypeForm({ action, record = null }) {
         formId={form.id}
         isPending={isPending}
         isSaveDisabled={isUnchanged}
-        cancelHref={ADMIN_NEWS_TYPES_PATH}
         dates={dates}
       >
         {isEditing ? (

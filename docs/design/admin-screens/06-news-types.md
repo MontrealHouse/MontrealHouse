@@ -41,7 +41,7 @@ The written half of the Figma frame "06. Типи новин — список і
 | Header | "← Типи"; "НОВИЙ ТИП" | "← Типи"; "РЕДАГУВАННЯ ТИПУ" with the type's name under it |
 | Card "Назви" + "Кожною мовою" | "Назва потрібна кожною мовою. Вона показується на бейджі новини на сайті й у списку вибору у формі."; "Назва — UA", "Назва — EN", each "Обов'язкове", up to 60 characters; placeholders "Наприклад, Динаміка будівництва" / "For example, Construction progress" | the same, filled |
 | Card "Доступність" | — | "Архівований тип не пропонується у формі публікації. Новини з ним його зберігають і лишаються на сайті."; the checkbox "Активний — пропонується у формі публікації" |
-| Panel "Тип" | "Збережіть, щоб додати тип у список."; Save (copper); "Скасувати" | created and saved dates with who; Save (copper), unavailable while nothing changed; the result "Зміни збережено" / "Немає змін для збереження" in the blush note |
+| Panel "Тип" | "Збережіть, щоб додати тип у список."; Save (copper); no "Скасувати" (as in the previous project) | created and saved dates with who; Save (copper), unavailable while nothing changed; the result "Зміни збережено" / "Немає змін для збереження" in the blush note |
 | On success | the list opens with the new type last | the page stays; a rename keeps the slug |
 
 ## Behaviour
@@ -62,7 +62,7 @@ The written half of the Figma frame "06. Типи новин — список і
 
 - List tab order: the main action → the search → the filters → per row: the name link, the position select, ✓, 🗑.
 - The confirm button's name: "Перемістити «<назва>» на позицію {position}"; the trash: "Видалити: <назва>".
-- Pages: the back link → the names → (edit) the checkbox → Save → Cancel; the panel follows the form in the DOM.
+- Pages: the back link → the names → (edit) the checkbox → Save; the panel follows the form in the DOM. With unsaved changes the back link, a sidebar link and the logo open the dialog «Піти без збереження?», and the browser asks before a reload or a close.
 
 ## Narrow screens
 

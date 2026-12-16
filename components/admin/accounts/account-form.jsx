@@ -8,12 +8,12 @@ import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
 import { SavePanel } from '@/components/admin/ui/save-panel';
+import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
 import { FieldFrame } from '@/components/ui/field/field-frame';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
-import { ADMIN_ACCOUNTS_PATH } from '@/lib/admin/routes';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
 import { AccountField } from '@/lib/validation/accounts/account-field';
 import {
@@ -66,6 +66,9 @@ function AccountForm({ action, record = null }) {
     lastResult: state?.submission ?? null,
   });
   const keys = isEditing ? EDIT_FORM_KEYS : NEW_FORM_KEYS;
+
+  useUnsavedChangesWarning(form.dirty);
+
   const isSaved = isEditing && Boolean(state?.ok);
   const roleHint = isEditing ? undefined : translate('fields.roleHint');
   const activeDescription = isEditing
@@ -193,7 +196,6 @@ function AccountForm({ action, record = null }) {
         title={translate('panel.title')}
         formId={form.id}
         isPending={isPending}
-        cancelHref={ADMIN_ACCOUNTS_PATH}
         dates={dates}
       >
         {isEditing ? (

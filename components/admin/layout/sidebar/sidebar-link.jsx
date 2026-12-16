@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { LeaveGuardLink } from '@/components/admin/ui/unsaved-changes/leave-guard-link';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { getCurrentSidebarHref } from '@/lib/admin/sidebar-groups';
@@ -13,14 +13,14 @@ function SidebarLink({ children, href, icon }) {
   const ariaCurrent = isCurrent ? 'page' : undefined;
 
   return (
-    <Link
+    <LeaveGuardLink
       href={href}
       aria-current={ariaCurrent}
       className="flex min-h-layout-44 items-center gap-layout-12 border-s-3 border-transparent px-layout-12 text-body text-foreground transition-colors duration-control ease-smooth hover:bg-foreground/10 focus-visible:outline-offset-0 aria-[current=page]:border-foreground aria-[current=page]:bg-foreground/10"
     >
       <AdminIcon name={icon} size={IconSize.SIZE_18} />
       {children}
-    </Link>
+    </LeaveGuardLink>
   );
 }
 
