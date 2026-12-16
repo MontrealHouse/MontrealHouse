@@ -1,6 +1,12 @@
+import Link from 'next/link';
+
 import { NewsTypeDeleteButton } from '@/components/admin/news-types/news-type-delete-button';
 import { PositionControl } from '@/components/admin/ui/position/position-control';
 import { TranslationsBadge } from '@/components/admin/ui/table/translations-badge';
+import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
+import { IconSize } from '@/components/ui/icon/icon-size';
+import { getAdminNewsTypePath } from '@/lib/admin/routes';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
 import { moveTypeAction } from '@/lib/news-types/move-type-action';
 
@@ -9,7 +15,15 @@ const getNewsTypeColumns = ({ format, positions, tableT, t }) => [
     id: 'name',
     label: t('columns.name'),
     isRowHeader: true,
-    render: type => type.title,
+    render: type => (
+      <Link
+        href={getAdminNewsTypePath(type.id)}
+        className="inline-flex items-center gap-layout-8 text-functional text-foreground transition-colors duration-control ease-smooth hover:text-primary"
+      >
+        {type.title}
+        <AdminIcon name={AdminIconName.PENCIL} size={IconSize.SIZE_14} />
+      </Link>
+    ),
   },
   {
     id: 'translations',

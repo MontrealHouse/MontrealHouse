@@ -5,7 +5,10 @@ import { getNewsTypeFilters } from '@/components/admin/news-types/news-type-filt
 import { ListPageHeader } from '@/components/admin/ui/list-page-header';
 import { TableSection } from '@/components/admin/ui/table/table-section';
 import { AdminMessages } from '@/lib/admin/messages';
-import { ADMIN_NEWS_TYPES_PATH } from '@/lib/admin/routes';
+import {
+  ADMIN_NEW_NEWS_TYPE_PATH,
+  ADMIN_NEWS_TYPES_PATH,
+} from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
 import { getTypeRows } from '@/lib/news-types/type-queries';
@@ -31,7 +34,12 @@ export default async function AdminNewsTypesPage({ searchParams }) {
 
   return (
     <div className="flex flex-col gap-layout-32">
-      <ListPageHeader title={t('title')} description={t('description')} />
+      <ListPageHeader
+        title={t('title')}
+        description={t('description')}
+        createHref={ADMIN_NEW_NEWS_TYPE_PATH}
+        createLabel={t('newType')}
+      />
       <TableSection
         basePath={ADMIN_NEWS_TYPES_PATH}
         columns={getNewsTypeColumns({ format, positions, tableT, t })}

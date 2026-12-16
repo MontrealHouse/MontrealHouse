@@ -47,7 +47,7 @@ The written half of the Figma frame "06. Типи новин — список і
 ## Behaviour
 
 - **Move**: choosing a position enables ✓; ✓ moves the type. The whole list is renumbered in one serializable transaction whatever the filter, with one audit row; the other types' "Збережено" does not change. Then "Переміщено на позицію {position} з {count}." is announced and focus returns to the select. A move against an order that changed meanwhile is dropped and the list reloads.
-- **Delete**: the confirmation "Видалити тип?", "Тип: <назва>", "Тип буде видалено назавжди разом із назвами. Жодна новина його не має.", "Скасувати" (focused first) and the brown "Видалити". The server checks the usage again; a type that gained a news item meanwhile is refused with the conflict message in the dialog. After the deletion focus moves to the result count.
+- **Delete**: the confirmation "Видалити тип?", "Тип: <назва>", "Тип буде видалено назавжди разом із назвами. Жодна новина його не має.", "Скасувати" (focused first) and the red "Видалити" (the `ERROR` tone with its icon, admin-design-findings.md, "Dialogs"). The server checks the usage again; a type that gained a news item meanwhile is refused with the conflict message in the dialog. After the deletion focus moves to the result count.
 - **Refusals on the pages**: an empty required name — "Введіть назву." under the field; a name another type has in the same locale — "Тип з такою назвою вже є." under that locale's field; an expired session — the session alert above the form, the values kept.
 - **From the news form**: "Новий тип" under the type select opens the new type page in a new tab; the form reloads the types when its tab is visible again (frame 04).
 
@@ -93,7 +93,7 @@ Under `Admin.newsTypes`:
 
 ## Components and folders — proposed
 
-As the plan of #7, step 4: the shared catalog pattern `components/admin/ui/catalog/` and `lib/admin/catalog/`, the position control `components/admin/ui/position/position-control.jsx`, and for this screen `lib/news-types/` (`type-catalog`, `create-type-action`, `update-type-action`, `move-type-action`, `delete-type-action`) with the pages under `app/admin/(with-sidebar)/news/types/`.
+As built: the shared admin chain `lib/admin/entity/` (`create-entity`, `run-mutation` — the version check only where the record has a version, `content-diff`, `translation-rows`) with `lib/admin/free-slug.js`, `lib/admin/next-order.js` and `lib/helpers/slug.js`; the type configures it in `lib/news-types/news-type-entity.js` and refuses a taken name in `refuse-taken-type-names.js`; one Server Action per file (`create-type-action`, `update-type-action`, `move-type-action`, `delete-type-action`); the form `components/admin/news-types/news-type-form.jsx`, the position control `components/admin/ui/position/position-control.jsx`, the pages under `app/admin/(with-sidebar)/news/types/`. The slug comes from the first name that gives a Latin slug (the English one), `type` when none does; a new type goes last.
 
 ## Token usage
 

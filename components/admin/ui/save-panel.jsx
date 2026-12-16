@@ -55,10 +55,11 @@ function SavePanel({
       </div>
       {dates.length > 0 ? (
         <dl className="flex flex-col gap-layout-8 text-functional">
-          {dates.map(({ key, label, value }) => (
+          {dates.map(({ by, key, label, value }) => (
             <div key={key}>
               <dt className="text-muted">{label}</dt>
               <dd className="text-foreground">{value}</dd>
+              {by ? <dd className="text-fine text-muted">{by}</dd> : null}
             </div>
           ))}
         </dl>
