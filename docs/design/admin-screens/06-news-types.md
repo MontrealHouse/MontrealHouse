@@ -41,7 +41,7 @@ The written half of the Figma frame "06. Типи новин — список і
 | Header | "← Типи"; "НОВИЙ ТИП" | "← Типи"; "РЕДАГУВАННЯ ТИПУ" with the type's name under it |
 | Card "Назви" + "Кожною мовою" | "Назва потрібна кожною мовою. Вона показується на бейджі новини на сайті й у списку вибору у формі."; "Назва — UA", "Назва — EN", each "Обов'язкове", up to 60 characters; placeholders "Наприклад, Динаміка будівництва" / "For example, Construction progress" | the same, filled |
 | Card "Доступність" | — | "Архівований тип не пропонується у формі публікації. Новини з ним його зберігають і лишаються на сайті."; the checkbox "Активний — пропонується у формі публікації" |
-| Panel "Тип" | "Збережіть, щоб додати тип у список."; Save (copper); no "Скасувати" (as in the previous project) | created and saved dates with who; Save (copper), unavailable while nothing changed; the result "Зміни збережено" / "Немає змін для збереження" in the blush note |
+| Panel "Тип" | "Збережіть, щоб додати тип у список."; Save (copper); no "Скасувати" (as in the previous project) | created and saved dates with who; Save (copper), always available (a save without changes answers "Немає змін для збереження", as built 17 Dec 2026); the result "Зміни збережено" / "Немає змін для збереження" in the blush note |
 | On success | the list opens with the new type last | the page stays; a rename keeps the slug |
 
 ## Behaviour
@@ -99,6 +99,8 @@ As built: the shared admin chain `lib/admin/entity/` (`create-entity`, `run-muta
 
 - The trash is the shared `DeleteRowButton` (`components/admin/ui/table/delete-row-button.jsx`, commit `f9e48cf`): a type that has news shows "Використовується в N новинах. Архівуйте його." in a tooltip aligned to the end of the button; the border and the icon turn `error` on hover.
 - The name fields stand 24 apart side by side and 8 apart when they stack on a narrow screen (commit `8ccbe91`).
+- A save from a page opened before another editor changed the type is refused and writes nothing; the refusal shows in the save panel, as in the previous project (the developer's decision, 17 Dec 2026: a banner above the form moved the page): the warning "Запис змінився" and "У цій вкладці більше нічого не зберегти." with "Оновити сторінку"; with unsaved changes the text asks to open the current version in a new tab and carry the changes over, with the link "Відкрити поточну версію"; "Зберегти" becomes unavailable; the form carries a fingerprint of the names and the active flag it was opened with, and the server compares it inside the transaction. A type has no `version` column; the fingerprint needs no migration.
+- Two editors who create types with different names that give the same slug both succeed: the create is retried up to three times and takes the next free slug.
 
 ## Token usage
 
