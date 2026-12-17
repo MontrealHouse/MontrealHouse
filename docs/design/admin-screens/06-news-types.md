@@ -102,6 +102,8 @@ As built: the shared admin chain `lib/admin/entity/` (`create-entity`, `run-muta
 - A save from a page opened before another editor changed the type is refused and writes nothing; the refusal shows in the save panel, as in the previous project (the developer's decision, 17 Dec 2026: a banner above the form moved the page): the warning "Запис змінився" and "У цій вкладці більше нічого не зберегти." with "Оновити сторінку"; with unsaved changes the text asks to open the current version in a new tab and carry the changes over, with the link "Відкрити поточну версію"; "Зберегти" becomes unavailable; the form carries a fingerprint of the names and the active flag it was opened with, and the server compares it inside the transaction. A type has no `version` column; the fingerprint needs no migration.
 - Two editors who create types with different names that give the same slug both succeed: the create is retried up to three times and takes the next free slug; the redirect to the list happens in the action after the retries, as the Next.js reference asks (`redirect` outside the retried block).
 
+- **Date labels (#24, 17 Dec 2026).** The date of the last save is labelled "Востаннє збережено" in the type's panel and "Останнє збереження" as the list column, so the label says which save it is (the developer's decision, with the publication panel). A renamed type revalidates the public news pages, where the type is the hashtag.
+
 ## Token usage
 
 - Table, badges and icon buttons as frame 05.
