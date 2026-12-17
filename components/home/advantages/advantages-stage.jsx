@@ -197,7 +197,8 @@ function AdvantagesStage({
           const isActive = active === index;
           const isPrevious = previous === index;
           const photoAlt = isActive ? alt : '';
-          const loading = isActive ? 'eager' : 'lazy';
+          const isSelected = isActive && previous !== null;
+          const loading = isSelected ? 'eager' : 'lazy';
 
           return (
             <Image
