@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button/button';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { IconStroke } from '@/components/ui/icon/icon-stroke';
+import { PreviousNextControls } from '@/components/ui/previous-next-controls/previous-next-controls';
 import { cn } from '@/lib/cn';
 
 import styles from './advantages.module.css';
@@ -327,22 +327,12 @@ function AdvantagesStage({
           >
             {playbackLabel}
           </Button>
-          <Button
-            variant={ButtonVariant.ICON_LIGHT}
-            className="focus-visible:outline-blush"
-            aria-label={previousLabel}
-            onClick={() => move(PREVIOUS)}
-          >
-            <Icon name={IconName.WEST} />
-          </Button>
-          <Button
-            variant={ButtonVariant.ICON_LIGHT}
-            className="focus-visible:outline-blush"
-            aria-label={nextLabel}
-            onClick={() => move(NEXT)}
-          >
-            <Icon name={IconName.EAST} />
-          </Button>
+          <PreviousNextControls
+            previousLabel={previousLabel}
+            nextLabel={nextLabel}
+            onPrevious={() => move(PREVIOUS)}
+            onNext={() => move(NEXT)}
+          />
         </div>
       </div>
     </div>
