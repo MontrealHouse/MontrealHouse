@@ -105,9 +105,8 @@ function RichTextEditor({
     >
       <div
         className={cn(
-          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-muted inert:bg-grey has-[[contenteditable]:focus-visible]:outline-(length:--focus-ring-width) has-[[contenteditable]:focus-visible]:outline-offset-(--focus-ring-offset) has-[[contenteditable]:focus-visible]:outline-[color:var(--focus-ring-color,currentColor)] has-[[contenteditable]:focus-visible]:outline-solid',
-          isInvalid &&
-            'border-s-3 border-primary focus-within:border-primary hover:border-primary'
+          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-primary inert:bg-grey has-[[contenteditable]:focus-visible]:outline-(length:--focus-ring-width) has-[[contenteditable]:focus-visible]:outline-offset-(--focus-ring-offset) has-[[contenteditable]:focus-visible]:outline-[color:var(--focus-ring-color,currentColor)] has-[[contenteditable]:focus-visible]:outline-solid',
+          isInvalid && 'border-s-3 border-primary'
         )}
       >
         <EditorToolbar editor={editor} />

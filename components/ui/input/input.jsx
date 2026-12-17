@@ -9,7 +9,7 @@ import styles from './input.module.css';
 
 const INPUT_CLASSES = {
   [FieldVariant.BOXED]:
-    'min-h-layout-44 w-full border border-overlay bg-white px-layout-16 text-functional text-foreground transition-colors duration-control ease-smooth placeholder:text-muted hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45 aria-invalid:border-s-3 aria-invalid:border-primary',
+    'min-h-layout-44 w-full border border-overlay bg-white px-layout-16 text-functional text-foreground transition-colors duration-control ease-smooth placeholder:text-muted hover:border-primary focus:border-primary disabled:cursor-not-allowed disabled:opacity-45 aria-invalid:border-s-3 aria-invalid:border-primary',
   [FieldVariant.UNDERLINE]:
     'min-h-layout-44 w-full bg-transparent py-layout-6 text-input text-foreground outline-none placeholder:text-muted',
 };

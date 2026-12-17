@@ -10,11 +10,10 @@ import { useSelectControl } from '@/components/ui/select/use-select-control';
 import { cn } from '@/lib/cn';
 
 const TRIGGER_CLASS =
-  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-overlay bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
+  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-overlay bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-primary focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
 const END_ACTION_LABEL_CLASS = 'pe-layout-24';
-const OPEN_TRIGGER_CLASS = 'border-primary hover:border-primary';
-const INVALID_TRIGGER_CLASS =
-  'border-s-3 border-primary hover:border-primary focus:border-primary';
+const OPEN_TRIGGER_CLASS = 'border-primary';
+const INVALID_TRIGGER_CLASS = 'border-s-3 border-primary';
 
 function Select({
   'aria-describedby': describedBy,

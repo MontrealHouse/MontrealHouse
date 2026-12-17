@@ -22,12 +22,14 @@ function RenderError({ error, retry }) {
       backLabel={translateShell('backToAdmin')}
     >
       {error.digest ? (
-        <p>{translate('digest', { digest: error.digest })}</p>
+        <p className="text-functional text-muted">
+          {translate('digest', { digest: error.digest })}
+        </p>
       ) : null}
       <Button
         variant={ButtonVariant.OUTLINE}
         size={ButtonSize.SMALL}
-        className={`${OUTLINE_ACTION_CLASS} self-start`}
+        className={OUTLINE_ACTION_CLASS}
         onClick={handleRetry}
       >
         {translate('retry')}

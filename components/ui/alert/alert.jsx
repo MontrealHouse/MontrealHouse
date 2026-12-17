@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
 import { getFocusableElements } from '@/lib/ui/focus';
 
 const VARIANT_BASE_CLASS =
-  'flex min-h-layout-80 items-start gap-layout-16 border p-alert-inset';
+  'flex items-start gap-layout-16 border p-alert-inset';
 const KEYBOARD_CLICK_DETAIL = 0;
 
 const VARIANT_CLASSES = {

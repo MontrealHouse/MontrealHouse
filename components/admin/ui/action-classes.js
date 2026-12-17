@@ -18,7 +18,7 @@ const OUTLINE_ACTION_LINK_CLASSES = getButtonClasses({
 });
 
 const TEXT_ACTION_CLASSES =
-  'inline-flex min-h-layout-44 items-center gap-layout-8 text-button text-foreground uppercase';
+  'inline-flex min-h-layout-44 items-center gap-layout-8 text-button text-foreground uppercase transition-colors duration-control ease-smooth hover:text-primary';
 
 export {
   DESTRUCTIVE_ACTION_CLASS,
