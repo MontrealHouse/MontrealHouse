@@ -13,6 +13,7 @@ function FieldFrame({
   id,
   isErrorSpaceReserved = false,
   isFormField = true,
+  isLabelHidden = false,
   label,
   requirementLabel,
   variant = FieldVariant.BOXED,
@@ -39,12 +40,24 @@ function FieldFrame({
   }
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <FieldLabel id={labelId} htmlFor={id} isFormField={isFormField}>
+    <div className={cn('flex flex-col', className)}>
+      <div
+        className={cn(
+          'flex flex-wrap items-baseline justify-between gap-layout-12',
+          isLabelHidden ? 'sr-only' : 'mb-layout-8'
+        )}
+      >
+        <FieldLabel
+          id={labelId}
+          htmlFor={id}
+          isFormField={isFormField}
+          className="text-label text-foreground uppercase"
+        >
           {label}
         </FieldLabel>
-        {requirementLabel ? <span>{requirementLabel}</span> : null}
+        {requirementLabel ? (
+          <span className="text-fine text-muted">{requirementLabel}</span>
+        ) : null}
       </div>
       {children}
       <FieldMessages

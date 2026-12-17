@@ -7,10 +7,13 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { useDialog } from '@/components/ui/modal/use-dialog';
 import { cn } from '@/lib/cn';
 
+const DEFAULT_CLOSE_ICON = <span aria-hidden="true">×</span>;
+
 function Modal({
   children,
   className,
   closeClassName,
+  closeIcon = DEFAULT_CLOSE_ICON,
   closeLabel,
   contentClassName,
   descriptionId,
@@ -63,7 +66,7 @@ function Modal({
             aria-label={closeLabel}
             onClick={onClose}
           >
-            <span aria-hidden="true">×</span>
+            {closeIcon}
           </Button>
         </div>
         {children}

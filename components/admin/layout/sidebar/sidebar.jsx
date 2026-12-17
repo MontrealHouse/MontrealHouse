@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
+import { SIDEBAR_GROUPS } from '@/components/admin/layout/sidebar/sidebar-groups';
 import { SidebarLink } from '@/components/admin/layout/sidebar/sidebar-link';
 import { AdminMessages } from '@/lib/admin/messages';
-import { SIDEBAR_GROUPS } from '@/lib/admin/sidebar-groups';
 import { hasPermission } from '@/lib/auth/permissions';
 import { getSession } from '@/lib/auth/session';
 
@@ -27,27 +27,35 @@ async function Sidebar() {
   const groups = toVisibleGroups(session.user.role);
 
   return (
-    <nav aria-label={translate('navLabel')} className="flex flex-col gap-4">
+    <nav
+      aria-label={translate('navLabel')}
+      className="flex flex-1 flex-col gap-layout-24 overflow-y-auto"
+    >
       {groups.map(({ id, labelKey: groupLabelKey, links }) => {
         const groupLabelId = groupLabelKey
           ? `${id}-${GROUP_LABEL_SUFFIX}`
           : undefined;
 
         return (
-          <div key={id} className="flex flex-col gap-1">
+          <div key={id} className="flex flex-col gap-layout-8">
             {groupLabelKey ? (
-              <p id={groupLabelId} className="uppercase">
+              <p
+                id={groupLabelId}
+                className="px-layout-12 text-label text-muted uppercase"
+              >
                 {translate(groupLabelKey)}
               </p>
             ) : null}
             <ul
               role="list"
               aria-labelledby={groupLabelId}
-              className="flex flex-col gap-1"
+              className="flex flex-col gap-layout-4"
             >
-              {links.map(({ href, labelKey }) => (
+              {links.map(({ href, icon, labelKey }) => (
                 <li key={href}>
-                  <SidebarLink href={href}>{translate(labelKey)}</SidebarLink>
+                  <SidebarLink href={href} icon={icon}>
+                    {translate(labelKey)}
+                  </SidebarLink>
                 </li>
               ))}
             </ul>

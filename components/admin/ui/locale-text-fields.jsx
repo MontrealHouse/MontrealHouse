@@ -10,6 +10,7 @@ function LocaleTextFields({
   disabled = false,
   fields,
   getLabel,
+  getPlaceholder,
   getRequirementLabel,
   placeholder,
 }) {
@@ -29,7 +30,7 @@ function LocaleTextFields({
         disabled={disabled}
         field={fields[locale.code]}
         lang={locale.code}
-        placeholder={placeholder}
+        placeholder={getPlaceholder?.(locale) ?? placeholder}
         label={getLabel(locale)}
         requirementLabel={requirementLabel}
       />

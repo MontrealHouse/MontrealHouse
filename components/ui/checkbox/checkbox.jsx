@@ -1,6 +1,6 @@
 import { CheckboxVariant } from '@/components/ui/checkbox/checkbox-variant';
 import { getFieldDescription } from '@/components/ui/field-description';
-import { PEER_FOCUS_RING_CLASS } from '@/components/ui/peer-focus-ring';
+import { FocusRingClass } from '@/components/ui/focus-ring';
 import { useControlId } from '@/components/ui/use-control-id';
 import { cn } from '@/lib/cn';
 
@@ -37,7 +37,7 @@ function Checkbox({
         />
         <span
           aria-hidden="true"
-          className={cn(SQUARE_BOX_CLASS, PEER_FOCUS_RING_CLASS)}
+          className={cn(SQUARE_BOX_CLASS, FocusRingClass.PEER)}
         />
         <span>{label}</span>
       </label>
@@ -45,17 +45,26 @@ function Checkbox({
   }
 
   return (
-    <div className="flex items-start gap-2">
+    <div className="flex items-start gap-layout-12">
       <input
         {...props}
         id={controlId}
         type="checkbox"
         aria-describedby={descriptionIds}
-        className="mt-1 size-4 shrink-0"
+        className="size-4 shrink-0 cursor-pointer accent-foreground"
       />
-      <div className="flex flex-col gap-1">
-        <label htmlFor={controlId}>{label}</label>
-        {description ? <p id={helperId}>{description}</p> : null}
+      <div className="flex flex-col gap-layout-4">
+        <label
+          htmlFor={controlId}
+          className="cursor-pointer text-functional text-foreground"
+        >
+          {label}
+        </label>
+        {description ? (
+          <p id={helperId} className="text-fine text-muted">
+            {description}
+          </p>
+        ) : null}
       </div>
     </div>
   );

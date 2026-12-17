@@ -33,7 +33,7 @@ Read on demand: `docs/rules/official-sources.md` before explaining or justifying
 
 ## The project in one paragraph
 
-The website of the Montreal residential complex in Kyiv (`montreal.ua`): a landing page of ten blocks, a news section (a list and a publication page, the latest items also in a slider on the landing page) and an admin in Ukrainian where the client's team manages news of three types — news, promotions and purchase offers — with an ordered photo list (the first photo is the cover) and Ukrainian and English text (decision B1). Two locales, Ukrainian by default and English (decision E1). Form submissions are stored in our database first and then delivered to the client's CRM and by e-mail (decision F1). Two developers, Lesia and Viktor, four sprints (`docs/issues/milestones.json`). The public design comes from the client's designers in parallel with the development; the admin follows the admin design in the Figma file "MontrealHouse Admin Panel" (`docs/design/README.md`).
+The website of the Montreal residential complex in Kyiv (`montreal.ua`): a landing page of ten blocks, a news section (a publication page, with the latest items in a slider on the landing page) and an admin in Ukrainian where the client's team manages news with types it manages itself, with an ordered photo list (the first photo is the cover) and Ukrainian and English text (decision B1). Two locales, Ukrainian by default and English (decision E1). Form submissions are stored in our database first and then delivered to the client's CRM and by e-mail (decision F1). Two developers, Lesia and Viktor, four sprints (`docs/issues/milestones.json`). The public design comes from the client's designers in parallel with the development; the admin follows the admin design in the Figma file "MontrealHouse Admin Panel" (`docs/design/README.md`).
 
 ## Stack and commands
 
@@ -53,6 +53,7 @@ pnpm build
 pnpm db:validate
 pnpm db:migrate:status   # 0 and «up to date» once the migrations are applied; 1 while one is pending — run db:migrate:deploy first
 pnpm db:migrate:dev --name <migration-name>
+pnpm db:seed             # create the reference rows the admin needs (the news types); a rerun changes nothing
 pnpm admin:account       # create an administrator or set a new password; refuses a non-local database without --allow-remote
 ```
 

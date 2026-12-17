@@ -25,7 +25,7 @@ The written half of the Figma frame "02. Нова публікація — ка�
 
 ## Content card — behaviour
 
-The locale tabs come from the locale registry, in its order. "Заголовок" is "Потрібно для публікації" — a hint, not a refusal: a draft saves without a title. A tab with an empty title carries a warning dot and the name "{locale}: не заповнено"; after a refused save a tab with an error carries a warning triangle and "{locale}: є помилки".
+The locale tabs come from the locale registry, in its order. The Ukrainian "Заголовок" (the default locale of the registry) is required to save even a draft: "Обов'язкове поле", and an empty one refuses the save with "Введіть заголовок цією мовою." under it (the developer's decision, 17 Dec 2026, as in the previous project; until then a draft saved without any title). Another locale's "Заголовок" is "Обов'язково для публікації": the draft saves without it, but a text in that locale without its title is refused with "Додайте заголовок, щоб зберегти текст цією мовою." A tab with an empty title carries a warning dot and the name "{locale}: не заповнено"; after a refused save a tab with an error carries a warning triangle and "{locale}: є помилки".
 
 ## Save without a database
 
@@ -56,7 +56,7 @@ The widths are checked in the browser after the token layer, as for frame 01.
 
 ## Copy — proposed
 
-New strings for `messages/uk.json`; `Admin.form.save`, `.saving`, `.cancel` and `Errors.UNAUTHENTICATED` exist. The messages keep the straight `'` of the existing file (the frame writes `’`). `messages/en.json` gets none: the admin is Ukrainian only.
+New strings for `messages/uk.json`; `Admin.form.save`, `.saving` and `Errors.UNAUTHENTICATED` exist. The messages keep the straight `'` of the existing file (the frame writes `’`). `messages/en.json` gets none: the admin is Ukrainian only.
 
 | Key | Text |
 | --- | --- |

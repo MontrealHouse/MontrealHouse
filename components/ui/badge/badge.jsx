@@ -3,12 +3,14 @@ import { cn } from '@/lib/cn';
 import { requireEntry } from '@/lib/helpers/require-entry';
 
 const VARIANT_CLASSES = {
-  [BadgeVariant.NEUTRAL]: 'bg-grey text-foreground',
+  [BadgeVariant.NEUTRAL]: 'bg-blush-muted text-foreground',
   [BadgeVariant.BRAND]: 'bg-blush text-foreground',
+  [BadgeVariant.OUTLINE]:
+    'border border-line text-fine text-foreground normal-case',
   [BadgeVariant.SUCCESS]: 'bg-success-surface text-success',
   [BadgeVariant.WARNING]: 'bg-warning-surface text-warning',
   [BadgeVariant.ERROR]: 'bg-error-surface text-error',
-  [BadgeVariant.MEDIA_IMAGE]: 'bg-grey text-foreground',
+  [BadgeVariant.MEDIA_IMAGE]: 'text-muted',
 };
 
 function Badge({

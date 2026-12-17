@@ -11,6 +11,7 @@ import { fromEditorDocument } from '@/components/admin/ui/rich-text-editor/from-
 import { toEditorDocument } from '@/components/admin/ui/rich-text-editor/to-editor-document';
 import { getFieldDescription } from '@/components/ui/field-description';
 import { FieldFrame } from '@/components/ui/field/field-frame';
+import { FocusRingClass } from '@/components/ui/focus-ring';
 import { useControlId } from '@/components/ui/use-control-id';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
@@ -58,7 +59,7 @@ function RichTextEditor({
       'aria-multiline': 'true',
       class: cn(
         styles.content,
-        'p-layout-20 text-article text-foreground inert:text-muted'
+        'p-layout-20 text-article text-foreground focus-visible:outline-none inert:text-muted'
       ),
     };
 
@@ -105,9 +106,9 @@ function RichTextEditor({
     >
       <div
         className={cn(
-          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-muted inert:bg-grey',
-          isInvalid &&
-            'border-error focus-within:border-error hover:border-error'
+          'border border-line bg-white transition-colors duration-control ease-smooth focus-within:border-primary hover:border-primary inert:bg-grey',
+          FocusRingClass.EDITOR,
+          isInvalid && 'border-s-3 border-primary'
         )}
       >
         <EditorToolbar editor={editor} />

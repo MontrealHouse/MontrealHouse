@@ -1,5 +1,7 @@
 'use client';
 
+import { Children } from 'react';
+
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { getFieldDescription } from '@/components/ui/field-description';
@@ -10,10 +12,22 @@ import { useSelectControl } from '@/components/ui/select/use-select-control';
 import { cn } from '@/lib/cn';
 
 const TRIGGER_CLASS =
-  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-line-strong bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-muted focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
-const OPEN_TRIGGER_CLASS = 'border-primary hover:border-primary';
-const INVALID_TRIGGER_CLASS =
-  'border-error ring-1 ring-error hover:border-error focus:border-error';
+  'flex min-h-layout-44 w-full cursor-pointer appearance-none items-center justify-between gap-layout-4 border border-overlay bg-white ps-layout-12 pe-layout-8 text-start font-sans text-functional text-foreground transition-colors duration-control ease-smooth hover:border-primary focus:border-primary disabled:cursor-not-allowed disabled:opacity-45';
+const END_ACTION_LABEL_CLASS = 'pe-layout-24';
+const OPEN_TRIGGER_CLASS = 'border-primary';
+const INVALID_TRIGGER_CLASS = 'border-s-3 border-primary';
+const PLACEHOLDER_VALUE = '';
+const PLACEHOLDER_KEY = 'placeholder';
+
+const withPlaceholder = (children, placeholder) =>
+  placeholder === undefined
+    ? children
+    : [
+        <option key={PLACEHOLDER_KEY} value={PLACEHOLDER_VALUE}>
+          {placeholder}
+        </option>,
+        ...Children.toArray(children),
+      ];
 
 function Select({
   'aria-describedby': describedBy,
@@ -21,16 +35,20 @@ function Select({
   className,
   defaultValue,
   disabled,
+  endAction,
   errorText,
   fieldClassName,
   helperText,
   id,
+  isLabelHidden,
   label,
   onChange,
+  placeholder,
   requirementLabel,
   value,
   ...props
 }) {
+  const optionChildren = withPlaceholder(children, placeholder);
   const {
     activateOption,
     activeIndex,
@@ -48,7 +66,7 @@ function Select({
     selectedValue,
     triggerProps,
   } = useSelectControl({
-    children,
+    children: optionChildren,
     defaultValue,
     disabled,
     id,
@@ -66,6 +84,8 @@ function Select({
     option => option.value === selectedValue
   )?.label;
   const nativeDefaultValue = value === undefined ? defaultValue : undefined;
+  const isPlaceholderShown =
+    placeholder !== undefined && selectedValue === PLACEHOLDER_VALUE;
 
   const handleNativeFocus = () => {
     triggerProps.ref.current?.focus();
@@ -75,6 +95,7 @@ function Select({
     <FieldFrame
       className={fieldClassName}
       id={controlId}
+      isLabelHidden={isLabelHidden}
       label={label}
       requirementLabel={requirementLabel}
       helperText={helperText}
@@ -94,7 +115,7 @@ function Select({
           onChange={handleNativeChange}
           onFocus={handleNativeFocus}
         >
-          {children}
+          {optionChildren}
         </select>
         <button
           {...triggerProps}
@@ -111,7 +132,13 @@ function Select({
             isInvalid && INVALID_TRIGGER_CLASS
           )}
         >
-          <span className="min-w-0 text-start wrap-anywhere">
+          <span
+            className={cn(
+              'min-w-0 text-start wrap-anywhere',
+              endAction && END_ACTION_LABEL_CLASS,
+              isPlaceholderShown && 'text-muted'
+            )}
+          >
             {triggerLabel}
           </span>
           <AdminIcon
@@ -119,6 +146,7 @@ function Select({
             size={IconSize.SIZE_16}
           />
         </button>
+        {endAction}
         <SelectMenu
           ref={menuRef}
           id={menuId}

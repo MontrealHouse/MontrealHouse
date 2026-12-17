@@ -3,7 +3,7 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
 const BUTTON_CLASS =
-  'group flex min-h-layout-48 w-full items-center gap-layout-12 border border-line bg-white px-layout-16 py-layout-12 text-start transition-colors duration-control ease-smooth hover:border-muted disabled:cursor-not-allowed disabled:border-line disabled:bg-grey disabled:text-muted';
+  'group flex min-h-layout-48 w-full items-center gap-layout-12 border border-dashed border-overlay bg-white px-layout-16 py-layout-12 text-start transition-colors duration-control ease-smooth hover:border-primary disabled:cursor-not-allowed disabled:border-line disabled:bg-grey disabled:text-muted';
 const ERROR_CLASS = 'border-error hover:border-error';
 
 function MediaSourceButton({

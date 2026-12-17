@@ -49,17 +49,26 @@ enum DeliveryStatus {
   FAILED  @map("failed")
 }
 
+enum PublishStatus {
+  DRAFT     @map("draft")
+  PUBLISHED @map("published")
+}
+
 model AdminUser {
-  id           String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
-  email        String     @unique @db.Citext
-  passwordHash String
-  role         AdminRole
-  isActive     Boolean    @default(true)
-  lastLoginAt  DateTime?  @db.Timestamptz(3)
-  createdAt    DateTime   @default(now()) @db.Timestamptz(3)
-  updatedAt    DateTime   @updatedAt @db.Timestamptz(3)
-  sessions     Session[]
-  auditLogs    AuditLog[]
+  id               String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  email            String     @unique @db.Citext
+  passwordHash     String
+  role             AdminRole
+  isActive         Boolean    @default(true)
+  lastLoginAt      DateTime?  @db.Timestamptz(3)
+  createdAt        DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime   @updatedAt @db.Timestamptz(3)
+  sessions         Session[]
+  auditLogs        AuditLog[]
+  createdNews      News[]     @relation("NewsCreatedBy")
+  updatedNews      News[]     @relation("NewsUpdatedBy")
+  createdNewsTypes NewsType[] @relation("NewsTypeCreatedBy")
+  updatedNewsTypes NewsType[] @relation("NewsTypeUpdatedBy")
 }
 
 model Session {
@@ -123,4 +132,81 @@ model Lead {
 
   @@index([crmStatus])
   @@index([mailStatus])
+}
+
+model NewsType {
+  id           String                @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug         String                @unique
+  order        Int
+  isActive     Boolean               @default(true)
+  createdById  String?               @db.Uuid
+  updatedById  String?               @db.Uuid
+  createdAt    DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime              @updatedAt @db.Timestamptz(3)
+  createdBy    AdminUser?            @relation("NewsTypeCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy    AdminUser?            @relation("NewsTypeUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+  translations NewsTypeTranslation[]
+  news         News[]
+}
+
+model NewsTypeTranslation {
+  typeId String   @db.Uuid
+  locale String   @db.VarChar(8)
+  name   String   @db.Citext
+  type   NewsType @relation(fields: [typeId], references: [id], onDelete: Cascade)
+
+  @@id([typeId, locale])
+  @@unique([locale, name])
+}
+
+model News {
+  id               String            @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug             String?           @unique
+  status           PublishStatus     @default(DRAFT)
+  typeId           String?           @db.Uuid
+  publishedOn      DateTime?         @db.Date
+  draft            Json?
+  version          Int               @default(0)
+  firstPublishedAt DateTime?         @db.Timestamptz(3)
+  publishedAt      DateTime?         @db.Timestamptz(3)
+  createdById      String?           @db.Uuid
+  updatedById      String?           @db.Uuid
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(3)
+  type             NewsType?         @relation(fields: [typeId], references: [id], onDelete: Restrict)
+  createdBy        AdminUser?        @relation("NewsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy        AdminUser?        @relation("NewsUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+  translations     NewsTranslation[]
+  media            NewsMedia[]
+}
+
+model NewsTranslation {
+  newsId  String  @db.Uuid
+  locale  String  @db.VarChar(8)
+  title   String
+  excerpt String?
+  body    Json?
+  news    News    @relation(fields: [newsId], references: [id], onDelete: Cascade)
+
+  @@id([newsId, locale])
+}
+
+model NewsMedia {
+  id           String                 @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  newsId       String                 @db.Uuid
+  order        Int                    @default(0)
+  publicId     String
+  width        Int
+  height       Int
+  news         News                   @relation(fields: [newsId], references: [id], onDelete: Cascade)
+  translations NewsMediaTranslation[]
+}
+
+model NewsMediaTranslation {
+  mediaId        String    @db.Uuid
+  locale         String    @db.VarChar(8)
+  accessibleText String
+  media          NewsMedia @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([mediaId, locale])
 }

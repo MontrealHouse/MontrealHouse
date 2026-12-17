@@ -23,13 +23,13 @@ The written half of the Figma frame "01. Облікові записи — сп�
 | НОВИНИ | Усі новини (`newspaper`), Нова публікація (`plus`), Типи (`tags`) — **provisional names**: the client has not named the news section and its types yet (decision B1, "Waiting on the client" in `sprint-context.md`); drawn so the shell looks like the finished admin, built by the news issues, not by #4 |
 | СИСТЕМА | Облікові записи (`people`) — current on all three routes |
 
-Only `superadmin` sees "Облікові записи" (`Permission.MANAGE_ACCOUNTS` on the link, `lib/admin/sidebar-groups.js`); `marketing` opening the address gets the forbidden page (403) that part 1 built. The brand line of the sidebar is the text "Адмінпанель ЖК «Монреаль»" (`Admin.shell.brand`): there is no logo of the complex yet. The signed-in block shows the e-mail; the frame fills the component's name slot with the role name "Суперадмін" because the copied `SignedInUser` master has a name line — in code the block renders what part 1 renders.
+Only `superadmin` sees "Облікові записи" (`Permission.MANAGE_ACCOUNTS` on the link, `components/admin/layout/sidebar/sidebar-groups.js`); `marketing` opening the address gets the forbidden page (403) that part 1 built. The brand line of the sidebar is the text "Адмінпанель ЖК «Монреаль»" (`Admin.shell.brand`): there is no logo of the complex yet. The signed-in block shows the e-mail; the frame fills the component's name slot with the role name "Суперадмін" because the copied `SignedInUser` master has a name line — in code the block renders what part 1 renders.
 
 ## List — `/admin/accounts`
 
 | Area | Content |
 | --- | --- |
-| Page header | "Облікові записи" + "Хто входить в адмінку і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері."; link styled as the primary button "Новий обліковий запис" with the `plus` icon → `/admin/accounts/new` |
+| Page header | "Облікові записи" + "Хто входить до панелі керування і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері."; link styled as the primary button "Новий обліковий запис" with the `plus` icon → `/admin/accounts/new` |
 | Result count | "3 облікові записи" — `role="status"`, re-announced after a create (the list is where a create lands) |
 | Table | every account in `createdAt` order; no search, no sort, no pagination — a few rows for years |
 
@@ -55,11 +55,11 @@ The layout of the admin catalog forms: `BackLink` "Облікові записи
 | Електронна пошта | `Input`, required ("Обов'язкове"), `type="email"`, `autoComplete="off"`; trimmed and lower-cased on the server |
 | Роль | `Input` in the disabled look, value "Маркетинг", not a form control (the server sets `AdminRole.MARKETING`); helper "Суперадміна створює адміністратор сервера." |
 | Пароль для першого входу | `Input`, required, `type="password"`, `autoComplete="new-password"`, helper "Від {passwordMin} до {passwordMax} символів."; never echoed back by the action (`hideFields`) |
-| Активний — може входити в адмінку | `Checkbox`, checked by default |
+| Активний — може входити до панелі керування | `Checkbox`, checked by default |
 
 Card description: "Адреса електронної пошти — це логін. Пароль задається тут і скидається на сторінці запису."
 
-Panel: the note "Після збереження відкриється сторінка нового запису." in the info colour, `Button` primary "Зберегти" (pending: "Збереження…", `aria-busy`), the text link "Скасувати" → the list.
+Panel: the note "Після збереження відкриється сторінка нового запису." in the info colour, `Button` primary "Зберегти" (pending: "Збереження…", `aria-busy`). No "Скасувати" in the panel, as in the previous project (the developer's decision, 16 Dec 2026): the back link leaves the page; with unsaved changes the back link, a sidebar link and the logo open the dialog «Піти без збереження?» («Скасувати» stays, «Піти» leaves), and the browser asks before a reload or a close.
 
 On success: redirect to `/admin/accounts/<id>` of the new record, replacing the create form in the history; the list is revalidated.
 
@@ -74,9 +74,9 @@ Title "Редагування облікового запису", the e-mail und
 | Електронна пошта | `Input` disabled, the e-mail; helper "Лише для читання." — the e-mail never changes (it is the sign-in and the audit key) |
 | Роль | as on create: "Маркетинг", not a control |
 | Скинути пароль | `Input`, optional ("Необов'язкове"), `type="password"`, `autoComplete="new-password"`, empty by default; helper "Введіть новий пароль, щоб скинути старий; порожнє поле нічого не змінює. Від {passwordMin} до {passwordMax} символів." An empty value is normalised to "absent" by the schema (never `""`); a value is validated as on create, hashed, and every session of the account is deleted in the same transaction |
-| Активний — може входити в адмінку | `Checkbox`; description "Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений." Unchecking and saving deletes the sessions in the same transaction |
+| Активний — може входити до панелі керування | `Checkbox`; description "Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений." Unchecking and saving deletes the sessions in the same transaction |
 
-Panel: after a save, the status note in the success colour — "Збережено" + "Зміни вже діють." (`role="status"`, replaces the info note); `Button` secondary "Зберегти"; "Скасувати" → the list; "Створено" and "Останній вхід" (date only for Створено; "Ще не входив" when null). The page stays after Save.
+Panel: after a save, the status note in the success colour — "Збережено" + "Зміни вже діють." (`role="status"`, replaces the info note); `Button` secondary "Зберегти"; "Створено" and "Останній вхід" (date only for Створено; "Ще не входив" when null). The page stays after Save.
 
 **A page left open while the account changed elsewhere:** the form sends the active flag the page was opened with, and the update action compares it with the database. If they differ — the account was deactivated or reactivated in another tab meanwhile — nothing is written and the form shows "Дані змінилися, поки сторінка була відкрита. Оновіть сторінку й спробуйте ще раз." above the card (`Errors.CONFLICT`, code `CONFLICT`). Without this, a stale tab would quietly reactivate a deactivated account.
 
@@ -87,7 +87,7 @@ Audit: create → `AdminUser` `CREATE` with `{ email, role }`; update → `UPDAT
 ## Interaction and accessibility
 
 - Tab order on the list: sidebar links, sign-out, "Новий обліковий запис", the table region (focusable, so the arrow keys scroll it), then the e-mail links top to bottom. The pencil is decorative (`aria-hidden`); the link's name is the e-mail.
-- Tab order on a page: sidebar, "Облікові записи" back link, the fields in order, "Зберегти", "Скасувати". Every field has a visible label; the helper and the error are tied with `aria-describedby`; `aria-invalid` on a refused field; the first refused field gets focus after a refused submit.
+- Tab order on a page: sidebar, "Облікові записи" back link, the fields in order, "Зберегти". Every field has a visible label; the helper and the error are tied with `aria-describedby`; `aria-invalid` on a refused field; the first refused field gets focus after a refused submit.
 - `Enter` in a field submits; with a value in "Скинути пароль" it opens the confirmation instead, as "Зберегти" does.
 - The confirmation is a modal dialog: focus starts on "Скасувати" and stays inside; `Escape`, the close button or a click outside closes it; focus then returns to what opened it.
 - A pending save disables nothing: the button shows "Збереження…" with `aria-busy`, the fields keep their values.
@@ -103,11 +103,11 @@ The admin is designed for the desktop: the table never turns into cards.
 
 ## Copy — proposed
 
-New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові записи") and `Admin.form.*` ("Зберегти", "Збереження…", "Скасувати", "Обов'язкове поле") exist from part 1.
+New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові записи") and `Admin.form.*` ("Зберегти", "Збереження…", "Обов'язкове поле") exist from part 1.
 
 | Key | Text |
 | --- | --- |
-| `Admin.accounts.title` / `.description` | Облікові записи / Хто входить в адмінку і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері. |
+| `Admin.accounts.title` / `.description` | Облікові записи / Хто входить до панелі керування і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері. |
 | `Admin.accounts.newAccount` | Новий обліковий запис |
 | `Admin.accounts.count` | {count, plural, one {# обліковий запис} few {# облікові записи} other {# облікових записів}} |
 | `Admin.accounts.columns.email` / `.role` / `.status` / `.lastLogin` | E-mail / Роль / Стан / Останній вхід |
@@ -123,7 +123,7 @@ New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові з
 | `Admin.accounts.fields.role` / `.roleHint` | Роль / Суперадміна створює адміністратор сервера. |
 | `Admin.accounts.fields.firstPassword` / `.firstPasswordHint` | Пароль для першого входу / Від {passwordMin} до {passwordMax} символів. |
 | `Admin.accounts.fields.resetPassword` / `.resetPasswordHint` | Скинути пароль / Введіть новий пароль, щоб скинути старий; порожнє поле нічого не змінює. Від {passwordMin} до {passwordMax} символів. |
-| `Admin.accounts.fields.isActive` / `.isActiveHint` | Активний — може входити в адмінку / Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений. |
+| `Admin.accounts.fields.isActive` / `.isActiveHint` | Активний — може входити до панелі керування / Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений. |
 | `Admin.accounts.fields.required` / `.optional` | Обов'язкове / Необов'язкове |
 | `Admin.accounts.panel.title` / `.newNote` | Обліковий запис / Після збереження відкриється сторінка нового запису. |
 | `Admin.accounts.panel.saved` / `.savedNote` | Збережено / Зміни вже діють. |

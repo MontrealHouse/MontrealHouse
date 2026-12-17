@@ -48,7 +48,7 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | Variable | Required | Meaning |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | The connection string the application uses through the `pg` adapter (on Neon, the pooled host). It must be present when the application is built and started: the client is created when `lib/db.js` is first loaded, and a missing variable fails that load with `Missing environment variable DATABASE_URL`. |
-| `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
+| `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`, `db seed`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
 | `SITE_URL` | No | The public site origin used for the homepage's absolute `hreflang` links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
 | `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
@@ -97,6 +97,7 @@ nvm use
 pnpm install
 pnpm db:up
 pnpm db:migrate:deploy
+pnpm db:seed         # the reference rows the admin needs, see "Local database and mail"
 pnpm admin:account   # the first administrator, see "Administrator accounts"
 pnpm dev
 ```
@@ -120,9 +121,17 @@ MAIL_HOST=localhost
 MAIL_PORT=1025
 ```
 
-Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
+Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`, `pnpm db:seed`. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
 
-After cloning: `pnpm db:up`, then `pnpm db:migrate:deploy` (or `pnpm db:migrate:dev`), then `pnpm db:migrate:status` — it must report «Database schema is up to date!». The first migration runs `CREATE EXTENSION IF NOT EXISTS citext` (case-insensitive e-mail), so the database role needs the right to create that extension: the local container's role and the CI role are superusers, and on Neon the project's role can create `citext`.
+After cloning: `pnpm db:up`, then `pnpm db:migrate:deploy` (or `pnpm db:migrate:dev`), then `pnpm db:migrate:status` — it must report «Database schema is up to date!», then `pnpm db:seed`. The first migration runs `CREATE EXTENSION IF NOT EXISTS citext` (case-insensitive e-mail), so the database role needs the right to create that extension: the local container's role and the CI role are superusers, and on Neon the project's role can create `citext`.
+
+`pnpm db:seed` creates the reference rows the admin needs: the three news types (construction progress, offer, news) with Ukrainian and English names. Run it once on every new database, after `migrate deploy`. A type is matched by its slug: an existing type is left as it is, so a rerun prints «0 created, 3 unchanged» and changes nothing, and a type renamed in the admin keeps its new name; a type deleted in the admin comes back on the next run. The names are data: change them in the admin, not in the seed. The seed reads `DATABASE_URL_UNPOOLED` and refuses a database whose host is not local unless the command carries `--allow-remote`:
+
+```bash
+pnpm exec prisma db seed -- --allow-remote
+```
+
+In PowerShell an unquoted `--` never reaches the script: write `pnpm exec prisma db seed '--' --allow-remote`.
 
 A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
 

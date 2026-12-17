@@ -97,11 +97,14 @@ change:
 "It was obviously broken" is not an exception. "It took one second" is not an exception. "It is my
 own earlier frame" is not an exception unless you were told to change that frame in this session.
 
-The one planned exception: this file has component masters but NO variables and NO styles (as of
-12 Dec 2026). Creating variables that mirror the token layer of app/globals.css is real work that
-a session may be asked to do. It happens only under an explicit instruction that names what to
-create, it mirrors the code 1:1, and the report lists every collection and variable created. It is
-never a side effect of designing a screen.
+The one planned exception: the variables and text styles that mirror the token layer of
+app/globals.css (`@theme static`, 1:1, the values at 1440 px for responsive tokens), and the binding of
+the existing component masters to them. The developer decided on 16 Dec 2026 that this happens in the
+Figma step of issue #7, under the approved plan of that issue: the session names what it creates,
+binds the masters one at a time with a screenshot before and after, stops on any visible difference
+until the developer decides, and the report lists every collection, variable, style and binding. Until
+that step is done the file has NO variables and NO styles; after it, every new frame binds to them. It
+is never a side effect of designing a screen.
 
 WHEN SOMETHING IS MISSING OR WRONG — REPORT AND OFFER. NEVER ACT.
 
@@ -158,9 +161,11 @@ A value a master uses that design-tokens.md does not list yet is legitimate in t
 lists it under "Token usage" as "not in code yet", so the implementation step knows it adds a
 token.
 
-Typography: the masters are set in Manrope (Regular, Medium, SemiBold, Bold), carried over with
-them. It is a placeholder: the brand fonts and their licences come from the client and are not
-decided. Use the text sizes and weights the masters use; do not introduce a new size.
+Typography: the site's font is Inter Tight (`lib/fonts.js`, a variable file, weights 300–600), and the
+text styles created in the Figma step of #7 use it; the masters drawn before that step are set in
+Manrope as a placeholder and are rebound to the text styles in that step. The brand fonts and their
+licences come from the client and are not decided. Use the text roles of design-tokens.md; do not
+introduce a new size.
 
 =====================================================================
 COMPONENTS — INSTANTIATE, NEVER REDRAW
@@ -220,8 +225,10 @@ These are real. Each one will look like your mistake if you meet it without warn
   1. There is no admin design from the design team. The rule that checks a design task against the
      deployed design does not apply to admin screens; the approved frame in this file IS the brief.
 
-  2. The file has no variables and no styles. Values are plain; the closed set above replaces
-     variable binding. Do not bind anything to a variable that does not exist.
+  2. Until the Figma step of #7 is done, the file has no variables and no styles: values are plain,
+     and the closed set above replaces variable binding. After that step, bind every fill, stroke,
+     spacing and text to the variable or text style that mirrors the token. Never bind to a variable
+     that does not exist; a missing one is a SYSTEM GAP.
 
   3. The admin interface is Ukrainian only. Every string on screen is Ukrainian; do not design an
      interface language switch. Content is edited per locale (Ukrainian and English) on locale

@@ -2,15 +2,22 @@
 
 import { useState } from 'react';
 
+import { TooltipAlign } from '@/components/admin/ui/tooltip-align';
 import { cn } from '@/lib/cn';
+import { requireEntry } from '@/lib/helpers/require-entry';
 
 const ESCAPE_KEY = 'Escape';
 
-function Tooltip({ children, id, label }) {
+const ALIGN_CLASSES = {
+  [TooltipAlign.CENTER]: 'inset-x-0 mx-auto',
+  [TooltipAlign.END]: 'end-0',
+};
+
+function Tooltip({ align = TooltipAlign.CENTER, children, id, label }) {
   const [isDismissed, setIsDismissed] = useState(false);
   const visibilityClassName = isDismissed
-    ? 'invisible'
-    : 'invisible group-hover/tooltip:visible group-has-focus-visible/tooltip:visible';
+    ? 'hidden'
+    : 'hidden group-hover/tooltip:block group-has-focus-visible/tooltip:block';
 
   const handleKeyDown = event => {
     if (event.key === ESCAPE_KEY) {
@@ -33,7 +40,8 @@ function Tooltip({ children, id, label }) {
       <span
         id={id}
         className={cn(
-          'absolute inset-x-0 top-full z-1 mx-auto w-max pt-layout-4',
+          'absolute top-full z-1 w-max pt-layout-4',
+          requireEntry(ALIGN_CLASSES, align, 'tooltip align'),
           visibilityClassName
         )}
         role="tooltip"

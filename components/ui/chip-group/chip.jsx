@@ -1,4 +1,4 @@
-import { PEER_FOCUS_RING_CLASS } from '@/components/ui/peer-focus-ring';
+import { FocusRingClass } from '@/components/ui/focus-ring';
 import { cn } from '@/lib/cn';
 
 const CHIP_FACE_CLASS =
@@ -12,9 +12,7 @@ function Chip({ label, ...inputProps }) {
         type="radio"
         className="peer absolute inset-0 m-0 cursor-pointer opacity-0"
       />
-      <span className={cn(CHIP_FACE_CLASS, PEER_FOCUS_RING_CLASS)}>
-        {label}
-      </span>
+      <span className={cn(CHIP_FACE_CLASS, FocusRingClass.PEER)}>{label}</span>
     </label>
   );
 }

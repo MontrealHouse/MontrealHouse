@@ -20,7 +20,7 @@ export default async function AdminNewAccountPage() {
   const translate = await getTranslations(AdminMessages.ACCOUNTS);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-layout-32">
       <FormPageHeader
         backHref={ADMIN_ACCOUNTS_PATH}
         backLabel={translate('back')}

@@ -12,14 +12,14 @@ function LocaleMark({ className, status }) {
     >
       {status === LocaleMarkStatus.WRITTEN ? (
         <AdminIcon
-          className={cn('text-success', className)}
+          className={className}
           name={AdminIconName.CIRCLE_CHECK}
           size={IconSize.SIZE_14}
         />
       ) : null}
       {status === LocaleMarkStatus.ERROR ? (
         <AdminIcon
-          className={cn('text-error', className)}
+          className={cn('text-primary', className)}
           name={AdminIconName.TRIANGLE_ALERT}
           size={IconSize.SIZE_14}
         />

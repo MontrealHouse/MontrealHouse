@@ -93,7 +93,9 @@ function MediaItemRow({
   );
 
   const coverBadge = isCover ? (
-    <Badge variant={BadgeVariant.BRAND}>{translate('cover')}</Badge>
+    <Badge variant={BadgeVariant.BRAND} className="bg-primary text-on-primary">
+      {translate('cover')}
+    </Badge>
   ) : null;
 
   const notice = hiddenErrorText ? (

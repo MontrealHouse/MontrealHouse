@@ -17,6 +17,18 @@ const AdminIconName = {
   LIST: 'list',
   LIST_ORDERED: 'listOrdered',
   TEXT_QUOTE: 'textQuote',
+  PENCIL: 'pencil',
+  CHECK: 'check',
+  CHEVRON_LEFT: 'chevronLeft',
+  CHEVRON_RIGHT: 'chevronRight',
+  DASHBOARD: 'dashboard',
+  TAGS: 'tags',
+  USERS: 'users',
+  PALETTE: 'palette',
+  LOG_OUT: 'logOut',
+  CIRCLE_ALERT: 'circleAlert',
+  NEWSPAPER: 'newspaper',
+  ARROW_UP_RIGHT: 'arrowUpRight',
 };
 
 export { AdminIconName };

@@ -1,4 +1,5 @@
 import { getFieldDescription } from '@/components/ui/field-description';
+import { cn } from '@/lib/cn';
 
 function FieldMessages({
   errorText,
@@ -10,11 +11,18 @@ function FieldMessages({
   const hasErrorArea = isErrorSpaceReserved || Boolean(errorText);
   const errorRole = isErrorSpaceReserved ? undefined : 'alert';
   const errorLive = isErrorSpaceReserved ? 'polite' : undefined;
-  const errorClassName = isErrorSpaceReserved ? 'min-h-6' : undefined;
+  const errorClassName = cn(
+    'mt-layout-4 flex items-center gap-layout-8 text-fine text-foreground',
+    isErrorSpaceReserved && 'min-h-lh'
+  );
 
   return (
     <>
-      {helperText ? <p id={helperId}>{helperText}</p> : null}
+      {helperText ? (
+        <p id={helperId} className="mt-layout-8 text-fine text-muted">
+          {helperText}
+        </p>
+      ) : null}
       {hasErrorArea ? (
         <p
           id={errorId}
@@ -22,6 +30,12 @@ function FieldMessages({
           aria-live={errorLive}
           className={errorClassName}
         >
+          {errorText ? (
+            <span
+              aria-hidden="true"
+              className="size-layout-8 shrink-0 bg-primary"
+            />
+          ) : null}
           {errorText}
         </p>
       ) : null}

@@ -1,8 +1,14 @@
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { LoginForm } from '@/components/admin/auth/login-form';
+import {
+  SITE_BAR_LOGO_CLASS,
+  SiteLogo,
+} from '@/components/layout/shared/site-logo';
 import { AdminMessages } from '@/lib/admin/messages';
+import { SITE_HOME_PATH } from '@/lib/admin/routes';
 import { getSafeNextPath } from '@/lib/auth/next-path';
 import { getSession } from '@/lib/auth/session';
 import { LoginField } from '@/lib/validation/auth/login-field';
@@ -23,12 +29,28 @@ export default async function AdminLoginPage({ searchParams }) {
     redirect(getSafeNextPath(next));
   }
 
-  const translate = await getTranslations(AdminMessages.LOGIN);
+  const [translate, translateShell] = await Promise.all([
+    getTranslations(AdminMessages.LOGIN),
+    getTranslations(AdminMessages.SHELL),
+  ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 py-24">
-      <h1>{translate('title')}</h1>
-      <LoginForm next={next} />
+    <main className="flex min-h-dvh items-center justify-center bg-brown px-layout-16 py-layout-96 [--focus-ring-color:var(--color-blush)]">
+      <div className="flex w-full max-w-admin-sign-in flex-col gap-layout-32">
+        <Link
+          href={SITE_HOME_PATH}
+          aria-label={translateShell('siteLink')}
+          className="flex self-start text-blush"
+        >
+          <SiteLogo className={SITE_BAR_LOGO_CLASS} />
+        </Link>
+        <section className="flex flex-col gap-layout-32 bg-background p-layout-24 text-foreground [--focus-ring-color:var(--color-primary)] md:p-layout-40">
+          <h1 className="text-card-title-large text-foreground uppercase">
+            {translate('title')}
+          </h1>
+          <LoginForm next={next} />
+        </section>
+      </div>
     </main>
   );
 }

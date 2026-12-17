@@ -1,8 +1,10 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
+import { OUTLINE_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { EditorMarkType } from '@/components/admin/ui/rich-text-editor/editor-mark-type';
 import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Input } from '@/components/ui/input/input';
 import { AdminMessages } from '@/lib/admin/messages';
@@ -105,11 +107,21 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
         onKeyDown={handleKeyDown}
       />
       <div className="flex gap-layout-8">
-        <Button variant={ButtonVariant.OUTLINE} onClick={handleApply}>
+        <Button
+          variant={ButtonVariant.OUTLINE}
+          size={ButtonSize.SMALL}
+          className={OUTLINE_ACTION_CLASS}
+          onClick={handleApply}
+        >
           {translate('link.apply')}
         </Button>
         {isOnLink ? (
-          <Button variant={ButtonVariant.OUTLINE} onClick={handleRemove}>
+          <Button
+            variant={ButtonVariant.OUTLINE}
+            size={ButtonSize.SMALL}
+            className={OUTLINE_ACTION_CLASS}
+            onClick={handleRemove}
+          >
             {translate('link.remove')}
           </Button>
         ) : null}

@@ -1,7 +1,10 @@
+import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import {
   ADMIN_ACCOUNTS_PATH,
   ADMIN_DESIGN_PATH,
   ADMIN_NEW_NEWS_PATH,
+  ADMIN_NEWS_PATH,
+  ADMIN_NEWS_TYPES_PATH,
   ADMIN_ROOT,
 } from '@/lib/admin/routes';
 import { Permission } from '@/lib/auth/permissions';
@@ -12,6 +15,7 @@ const SIDEBAR_GROUPS = [
     links: [
       {
         href: ADMIN_ROOT,
+        icon: AdminIconName.DASHBOARD,
         labelKey: 'overview',
         permission: Permission.VIEW_OVERVIEW,
       },
@@ -22,9 +26,22 @@ const SIDEBAR_GROUPS = [
     labelKey: 'groups.news',
     links: [
       {
+        href: ADMIN_NEWS_PATH,
+        icon: AdminIconName.NEWSPAPER,
+        labelKey: 'allNews',
+        permission: Permission.MANAGE_NEWS,
+      },
+      {
         href: ADMIN_NEW_NEWS_PATH,
+        icon: AdminIconName.PLUS,
         labelKey: 'newNews',
         permission: Permission.MANAGE_NEWS,
+      },
+      {
+        href: ADMIN_NEWS_TYPES_PATH,
+        icon: AdminIconName.TAGS,
+        labelKey: 'newsTypes',
+        permission: Permission.MANAGE_NEWS_TYPES,
       },
     ],
   },
@@ -34,11 +51,13 @@ const SIDEBAR_GROUPS = [
     links: [
       {
         href: ADMIN_ACCOUNTS_PATH,
+        icon: AdminIconName.USERS,
         labelKey: 'accounts',
         permission: Permission.MANAGE_ACCOUNTS,
       },
       {
         href: ADMIN_DESIGN_PATH,
+        icon: AdminIconName.PALETTE,
         labelKey: 'design',
         permission: Permission.VIEW_DESIGN,
       },
