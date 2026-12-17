@@ -22,7 +22,7 @@ The written half of the Figma frame "06. Типи новин — список і
 | Header | "ТИПИ" and "Типи, які можна вибрати для публікації. Порядок тут — порядок у списку вибору у формі."; the main action "Новий тип" (copper) → `/admin/news/types/new` |
 | Toolbar | the search "Пошук типів" ("Пошук за назвою") with "Шукати"; filters "Переклад" (Усі / Повний / Бракує), "Активність" (Усі / Активні / Архівовані), "Використання" (Усі / Задіяні / Незадіяні) |
 | Result count | "4 типи", `role="status"`, the focus target after a filter, a move or a deletion |
-| Table | as the news list (frame 05): white, the header `blush`; every type in position order; no pagination (the list is short) |
+| Table | as the news list (frame 05): white, the header `blush`; every type in position order; pages of 20 with the shared pagination (as built; the frame shows one page) |
 
 | Column | Content |
 | --- | --- |
@@ -32,7 +32,7 @@ The written half of the Figma frame "06. Типи новин — список і
 | Активність | text, no badge: "Активний" in `foreground`, "Архівовано" in `muted` (the developer's decision, 16 Dec 2026: three blush fills merged with the blush header) |
 | Збережено | the date and time and who saved |
 | Позиція | a compact position select (72 × 44, the label "Позиція: <назва>" for screen readers) and the confirm button ✓, unavailable while the number equals the current position |
-| Delete | 🗑; unavailable for a type with news, still focusable, the reason "Використовується в {count} новинах. Архівуйте його." through `aria-describedby` for screen readers only; no tooltip on the button (the developer's decision, 16 Dec 2026) |
+| Delete | 🗑; unavailable for a type with news, still focusable, the reason "Використовується в {count} новинах. Архівуйте його." in a tooltip aligned to the end of the button and through `aria-describedby`; an available 🗑 has no tooltip (the developer's decision, 17 Dec 2026, replacing "no tooltip" of 16 Dec) |
 
 ## Pages
 
@@ -54,7 +54,7 @@ The written half of the Figma frame "06. Типи новин — список і
 ## States in the frame
 
 1. The position changed — ✓ ready.
-2. Delete unavailable — the type is used: the faded 🗑, no tooltip; the reason is read by a screen reader only.
+2. Delete unavailable — the type is used: the faded 🗑 with the reason in a tooltip on hover and focus (as built, 17 Dec 2026; the frame shows no tooltip).
 3. Delete — the confirmation.
 4. New type — the name is taken in UA.
 
@@ -105,7 +105,7 @@ As built: the shared admin chain `lib/admin/entity/` (`create-entity`, `run-muta
 - Table, badges and icon buttons as frame 05.
 - The position select: `white`, border `overlay`, 72 × 44, `spacing/layout-12` padding, `text/functional`, the chevron 16 px; ✓ the `Button` `icon` variant, unavailable at 45 %.
 - Pages: cards without fill with border `line`; the inputs and the checkbox masters; the panel with the copper Save.
-- No tooltip on the row buttons (16 Dec 2026).
+- No tooltip on an available row button; a blocked 🗑 shows its reason in a tooltip (17 Dec 2026).
 
 ## System gaps and overrides
 
