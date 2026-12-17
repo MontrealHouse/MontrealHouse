@@ -42,7 +42,7 @@ const getTranslationsColumn = ({ translateTable }) => ({
 const getStatusColumn = ({ translateTable }) => ({
   id: 'status',
   label: translateTable('columns.status'),
-  render: row => <StatusBadge status={row.status} />,
+  render: row => <StatusBadge hasDraft={row.hasDraft} status={row.status} />,
 });
 
 const getLastSavedColumn = ({ format, translateTable }) => ({

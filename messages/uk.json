@@ -694,7 +694,8 @@
         "columns": {
           "title": "Заголовок",
           "type": "Тип",
-          "date": "Дата"
+          "date": "Дата",
+          "lastPublished": "Остання публікація"
         },
         "filters": {
           "type": "Тип",
@@ -702,6 +703,7 @@
         },
         "noType": "Без типу",
         "noDate": "Без дати",
+        "neverPublished": "Не публікувалася",
         "noTitle": "Без заголовка",
         "openOnSite": "Відкрити на сайті: {title}",
         "notOnSite": "Ще не на сайті",
@@ -834,11 +836,12 @@
       "moved": "Переміщено на позицію {position} з {count}.",
       "status": {
         "draft": "Чернетка",
-        "published": "Опубліковано"
+        "published": "Опубліковано",
+        "changesPending": "Є неопубліковані зміни"
       },
       "columns": {
         "translations": "Переклад",
-        "lastSaved": "Збережено",
+        "lastSaved": "Останнє збереження",
         "status": "Статус",
         "position": "Позиція",
         "actions": "Дії"

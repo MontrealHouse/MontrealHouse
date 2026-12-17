@@ -24,6 +24,13 @@ const renderDate = (row, { format, translate }) =>
     <EmptyValue label={translate('noDate')} />
   );
 
+const renderLastPublished = (row, { format, translate }) =>
+  row.publishedAt ? (
+    format.dateTime(row.publishedAt, DateTimeFormat.DATE)
+  ) : (
+    <EmptyValue label={translate('neverPublished')} />
+  );
+
 const getNewsColumns = ({ format, translate, translateTable }) => [
   getTitleColumn({
     getHref: getAdminNewsPath,
@@ -43,6 +50,12 @@ const getNewsColumns = ({ format, translate, translateTable }) => [
   },
   getTranslationsColumn({ translateTable }),
   getStatusColumn({ translateTable }),
+  {
+    id: 'lastPublished',
+    label: translate('columns.lastPublished'),
+    className: 'whitespace-nowrap',
+    render: row => renderLastPublished(row, { format, translate }),
+  },
   getLastSavedColumn({ format, translateTable }),
   getActionsColumn({
     render: row => <NewsRowActions news={row} />,

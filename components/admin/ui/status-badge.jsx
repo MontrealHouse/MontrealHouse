@@ -10,13 +10,21 @@ const STATUS_LABEL_KEYS = {
   [PublishStatus.PUBLISHED]: 'status.published',
 };
 
-function StatusBadge({ status }) {
+function StatusBadge({ hasDraft = false, status }) {
   const translate = useTranslations(AdminMessages.TABLE.namespace);
+  const hasPendingChanges = hasDraft && status === PublishStatus.PUBLISHED;
 
   return (
-    <Badge variant={BadgeVariant.NEUTRAL}>
-      {translate(STATUS_LABEL_KEYS[status])}
-    </Badge>
+    <span className="inline-flex flex-col items-start gap-layout-4">
+      <Badge variant={BadgeVariant.NEUTRAL}>
+        {translate(STATUS_LABEL_KEYS[status])}
+      </Badge>
+      {hasPendingChanges ? (
+        <span className="text-fine whitespace-nowrap text-muted">
+          {translate('status.changesPending')}
+        </span>
+      ) : null}
+    </span>
   );
 }
 

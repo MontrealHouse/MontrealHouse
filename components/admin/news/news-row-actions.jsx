@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useId, useState } from 'react';
 
 import { UNAVAILABLE_ICON_ACTION_CLASS } from '@/components/admin/ui/action-classes';
@@ -10,12 +11,16 @@ import { Tooltip } from '@/components/admin/ui/tooltip';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
+import { getButtonClasses } from '@/components/ui/button/button-classes';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { deleteNewsAction } from '@/lib/news/delete-news-action';
+import { toNewsHref } from '@/lib/news/news-href';
 import { MutationField } from '@/lib/validation/mutation-field';
 import { PublishStatus } from '@/prisma/generated/enums';
+
+const OPEN_ON_SITE_CLASS = getButtonClasses({ variant: ButtonVariant.ICON });
 
 function NewsRowActions({ news }) {
   const translate = useTranslations(AdminMessages.NEWS_LIST.namespace);
@@ -37,20 +42,35 @@ function NewsRowActions({ news }) {
 
   return (
     <div className="flex items-center gap-layout-8">
-      <Tooltip id={notOnSiteId} label={translate('notOnSite')}>
-        <Button
-          variant={ButtonVariant.ICON}
+      {isPublished ? (
+        <Link
+          href={toNewsHref(news.slug)}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={translate('openOnSite', { title })}
-          aria-describedby={notOnSiteId}
-          aria-disabled
-          className={UNAVAILABLE_ICON_ACTION_CLASS}
+          className={OPEN_ON_SITE_CLASS}
         >
           <AdminIcon
             name={AdminIconName.ARROW_UP_RIGHT}
             size={IconSize.SIZE_18}
           />
-        </Button>
-      </Tooltip>
+        </Link>
+      ) : (
+        <Tooltip id={notOnSiteId} label={translate('notOnSite')}>
+          <Button
+            variant={ButtonVariant.ICON}
+            aria-label={translate('openOnSite', { title })}
+            aria-describedby={notOnSiteId}
+            aria-disabled
+            className={UNAVAILABLE_ICON_ACTION_CLASS}
+          >
+            <AdminIcon
+              name={AdminIconName.ARROW_UP_RIGHT}
+              size={IconSize.SIZE_18}
+            />
+          </Button>
+        </Tooltip>
+      )}
       <DeleteRowButton
         blockedReason={deleteBlockedReason}
         label={translate('delete', { title })}
