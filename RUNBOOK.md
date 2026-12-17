@@ -181,6 +181,16 @@ Check `http://localhost:3000/` for Ukrainian and `http://localhost:3000/en` for 
 
 Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
 
+### Landing page performance before release
+
+The initial landing page load has a budget of **1 MB transferred (1,000,000 bytes)**. Measure `/` and `/en` at 375 × 812 and 1440 × 900 CSS pixels with device pixel ratio 1. Build and start the app in production mode on `localhost`. Use a free port and leave the client integration identifiers unset for the measurement. Keep the hero video, the external 3D catalogue, and the client's analytics, telephony and messaging scripts outside the base-load total.
+
+For each route and viewport, use a fresh browser profile or disable the cache in Chrome DevTools. Open the page from the top, allow the initial network requests to settle, and record transferred bytes and request count before scrolling or interacting. Also record transferred script bytes, font requests, and the first Hero photo's requested width. Use the same browser, viewport, device pixel ratio and settings for each before-and-after pair. For transfer totals, leave CPU and network throttling off. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/)
+
+Record a separate reload of `/` at 375 × 812 on an applied mobile network profile with 4× CPU slowdown. Record the network and CPU profile, the LCP time and element, and CLS. The LCP element should be the first Hero photo and CLS should be below 0.05. On the same profile, record a separate interaction trace while advancing and returning one Hero slide. Report the lab interaction timing with the scenario. Record field INP separately when real-user data is available. [Chrome DevTools Performance reference](https://developer.chrome.com/docs/devtools/performance/reference/) · [Interaction to Next Paint](https://web.dev/articles/inp)
+
+Include the before-and-after results and any unchecked scenarios in the pull request. Compare the visible page at 375, 768 and 1440 px and check responsive image requests at those widths.
+
 ---
 
 ## 6. Deployment and rollback

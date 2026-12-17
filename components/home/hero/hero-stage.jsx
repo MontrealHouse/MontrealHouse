@@ -22,6 +22,9 @@ const PHONE_QUERY = '(width < 48rem)';
 const PIN_QUERY =
   '(width >= 64rem) and (height >= 620px) and (prefers-reduced-motion: no-preference)';
 const IMAGE_SIZES = '(min-width: 768px) max(100vw, 178svh), max(100vw, 170svh)';
+// The first photo is 16:9. Its desktop box covers at least 680 px vertically.
+const FIRST_IMAGE_SIZES =
+  '(min-width: 768px) max(100vw, calc(max(100svh, 680px) * 16 / 9)), max(100vw, 170svh)';
 const MIN_SWIPE_DISTANCE = 50;
 const SWIPE_DIRECTION_RATIO = 1.4;
 const COUNTER_DIGITS = 2;
@@ -216,6 +219,7 @@ function HeroStage({
             const isActive = index === active;
             const isPending = index === pending;
             const isInitial = index === 0 && previous === null && isActive;
+            const sizes = index === 0 ? FIRST_IMAGE_SIZES : IMAGE_SIZES;
             const alt = isActive ? scene.alt : '';
             const loading = isInitial ? undefined : 'lazy';
             const onLoad = isPending ? () => handleSceneLoad(index) : undefined;
@@ -229,7 +233,7 @@ function HeroStage({
                 src={scene.src}
                 alt={alt}
                 fill
-                sizes={IMAGE_SIZES}
+                sizes={sizes}
                 preload={isInitial}
                 loading={loading}
                 className={cn(

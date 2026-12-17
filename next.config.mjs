@@ -1,6 +1,7 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
 import { defaultLocale, locales } from './lib/i18n/locales.js';
+import imageDeviceSizes from './next-image-device-sizes.json' with { type: 'json' };
 
 const withNextIntl = createNextIntlPlugin('./lib/i18n/request.js');
 const excludedPrefixes = [
@@ -13,6 +14,10 @@ const excludedPrefixes = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    // Keep Next.js defaults and add the projected Hero width at 900 px tall.
+    deviceSizes: imageDeviceSizes,
+  },
   experimental: {
     globalNotFound: true,
     authInterrupts: true,
