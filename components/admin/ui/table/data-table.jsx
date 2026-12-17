@@ -39,8 +39,8 @@ function DataTable({
           {rows.length === 0 ? (
             <tr>
               <td className={CELL_CLASSES} colSpan={columns.length}>
-                <div className="flex flex-col items-start gap-layout-8">
-                  <p className="text-functional text-foreground">
+                <div className="flex flex-col items-center gap-layout-8 py-layout-48 text-center">
+                  <p className="text-panel-title text-foreground">
                     {emptyTitle}
                   </p>
                   <p className="text-functional text-muted">{emptyText}</p>

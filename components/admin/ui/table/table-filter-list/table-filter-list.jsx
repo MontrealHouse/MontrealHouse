@@ -57,7 +57,7 @@ function TableFilterList({ allLabel, clearHref, clearLabel, filters, query }) {
           name={filter.param}
           onChange={handleChange}
         >
-          <option value="">{allLabel}</option>
+          <option value="">{filter.allLabel ?? allLabel}</option>
           {filter.options.map(option => (
             <option key={option.value} value={option.value}>
               {option.label}

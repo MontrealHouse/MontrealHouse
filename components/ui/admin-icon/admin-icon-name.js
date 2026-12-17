@@ -27,6 +27,7 @@ const AdminIconName = {
   PALETTE: 'palette',
   LOG_OUT: 'logOut',
   CIRCLE_ALERT: 'circleAlert',
+  NEWSPAPER: 'newspaper',
 };
 
 export { AdminIconName };

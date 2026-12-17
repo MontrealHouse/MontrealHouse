@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { NewsForm } from '@/components/admin/news/news-form';
 import { FormPageHeader } from '@/components/admin/ui/form-page-header';
 import { AdminMessages } from '@/lib/admin/messages';
-import { ADMIN_ROOT } from '@/lib/admin/routes';
+import { ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
 import { createNewsAction } from '@/lib/news/create-news-action';
@@ -22,7 +22,7 @@ export default async function AdminNewNewsPage() {
   return (
     <div className="flex flex-col gap-layout-32">
       <FormPageHeader
-        backHref={ADMIN_ROOT}
+        backHref={ADMIN_NEWS_PATH}
         backLabel={translate('back')}
         title={translate('newTitle')}
       />

@@ -18,6 +18,7 @@ import {
   List,
   ListOrdered,
   LogOut,
+  Newspaper,
   Palette,
   Pencil,
   Plus,
@@ -63,6 +64,7 @@ const ICON_COMPONENTS = {
   [AdminIconName.PALETTE]: Palette,
   [AdminIconName.LOG_OUT]: LogOut,
   [AdminIconName.CIRCLE_ALERT]: CircleAlert,
+  [AdminIconName.NEWSPAPER]: Newspaper,
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;

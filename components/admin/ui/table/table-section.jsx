@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
-import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
+import { OUTLINE_ACTION_LINK_CLASSES } from '@/components/admin/ui/action-classes';
 import { DataTable } from '@/components/admin/ui/table/data-table';
 import {
   toClearFiltersHref,
@@ -92,7 +92,10 @@ async function TableSection({
         })
       : null;
   const tableEmptyAction = narrowedEmptyState ? (
-    <Link href={narrowedEmptyState.actionHref} className={TEXT_ACTION_CLASSES}>
+    <Link
+      href={narrowedEmptyState.actionHref}
+      className={OUTLINE_ACTION_LINK_CLASSES}
+    >
       {narrowedEmptyState.actionLabel}
     </Link>
   ) : (

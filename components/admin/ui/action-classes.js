@@ -1,3 +1,7 @@
+import { getButtonClasses } from '@/components/ui/button/button-classes';
+import { ButtonSize } from '@/components/ui/button/button-size';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
+
 const PRIMARY_ACTION_CLASS =
   'border-primary bg-primary text-on-primary before:bg-foreground hover:not-disabled:border-foreground hover:not-disabled:text-on-primary focus-visible:border-foreground focus-visible:text-on-primary';
 
@@ -7,12 +11,19 @@ const DESTRUCTIVE_ACTION_CLASS =
 const OUTLINE_ACTION_CLASS =
   'border-line bg-white text-foreground before:bg-transparent hover:not-disabled:border-primary hover:not-disabled:text-foreground focus-visible:border-primary focus-visible:text-foreground';
 
+const OUTLINE_ACTION_LINK_CLASSES = getButtonClasses({
+  className: OUTLINE_ACTION_CLASS,
+  size: ButtonSize.SMALL,
+  variant: ButtonVariant.OUTLINE,
+});
+
 const TEXT_ACTION_CLASSES =
   'inline-flex min-h-layout-44 items-center gap-layout-8 text-button text-foreground uppercase';
 
 export {
   DESTRUCTIVE_ACTION_CLASS,
   OUTLINE_ACTION_CLASS,
+  OUTLINE_ACTION_LINK_CLASSES,
   PRIMARY_ACTION_CLASS,
   TEXT_ACTION_CLASSES,
 };
