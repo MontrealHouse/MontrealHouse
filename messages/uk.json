@@ -477,8 +477,18 @@
       "design": "Дизайн"
     },
     "home": {
-      "title": "Адміністрування",
-      "description": "Оберіть розділ у меню."
+      "title": "Огляд",
+      "description": "Скільки новин на сайті й у чернетках, усього і за типами. Натисніть картку, щоб відкрити розділ.",
+      "descriptionAccounts": "Облікові записи й новини сайту. Натисніть картку, щоб відкрити розділ.",
+      "cards": {
+        "news": "Усі новини",
+        "accounts": "Облікові записи",
+        "byType": "За типами",
+        "archivedType": "{name} (архівовано)",
+        "newsDetail": "{published} на сайті · {drafts, plural, one {# чернетка} few {# чернетки} many {# чернеток} other {# чернетки}}",
+        "accountsDetail": "{active, plural, one {# активний} few {# активні} many {# активних} other {# активного}}",
+        "label": "{caption}: {value}, {detail}"
+      }
     },
     "error": {
       "title": "Щось пішло не так",
