@@ -170,6 +170,8 @@ There is no automated test runner; behaviour is checked by hand at `http://local
 
 Use `localhost` as the bind hostname and as the browser hostname.
 
+Stop `pnpm dev` first if it is using port `3000`.
+
 ```bash
 pnpm build
 pnpm start --hostname localhost --port 3000
