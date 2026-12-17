@@ -26,7 +26,7 @@ The search, the filters and the page live in the address (`?q=&type=&translation
 
 | Column | Content |
 | --- | --- |
-| Заголовок | the title in Ukrainian, otherwise in the first locale that has one, otherwise "Без заголовка"; at most two lines, cut with an ellipsis (`line-clamp-2`), the whole title in `title`; a link to `/admin/news/[id]` with the pencil icon; the row header (`th scope="row"`) |
+| Заголовок | the title in Ukrainian, otherwise in the first locale that has one, otherwise "Без заголовка" (only drafts saved before 17 Dec 2026 can lack the Ukrainian title); at most two lines, cut with an ellipsis (`line-clamp-2`), the whole title in `title`; a link to `/admin/news/[id]` with the pencil icon; the row header (`th scope="row"`) |
 | Тип | the type's name in Ukrainian as `text/functional` in `muted`; none — a muted dash |
 | Дата | the publication date (`DateTimeFormat.DATE`); none — a muted dash |
 | Переклад | a badge: "Повний" (`outline`: border `line`, no fill, `text/fine`) when every enabled locale has a title and a text, "Бракує EN" (`warning`) naming the missing locales |

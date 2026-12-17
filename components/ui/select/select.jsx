@@ -1,5 +1,7 @@
 'use client';
 
+import { Children } from 'react';
+
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { getFieldDescription } from '@/components/ui/field-description';
@@ -14,6 +16,18 @@ const TRIGGER_CLASS =
 const END_ACTION_LABEL_CLASS = 'pe-layout-24';
 const OPEN_TRIGGER_CLASS = 'border-primary';
 const INVALID_TRIGGER_CLASS = 'border-s-3 border-primary';
+const PLACEHOLDER_VALUE = '';
+const PLACEHOLDER_KEY = 'placeholder';
+
+const withPlaceholder = (children, placeholder) =>
+  placeholder === undefined
+    ? children
+    : [
+        <option key={PLACEHOLDER_KEY} value={PLACEHOLDER_VALUE}>
+          {placeholder}
+        </option>,
+        ...Children.toArray(children),
+      ];
 
 function Select({
   'aria-describedby': describedBy,
@@ -29,10 +43,12 @@ function Select({
   isLabelHidden,
   label,
   onChange,
+  placeholder,
   requirementLabel,
   value,
   ...props
 }) {
+  const optionChildren = withPlaceholder(children, placeholder);
   const {
     activateOption,
     activeIndex,
@@ -50,7 +66,7 @@ function Select({
     selectedValue,
     triggerProps,
   } = useSelectControl({
-    children,
+    children: optionChildren,
     defaultValue,
     disabled,
     id,
@@ -68,6 +84,8 @@ function Select({
     option => option.value === selectedValue
   )?.label;
   const nativeDefaultValue = value === undefined ? defaultValue : undefined;
+  const isPlaceholderShown =
+    placeholder !== undefined && selectedValue === PLACEHOLDER_VALUE;
 
   const handleNativeFocus = () => {
     triggerProps.ref.current?.focus();
@@ -97,7 +115,7 @@ function Select({
           onChange={handleNativeChange}
           onFocus={handleNativeFocus}
         >
-          {children}
+          {optionChildren}
         </select>
         <button
           {...triggerProps}
@@ -117,7 +135,8 @@ function Select({
           <span
             className={cn(
               'min-w-0 text-start wrap-anywhere',
-              endAction && END_ACTION_LABEL_CLASS
+              endAction && END_ACTION_LABEL_CLASS,
+              isPlaceholderShown && 'text-muted'
             )}
           >
             {triggerLabel}

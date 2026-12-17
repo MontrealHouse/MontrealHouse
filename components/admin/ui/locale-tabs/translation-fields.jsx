@@ -7,7 +7,7 @@ import { useLocaleTabs } from '@/components/admin/ui/locale-tabs/use-locale-tabs
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { FormField } from '@/components/ui/form/form-field';
 import { AdminMessages } from '@/lib/admin/messages';
-import { locales } from '@/lib/i18n/locales';
+import { defaultLocale, locales } from '@/lib/i18n/locales';
 
 function TranslationFields({
   failedSubmit,
@@ -31,16 +31,27 @@ function TranslationFields({
     const localeField = translations[code];
     const localeFields = localeField.getFieldset();
 
-    function renderField({ hasHelper, name, render, requirementKey }) {
+    function renderField({
+      defaultLocaleRequirementKey,
+      hasHelper,
+      name,
+      render,
+      requirementKey,
+    }) {
       const helperText = hasHelper
         ? translate(`fields.${name}Helper`)
         : undefined;
+      const isDefaultLocaleRequired =
+        code === defaultLocale && Boolean(defaultLocaleRequirementKey);
+      const fieldRequirementKey = isDefaultLocaleRequired
+        ? defaultLocaleRequirementKey
+        : requirementKey;
       const fieldProps = {
         field: localeFields[name],
         helperText,
         label: translate(`fields.${name}`),
         lang: code,
-        requirementLabel: translateForm(requirementKey),
+        requirementLabel: translateForm(fieldRequirementKey),
       };
 
       if (render) {

@@ -5,8 +5,13 @@ import { FormPageHeader } from '@/components/admin/ui/form-page-header';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
-import { Permission } from '@/lib/auth/permissions';
+import { hasPermission, Permission } from '@/lib/auth/permissions';
+import { getTodayIsoDate } from '@/lib/helpers/iso-date';
+import { TIME_ZONE } from '@/lib/i18n/time-zone';
+import { getFormTypeOptions } from '@/lib/news-types/get-type-options';
 import { createNewsAction } from '@/lib/news/create-news-action';
+
+const NO_KEPT_TYPE = null;
 
 export async function generateMetadata() {
   const translate = await getTranslations(AdminMessages.NEWS);
@@ -15,9 +20,12 @@ export async function generateMetadata() {
 }
 
 export default async function AdminNewNewsPage() {
-  await requireAdminPage(Permission.MANAGE_NEWS);
+  const session = await requireAdminPage(Permission.MANAGE_NEWS);
 
-  const translate = await getTranslations(AdminMessages.NEWS);
+  const [translate, typeOptions] = await Promise.all([
+    getTranslations(AdminMessages.NEWS),
+    getFormTypeOptions(NO_KEPT_TYPE),
+  ]);
 
   return (
     <div className="flex flex-col gap-layout-32">
@@ -26,7 +34,15 @@ export default async function AdminNewNewsPage() {
         backLabel={translate('back')}
         title={translate('newTitle')}
       />
-      <NewsForm action={createNewsAction} />
+      <NewsForm
+        action={createNewsAction}
+        canManageTypes={hasPermission(
+          session.user.role,
+          Permission.MANAGE_NEWS_TYPES
+        )}
+        defaultPublishedOn={getTodayIsoDate(TIME_ZONE)}
+        typeOptions={typeOptions}
+      />
     </div>
   );
 }

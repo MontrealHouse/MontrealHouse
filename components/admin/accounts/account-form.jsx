@@ -12,6 +12,7 @@ import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/
 import { FieldFrame } from '@/components/ui/field/field-frame';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { FormField } from '@/components/ui/form/form-field';
+import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
@@ -23,6 +24,7 @@ import {
 import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 
 const NEW_ACCOUNT_DEFAULTS = { [AccountField.IS_ACTIVE]: true };
+const READ_ONLY_FIELD_CLASS = 'pb-layout-20';
 
 const resetPasswordSchema = accountUpdateSchema.shape[AccountField.PASSWORD];
 
@@ -45,6 +47,7 @@ const toDefaultValue = record =>
     ? {
         [AccountField.ID]: record.id,
         [AccountField.IS_ACTIVE]: record.isActive,
+        [AccountField.IS_ACTIVE_ON_LOAD]: String(record.isActive),
       }
     : NEW_ACCOUNT_DEFAULTS;
 
@@ -70,6 +73,13 @@ function AccountForm({ action, record = null }) {
   useUnsavedChangesWarning(form.dirty);
 
   const isSaved = isEditing && Boolean(state?.ok);
+  const newNote = isEditing ? null : translate('panel.newNote');
+  const savedResult = isSaved ? (
+    <>
+      <p>{translate('panel.saved')}</p>
+      <p>{translate('panel.savedNote')}</p>
+    </>
+  ) : null;
   const roleHint = isEditing ? undefined : translate('fields.roleHint');
   const activeDescription = isEditing
     ? translate('fields.isActiveHint')
@@ -132,64 +142,60 @@ function AccountForm({ action, record = null }) {
         <FormErrorAlert errorCode={form.errors?.[0]} />
         {isEditing ? (
           <>
-            <input
-              type="hidden"
-              name={fields[AccountField.ID].name}
-              value={currentRecord.id}
-            />
-            <input
-              type="hidden"
-              name={fields[AccountField.IS_ACTIVE_ON_LOAD].name}
-              value={String(currentRecord.isActive)}
-            />
+            <HiddenFormField field={fields[AccountField.ID]} />
+            <HiddenFormField field={fields[AccountField.IS_ACTIVE_ON_LOAD]} />
           </>
         ) : null}
         <FormSection
           title={translate('card.title')}
           description={translate(keys.description)}
         >
-          {isEditing ? (
+          <div className="flex flex-col gap-layout-8">
+            {isEditing ? (
+              <FieldFrame
+                id={emailId}
+                isFormField={false}
+                label={translate('fields.email')}
+                className={READ_ONLY_FIELD_CLASS}
+              >
+                <p className="text-functional text-foreground">
+                  {currentRecord.email}
+                </p>
+              </FieldFrame>
+            ) : (
+              <FormField
+                field={fields[AccountField.EMAIL]}
+                type="email"
+                autoComplete="off"
+                label={translate('fields.email')}
+                requirementLabel={translate('fields.required')}
+              />
+            )}
             <FieldFrame
-              id={emailId}
+              id={roleId}
               isFormField={false}
-              label={translate('fields.email')}
+              label={translate('fields.role')}
+              helperText={roleHint}
+              className={READ_ONLY_FIELD_CLASS}
             >
               <p className="text-functional text-foreground">
-                {currentRecord.email}
+                {translate('roles.marketing')}
               </p>
             </FieldFrame>
-          ) : (
             <FormField
-              field={fields[AccountField.EMAIL]}
-              type="email"
-              autoComplete="off"
-              label={translate('fields.email')}
-              requirementLabel={translate('fields.required')}
+              field={fields[AccountField.PASSWORD]}
+              type="password"
+              autoComplete="new-password"
+              label={translate(keys.password)}
+              requirementLabel={translate(keys.passwordRequirement)}
+              helperText={translate(keys.passwordHint, ERROR_MESSAGE_VALUES)}
             />
-          )}
-          <FieldFrame
-            id={roleId}
-            isFormField={false}
-            label={translate('fields.role')}
-            helperText={roleHint}
-          >
-            <p className="text-functional text-foreground">
-              {translate('roles.marketing')}
-            </p>
-          </FieldFrame>
-          <FormField
-            field={fields[AccountField.PASSWORD]}
-            type="password"
-            autoComplete="new-password"
-            label={translate(keys.password)}
-            requirementLabel={translate(keys.passwordRequirement)}
-            helperText={translate(keys.passwordHint, ERROR_MESSAGE_VALUES)}
-          />
-          <CheckboxFormField
-            field={fields[AccountField.IS_ACTIVE]}
-            label={translate('fields.isActive')}
-            description={activeDescription}
-          />
+            <CheckboxFormField
+              field={fields[AccountField.IS_ACTIVE]}
+              label={translate('fields.isActive')}
+              description={activeDescription}
+            />
+          </div>
         </FormSection>
       </form>
       <SavePanel
@@ -197,22 +203,9 @@ function AccountForm({ action, record = null }) {
         formId={form.id}
         isPending={isPending}
         dates={dates}
-      >
-        {isEditing ? (
-          <div role="status">
-            {isSaved ? (
-              <div className="bg-blush px-layout-16 py-layout-12 text-functional text-foreground">
-                <p>{translate('panel.saved')}</p>
-                <p>{translate('panel.savedNote')}</p>
-              </div>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-functional text-foreground">
-            {translate('panel.newNote')}
-          </p>
-        )}
-      </SavePanel>
+        note={newNote}
+        result={savedResult}
+      />
       {isEditing ? (
         <ConfirmDialog
           isOpen={isResetDialogOpen}

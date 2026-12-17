@@ -1,9 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 
+import { NewsDetailsFields } from '@/components/admin/news/news-details-fields';
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
+import { getSavedDates } from '@/components/admin/ui/get-saved-dates';
 import { TranslationFields } from '@/components/admin/ui/locale-tabs/translation-fields';
 import { MediaListField } from '@/components/admin/ui/media/media-list-field/media-list-field';
 import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
@@ -11,6 +13,8 @@ import { RichTextBodyField } from '@/components/admin/ui/rich-text-editor/rich-t
 import { SavePanel } from '@/components/admin/ui/save-panel';
 import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
 import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
+import { useSaveResult } from '@/components/admin/ui/use-save-result';
+import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
 import { UploadFolder } from '@/lib/media/upload-folder';
@@ -19,6 +23,7 @@ import { NewsField } from '@/lib/validation/news/news-field';
 import {
   newsFormSchema,
   newsTranslationPublishSchema,
+  newsUpdateSchema,
 } from '@/lib/validation/news/news-form-schema';
 import { NewsTranslationField } from '@/lib/validation/news/news-translation-field';
 
@@ -27,7 +32,11 @@ const NO_MEDIA = [];
 const renderBodyField = fieldProps => <RichTextBodyField {...fieldProps} />;
 
 const TRANSLATION_FIELDS = [
-  { name: NewsTranslationField.TITLE, requirementKey: 'requiredToPublish' },
+  {
+    name: NewsTranslationField.TITLE,
+    requirementKey: 'requiredToPublish',
+    defaultLocaleRequirementKey: 'required',
+  },
   {
     name: NewsTranslationField.BODY,
     requirementKey: 'requiredToPublish',
@@ -36,21 +45,44 @@ const TRANSLATION_FIELDS = [
   },
 ];
 
-function NewsForm({ action }) {
+const toDefaultValue = (record, defaultPublishedOn) =>
+  record
+    ? {
+        ...record.formValue,
+        [NewsField.ID]: record.id,
+        [NewsField.VERSION]: record.version,
+      }
+    : { [NewsField.PUBLISHED_ON]: defaultPublishedOn };
+
+function NewsForm({
+  action,
+  canManageTypes,
+  defaultPublishedOn = null,
+  record = null,
+  typeOptions,
+}) {
   const translate = useTranslations(AdminMessages.NEWS.namespace);
+  const format = useFormatter();
+  const isEditing = record !== null;
   const [state, formAction, isPending] = useActionState(action, null);
-  const hasCheckedResult = Boolean(state?.ok);
-  const defaultValue = hasCheckedResult ? state.data : undefined;
+  const currentRecord = state?.ok ? state.data.record : record;
   const [form, fields, formProps] = useAppForm({
     action: formAction,
-    schema: newsFormSchema,
-    defaultValue,
+    schema: isEditing ? newsUpdateSchema : newsFormSchema,
+    defaultValue: toDefaultValue(currentRecord, defaultPublishedOn),
     lastResult: state?.submission ?? null,
   });
   const failedSubmit = useFailedSubmits({ form, result: state });
   const { isUploading, handleUploadingChange } = useUploadStatus();
-  const savedMedia = hasCheckedResult ? state.data[NewsField.MEDIA] : NO_MEDIA;
-  const isChecked = hasCheckedResult && !form.dirty;
+  const savedMedia = isEditing
+    ? currentRecord.content[NewsField.MEDIA]
+    : NO_MEDIA;
+  const { handleChange, resultKey } = useSaveResult({ isEditing, state });
+  const uploadingNote = isUploading ? translate('panel.uploading') : null;
+  const resultText = resultKey && !isUploading ? translate(resultKey) : null;
+  const dates = isEditing
+    ? getSavedDates({ format, record: currentRecord, translate })
+    : undefined;
 
   useUnsavedChangesWarning(form.dirty || isUploading);
 
@@ -59,13 +91,25 @@ function NewsForm({ action }) {
       <form
         {...formProps}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
+        onChange={handleChange}
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
+        {isEditing ? (
+          <>
+            <HiddenFormField field={fields[NewsField.ID]} />
+            <HiddenFormField field={fields[NewsField.VERSION]} />
+          </>
+        ) : null}
         <fieldset
           disabled={isPending}
           inert={isPending}
           className="flex min-w-0 flex-col gap-layout-32"
         >
+          <NewsDetailsFields
+            canManageTypes={canManageTypes}
+            fields={fields}
+            typeOptions={typeOptions}
+          />
           <MediaListField
             failedSubmit={failedSubmit}
             field={fields[NewsField.MEDIA]}
@@ -91,14 +135,11 @@ function NewsForm({ action }) {
         formId={form.id}
         isPending={isPending}
         isSaveDisabled={isUploading}
-      >
-        <div role="status">
-          {isUploading ? <p>{translate('panel.uploading')}</p> : null}
-          {isChecked && !isUploading ? (
-            <p>{translate('panel.checked')}</p>
-          ) : null}
-        </div>
-      </SavePanel>
+        dates={dates}
+        note={translate('panel.draft')}
+        progress={uploadingNote}
+        result={resultText}
+      />
     </div>
   );
 }

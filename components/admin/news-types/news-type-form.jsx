@@ -1,18 +1,20 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { useActionState, useState } from 'react';
+import { useActionState } from 'react';
 
 import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
+import { getSavedDates } from '@/components/admin/ui/get-saved-dates';
 import { LocaleTextFields } from '@/components/admin/ui/locale-text-fields';
 import { SavePanel } from '@/components/admin/ui/save-panel';
 import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
+import { useSaveResult } from '@/components/admin/ui/use-save-result';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
+import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
-import { DateTimeFormat } from '@/lib/i18n/date-time-format';
 import { CatalogField } from '@/lib/validation/catalog/catalog-field';
 import {
   catalogCreateSchema,
@@ -51,34 +53,16 @@ function NewsTypeForm({ action, record = null }) {
     lastResult: state?.submission ?? null,
   });
   const nameFields = fields[CatalogField.NAMES].getFieldset();
-  const [dismissedResult, setDismissedResult] = useState(null);
   const isUnchanged = isEditing && isSameAsRecord(form.value, currentRecord);
   const hasUnsavedChanges = isEditing ? !isUnchanged : form.dirty;
-  const resultKey = state?.data?.hasChanges ? 'panel.saved' : 'panel.noChanges';
-  const hasResult =
-    isEditing && Boolean(state?.ok) && dismissedResult !== state;
+  const { handleChange, resultKey } = useSaveResult({ isEditing, state });
+  const newNote = isEditing ? null : translate('panel.newNote');
+  const resultText = resultKey ? translate(resultKey) : null;
   const dates = isEditing
-    ? [
-        {
-          key: 'created',
-          label: translate('panel.created'),
-          value: format.dateTime(currentRecord.createdAt, DateTimeFormat.DATE),
-          by: currentRecord.createdByEmail,
-        },
-        {
-          key: 'lastSaved',
-          label: translate('panel.lastSaved'),
-          value: format.dateTime(currentRecord.updatedAt, DateTimeFormat.DATE),
-          by: currentRecord.updatedByEmail,
-        },
-      ]
+    ? getSavedDates({ format, record: currentRecord, translate })
     : undefined;
 
   useUnsavedChangesWarning(hasUnsavedChanges);
-
-  const handleChange = () => {
-    setDismissedResult(state);
-  };
 
   const getNameLabel = ({ shortLabel }) =>
     translate('nameLabel', { locale: shortLabel });
@@ -93,13 +77,7 @@ function NewsTypeForm({ action, record = null }) {
         onChange={handleChange}
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
-        {isEditing ? (
-          <input
-            type="hidden"
-            name={fields[CatalogField.ID].name}
-            value={currentRecord.id}
-          />
-        ) : null}
+        {isEditing ? <HiddenFormField field={fields[CatalogField.ID]} /> : null}
         <fieldset
           disabled={isPending}
           inert={isPending}
@@ -111,7 +89,7 @@ function NewsTypeForm({ action, record = null }) {
             scopeVariant={BadgeVariant.BRAND}
             description={translate('names.description')}
           >
-            <div className="grid gap-layout-24 md:grid-cols-2">
+            <div className="grid gap-x-layout-24 gap-y-layout-8 md:grid-cols-2">
               <LocaleTextFields
                 fields={nameFields}
                 getLabel={getNameLabel}
@@ -139,21 +117,9 @@ function NewsTypeForm({ action, record = null }) {
         isPending={isPending}
         isSaveDisabled={isUnchanged}
         dates={dates}
-      >
-        {isEditing ? (
-          <div role="status">
-            {hasResult ? (
-              <p className="bg-blush px-layout-16 py-layout-12 text-functional text-foreground">
-                {translate(resultKey)}
-              </p>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-functional text-foreground">
-            {translate('panel.newNote')}
-          </p>
-        )}
-      </SavePanel>
+        note={newNote}
+        result={resultText}
+      />
     </div>
   );
 }
