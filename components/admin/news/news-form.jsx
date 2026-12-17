@@ -10,6 +10,7 @@ import { TranslationFields } from '@/components/admin/ui/locale-tabs/translation
 import { MediaListField } from '@/components/admin/ui/media/media-list-field/media-list-field';
 import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
 import { RichTextBodyField } from '@/components/admin/ui/rich-text-editor/rich-text-body-field';
+import { SaveConflict } from '@/components/admin/ui/save-conflict';
 import { SavePanel } from '@/components/admin/ui/save-panel';
 import { getSaveResultKey } from '@/components/admin/ui/save-result-key';
 import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
@@ -17,6 +18,8 @@ import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
 import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getAdminNewsPath } from '@/lib/admin/routes';
+import { ErrorCode } from '@/lib/errors/error-code';
 import { UploadFolder } from '@/lib/media/upload-folder';
 import { MAX_NEWS_MEDIA_ITEMS } from '@/lib/validation/media/media-limits';
 import { NewsField } from '@/lib/validation/news/news-field';
@@ -77,6 +80,14 @@ function NewsForm({
   const savedMedia = isEditing
     ? currentRecord.content[NewsField.MEDIA]
     : NO_MEDIA;
+  const isConflict = state?.code === ErrorCode.CONFLICT;
+  const formErrorCode = isConflict ? null : form.errors?.[0];
+  const conflict = isConflict ? (
+    <SaveConflict
+      currentHref={getAdminNewsPath(currentRecord.id)}
+      hasUnsavedChanges={form.dirty}
+    />
+  ) : null;
   const resultKey = getSaveResultKey({
     isDirty: form.dirty,
     isEditing,
@@ -97,7 +108,7 @@ function NewsForm({
         action={formAction}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
       >
-        <FormErrorAlert errorCode={form.errors?.[0]} />
+        <FormErrorAlert errorCode={formErrorCode} />
         {isEditing ? (
           <>
             <HiddenFormField field={fields[NewsField.ID]} />
@@ -138,7 +149,8 @@ function NewsForm({
         title={translate('panel.title')}
         formId={form.id}
         isPending={isPending}
-        isSaveDisabled={isUploading}
+        isSaveDisabled={isUploading || isConflict}
+        conflict={conflict}
         dates={dates}
         note={translate('panel.draft')}
         progress={uploadingNote}

@@ -27,7 +27,7 @@ function PageNumberLink({ href, isCurrent, label, number }) {
         size: ButtonSize.SMALL,
         variant,
       })}
-      onClick={requestResultCountFocus}
+      onNavigate={requestResultCountFocus}
     >
       {number}
     </Link>

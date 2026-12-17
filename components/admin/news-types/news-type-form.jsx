@@ -7,6 +7,7 @@ import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
 import { getSavedDates } from '@/components/admin/ui/get-saved-dates';
 import { LocaleTextFields } from '@/components/admin/ui/locale-text-fields';
+import { SaveConflict } from '@/components/admin/ui/save-conflict';
 import { SavePanel } from '@/components/admin/ui/save-panel';
 import { getSaveResultKey } from '@/components/admin/ui/save-result-key';
 import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
@@ -15,6 +16,8 @@ import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getAdminNewsTypePath } from '@/lib/admin/routes';
+import { ErrorCode } from '@/lib/errors/error-code';
 import { CatalogField } from '@/lib/validation/catalog/catalog-field';
 import {
   catalogCreateSchema,
@@ -25,6 +28,7 @@ const toDefaultValue = record =>
   record
     ? {
         [CatalogField.ID]: record.id,
+        [CatalogField.SIGNATURE]: record.signature,
         [CatalogField.NAMES]: record.names,
         [CatalogField.IS_ACTIVE]: record.isActive,
       }
@@ -44,6 +48,14 @@ function NewsTypeForm({ action, record = null }) {
     lastResult: state?.submission ?? null,
   });
   const nameFields = fields[CatalogField.NAMES].getFieldset();
+  const isConflict = state?.code === ErrorCode.CONFLICT;
+  const formErrorCode = isConflict ? null : form.errors?.[0];
+  const conflict = isConflict ? (
+    <SaveConflict
+      currentHref={getAdminNewsTypePath(currentRecord.id)}
+      hasUnsavedChanges={form.dirty}
+    />
+  ) : null;
   const resultKey = getSaveResultKey({
     isDirty: form.dirty,
     isEditing,
@@ -69,8 +81,13 @@ function NewsTypeForm({ action, record = null }) {
         action={formAction}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
       >
-        <FormErrorAlert errorCode={form.errors?.[0]} />
-        {isEditing ? <HiddenFormField field={fields[CatalogField.ID]} /> : null}
+        <FormErrorAlert errorCode={formErrorCode} />
+        {isEditing ? (
+          <>
+            <HiddenFormField field={fields[CatalogField.ID]} />
+            <HiddenFormField field={fields[CatalogField.SIGNATURE]} />
+          </>
+        ) : null}
         <fieldset
           disabled={isPending}
           inert={isPending}
@@ -109,6 +126,8 @@ function NewsTypeForm({ action, record = null }) {
         formId={form.id}
         isPending={isPending}
         dates={dates}
+        isSaveDisabled={isConflict}
+        conflict={conflict}
         note={newNote}
         result={resultText}
       />

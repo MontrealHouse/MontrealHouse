@@ -10,6 +10,7 @@ import { AdminMessages } from '@/lib/admin/messages';
 const NO_DATES = [];
 
 function SavePanel({
+  conflict,
   dates = NO_DATES,
   formId,
   isPending,
@@ -39,6 +40,7 @@ function SavePanel({
               {progress}
             </p>
           ) : null}
+          {conflict ? <div className="mb-layout-24">{conflict}</div> : null}
           {result ? (
             <div className="mb-layout-24 bg-blush px-layout-16 py-layout-12 text-functional text-foreground">
               {result}

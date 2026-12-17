@@ -35,7 +35,7 @@ function PreviousNextLink({ href, icon, label }) {
         className: PREVIOUS_NEXT_CLASSES,
         variant: ButtonVariant.ICON,
       })}
-      onClick={requestResultCountFocus}
+      onNavigate={requestResultCountFocus}
     >
       {iconElement}
     </Link>

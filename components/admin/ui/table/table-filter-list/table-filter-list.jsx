@@ -23,7 +23,7 @@ const renderClearOne = filter =>
       href={filter.clearHref}
       aria-label={filter.clearLabel}
       className={CLEAR_ONE_CLASSES}
-      onClick={requestResultCountFocus}
+      onNavigate={requestResultCountFocus}
     >
       <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_16} />
     </Link>
@@ -69,7 +69,7 @@ function TableFilterList({ allLabel, clearHref, clearLabel, filters, query }) {
         <Link
           href={clearHref}
           className={TEXT_ACTION_CLASSES}
-          onClick={requestResultCountFocus}
+          onNavigate={requestResultCountFocus}
         >
           {clearLabel}
         </Link>
