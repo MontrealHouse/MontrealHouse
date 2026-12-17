@@ -90,6 +90,7 @@ function NewsForm({
     <div className="flex flex-col gap-layout-48 lg:flex-row lg:items-start">
       <form
         {...formProps}
+        action={formAction}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
         onChange={handleChange}
       >

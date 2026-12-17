@@ -30,15 +30,6 @@ const toDefaultValue = record =>
       }
     : undefined;
 
-const toTrimmed = value => (value ?? '').trim();
-
-const isSameAsRecord = (value, record) =>
-  Boolean(value?.[CatalogField.IS_ACTIVE]) === record.isActive &&
-  Object.entries(record.names).every(
-    ([locale, name]) =>
-      toTrimmed(value?.[CatalogField.NAMES]?.[locale]) === name
-  );
-
 function NewsTypeForm({ action, record = null }) {
   const translate = useTranslations(AdminMessages.NEWS_TYPES.namespace);
   const translateForm = useTranslations(AdminMessages.FORM.namespace);
@@ -53,8 +44,6 @@ function NewsTypeForm({ action, record = null }) {
     lastResult: state?.submission ?? null,
   });
   const nameFields = fields[CatalogField.NAMES].getFieldset();
-  const isUnchanged = isEditing && isSameAsRecord(form.value, currentRecord);
-  const hasUnsavedChanges = isEditing ? !isUnchanged : form.dirty;
   const { handleChange, resultKey } = useSaveResult({ isEditing, state });
   const newNote = isEditing ? null : translate('panel.newNote');
   const resultText = resultKey ? translate(resultKey) : null;
@@ -62,7 +51,7 @@ function NewsTypeForm({ action, record = null }) {
     ? getSavedDates({ format, record: currentRecord, translate })
     : undefined;
 
-  useUnsavedChangesWarning(hasUnsavedChanges);
+  useUnsavedChangesWarning(form.dirty);
 
   const getNameLabel = ({ shortLabel }) =>
     translate('nameLabel', { locale: shortLabel });
@@ -73,6 +62,7 @@ function NewsTypeForm({ action, record = null }) {
     <div className="flex flex-col gap-layout-48 lg:flex-row lg:items-start">
       <form
         {...formProps}
+        action={formAction}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
         onChange={handleChange}
       >
@@ -115,7 +105,6 @@ function NewsTypeForm({ action, record = null }) {
         title={translate('panel.title')}
         formId={form.id}
         isPending={isPending}
-        isSaveDisabled={isUnchanged}
         dates={dates}
         note={newNote}
         result={resultText}

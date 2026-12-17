@@ -82,6 +82,11 @@ function PositionControl({
       className="flex flex-wrap items-center gap-layout-8"
     >
       <input type="hidden" name={PositionField.ID} value={id} />
+      <input
+        type="hidden"
+        name={PositionField.ORDER_SIGNATURE}
+        value={orderSignature}
+      />
       <PositionSelect
         name={PositionField.POSITION}
         label={t('positionLabel', { name: itemName })}
