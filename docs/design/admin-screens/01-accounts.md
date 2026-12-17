@@ -23,7 +23,7 @@ The written half of the Figma frame "01. Облікові записи — сп�
 | НОВИНИ | Усі новини (`newspaper`), Нова публікація (`plus`), Типи (`tags`) — **provisional names**: the client has not named the news section and its types yet (decision B1, "Waiting on the client" in `sprint-context.md`); drawn so the shell looks like the finished admin, built by the news issues, not by #4 |
 | СИСТЕМА | Облікові записи (`people`) — current on all three routes |
 
-Only `superadmin` sees "Облікові записи" (`Permission.MANAGE_ACCOUNTS` on the link, `lib/admin/sidebar-groups.js`); `marketing` opening the address gets the forbidden page (403) that part 1 built. The brand line of the sidebar is the text "Адмінпанель ЖК «Монреаль»" (`Admin.shell.brand`): there is no logo of the complex yet. The signed-in block shows the e-mail; the frame fills the component's name slot with the role name "Суперадмін" because the copied `SignedInUser` master has a name line — in code the block renders what part 1 renders.
+Only `superadmin` sees "Облікові записи" (`Permission.MANAGE_ACCOUNTS` on the link, `components/admin/layout/sidebar/sidebar-groups.js`); `marketing` opening the address gets the forbidden page (403) that part 1 built. The brand line of the sidebar is the text "Адмінпанель ЖК «Монреаль»" (`Admin.shell.brand`): there is no logo of the complex yet. The signed-in block shows the e-mail; the frame fills the component's name slot with the role name "Суперадмін" because the copied `SignedInUser` master has a name line — in code the block renders what part 1 renders.
 
 ## List — `/admin/accounts`
 
