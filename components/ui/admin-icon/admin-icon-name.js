@@ -28,6 +28,7 @@ const AdminIconName = {
   LOG_OUT: 'logOut',
   CIRCLE_ALERT: 'circleAlert',
   NEWSPAPER: 'newspaper',
+  ARROW_UP_RIGHT: 'arrowUpRight',
 };
 
 export { AdminIconName };

@@ -1,4 +1,5 @@
 import {
+  ArrowUpRight,
   Bold,
   Check,
   ChevronDown,
@@ -65,6 +66,7 @@ const ICON_COMPONENTS = {
   [AdminIconName.LOG_OUT]: LogOut,
   [AdminIconName.CIRCLE_ALERT]: CircleAlert,
   [AdminIconName.NEWSPAPER]: Newspaper,
+  [AdminIconName.ARROW_UP_RIGHT]: ArrowUpRight,
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;

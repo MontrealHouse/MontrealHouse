@@ -1,5 +1,6 @@
 import { NewsTypeDeleteButton } from '@/components/admin/news-types/news-type-delete-button';
 import {
+  getActionsColumn,
   getLastSavedColumn,
   getPositionColumn,
   getTitleColumn,
@@ -30,11 +31,10 @@ const getNewsTypeColumns = ({ format, positions, tableT, t }) => [
   },
   getLastSavedColumn({ format, tableT }),
   getPositionColumn({ action: moveTypeAction, positions, tableT }),
-  {
-    id: 'actions',
-    label: <span className="sr-only">{tableT('columns.actions')}</span>,
+  getActionsColumn({
     render: type => <NewsTypeDeleteButton type={type} />,
-  },
+    tableT,
+  }),
 ];
 
 export { getNewsTypeColumns };

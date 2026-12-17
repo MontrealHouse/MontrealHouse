@@ -624,7 +624,14 @@
         },
         "noType": "Без типу",
         "noDate": "Без дати",
-        "noTitle": "Без заголовка"
+        "noTitle": "Без заголовка",
+        "openOnSite": "Відкрити на сайті: {title}",
+        "notOnSite": "Ще не на сайті",
+        "delete": "Видалити: {title}",
+        "unpublishFirst": "Спершу зніміть з публікації",
+        "deleteTitle": "Видалити публікацію?",
+        "deleteEntity": "Публікація: {title}",
+        "deleteConsequence": "Публікацію буде видалено назавжди разом із перекладами. Фото лишаться в медіатеці до автоматичного прибирання."
       },
       "form": {
         "details": {
@@ -787,7 +794,10 @@
       }
     },
     "rowActions": {
-      "delete": "Видалити"
+      "delete": "Видалити",
+      "deleteConflictTitle": "Запис змінився",
+      "deleteConflictText": "Нічого не видалено. Оновіть список, щоб побачити поточний стан.",
+      "reloadList": "Оновити список"
     },
     "translations": {
       "complete": "Повний",

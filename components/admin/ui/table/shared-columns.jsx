@@ -59,6 +59,12 @@ const getLastSavedColumn = ({ format, tableT }) => ({
   ),
 });
 
+const getActionsColumn = ({ render, tableT }) => ({
+  id: 'actions',
+  label: <span className="sr-only">{tableT('columns.actions')}</span>,
+  render,
+});
+
 const getPositionColumn = ({
   action,
   getItemName = toRowTitle,
@@ -80,6 +86,7 @@ const getPositionColumn = ({
 });
 
 export {
+  getActionsColumn,
   getLastSavedColumn,
   getPositionColumn,
   getStatusColumn,

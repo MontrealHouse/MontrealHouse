@@ -1,5 +1,7 @@
+import { NewsRowActions } from '@/components/admin/news/news-row-actions';
 import { EmptyValue } from '@/components/admin/ui/table/empty-value';
 import {
+  getActionsColumn,
   getLastSavedColumn,
   getStatusColumn,
   getTitleColumn,
@@ -42,6 +44,10 @@ const getNewsColumns = ({ format, t, tableT }) => [
   getTranslationsColumn({ tableT }),
   getStatusColumn({ tableT }),
   getLastSavedColumn({ format, tableT }),
+  getActionsColumn({
+    render: row => <NewsRowActions news={row} />,
+    tableT,
+  }),
 ];
 
 export { getNewsColumns };

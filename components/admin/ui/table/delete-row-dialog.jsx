@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useId, useRef } from 'react';
 
+import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
 import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
 import { focusTableResultCount } from '@/components/admin/ui/table/table-result-count';
@@ -14,6 +15,28 @@ import { ErrorCode } from '@/lib/errors/error-code';
 
 const ERRORS_NAMESPACE = 'Errors';
 
+const renderDeleteAlert = (errorCode, { errorsT, onReload, t }) => {
+  if (errorCode === ErrorCode.CONFLICT) {
+    return (
+      <Alert variant={AlertVariant.WARNING}>
+        <p>{t('deleteConflictTitle')}</p>
+        <p>{t('deleteConflictText')}</p>
+        <button
+          type="button"
+          className={`${TEXT_ACTION_CLASSES} self-start`}
+          onClick={onReload}
+        >
+          {t('reloadList')}
+        </button>
+      </Alert>
+    );
+  }
+
+  return errorCode ? (
+    <Alert variant={AlertVariant.WARNING}>{errorsT(errorCode)}</Alert>
+  ) : null;
+};
+
 function DeleteRowDialog({ action, dialog, fields, onClose }) {
   const t = useTranslations(AdminMessages.ROW_ACTIONS.namespace);
   const errorsT = useTranslations(ERRORS_NAMESPACE);
@@ -23,9 +46,6 @@ function DeleteRowDialog({ action, dialog, fields, onClose }) {
   const [state, formAction, isPending] = useActionState(action, null);
   const errorCode = state?.ok === false ? state.code : null;
   const isConflict = errorCode === ErrorCode.CONFLICT;
-  const deleteAlert = errorCode ? (
-    <Alert variant={AlertVariant.WARNING}>{errorsT(errorCode)}</Alert>
-  ) : null;
 
   useEffect(() => {
     const submittedRef = isSubmittedRef;
@@ -49,6 +69,17 @@ function DeleteRowDialog({ action, dialog, fields, onClose }) {
       router.refresh();
     }
   };
+
+  const handleReload = () => {
+    onClose();
+    router.refresh();
+  };
+
+  const deleteAlert = renderDeleteAlert(errorCode, {
+    errorsT,
+    onReload: handleReload,
+    t,
+  });
 
   return (
     <>
