@@ -1,5 +1,16 @@
 # Public site design findings
 
+## News page (#24) — 17 December 2026
+
+- The news page follows V3 `news-post.html`, `news-post.css` and `news-post.js` at design commit `1a1450c`, the latest on 17 December. The structure matches the issue: breadcrumbs, the type and the date, the title, the cover, the text, the gallery with a lightbox, the call and share links, the previous and the next item, and the contacts without the map. [Deployed V3](https://montreal-kohl.vercel.app/v3/news-post.html) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
+- **Title.** `text-page-title` takes the V3 sizes: `clamp(1.7rem, 4.6vw, 2.4rem)` below 1024 px and `clamp(1.7rem, 3.5vw, 3.8rem)` from 1024 px, with balanced lines. The previous single formula gave 28 px at 768 px against 35.3 px in V3. On deployed V3 a 130-character title takes four lines at 768 px and eight at 375 px, with no broken word and no horizontal scroll. The developer chose the V3 sizes.
+- **Text rhythm.** V3 spaces the text with one scale: 12, 28, 48 and 64 px on desktop and 11, 20, 36 and 44 px on phones. Phones use 12 px for the 11 px step; every other step is a value of the spacing scale. The developer chose not to add a token.
+- **Quote.** V3 has no quote, and our text format has one. The quote has no line, as V3 notes that a post has no divider lines: its text uses `text-panel-title`, the attribution below it uses `text-label` in upper case and `muted` with a 12 px gap, and the heading space of the scale sets it apart. The developer chose this style.
+- **Type and date.** V3 shows the type as a hashtag, `#динаміка_будівництва`. The site builds the hashtag from the type's name, and the dictionary keeps the plain name. Dates follow V3: `30.11.2026` in Ukrainian and `30 Nov 2026` in English.
+- **Header and motion.** On a news page "Новини" in the header is the current item, with `aria-current` and the hover underline, as in V3. The title rise, the cover reveal and the meta fade use the shared reveal with the 1100 ms entrance token in place of V3's 1000, 1400 and 800 ms.
+- **Copy.** V3 marks "Фотографії", "Поділитися у Facebook" and the photo alt texts as the design team's copy. The strings are taken as they are; the alt texts come from the admin. The previous and the next item use V3's "Попередня новина" and "Наступна новина".
+- **Not taken.** The note "This article is available in Ukrainian only": publishing needs both locales. The prototype's line-break tidying of the text: the page shows the text as saved.
+
 ## Contacts (#26) — 16 December 2026
 
 - The shared map checks for visible basemap features after tiles settle. If the current view has no basemap, the SVG stays available while the map retries. If focus is inside the map when it becomes unavailable, it moves to the corresponding map link.
