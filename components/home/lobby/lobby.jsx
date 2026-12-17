@@ -8,11 +8,8 @@ import { SectionLabel } from '@/components/home/shared/section-label';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { Section } from '@/components/ui/section/section';
 import { SectionSurface } from '@/components/ui/section/section-surface';
-import { cn } from '@/lib/cn';
 
 import { LOBBY_IMAGE, LOBBY_PARAGRAPH_KEYS } from './lobby-data';
-
-import styles from './lobby.module.css';
 
 async function Lobby() {
   const translate = await getTranslations('Landing.lobby');
@@ -42,10 +39,7 @@ async function Lobby() {
       <RevealBlock
         as="figure"
         hasClip
-        className={cn(
-          styles.photo,
-          'relative aspect-4/5 overflow-clip bg-brown lg:col-span-4 lg:col-start-5'
-        )}
+        className="relative aspect-4/5 overflow-clip bg-brown lg:col-span-4 lg:col-start-5"
       >
         <Image
           src={LOBBY_IMAGE.src}

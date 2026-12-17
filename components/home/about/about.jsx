@@ -10,15 +10,12 @@ import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { Section } from '@/components/ui/section/section';
 import { SectionSurface } from '@/components/ui/section/section-surface';
-import { cn } from '@/lib/cn';
 
 import {
   ABOUT_BLOCK_NUMBER,
   ABOUT_IMAGE,
   ABOUT_PARAGRAPH_KEYS,
 } from './about-data';
-
-import styles from './about.module.css';
 
 async function About() {
   const translate = await getTranslations('Landing.about');
@@ -61,10 +58,7 @@ async function About() {
       <RevealBlock
         as="figure"
         hasClip
-        className={cn(
-          styles.photo,
-          'relative aspect-4/5 self-start overflow-clip bg-brown lg:col-span-4 lg:col-start-5'
-        )}
+        className="relative aspect-4/5 self-start overflow-clip bg-brown lg:col-span-4 lg:col-start-5"
       >
         <Image
           src={ABOUT_IMAGE.src}
