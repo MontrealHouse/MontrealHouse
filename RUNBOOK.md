@@ -166,6 +166,17 @@ pnpm build
 
 There is no automated test runner; behaviour is checked by hand at `http://localhost:3000`.
 
+### Preview the production build locally
+
+Use `localhost` as the bind hostname and as the browser hostname.
+
+```bash
+pnpm build
+pnpm start --hostname localhost --port 3000
+```
+
+Check `http://localhost:3000/` for Ukrainian and `http://localhost:3000/en` for English. Both should return HTTP 200. The explicit bind hostname `127.0.0.1` can cause a 307 loop on `/` when Next.js processes the internal locale rewrite. Restart with `--hostname localhost` if that happens. [Next.js rewrite issue](https://github.com/vercel/next.js/issues/94745)
+
 Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
 
 ---
