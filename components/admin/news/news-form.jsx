@@ -110,6 +110,14 @@ function NewsForm({
             fields={fields}
             typeOptions={typeOptions}
           />
+          <TranslationFields
+            failedSubmit={failedSubmit}
+            field={fields[NewsField.TRANSLATIONS]}
+            form={form}
+            messagesNamespace={AdminMessages.NEWS_FORM.namespace}
+            translationFields={TRANSLATION_FIELDS}
+            translationPublishSchema={newsTranslationPublishSchema}
+          />
           <MediaListField
             failedSubmit={failedSubmit}
             field={fields[NewsField.MEDIA]}
@@ -119,14 +127,6 @@ function NewsForm({
             maxItems={MAX_NEWS_MEDIA_ITEMS}
             savedValue={savedMedia}
             onUploadingChange={handleUploadingChange}
-          />
-          <TranslationFields
-            failedSubmit={failedSubmit}
-            field={fields[NewsField.TRANSLATIONS]}
-            form={form}
-            messagesNamespace={AdminMessages.NEWS_FORM.namespace}
-            translationFields={TRANSLATION_FIELDS}
-            translationPublishSchema={newsTranslationPublishSchema}
           />
         </fieldset>
       </form>

@@ -35,7 +35,8 @@ Both fields are optional in a draft and required by the publication guard (#24).
 
 ## Keyboard and screen reader
 
-- Tab order: the back link → the type select → "Новий тип" → the date → the media card → the content card → Save. No "Скасувати" in the panel, as in the previous project (the developer's decision, 16 Dec 2026): the back link leaves the page; with unsaved changes the back link, a sidebar link and the logo open the dialog «Піти без збереження?» («Скасувати» stays, «Піти» leaves), and the browser asks before a reload or a close.
+- Card order: "Деталі публікації", "Зміст", "Медіа" — the title is written before the photos (the developer's decision, 17 Dec 2026; the frame showed the media card before the content card).
+- Tab order: the back link → the type select → "Новий тип" → the date → the content card → the media card → Save. No "Скасувати" in the panel, as in the previous project (the developer's decision, 16 Dec 2026): the back link leaves the page; with unsaved changes the back link, a sidebar link and the logo open the dialog «Піти без збереження?» («Скасувати» stays, «Піти» leaves), and the browser asks before a reload or a close.
 - The select is the site's `Select`: a button with `role="combobox"` and a `listbox` popover; ↑ ↓, Home, End, Enter, Esc and typeahead; the chosen option has `aria-selected="true"`.
 - The error of a field is announced through `aria-describedby` of the field; the panel's state line is `role="status"`.
 
