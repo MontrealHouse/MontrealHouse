@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { requestResultCountFocus } from '@/components/admin/ui/table/table-filter-list/filter-focus';
+import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { Button } from '@/components/ui/button/button';
 import { getButtonClasses } from '@/components/ui/button/button-classes';
@@ -12,7 +12,8 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 const PREVIOUS_NEXT_CLASSES = 'size-layout-44';
 
 function PreviousNextLink({ href, icon, label }) {
-  const iconElement = <AdminIcon name={icon} size={IconSize.SIZE_16} />;
+  const { requestResultCountFocus } = useTableFocus();
+  const arrowIcon = <AdminIcon name={icon} size={IconSize.SIZE_16} />;
 
   if (!href) {
     return (
@@ -22,7 +23,7 @@ function PreviousNextLink({ href, icon, label }) {
         className={PREVIOUS_NEXT_CLASSES}
         variant={ButtonVariant.ICON}
       >
-        {iconElement}
+        {arrowIcon}
       </Button>
     );
   }
@@ -37,7 +38,7 @@ function PreviousNextLink({ href, icon, label }) {
       })}
       onNavigate={requestResultCountFocus}
     >
-      {iconElement}
+      {arrowIcon}
     </Link>
   );
 }

@@ -18,12 +18,14 @@ import { MutationField } from '@/lib/validation/mutation-field';
 import { PublishStatus } from '@/prisma/generated/enums';
 
 function NewsRowActions({ news }) {
-  const t = useTranslations(AdminMessages.NEWS_LIST.namespace);
+  const translate = useTranslations(AdminMessages.NEWS_LIST.namespace);
   const notOnSiteId = useId();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const title = news.title ?? t('noTitle');
+  const title = news.title ?? translate('noTitle');
   const isPublished = news.status === PublishStatus.PUBLISHED;
-  const deleteBlockedReason = isPublished ? t('unpublishFirst') : undefined;
+  const deleteBlockedReason = isPublished
+    ? translate('unpublishFirst')
+    : undefined;
 
   const handleDeleteOpen = () => {
     setIsDeleteOpen(true);
@@ -35,10 +37,10 @@ function NewsRowActions({ news }) {
 
   return (
     <div className="flex items-center gap-layout-8">
-      <Tooltip id={notOnSiteId} label={t('notOnSite')}>
+      <Tooltip id={notOnSiteId} label={translate('notOnSite')}>
         <Button
           variant={ButtonVariant.ICON}
-          aria-label={t('openOnSite', { title })}
+          aria-label={translate('openOnSite', { title })}
           aria-describedby={notOnSiteId}
           aria-disabled
           className={UNAVAILABLE_ICON_ACTION_CLASS}
@@ -51,16 +53,16 @@ function NewsRowActions({ news }) {
       </Tooltip>
       <DeleteRowButton
         blockedReason={deleteBlockedReason}
-        label={t('delete', { title })}
+        label={translate('delete', { title })}
         onClick={handleDeleteOpen}
       />
       {isDeleteOpen ? (
         <DeleteRowDialog
           action={deleteNewsAction}
           dialog={{
-            title: t('deleteTitle'),
-            entityLabel: t('deleteEntity', { title }),
-            consequence: t('deleteConsequence'),
+            title: translate('deleteTitle'),
+            entityLabel: translate('deleteEntity', { title }),
+            consequence: translate('deleteConsequence'),
           }}
           fields={
             <>

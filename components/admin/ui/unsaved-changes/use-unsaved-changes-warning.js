@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { useUnsavedChangesContext } from '@/components/admin/ui/unsaved-changes/unsaved-changes-provider';
+import { useUnsavedChangesContext } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-context';
 
 function useUnsavedChangesWarning(hasUnsavedChanges) {
   const { markUnsavedChanges } = useUnsavedChangesContext();

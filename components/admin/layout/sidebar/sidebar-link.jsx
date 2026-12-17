@@ -2,10 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 
+import { getCurrentSidebarHref } from '@/components/admin/layout/sidebar/sidebar-groups';
 import { LeaveGuardLink } from '@/components/admin/ui/unsaved-changes/leave-guard-link';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
-import { getCurrentSidebarHref } from '@/lib/admin/sidebar-groups';
 
 function SidebarLink({ children, href, icon }) {
   const pathname = usePathname();

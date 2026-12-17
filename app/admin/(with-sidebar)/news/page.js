@@ -15,48 +15,60 @@ import { getNewsRows } from '@/lib/news/get-news-rows';
 import { newsListQuerySchema } from '@/lib/validation/news/news-list-query-schema';
 
 export async function generateMetadata() {
-  const t = await getTranslations(AdminMessages.NEWS_LIST);
+  const translate = await getTranslations(AdminMessages.NEWS_LIST);
 
-  return { title: t('title') };
+  return { title: translate('title') };
 }
 
 export default async function AdminNewsListPage({ searchParams }) {
   await requireAdminPage(Permission.MANAGE_NEWS);
 
   const requestedQuery = newsListQuerySchema.parse(await searchParams);
-  const [t, tableT, format, typeOptions, { pageCount, query, rows, total }] =
-    await Promise.all([
-      getTranslations(AdminMessages.NEWS_LIST),
-      getTranslations(AdminMessages.TABLE),
-      getFormatter({ locale: AdminMessages.NEWS_LIST.locale }),
-      getTypeOptions(),
-      getNewsRows(requestedQuery),
-    ]);
+  const [
+    translate,
+    translateNews,
+    translateTable,
+    format,
+    typeOptions,
+    { pageCount, query, rows, total },
+  ] = await Promise.all([
+    getTranslations(AdminMessages.NEWS_LIST),
+    getTranslations(AdminMessages.NEWS),
+    getTranslations(AdminMessages.TABLE),
+    getFormatter({ locale: AdminMessages.NEWS_LIST.locale }),
+    getTypeOptions(),
+    getNewsRows(requestedQuery),
+  ]);
 
   return (
     <div className="flex flex-col gap-layout-32">
       <ListPageHeader
-        title={t('title')}
-        description={t('description')}
+        title={translate('title')}
+        description={translate('description')}
         createHref={ADMIN_NEW_NEWS_PATH}
-        createLabel={t('newItem')}
+        createLabel={translate('newItem')}
       />
       <TableSection
         basePath={ADMIN_NEWS_PATH}
-        columns={getNewsColumns({ format, t, tableT })}
+        columns={getNewsColumns({ format, translate, translateTable })}
         emptyAction={
           <Link
             href={ADMIN_NEW_NEWS_PATH}
             className={OUTLINE_ACTION_LINK_CLASSES}
           >
-            {t('newItem')}
+            {translate('newItem')}
           </Link>
         }
-        filters={getNewsFilters({ t, tableT, typeOptions })}
+        filters={getNewsFilters({
+          translate,
+          translateNews,
+          translateTable,
+          typeOptions,
+        })}
         pageCount={pageCount}
         query={query}
         rows={rows}
-        t={t}
+        translate={translate}
         total={total}
       />
     </div>

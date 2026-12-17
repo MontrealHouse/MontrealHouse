@@ -7,21 +7,24 @@ import {
   toClearFiltersHref,
   toClearOneHref,
 } from '@/components/admin/ui/table/table-filter-list/clear-filters-href';
+import { TableFocusProvider } from '@/components/admin/ui/table/table-focus/table-focus-provider';
 import { getTableHref } from '@/components/admin/ui/table/table-href';
 import { TablePagination } from '@/components/admin/ui/table/table-pagination/table-pagination';
 import { TableResultCount } from '@/components/admin/ui/table/table-result-count';
 import { TableToolbar } from '@/components/admin/ui/table/table-toolbar/table-toolbar';
 import { AdminMessages } from '@/lib/admin/messages';
-import { FIRST_PAGE } from '@/lib/validation/table/table-query';
+import { FIRST_PAGE } from '@/lib/validation/table/table-limits';
 import { TableQueryParam } from '@/lib/validation/table/table-query-param';
 
-const toAppliedFilters = ({ basePath, filters, query, tableT }) =>
+const toAppliedFilters = ({ basePath, filters, query, translateTable }) =>
   filters.map(filter =>
     query[filter.param]
       ? {
           ...filter,
           clearHref: toClearOneHref({ basePath, param: filter.param, query }),
-          clearLabel: tableT('filters.clearOne', { label: filter.label }),
+          clearLabel: translateTable('filters.clearOne', {
+            label: filter.label,
+          }),
         }
       : filter
   );
@@ -30,21 +33,21 @@ const toNarrowedEmptyState = ({
   clearFiltersHref,
   clearSearchHref,
   hasFilters,
-  t,
-  tableT,
+  translate,
+  translateTable,
 }) =>
   hasFilters
     ? {
-        title: t('noFilterResultsTitle'),
-        text: tableT('filters.noResultsText'),
+        title: translate('noFilterResultsTitle'),
+        text: translateTable('filters.noResultsText'),
         actionHref: clearFiltersHref,
-        actionLabel: tableT('filters.clear'),
+        actionLabel: translateTable('filters.clear'),
       }
     : {
-        title: t('noResultsTitle'),
-        text: tableT('noResultsText'),
+        title: translate('noResultsTitle'),
+        text: translateTable('noResultsText'),
         actionHref: clearSearchHref,
-        actionLabel: tableT('clearSearch'),
+        actionLabel: translateTable('clearSearch'),
       };
 
 async function TableSection({
@@ -55,10 +58,10 @@ async function TableSection({
   pageCount,
   query,
   rows,
-  t,
+  translate,
   total,
 }) {
-  const tableT = await getTranslations(AdminMessages.TABLE);
+  const translateTable = await getTranslations(AdminMessages.TABLE);
   const search = query[TableQueryParam.SEARCH];
   const clearSearchHref = search
     ? getTableHref(basePath, query, {
@@ -67,11 +70,11 @@ async function TableSection({
       })
     : null;
   const count = search
-    ? t('countMatching', { count: total, query: search })
-    : t('count', { count: total });
+    ? translate('countMatching', { count: total, query: search })
+    : translate('count', { count: total });
   const resultCount =
     pageCount > FIRST_PAGE
-      ? tableT('countWithPage', {
+      ? translateTable('countWithPage', {
           count,
           page: query[TableQueryParam.PAGE],
           pageCount,
@@ -87,8 +90,8 @@ async function TableSection({
           clearFiltersHref,
           clearSearchHref,
           hasFilters,
-          t,
-          tableT,
+          translate,
+          translateTable,
         })
       : null;
   const tableEmptyAction = narrowedEmptyState ? (
@@ -103,30 +106,30 @@ async function TableSection({
   );
 
   return (
-    <>
+    <TableFocusProvider>
       <TableToolbar
         key={getTableHref(basePath, query, {
           [TableQueryParam.PAGE]: FIRST_PAGE,
         })}
         basePath={basePath}
         clearFiltersHref={clearFiltersHref}
-        clearFiltersLabel={tableT('filters.clear')}
+        clearFiltersLabel={translateTable('filters.clear')}
         clearHref={clearSearchHref}
-        clearLabel={tableT('clearSearch')}
-        filterAllLabel={tableT('filters.all')}
-        filters={toAppliedFilters({ basePath, filters, query, tableT })}
+        clearLabel={translateTable('clearSearch')}
+        filterAllLabel={translateTable('filters.all')}
+        filters={toAppliedFilters({ basePath, filters, query, translateTable })}
         query={query}
-        searchLabel={t('search')}
-        searchPlaceholder={t('searchPlaceholder')}
-        submitLabel={tableT('searchSubmit')}
+        searchLabel={translate('search')}
+        searchPlaceholder={translate('searchPlaceholder')}
+        submitLabel={translateTable('searchSubmit')}
       />
       <TableResultCount>{resultCount}</TableResultCount>
       <DataTable
-        caption={t('title')}
+        caption={translate('title')}
         columns={columns}
         emptyAction={tableEmptyAction}
-        emptyText={narrowedEmptyState?.text ?? t('emptyText')}
-        emptyTitle={narrowedEmptyState?.title ?? t('emptyTitle')}
+        emptyText={narrowedEmptyState?.text ?? translate('emptyText')}
+        emptyTitle={narrowedEmptyState?.title ?? translate('emptyTitle')}
         rows={rows}
       />
       <TablePagination
@@ -134,7 +137,7 @@ async function TableSection({
         pageCount={pageCount}
         query={query}
       />
-    </>
+    </TableFocusProvider>
   );
 }
 

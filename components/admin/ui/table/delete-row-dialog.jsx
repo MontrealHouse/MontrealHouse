@@ -7,7 +7,7 @@ import { useActionState, useEffect, useId, useRef } from 'react';
 import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
 import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
-import { focusTableResultCount } from '@/components/admin/ui/table/table-result-count';
+import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
 import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { AdminMessages } from '@/lib/admin/messages';
@@ -16,32 +16,36 @@ import { ErrorCode } from '@/lib/errors/error-code';
 
 const ERRORS_NAMESPACE = 'Errors';
 
-const renderDeleteAlert = (errorCode, { errorsT, onReload, t }) => {
+const renderDeleteAlert = (
+  errorCode,
+  { translateErrors, onReload, translate }
+) => {
   if (errorCode === ErrorCode.CONFLICT) {
     return (
       <Alert variant={AlertVariant.WARNING}>
-        <p>{t('deleteConflictTitle')}</p>
-        <p>{t('deleteConflictText')}</p>
+        <p>{translate('deleteConflictTitle')}</p>
+        <p>{translate('deleteConflictText')}</p>
         <button
           type="button"
           className={cn(TEXT_ACTION_CLASSES, 'self-start')}
           onClick={onReload}
         >
-          {t('reloadList')}
+          {translate('reloadList')}
         </button>
       </Alert>
     );
   }
 
   return errorCode ? (
-    <Alert variant={AlertVariant.WARNING}>{errorsT(errorCode)}</Alert>
+    <Alert variant={AlertVariant.WARNING}>{translateErrors(errorCode)}</Alert>
   ) : null;
 };
 
 function DeleteRowDialog({ action, dialog, fields, onClose }) {
-  const t = useTranslations(AdminMessages.ROW_ACTIONS.namespace);
-  const errorsT = useTranslations(ERRORS_NAMESPACE);
+  const translate = useTranslations(AdminMessages.ROW_ACTIONS.namespace);
+  const translateErrors = useTranslations(ERRORS_NAMESPACE);
   const router = useRouter();
+  const { focusResultCount } = useTableFocus();
   const formId = useId();
   const isSubmittedRef = useRef(false);
   const [state, formAction, isPending] = useActionState(action, null);
@@ -53,10 +57,10 @@ function DeleteRowDialog({ action, dialog, fields, onClose }) {
 
     return () => {
       if (submittedRef.current) {
-        focusTableResultCount();
+        focusResultCount();
       }
     };
-  }, []);
+  }, [focusResultCount]);
 
   const handleSubmit = () => {
     isSubmittedRef.current = true;
@@ -77,9 +81,9 @@ function DeleteRowDialog({ action, dialog, fields, onClose }) {
   };
 
   const deleteAlert = renderDeleteAlert(errorCode, {
-    errorsT,
+    translateErrors,
     onReload: handleReload,
-    t,
+    translate,
   });
 
   return (
@@ -89,7 +93,7 @@ function DeleteRowDialog({ action, dialog, fields, onClose }) {
       </form>
       <ConfirmDialog
         alert={deleteAlert}
-        confirmLabel={t('delete')}
+        confirmLabel={translate('delete')}
         tone={ConfirmDialogTone.ERROR}
         entityLabel={dialog.entityLabel}
         formId={formId}

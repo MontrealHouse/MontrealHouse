@@ -4,11 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
 import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
-import {
-  requestFieldFocus,
-  requestResultCountFocus,
-  restoreFilterFocus,
-} from '@/components/admin/ui/table/table-filter-list/filter-focus';
+import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
@@ -17,7 +13,7 @@ import { Select } from '@/components/ui/select/select';
 const CLEAR_ONE_CLASSES =
   'absolute inset-y-0 end-layout-28 my-auto grid size-icon-24 place-items-center text-muted transition-colors duration-control ease-smooth hover:text-foreground';
 
-const renderClearOne = filter =>
+const renderClearOne = (filter, requestResultCountFocus) =>
   filter.clearHref ? (
     <Link
       href={filter.clearHref}
@@ -31,10 +27,12 @@ const renderClearOne = filter =>
 
 function TableFilterList({ allLabel, clearHref, clearLabel, filters, query }) {
   const listRef = useRef(null);
+  const { requestFieldFocus, requestResultCountFocus, restoreFocus } =
+    useTableFocus();
 
   useEffect(() => {
-    restoreFilterFocus(listRef.current?.closest('form'));
-  }, []);
+    restoreFocus(listRef.current?.closest('form'));
+  }, [restoreFocus]);
 
   const handleChange = event => {
     const { form, name, value } = event.target;
@@ -51,7 +49,7 @@ function TableFilterList({ allLabel, clearHref, clearLabel, filters, query }) {
         <Select
           key={filter.param}
           defaultValue={query[filter.param]}
-          endAction={renderClearOne(filter)}
+          endAction={renderClearOne(filter, requestResultCountFocus)}
           fieldClassName="w-admin-filter"
           label={filter.label}
           name={filter.param}

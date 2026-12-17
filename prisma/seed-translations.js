@@ -1,13 +1,9 @@
-import { locales } from '../lib/i18n/locales.js';
+import { enabledLocaleCodes, locales } from '../lib/i18n/locales.js';
 
 const LOCALE_CODES = new Set(locales.map(({ code }) => code));
 
-const ENABLED_LOCALE_CODES = locales
-  .filter(({ isEnabled }) => isEnabled)
-  .map(({ code }) => code);
-
 const requireLocales = (translations, toError) => {
-  const missingLocale = ENABLED_LOCALE_CODES.find(
+  const missingLocale = enabledLocaleCodes.find(
     code => !Object.hasOwn(translations, code)
   );
 

@@ -11,10 +11,12 @@ const STATUS_LABEL_KEYS = {
 };
 
 async function StatusBadge({ status }) {
-  const t = await getTranslations(AdminMessages.TABLE);
+  const translate = await getTranslations(AdminMessages.TABLE);
 
   return (
-    <Badge variant={BadgeVariant.NEUTRAL}>{t(STATUS_LABEL_KEYS[status])}</Badge>
+    <Badge variant={BadgeVariant.NEUTRAL}>
+      {translate(STATUS_LABEL_KEYS[status])}
+    </Badge>
   );
 }
 

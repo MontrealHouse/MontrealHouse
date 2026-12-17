@@ -21,7 +21,7 @@ function PositionControl({
   orderSignature,
   position,
 }) {
-  const t = useTranslations(AdminMessages.TABLE.namespace);
+  const translate = useTranslations(AdminMessages.TABLE.namespace);
   const router = useRouter();
   const formRef = useRef(null);
   const isFocusPendingRef = useRef(false);
@@ -53,9 +53,12 @@ function PositionControl({
     outcome?.isMoved === false &&
     outcome.choice === currentChoice;
   const announcement = outcome?.isMoved
-    ? t('moved', { position: outcome.choice.position, count: outcome.count })
+    ? translate('moved', {
+        position: outcome.choice.position,
+        count: outcome.count,
+      })
     : '';
-  const moveLabel = t('moveLabel', {
+  const moveLabel = translate('moveLabel', {
     name: itemName,
     position: selectedPosition,
   });
@@ -89,7 +92,7 @@ function PositionControl({
       />
       <PositionSelect
         name={PositionField.POSITION}
-        label={t('positionLabel', { name: itemName })}
+        label={translate('positionLabel', { name: itemName })}
         isLabelHidden
         fieldClassName="w-layout-72"
         count={count}
@@ -102,13 +105,13 @@ function PositionControl({
         disabled={!isChanged}
         isPending={isPending}
         aria-label={moveLabel}
-        title={t('move')}
+        title={translate('move')}
       >
         <AdminIcon name={AdminIconName.CHECK} size={IconSize.SIZE_18} />
       </Button>
       {isFailed ? (
         <p role="alert" className="basis-full text-fine text-foreground">
-          {t('moveFailed')}
+          {translate('moveFailed')}
         </p>
       ) : null}
       <p role="status" className="sr-only">

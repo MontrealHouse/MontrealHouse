@@ -1,6 +1,6 @@
 import { CheckboxVariant } from '@/components/ui/checkbox/checkbox-variant';
 import { getFieldDescription } from '@/components/ui/field-description';
-import { PEER_FOCUS_RING_CLASS } from '@/components/ui/peer-focus-ring';
+import { FocusRingClass } from '@/components/ui/focus-ring';
 import { useControlId } from '@/components/ui/use-control-id';
 import { cn } from '@/lib/cn';
 
@@ -37,7 +37,7 @@ function Checkbox({
         />
         <span
           aria-hidden="true"
-          className={cn(SQUARE_BOX_CLASS, PEER_FOCUS_RING_CLASS)}
+          className={cn(SQUARE_BOX_CLASS, FocusRingClass.PEER)}
         />
         <span>{label}</span>
       </label>

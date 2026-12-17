@@ -4,10 +4,14 @@ import { TableFilterParam } from '@/lib/validation/table/filters/table-filter-pa
 import { TranslationsFilter } from '@/lib/validation/table/filters/translations-filter';
 import { UsageFilter } from '@/lib/validation/table/filters/usage-filter';
 
-const getNewsTypeFilters = tableT => [
-  toFixedFilter(tableT, TableFilterParam.TRANSLATIONS, TranslationsFilter),
-  toFixedFilter(tableT, TableFilterParam.ACTIVE, ActiveFilter),
-  toFixedFilter(tableT, TableFilterParam.USAGE, UsageFilter),
+const getNewsTypeFilters = translateTable => [
+  toFixedFilter(
+    translateTable,
+    TableFilterParam.TRANSLATIONS,
+    TranslationsFilter
+  ),
+  toFixedFilter(translateTable, TableFilterParam.ACTIVE, ActiveFilter),
+  toFixedFilter(translateTable, TableFilterParam.USAGE, UsageFilter),
 ];
 
 export { getNewsTypeFilters };

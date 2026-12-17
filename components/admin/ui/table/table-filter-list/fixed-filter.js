@@ -1,9 +1,9 @@
-const toFixedFilter = (tableT, param, values) => ({
+const toFixedFilter = (translateTable, param, values) => ({
   param,
-  label: tableT(`filters.${param}.label`),
+  label: translateTable(`filters.${param}.label`),
   options: Object.values(values).map(value => ({
     value,
-    label: tableT(`filters.${param}.${value}`),
+    label: translateTable(`filters.${param}.${value}`),
   })),
 });
 

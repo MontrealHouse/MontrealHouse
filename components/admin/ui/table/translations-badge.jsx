@@ -11,10 +11,12 @@ const toShortLabel = code =>
   locales.find(locale => locale.code === code)?.shortLabel ?? code;
 
 async function TranslationsBadge({ missingLocales }) {
-  const t = await getTranslations(AdminMessages.TRANSLATIONS);
+  const translate = await getTranslations(AdminMessages.TRANSLATIONS);
 
   if (missingLocales.length === 0) {
-    return <Badge variant={BadgeVariant.OUTLINE}>{t('complete')}</Badge>;
+    return (
+      <Badge variant={BadgeVariant.OUTLINE}>{translate('complete')}</Badge>
+    );
   }
 
   const format = await getFormatter({ locale: defaultLocale });
@@ -25,7 +27,7 @@ async function TranslationsBadge({ missingLocales }) {
 
   return (
     <Badge variant={BadgeVariant.WARNING}>
-      {t('missing', { locales: missingLabels })}
+      {translate('missing', { locales: missingLabels })}
     </Badge>
   );
 }

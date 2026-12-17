@@ -1,4 +1,4 @@
-import { FIRST_PAGE } from '@/lib/validation/table/table-query';
+import { FIRST_PAGE } from '@/lib/validation/table/table-limits';
 
 const SLOT_COUNT = 7;
 const SIBLING_COUNT = 1;

@@ -1,19 +1,18 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { useActionState, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
 import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
-import { FormErrorAlert } from '@/components/admin/ui/form-error-alert';
 import { FormSection } from '@/components/admin/ui/form-section';
+import { RecordForm } from '@/components/admin/ui/record-form';
 import { SavePanel } from '@/components/admin/ui/save-panel';
-import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
+import { useRecordForm } from '@/components/admin/ui/use-record-form';
 import { FieldFrame } from '@/components/ui/field/field-frame';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { FormField } from '@/components/ui/form/form-field';
 import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
-import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
 import { AccountField } from '@/lib/validation/accounts/account-field';
@@ -59,19 +58,24 @@ function AccountForm({ action, record = null }) {
   const formRef = useRef(null);
   const isResetConfirmedRef = useRef(false);
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
-  const isEditing = record !== null;
-  const [state, formAction, isPending] = useActionState(action, null);
-  const currentRecord = state?.ok ? state.data.record : record;
-  const [form, fields, formProps] = useAppForm({
-    action: formAction,
-    schema: isEditing ? accountUpdateSchema : accountCreateSchema,
-    defaultValue: toDefaultValue(currentRecord),
-    lastResult: state?.submission ?? null,
+  const {
+    currentRecord,
+    fields,
+    form,
+    formAction,
+    formErrorCode,
+    formProps,
+    isEditing,
+    isPending,
+    state,
+  } = useRecordForm({
+    action,
+    createSchema: accountCreateSchema,
+    record,
+    toDefaultValue,
+    updateSchema: accountUpdateSchema,
   });
   const keys = isEditing ? EDIT_FORM_KEYS : NEW_FORM_KEYS;
-
-  useUnsavedChangesWarning(form.dirty);
-
   const isSaved = isEditing && Boolean(state?.ok);
   const newNote = isEditing ? null : translate('panel.newNote');
   const savedResult = isSaved ? (
@@ -131,15 +135,24 @@ function AccountForm({ action, record = null }) {
   };
 
   return (
-    <div className="flex flex-col gap-layout-48 lg:flex-row lg:items-start">
-      <form
-        {...formProps}
+    <>
+      <RecordForm
         ref={formRef}
-        action={formAction}
+        errorCode={formErrorCode}
+        formAction={formAction}
+        formProps={formProps}
         onSubmit={handleSubmit}
-        className="flex min-w-0 flex-1 flex-col gap-layout-32"
+        panel={
+          <SavePanel
+            title={translate('panel.title')}
+            formId={form.id}
+            isPending={isPending}
+            dates={dates}
+            note={newNote}
+            result={savedResult}
+          />
+        }
       >
-        <FormErrorAlert errorCode={form.errors?.[0]} />
         {isEditing ? (
           <>
             <HiddenFormField field={fields[AccountField.ID]} />
@@ -197,15 +210,7 @@ function AccountForm({ action, record = null }) {
             />
           </div>
         </FormSection>
-      </form>
-      <SavePanel
-        title={translate('panel.title')}
-        formId={form.id}
-        isPending={isPending}
-        dates={dates}
-        note={newNote}
-        result={savedResult}
-      />
+      </RecordForm>
       {isEditing ? (
         <ConfirmDialog
           isOpen={isResetDialogOpen}
@@ -221,7 +226,7 @@ function AccountForm({ action, record = null }) {
           <p>{translate('resetDialog.text')}</p>
         </ConfirmDialog>
       ) : null}
-    </div>
+    </>
   );
 }
 

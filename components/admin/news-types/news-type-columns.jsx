@@ -9,31 +9,39 @@ import {
 import { getAdminNewsTypePath } from '@/lib/admin/routes';
 import { moveTypeAction } from '@/lib/news-types/move-type-action';
 
-const renderActive = (type, t) =>
+const renderActive = (type, translate) =>
   type.isActive ? (
-    t('badges.active')
+    translate('badges.active')
   ) : (
-    <span className="text-muted">{t('badges.archived')}</span>
+    <span className="text-muted">{translate('badges.archived')}</span>
   );
 
-const getNewsTypeColumns = ({ format, positions, tableT, t }) => [
-  getTitleColumn({ getHref: getAdminNewsTypePath, label: t('columns.name') }),
-  getTranslationsColumn({ tableT }),
+const getNewsTypeColumns = ({
+  format,
+  positions,
+  translateTable,
+  translate,
+}) => [
+  getTitleColumn({
+    getHref: getAdminNewsTypePath,
+    label: translate('columns.name'),
+  }),
+  getTranslationsColumn({ translateTable }),
   {
     id: 'items',
-    label: t('columns.items'),
+    label: translate('columns.items'),
     render: type => type.usageCount,
   },
   {
     id: 'active',
-    label: t('columns.active'),
-    render: type => renderActive(type, t),
+    label: translate('columns.active'),
+    render: type => renderActive(type, translate),
   },
-  getLastSavedColumn({ format, tableT }),
-  getPositionColumn({ action: moveTypeAction, positions, tableT }),
+  getLastSavedColumn({ format, translateTable }),
+  getPositionColumn({ action: moveTypeAction, positions, translateTable }),
   getActionsColumn({
     render: type => <NewsTypeDeleteButton type={type} />,
-    tableT,
+    translateTable,
   }),
 ];
 

@@ -11,6 +11,7 @@ import { NewsField } from '@/lib/validation/news/news-field';
 
 function NewsDetailsFields({ canManageTypes, fields, typeOptions }) {
   const translate = useTranslations(AdminMessages.NEWS_FORM.namespace);
+  const translateNews = useTranslations(AdminMessages.NEWS.namespace);
   const translateForm = useTranslations(AdminMessages.FORM.namespace);
   const requirementLabel = translateForm('requiredToPublish');
 
@@ -33,7 +34,7 @@ function NewsDetailsFields({ canManageTypes, fields, typeOptions }) {
               <option key={value} value={value}>
                 {isActive
                   ? label
-                  : translate('fields.typeArchivedOption', { name: label })}
+                  : translateNews('typeArchived', { name: label })}
               </option>
             ))}
           </SelectFormField>

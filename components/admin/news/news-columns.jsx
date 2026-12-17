@@ -10,43 +10,43 @@ import {
 import { getAdminNewsPath } from '@/lib/admin/routes';
 import { DateTimeFormat } from '@/lib/i18n/date-time-format';
 
-const renderType = (row, t) =>
+const renderType = (row, translate) =>
   row.typeName ? (
     <span className="text-muted">{row.typeName}</span>
   ) : (
-    <EmptyValue label={t('noType')} />
+    <EmptyValue label={translate('noType')} />
   );
 
-const renderDate = (row, { format, t }) =>
+const renderDate = (row, { format, translate }) =>
   row.publishedOn ? (
     format.dateTime(row.publishedOn, DateTimeFormat.DATE)
   ) : (
-    <EmptyValue label={t('noDate')} />
+    <EmptyValue label={translate('noDate')} />
   );
 
-const getNewsColumns = ({ format, t, tableT }) => [
+const getNewsColumns = ({ format, translate, translateTable }) => [
   getTitleColumn({
     getHref: getAdminNewsPath,
-    getText: row => row.title ?? t('noTitle'),
-    label: t('columns.title'),
+    getText: row => row.title ?? translate('noTitle'),
+    label: translate('columns.title'),
   }),
   {
     id: 'type',
-    label: t('columns.type'),
-    render: row => renderType(row, t),
+    label: translate('columns.type'),
+    render: row => renderType(row, translate),
   },
   {
     id: 'date',
-    label: t('columns.date'),
+    label: translate('columns.date'),
     className: 'whitespace-nowrap',
-    render: row => renderDate(row, { format, t }),
+    render: row => renderDate(row, { format, translate }),
   },
-  getTranslationsColumn({ tableT }),
-  getStatusColumn({ tableT }),
-  getLastSavedColumn({ format, tableT }),
+  getTranslationsColumn({ translateTable }),
+  getStatusColumn({ translateTable }),
+  getLastSavedColumn({ format, translateTable }),
   getActionsColumn({
     render: row => <NewsRowActions news={row} />,
-    tableT,
+    translateTable,
   }),
 ];
 

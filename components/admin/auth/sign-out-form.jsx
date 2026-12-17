@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 
-import { useUnsavedChangesContext } from '@/components/admin/ui/unsaved-changes/unsaved-changes-provider';
+import { useUnsavedChangesContext } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-context';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';

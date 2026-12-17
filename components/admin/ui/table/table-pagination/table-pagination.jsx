@@ -7,7 +7,7 @@ import { getPaginationItems } from '@/components/admin/ui/table/table-pagination
 import { PreviousNextLink } from '@/components/admin/ui/table/table-pagination/previous-next-link';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { AdminMessages } from '@/lib/admin/messages';
-import { FIRST_PAGE } from '@/lib/validation/table/table-query';
+import { FIRST_PAGE } from '@/lib/validation/table/table-limits';
 import { TableQueryParam } from '@/lib/validation/table/table-query-param';
 
 const GAP_MARK = '…';
@@ -17,7 +17,7 @@ async function TablePagination({ basePath, pageCount, query }) {
     return null;
   }
 
-  const t = await getTranslations(AdminMessages.TABLE);
+  const translate = await getTranslations(AdminMessages.TABLE);
   const page = query[TableQueryParam.PAGE];
   const getPageHref = number =>
     getTableHref(basePath, query, { [TableQueryParam.PAGE]: number });
@@ -25,14 +25,14 @@ async function TablePagination({ basePath, pageCount, query }) {
   const nextHref = page < pageCount ? getPageHref(page + 1) : null;
 
   return (
-    <nav aria-label={t('pagination')} className="flex justify-end">
+    <nav aria-label={translate('pagination')} className="flex justify-end">
       <PaginationFocus key={page} />
       <ul className="flex flex-wrap items-center gap-layout-8">
         <li>
           <PreviousNextLink
             href={previousHref}
             icon={AdminIconName.CHEVRON_LEFT}
-            label={t('previousPage')}
+            label={translate('previousPage')}
           />
         </li>
         {getPaginationItems(page, pageCount).map(item =>
@@ -41,7 +41,7 @@ async function TablePagination({ basePath, pageCount, query }) {
               <PageNumberLink
                 href={getPageHref(item)}
                 isCurrent={item === page}
-                label={t('page', { page: item })}
+                label={translate('page', { page: item })}
                 number={item}
               />
             </li>
@@ -59,7 +59,7 @@ async function TablePagination({ basePath, pageCount, query }) {
           <PreviousNextLink
             href={nextHref}
             icon={AdminIconName.CHEVRON_RIGHT}
-            label={t('nextPage')}
+            label={translate('nextPage')}
           />
         </li>
       </ul>

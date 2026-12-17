@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
+import { SIDEBAR_GROUPS } from '@/components/admin/layout/sidebar/sidebar-groups';
 import { SidebarLink } from '@/components/admin/layout/sidebar/sidebar-link';
 import { AdminMessages } from '@/lib/admin/messages';
-import { SIDEBAR_GROUPS } from '@/lib/admin/sidebar-groups';
 import { hasPermission } from '@/lib/auth/permissions';
 import { getSession } from '@/lib/auth/session';
 

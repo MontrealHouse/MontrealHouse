@@ -12,11 +12,11 @@ import { CatalogField } from '@/lib/validation/catalog/catalog-field';
 const NO_USAGE = 0;
 
 function NewsTypeDeleteButton({ type }) {
-  const t = useTranslations(AdminMessages.NEWS_TYPES.namespace);
+  const translate = useTranslations(AdminMessages.NEWS_TYPES.namespace);
   const [isOpen, setIsOpen] = useState(false);
   const isUsed = type.usageCount > NO_USAGE;
   const blockedReason = isUsed
-    ? t('usedBy', { count: type.usageCount })
+    ? translate('usedBy', { count: type.usageCount })
     : undefined;
 
   const handleOpen = () => {
@@ -31,16 +31,16 @@ function NewsTypeDeleteButton({ type }) {
     <>
       <DeleteRowButton
         blockedReason={blockedReason}
-        label={t('deleteLabel', { name: type.title })}
+        label={translate('deleteLabel', { name: type.title })}
         onClick={handleOpen}
       />
       {isOpen ? (
         <DeleteRowDialog
           action={deleteTypeAction}
           dialog={{
-            title: t('deleteTitle'),
-            entityLabel: t('typeName', { name: type.title }),
-            consequence: t('deleteConsequence'),
+            title: translate('deleteTitle'),
+            entityLabel: translate('typeName', { name: type.title }),
+            consequence: translate('deleteConsequence'),
           }}
           fields={
             <input type="hidden" name={CatalogField.ID} value={type.id} />

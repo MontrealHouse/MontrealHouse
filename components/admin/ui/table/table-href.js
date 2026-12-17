@@ -1,4 +1,4 @@
-import { FIRST_PAGE } from '@/lib/validation/table/table-query';
+import { FIRST_PAGE } from '@/lib/validation/table/table-limits';
 import { TableQueryParam } from '@/lib/validation/table/table-query-param';
 
 const isDefaultValue = (name, value) =>

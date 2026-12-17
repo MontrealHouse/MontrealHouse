@@ -1,13 +1,13 @@
-const RESULT_COUNT_SELECTOR = '[data-table-result-count]';
+'use client';
 
-const focusTableResultCount = () => {
-  document.querySelector(RESULT_COUNT_SELECTOR)?.focus();
-};
+import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
 
 function TableResultCount({ children }) {
+  const tableFocus = useTableFocus();
+
   return (
     <p
-      data-table-result-count
+      ref={tableFocus?.registerResultCount}
       role="status"
       tabIndex={-1}
       className="text-functional text-muted"
@@ -17,4 +17,4 @@ function TableResultCount({ children }) {
   );
 }
 
-export { focusTableResultCount, TableResultCount };
+export { TableResultCount };

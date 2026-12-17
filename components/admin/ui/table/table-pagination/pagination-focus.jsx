@@ -2,12 +2,14 @@
 
 import { useEffect } from 'react';
 
-import { restoreFilterFocus } from '@/components/admin/ui/table/table-filter-list/filter-focus';
+import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
 
 function PaginationFocus() {
+  const { restoreFocus } = useTableFocus();
+
   useEffect(() => {
-    restoreFilterFocus();
-  }, []);
+    restoreFocus();
+  }, [restoreFocus]);
 
   return null;
 }

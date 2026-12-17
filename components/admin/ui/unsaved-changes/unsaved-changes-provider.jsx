@@ -1,22 +1,14 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
 import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
+import { UnsavedChangesContext } from '@/components/admin/ui/unsaved-changes/unsaved-changes-context';
 import { AdminMessages } from '@/lib/admin/messages';
 
 const BEFORE_UNLOAD_EVENT = 'beforeunload';
-
-const UnsavedChangesContext = createContext(null);
 
 function UnsavedChangesProvider({ children }) {
   const translate = useTranslations(AdminMessages.SHELL.namespace);
@@ -37,16 +29,16 @@ function UnsavedChangesProvider({ children }) {
   );
 
   useEffect(() => {
-    const askBeforeUnload = event => {
+    const handleBeforeUnload = event => {
       if (hasUnsavedChangesRef.current) {
         event.preventDefault();
       }
     };
 
-    window.addEventListener(BEFORE_UNLOAD_EVENT, askBeforeUnload);
+    window.addEventListener(BEFORE_UNLOAD_EVENT, handleBeforeUnload);
 
     return () => {
-      window.removeEventListener(BEFORE_UNLOAD_EVENT, askBeforeUnload);
+      window.removeEventListener(BEFORE_UNLOAD_EVENT, handleBeforeUnload);
     };
   }, []);
 
@@ -76,6 +68,4 @@ function UnsavedChangesProvider({ children }) {
   );
 }
 
-const useUnsavedChangesContext = () => useContext(UnsavedChangesContext);
-
-export { UnsavedChangesProvider, useUnsavedChangesContext };
+export { UnsavedChangesProvider };

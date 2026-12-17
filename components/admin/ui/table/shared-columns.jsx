@@ -33,21 +33,21 @@ const getTitleColumn = ({ getHref, getText = toRowTitle, label }) => ({
   render: row => renderTitle({ href: getHref(row.id), text: getText(row) }),
 });
 
-const getTranslationsColumn = ({ tableT }) => ({
+const getTranslationsColumn = ({ translateTable }) => ({
   id: 'translations',
-  label: tableT('columns.translations'),
+  label: translateTable('columns.translations'),
   render: row => <TranslationsBadge missingLocales={row.missingLocales} />,
 });
 
-const getStatusColumn = ({ tableT }) => ({
+const getStatusColumn = ({ translateTable }) => ({
   id: 'status',
-  label: tableT('columns.status'),
+  label: translateTable('columns.status'),
   render: row => <StatusBadge status={row.status} />,
 });
 
-const getLastSavedColumn = ({ format, tableT }) => ({
+const getLastSavedColumn = ({ format, translateTable }) => ({
   id: 'lastSaved',
-  label: tableT('columns.lastSaved'),
+  label: translateTable('columns.lastSaved'),
   className: 'whitespace-nowrap',
   render: row => (
     <div className="flex flex-col">
@@ -59,9 +59,9 @@ const getLastSavedColumn = ({ format, tableT }) => ({
   ),
 });
 
-const getActionsColumn = ({ render, tableT }) => ({
+const getActionsColumn = ({ render, translateTable }) => ({
   id: 'actions',
-  label: <span className="sr-only">{tableT('columns.actions')}</span>,
+  label: <span className="sr-only">{translateTable('columns.actions')}</span>,
   render,
 });
 
@@ -69,10 +69,10 @@ const getPositionColumn = ({
   action,
   getItemName = toRowTitle,
   positions,
-  tableT,
+  translateTable,
 }) => ({
   id: 'position',
-  label: tableT('columns.position'),
+  label: translateTable('columns.position'),
   render: row => (
     <PositionControl
       action={action}

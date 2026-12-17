@@ -13,6 +13,7 @@ import { TableFilterParam } from '@/lib/validation/table/filters/table-filter-pa
 
 const GRID_CLASS = 'grid gap-layout-16 md:grid-cols-2 xl:grid-cols-4';
 const NO_QUERY = {};
+const BY_TYPE_HEADING_ID = 'overview-by-type';
 
 const toNewsCard = (key, counts, { caption, href, icon, translate }) => {
   const detail = translate('cards.newsDetail', counts);
@@ -109,10 +110,13 @@ export default async function AdminHomePage() {
       {renderCards(summaryCards)}
       {counts.types ? (
         <section
-          aria-labelledby="overview-by-type"
+          aria-labelledby={BY_TYPE_HEADING_ID}
           className="flex flex-col gap-layout-16"
         >
-          <h2 id="overview-by-type" className="text-label text-muted uppercase">
+          <h2
+            id={BY_TYPE_HEADING_ID}
+            className="text-label text-muted uppercase"
+          >
             {translate('cards.byType')}
           </h2>
           {renderCards(counts.types.map(type => toTypeCard(type, translate)))}

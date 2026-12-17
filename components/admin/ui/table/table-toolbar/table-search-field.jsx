@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/button/button';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { FieldFrame } from '@/components/ui/field/field-frame';
+import { FocusRingClass } from '@/components/ui/focus-ring';
 import { IconSize } from '@/components/ui/icon/icon-size';
+import { cn } from '@/lib/cn';
 
 function TableSearchField({
   clearHref,
@@ -21,7 +23,12 @@ function TableSearchField({
 }) {
   return (
     <FieldFrame className="w-full max-w-admin-search" id={id} label={label}>
-      <div className="flex min-h-layout-44 border border-overlay bg-white text-foreground has-[input:focus-visible]:outline-(length:--focus-ring-width) has-[input:focus-visible]:outline-offset-(--focus-ring-offset) has-[input:focus-visible]:outline-[color:var(--focus-ring-color,currentColor)] has-[input:focus-visible]:outline-solid">
+      <div
+        className={cn(
+          'flex min-h-layout-44 border border-overlay bg-white text-foreground',
+          FocusRingClass.INPUT
+        )}
+      >
         <input
           id={id}
           name={name}
