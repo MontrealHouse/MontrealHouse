@@ -15,7 +15,7 @@ const focusDialog = dialog => {
   target?.focus();
 };
 
-function useDialog({ isOpen, onClose }) {
+function useDialog({ isOpen, lockScroll, onClose, opener }) {
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
   const isBackdropPointerDownRef = useRef(false);
@@ -27,9 +27,16 @@ function useDialog({ isOpen, onClose }) {
       return undefined;
     }
 
+    const pageStyle = document.documentElement.style;
+    const previousOverflow = pageStyle.overflow;
+    const shouldLockScroll = isOpen && lockScroll;
     const closeAndRestoreFocus = () => {
       if (dialog.open) {
         dialog.close();
+      }
+
+      if (shouldLockScroll) {
+        pageStyle.overflow = previousOverflow;
       }
 
       openerRef.current?.focus?.({ preventScroll: true });
@@ -37,15 +44,18 @@ function useDialog({ isOpen, onClose }) {
     };
 
     if (isOpen && !dialog.open) {
-      openerRef.current = document.activeElement;
+      openerRef.current = opener ?? document.activeElement;
       dialog.showModal();
+      if (shouldLockScroll) {
+        pageStyle.overflow = 'hidden';
+      }
       focusDialog(dialog);
     } else if (!isOpen) {
       closeAndRestoreFocus();
     }
 
     return closeAndRestoreFocus;
-  }, [isOpen]);
+  }, [isOpen, lockScroll, opener]);
 
   function handleCancel(event) {
     event.preventDefault();

@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 const COUNT_DURATION_MS = 1600;
 const EASE_OUT_POWER = 3;
 
-function ArchitectureCountUp({ value }) {
+function CountUp({ value, duration = COUNT_DURATION_MS }) {
   const visualRef = useRef(null);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ function ArchitectureCountUp({ value }) {
 
     const advance = timestamp => {
       startedAt ??= timestamp;
-      const progress = Math.min((timestamp - startedAt) / COUNT_DURATION_MS, 1);
+      const progress = Math.min((timestamp - startedAt) / duration, 1);
       const easedProgress = 1 - (1 - progress) ** EASE_OUT_POWER;
       visual.textContent = String(Math.round(value * easedProgress));
 
@@ -52,7 +52,7 @@ function ArchitectureCountUp({ value }) {
       motion.removeEventListener('change', stopCounting);
       stopCounting();
     };
-  }, [value]);
+  }, [duration, value]);
 
   return (
     <>
@@ -64,4 +64,4 @@ function ArchitectureCountUp({ value }) {
   );
 }
 
-export { ArchitectureCountUp };
+export { CountUp };

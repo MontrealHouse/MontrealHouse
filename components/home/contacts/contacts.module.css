@@ -1,0 +1,96 @@
+.section {
+  --contacts-step: var(--spacing-reference-step);
+  --text-h2: var(--text-reference-h2);
+  --text-button: var(--text-reference-link);
+  --text-label--letter-spacing: 0.14em;
+  --contacts-label-gap: calc(var(--spacing-layout-20) / 2);
+
+  gap: calc(var(--contacts-step) * 5) calc(var(--contacts-step) * 2);
+  padding-block: calc(var(--contacts-step) * 8);
+  padding-inline: calc(var(--contacts-step) * 2);
+}
+
+.label {
+  gap: var(--contacts-label-gap);
+  margin-block-end: calc(var(--contacts-step) * 2.5);
+  line-height: var(--text-body--line-height);
+}
+
+.phone {
+  max-inline-size: 100%;
+  margin-block: calc(var(--contacts-step) * 4) calc(var(--contacts-step) * 3);
+  padding-block-end: var(--spacing-layout-6);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+    no-repeat;
+  transition: background-size var(--transition-duration-spatial)
+    var(--ease-smooth);
+}
+
+.phone:hover,
+.phone:focus-visible {
+  background-size: 100% 1px;
+}
+
+.details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--contacts-step) * 2);
+  padding-block-start: calc(var(--contacts-step) * 2);
+}
+
+.detailLabel {
+  --text-label--line-height: var(--text-body--line-height);
+  --text-label--font-weight: var(--text-body--font-weight);
+  --text-label--letter-spacing: 0.1em;
+}
+
+.mapFigure {
+  inline-size: min(100%, 520px);
+  margin-block-start: calc(var(--contacts-step) * 4);
+}
+
+.mapCaption {
+  margin-block-start: calc(var(--contacts-step) * 0.5);
+}
+
+.mapLink {
+  gap: var(--contacts-label-gap);
+  line-height: var(--text-body--line-height);
+}
+
+.diagram {
+  font-size: var(--text-location-map-detail);
+  letter-spacing: 0.04em;
+}
+
+.formFrame {
+  --spacing-gutter: calc(var(--contacts-step) * 2);
+
+  padding: calc(var(--contacts-step) * 3 - 1px);
+  padding-block-end: calc(var(--contacts-step) * 3);
+}
+
+@media (width >= 1024px) {
+  .mapFigure {
+    margin-block-start: auto;
+    padding-block-start: calc(var(--contacts-step) * 4);
+  }
+}
+
+@media (width < 760px) {
+  .section {
+    --contacts-step: var(--spacing-layout-8);
+    --text-h2: var(--text-reference-h2-narrow);
+
+    padding-block: var(--spacing-layout-56);
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--spacing-layout-28) / 2);
+  }
+
+  .formFrame {
+    padding: calc(var(--spacing-layout-20) - 1px);
+    padding-block-end: var(--spacing-layout-20);
+  }
+}

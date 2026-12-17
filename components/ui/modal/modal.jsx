@@ -2,21 +2,29 @@
 
 import { useId } from 'react';
 
-import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
-import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { IconSize } from '@/components/ui/icon/icon-size';
 import { useDialog } from '@/components/ui/modal/use-dialog';
+import { cn } from '@/lib/cn';
+
+const DEFAULT_CLOSE_ICON = <span aria-hidden="true">×</span>;
 
 function Modal({
   children,
+  className,
+  closeClassName,
+  closeIcon = DEFAULT_CLOSE_ICON,
   closeLabel,
+  contentClassName,
   descriptionId,
-  icon,
+  headerClassName,
   isOpen,
+  lockScroll,
   onClose,
+  onClosed,
+  opener,
   title,
+  titleClassName,
 }) {
   const titleId = useId();
   const {
@@ -26,36 +34,39 @@ function Modal({
     handleKeyDown,
     handlePointerCancel,
     handlePointerDown,
-  } = useDialog({ isOpen, onClose });
+  } = useDialog({ isOpen, lockScroll, onClose, opener });
 
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      className="m-auto w-full max-w-lg border-0 bg-white p-0 text-foreground shadow-floating [--focus-ring-color:var(--color-primary)] backdrop:bg-backdrop"
+      className={cn('w-full max-w-lg border p-0', className)}
       onCancel={handleCancel}
       onClick={handleBackdropClick}
+      onClose={onClosed}
       onKeyDown={handleKeyDown}
       onPointerCancel={handlePointerCancel}
       onPointerDown={handlePointerDown}
     >
-      <div className="flex flex-col gap-layout-24 p-layout-32">
-        <div className="flex items-start justify-between gap-layout-16">
-          <div className="flex items-center gap-layout-16">
-            {icon}
-            <h2 id={titleId} className="text-panel-title text-foreground">
-              {title}
-            </h2>
-          </div>
+      <div className={cn('flex flex-col gap-4 p-6', contentClassName)}>
+        <div
+          className={cn(
+            'flex items-start justify-between gap-4',
+            headerClassName
+          )}
+        >
+          <h2 id={titleId} className={titleClassName}>
+            {title}
+          </h2>
           <Button
             variant={ButtonVariant.ICON}
+            className={closeClassName}
             data-modal-close
-            className="shrink-0 bg-white hover:not-disabled:border-primary hover:not-disabled:bg-white hover:not-disabled:text-primary"
             aria-label={closeLabel}
             onClick={onClose}
           >
-            <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_20} />
+            {closeIcon}
           </Button>
         </div>
         {children}

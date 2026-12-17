@@ -18,6 +18,18 @@ import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
 import { requireEntry } from '@/lib/helpers/require-entry';
 
+const DIALOG_CLASS =
+  'm-auto border-0 bg-white text-foreground shadow-floating [--focus-ring-color:var(--color-primary)] backdrop:bg-overlay';
+const CONTENT_CLASS = 'gap-layout-24 p-layout-32';
+const HEADER_CLASS = 'gap-layout-16';
+const TITLE_CLASS =
+  'flex items-center gap-layout-16 text-panel-title text-foreground';
+const CLOSE_CLASS =
+  'shrink-0 bg-white hover:not-disabled:border-primary hover:not-disabled:bg-white hover:not-disabled:text-primary';
+const CLOSE_ICON = (
+  <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_20} />
+);
+
 const TONE_STYLES = {
   [ConfirmDialogTone.ERROR]: {
     icon: AdminIconName.CIRCLE_ALERT,
@@ -70,12 +82,22 @@ function ConfirmDialog({
 
   return (
     <Modal
+      className={DIALOG_CLASS}
+      closeClassName={CLOSE_CLASS}
+      closeIcon={CLOSE_ICON}
       closeLabel={translateShell('closeDialog')}
+      contentClassName={CONTENT_CLASS}
       descriptionId={descriptionId}
-      icon={toneIcon}
+      headerClassName={HEADER_CLASS}
       isOpen={isOpen}
       onClose={onClose}
-      title={title}
+      title={
+        <>
+          {toneIcon}
+          {title}
+        </>
+      }
+      titleClassName={TITLE_CLASS}
     >
       <div
         id={descriptionId}

@@ -1,53 +1,128 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 
 import { LeadForm } from '@/components/forms/lead-form/lead-form';
-import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { RevealLine } from '@/components/home/shared/reveal-line';
+import { SectionLabel } from '@/components/home/shared/section-label';
+import { SiteMap } from '@/components/home/shared/site-map/site-map';
+import {
+  SITE_MAP_LABEL_KEYS,
+  SITE_MAP_URL,
+} from '@/components/home/shared/site-map/site-map-data';
 import { SitePhone } from '@/components/layout/shared/site-phone';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
+import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Section } from '@/components/ui/section/section';
+import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { SectionSurface } from '@/components/ui/section/section-surface';
+import { cn } from '@/lib/cn';
 
 import { CONTACTS_BLOCK_NUMBER } from './contacts-data';
+import { ContactsDiagram } from './contacts-diagram';
+
+import styles from './contacts.module.css';
+
+const MAP_LINK_ID = 'contacts-map-link';
 
 async function Contacts() {
-  const translate = await getTranslations('Landing.contacts');
-  const messages = await getMessages();
-  const errorMessages = messages.Errors;
-  const landingMessages = messages.Landing;
+  const [t, mapTranslations, messages, locale] = await Promise.all([
+    getTranslations('Landing.contacts'),
+    getTranslations('Landing.location.map'),
+    getMessages(),
+    getLocale(),
+  ]);
   const formMessages = {
-    Errors: errorMessages,
-    Landing: { contacts: { form: landingMessages.contacts.form } },
+    Errors: messages.Errors,
+    Landing: { contacts: { form: messages.Landing.contacts.form } },
   };
+  const mapLabels = Object.fromEntries(
+    SITE_MAP_LABEL_KEYS.map(key => [key, mapTranslations(key)])
+  );
+  mapLabels.interactiveLabel = t('map.interactiveLabel');
 
   return (
     <Section
       id="contacts"
       titleId="contacts-title"
+      spacing={SectionSpacing.NONE}
       surface={SectionSurface.PRIMARY}
+      className={cn('grid lg:grid-cols-2', styles.section)}
     >
-      <RevealBlock>
-        {CONTACTS_BLOCK_NUMBER} {translate('label')}
-      </RevealBlock>
-      <Heading2 id="contacts-title">
-        <RevealLine>{translate('title')}</RevealLine>
-      </Heading2>
-      <SitePhone className="underline" />
-      <RevealBlock as="dl">
-        <dt>{translate('address.label')}</dt>
-        <dd>{translate('address.value')}</dd>
-        <dt>{translate('hours.label')}</dt>
-        <dd>
-          {translate('hours.weekdays')}
-          <br />
-          {translate('hours.weekends')}
-        </dd>
-      </RevealBlock>
-      <div data-slot="contacts-map" />
-      <NextIntlClientProvider messages={formMessages}>
-        <LeadForm />
-      </NextIntlClientProvider>
+      <div className="flex min-w-0 flex-col">
+        <SectionLabel className={styles.label} number={CONTACTS_BLOCK_NUMBER}>
+          <span>{t('label')}</span>
+        </SectionLabel>
+        <Heading2 id="contacts-title">
+          <RevealLine>{t('title')}</RevealLine>
+        </Heading2>
+        <SitePhone
+          className={cn(
+            'self-start text-contact-phone tabular-nums',
+            styles.phone
+          )}
+          data-track="phone_click"
+        />
+        <dl className={cn('grid border-bs border-line', styles.details)}>
+          <div>
+            <dt className={cn('text-label uppercase', styles.detailLabel)}>
+              {t('address.label')}
+            </dt>
+            <dd className="mt-layout-6 text-body-small">
+              {t('address.value')}
+            </dd>
+          </div>
+          <div>
+            <dt className={cn('text-label uppercase', styles.detailLabel)}>
+              {t('hours.label')}
+            </dt>
+            <dd className="mt-layout-6 text-body-small">
+              {t('hours.weekdays')}
+              <br />
+              {t('hours.weekends')}
+            </dd>
+          </div>
+        </dl>
+        <figure className={styles.mapFigure}>
+          <SiteMap
+            className="aspect-4/3 border border-line"
+            fallbackFocusId={MAP_LINK_ID}
+            flat
+            labels={mapLabels}
+            locale={locale}
+          >
+            <ContactsDiagram
+              labels={{
+                diagramLabel: t('map.diagramLabel'),
+                antonovychaStreet: t('map.antonovychaStreet'),
+                velykaVasylkivskaStreet: t('map.velykaVasylkivskaStreet'),
+                buildingName: t('map.buildingName'),
+              }}
+            />
+          </SiteMap>
+          <figcaption className={styles.mapCaption}>
+            <LinkButton
+              className={styles.mapLink}
+              href={SITE_MAP_URL}
+              id={MAP_LINK_ID}
+              hasArrow
+              variant={ButtonVariant.TEXT}
+            >
+              {t('map.openGoogleMaps')}
+            </LinkButton>
+          </figcaption>
+        </figure>
+      </div>
+      <div
+        className={cn(
+          'min-w-0 border-x border-bs border-foreground',
+          styles.formFrame
+        )}
+      >
+        <NextIntlClientProvider messages={formMessages}>
+          <LeadForm />
+        </NextIntlClientProvider>
+      </div>
     </Section>
   );
 }

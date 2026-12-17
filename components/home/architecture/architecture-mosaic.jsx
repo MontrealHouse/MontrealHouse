@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
+import { CountUp } from '@/components/home/shared/count-up';
 import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { Icon } from '@/components/ui/icon/icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { cn } from '@/lib/cn';
 
-import { ArchitectureCountUp } from './architecture-count-up';
 import { ARCHITECTURE_MOSAIC } from './architecture-data';
 
 import styles from './architecture.module.css';
@@ -39,7 +39,7 @@ function FigureTile({ tile, translate }) {
       <div className="grid gap-layout-8">
         <p className="text-number whitespace-nowrap tabular-nums">
           {typeof tile.value === 'number' ? (
-            <ArchitectureCountUp value={tile.value} />
+            <CountUp value={tile.value} />
           ) : (
             tile.value
           )}
