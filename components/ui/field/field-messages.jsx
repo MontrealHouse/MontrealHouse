@@ -12,14 +12,14 @@ function FieldMessages({
   const errorRole = isErrorSpaceReserved ? undefined : 'alert';
   const errorLive = isErrorSpaceReserved ? 'polite' : undefined;
   const errorClassName = cn(
-    'flex items-center gap-layout-8 text-fine text-foreground',
-    isErrorSpaceReserved && 'min-h-6'
+    'mt-layout-4 flex items-center gap-layout-8 text-fine text-foreground',
+    isErrorSpaceReserved && 'min-h-lh'
   );
 
   return (
     <>
       {helperText ? (
-        <p id={helperId} className="text-fine text-muted">
+        <p id={helperId} className="mt-layout-8 text-fine text-muted">
           {helperText}
         </p>
       ) : null}

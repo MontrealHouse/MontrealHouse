@@ -40,11 +40,11 @@ function FieldFrame({
   }
 
   return (
-    <div className={cn('flex flex-col gap-layout-8', className)}>
+    <div className={cn('flex flex-col', className)}>
       <div
         className={cn(
           'flex flex-wrap items-baseline justify-between gap-layout-12',
-          isLabelHidden && 'sr-only'
+          isLabelHidden ? 'sr-only' : 'mb-layout-8'
         )}
       >
         <FieldLabel

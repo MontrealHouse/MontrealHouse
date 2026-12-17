@@ -28,7 +28,7 @@ function CheckboxFormField({
   }
 
   return (
-    <div key={key} className="flex flex-col gap-1">
+    <div key={key} className="flex flex-col">
       <Checkbox {...inputProps} description={description} label={label} />
       <FieldMessages id={field.id} errorText={errorText} isErrorSpaceReserved />
     </div>

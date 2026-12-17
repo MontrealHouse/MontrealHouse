@@ -44,7 +44,7 @@ function MediaCard({
           </div>
         </div>
         {children ? (
-          <div hidden={!isOpen} className="flex flex-col gap-layout-12">
+          <div hidden={!isOpen} className="flex flex-col gap-layout-8">
             {children}
           </div>
         ) : null}
