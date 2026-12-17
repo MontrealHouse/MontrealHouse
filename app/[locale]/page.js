@@ -14,22 +14,12 @@ import { Parking } from '@/components/home/parking/parking';
 import { Reveal } from '@/components/home/shared/reveal';
 import { Terms } from '@/components/home/terms/terms';
 import { Terraces } from '@/components/home/terraces/terraces';
-import { getPathname } from '@/lib/i18n/navigation';
-import { routing } from '@/lib/i18n/routing';
+import { toLanguageAlternates } from '@/lib/i18n/site-url';
 
-const DEFAULT_SITE_URL = 'https://montreal.ua';
-const siteOrigin = new URL(process.env.SITE_URL || DEFAULT_SITE_URL).origin;
-const languages = Object.fromEntries(
-  routing.locales.map(locale => [
-    locale,
-    new URL(getPathname({ href: '/', locale }), siteOrigin).href,
-  ])
-);
+const HOME_PATH = '/';
 
 export const metadata = {
-  alternates: {
-    languages: { ...languages, 'x-default': languages[routing.defaultLocale] },
-  },
+  alternates: { languages: toLanguageAlternates(HOME_PATH) },
 };
 
 export default function Home() {

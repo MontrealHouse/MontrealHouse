@@ -25,7 +25,7 @@ import styles from './contacts.module.css';
 
 const MAP_LINK_ID = 'contacts-map-link';
 
-async function Contacts() {
+async function Contacts({ hasMap = true }) {
   const [t, mapTranslations, messages, locale] = await Promise.all([
     getTranslations('Landing.contacts'),
     getTranslations('Landing.location.map'),
@@ -83,35 +83,37 @@ async function Contacts() {
             </dd>
           </div>
         </dl>
-        <figure className={styles.mapFigure}>
-          <SiteMap
-            className="aspect-4/3 border border-line"
-            fallbackFocusId={MAP_LINK_ID}
-            flat
-            labels={mapLabels}
-            locale={locale}
-          >
-            <ContactsDiagram
-              labels={{
-                diagramLabel: t('map.diagramLabel'),
-                antonovychaStreet: t('map.antonovychaStreet'),
-                velykaVasylkivskaStreet: t('map.velykaVasylkivskaStreet'),
-                buildingName: t('map.buildingName'),
-              }}
-            />
-          </SiteMap>
-          <figcaption className={styles.mapCaption}>
-            <LinkButton
-              className={styles.mapLink}
-              href={SITE_MAP_URL}
-              id={MAP_LINK_ID}
-              hasArrow
-              variant={ButtonVariant.TEXT}
+        {hasMap ? (
+          <figure className={styles.mapFigure}>
+            <SiteMap
+              className="aspect-4/3 border border-line"
+              fallbackFocusId={MAP_LINK_ID}
+              flat
+              labels={mapLabels}
+              locale={locale}
             >
-              {t('map.openGoogleMaps')}
-            </LinkButton>
-          </figcaption>
-        </figure>
+              <ContactsDiagram
+                labels={{
+                  diagramLabel: t('map.diagramLabel'),
+                  antonovychaStreet: t('map.antonovychaStreet'),
+                  velykaVasylkivskaStreet: t('map.velykaVasylkivskaStreet'),
+                  buildingName: t('map.buildingName'),
+                }}
+              />
+            </SiteMap>
+            <figcaption className={styles.mapCaption}>
+              <LinkButton
+                className={styles.mapLink}
+                href={SITE_MAP_URL}
+                id={MAP_LINK_ID}
+                hasArrow
+                variant={ButtonVariant.TEXT}
+              >
+                {t('map.openGoogleMaps')}
+              </LinkButton>
+            </figcaption>
+          </figure>
+        ) : null}
       </div>
       <div
         className={cn(

@@ -411,6 +411,22 @@
       "imageAlt": "Тераса на даху Montreal House увечері, пара дивиться на вогні Києва"
     }
   },
+  "News": {
+    "breadcrumbs": {
+      "label": "Шлях",
+      "home": "Головна"
+    },
+    "photos": "Фотографії",
+    "openPhoto": "Відкрити фото: {alt}",
+    "requestCall": "Замовити дзвінок",
+    "share": "Поділитися у Facebook",
+    "more": "Інші новини",
+    "lightbox": {
+      "previous": "Попереднє фото",
+      "next": "Наступне фото",
+      "close": "Закрити"
+    }
+  },
   "Errors": {
     "unexpected": "Щось пішло не так",
     "retry": "Спробувати ще раз",

@@ -4,7 +4,9 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import { SiteFooter } from '@/components/layout/site-footer/site-footer';
 import { SiteHeader } from '@/components/layout/site-header/site-header';
 import { VisitEntryRecorder } from '@/components/layout/visit-entry-recorder';
+import { MediaConfigProvider } from '@/components/ui/media-image/media-config-provider';
 import { interTight } from '@/lib/fonts';
+import { getMediaConfig } from '@/lib/media/media-delivery';
 
 async function SiteShell({ children, language }) {
   const { Common, Errors } = await getMessages({ locale: language.code });
@@ -31,7 +33,9 @@ async function SiteShell({ children, language }) {
             {translate('skipToContent')}
           </a>
           <SiteHeader />
-          {children}
+          <MediaConfigProvider config={getMediaConfig()}>
+            {children}
+          </MediaConfigProvider>
           <SiteFooter />
           <VisitEntryRecorder />
         </NextIntlClientProvider>

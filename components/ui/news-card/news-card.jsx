@@ -1,0 +1,44 @@
+import { MediaImage } from '@/components/ui/media-image/media-image';
+import { NewsMeta } from '@/components/ui/news-meta/news-meta';
+import { cn } from '@/lib/cn';
+import { Link } from '@/lib/i18n/navigation';
+import { toNewsHref } from '@/lib/news/news-href';
+
+function NewsCard({ className, imageClassName, locale, news, sizes }) {
+  return (
+    <Link
+      href={toNewsHref(news.slug)}
+      className={cn('group grid content-start gap-layout-12', className)}
+    >
+      <span
+        className={cn(
+          'relative block aspect-4/3 overflow-hidden bg-brown',
+          imageClassName
+        )}
+      >
+        {news.cover ? (
+          <MediaImage
+            image={news.cover.image}
+            alt=""
+            fill
+            sizes={sizes}
+            className="object-cover transition-opacity duration-spatial ease-smooth group-hover:opacity-85"
+          />
+        ) : null}
+      </span>
+      <span className="grid content-start gap-layout-12">
+        <NewsMeta
+          locale={locale}
+          publishedOn={news.publishedOn}
+          typeName={news.typeName}
+          dateClassName="text-label uppercase"
+        />
+        <span className="text-card-title decoration-1 underline-offset-4 group-hover:underline group-focus-visible:underline">
+          {news.title}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+export { NewsCard };
