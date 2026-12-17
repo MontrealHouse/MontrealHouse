@@ -11,6 +11,7 @@ import { focusTableResultCount } from '@/components/admin/ui/table/table-result-
 import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { AdminMessages } from '@/lib/admin/messages';
+import { cn } from '@/lib/cn';
 import { ErrorCode } from '@/lib/errors/error-code';
 
 const ERRORS_NAMESPACE = 'Errors';
@@ -23,7 +24,7 @@ const renderDeleteAlert = (errorCode, { errorsT, onReload, t }) => {
         <p>{t('deleteConflictText')}</p>
         <button
           type="button"
-          className={`${TEXT_ACTION_CLASSES} self-start`}
+          className={cn(TEXT_ACTION_CLASSES, 'self-start')}
           onClick={onReload}
         >
           {t('reloadList')}

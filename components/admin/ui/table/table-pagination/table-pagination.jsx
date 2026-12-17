@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { getTableHref } from '@/components/admin/ui/table/table-href';
 import { PageNumberLink } from '@/components/admin/ui/table/table-pagination/page-number-link';
+import { PaginationFocus } from '@/components/admin/ui/table/table-pagination/pagination-focus';
 import { getPaginationItems } from '@/components/admin/ui/table/table-pagination/pagination-items';
 import { PreviousNextLink } from '@/components/admin/ui/table/table-pagination/previous-next-link';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
@@ -25,6 +26,7 @@ async function TablePagination({ basePath, pageCount, query }) {
 
   return (
     <nav aria-label={t('pagination')} className="flex justify-end">
+      <PaginationFocus key={page} />
       <ul className="flex flex-wrap items-center gap-layout-8">
         <li>
           <PreviousNextLink

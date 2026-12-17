@@ -8,8 +8,8 @@ import { FormSection } from '@/components/admin/ui/form-section';
 import { getSavedDates } from '@/components/admin/ui/get-saved-dates';
 import { LocaleTextFields } from '@/components/admin/ui/locale-text-fields';
 import { SavePanel } from '@/components/admin/ui/save-panel';
+import { getSaveResultKey } from '@/components/admin/ui/save-result-key';
 import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
-import { useSaveResult } from '@/components/admin/ui/use-save-result';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
@@ -44,7 +44,11 @@ function NewsTypeForm({ action, record = null }) {
     lastResult: state?.submission ?? null,
   });
   const nameFields = fields[CatalogField.NAMES].getFieldset();
-  const { handleChange, resultKey } = useSaveResult({ isEditing, state });
+  const resultKey = getSaveResultKey({
+    isDirty: form.dirty,
+    isEditing,
+    state,
+  });
   const newNote = isEditing ? null : translate('panel.newNote');
   const resultText = resultKey ? translate(resultKey) : null;
   const dates = isEditing
@@ -64,7 +68,6 @@ function NewsTypeForm({ action, record = null }) {
         {...formProps}
         action={formAction}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
-        onChange={handleChange}
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
         {isEditing ? <HiddenFormField field={fields[CatalogField.ID]} /> : null}

@@ -1,12 +1,16 @@
+'use client';
+
 import Link from 'next/link';
 
 import { OUTLINE_ACTION_CLASS } from '@/components/admin/ui/action-classes';
+import { requestResultCountFocus } from '@/components/admin/ui/table/table-filter-list/filter-focus';
 import { getButtonClasses } from '@/components/ui/button/button-classes';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { cn } from '@/lib/cn';
 
 const PAGE_LINK_CLASSES = 'min-w-layout-44 justify-center px-layout-8';
-const OTHER_PAGE_CLASSES = `${PAGE_LINK_CLASSES} ${OUTLINE_ACTION_CLASS}`;
+const OTHER_PAGE_CLASSES = cn(PAGE_LINK_CLASSES, OUTLINE_ACTION_CLASS);
 
 function PageNumberLink({ href, isCurrent, label, number }) {
   const ariaCurrent = isCurrent ? 'page' : undefined;
@@ -23,6 +27,7 @@ function PageNumberLink({ href, isCurrent, label, number }) {
         size: ButtonSize.SMALL,
         variant,
       })}
+      onClick={requestResultCountFocus}
     >
       {number}
     </Link>

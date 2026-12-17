@@ -11,9 +11,9 @@ import { MediaListField } from '@/components/admin/ui/media/media-list-field/med
 import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
 import { RichTextBodyField } from '@/components/admin/ui/rich-text-editor/rich-text-body-field';
 import { SavePanel } from '@/components/admin/ui/save-panel';
+import { getSaveResultKey } from '@/components/admin/ui/save-result-key';
 import { useUnsavedChangesWarning } from '@/components/admin/ui/unsaved-changes/use-unsaved-changes-warning';
 import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
-import { useSaveResult } from '@/components/admin/ui/use-save-result';
 import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
@@ -77,7 +77,11 @@ function NewsForm({
   const savedMedia = isEditing
     ? currentRecord.content[NewsField.MEDIA]
     : NO_MEDIA;
-  const { handleChange, resultKey } = useSaveResult({ isEditing, state });
+  const resultKey = getSaveResultKey({
+    isDirty: form.dirty,
+    isEditing,
+    state,
+  });
   const uploadingNote = isUploading ? translate('panel.uploading') : null;
   const resultText = resultKey && !isUploading ? translate(resultKey) : null;
   const dates = isEditing
@@ -92,7 +96,6 @@ function NewsForm({
         {...formProps}
         action={formAction}
         className="flex min-w-0 flex-1 flex-col gap-layout-32"
-        onChange={handleChange}
       >
         <FormErrorAlert errorCode={form.errors?.[0]} />
         {isEditing ? (

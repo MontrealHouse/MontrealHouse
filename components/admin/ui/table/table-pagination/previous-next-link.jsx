@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 
+import { requestResultCountFocus } from '@/components/admin/ui/table/table-filter-list/filter-focus';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { Button } from '@/components/ui/button/button';
 import { getButtonClasses } from '@/components/ui/button/button-classes';
@@ -32,6 +35,7 @@ function PreviousNextLink({ href, icon, label }) {
         className: PREVIOUS_NEXT_CLASSES,
         variant: ButtonVariant.ICON,
       })}
+      onClick={requestResultCountFocus}
     >
       {iconElement}
     </Link>

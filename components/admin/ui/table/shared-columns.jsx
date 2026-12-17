@@ -15,7 +15,7 @@ const renderTitle = ({ href, text }) => (
     href={href}
     className="inline-flex items-center gap-layout-8 text-functional text-foreground transition-colors duration-control ease-smooth hover:text-primary"
   >
-    <span title={text} className="line-clamp-2">
+    <span title={text} className="line-clamp-2 wrap-anywhere">
       {text}
     </span>
     <AdminIcon

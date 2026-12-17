@@ -1,6 +1,7 @@
 import { getButtonClasses } from '@/components/ui/button/button-classes';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { cn } from '@/lib/cn';
 
 const PRIMARY_ACTION_CLASS =
   'border-primary bg-primary text-on-primary before:bg-foreground hover:not-disabled:border-foreground hover:not-disabled:text-on-primary focus-visible:border-foreground focus-visible:text-on-primary';
@@ -11,7 +12,10 @@ const DESTRUCTIVE_ACTION_CLASS =
 const UNAVAILABLE_ICON_ACTION_CLASS =
   'aria-disabled:cursor-default aria-disabled:opacity-45 aria-disabled:hover:border-line aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground';
 
-const DESTRUCTIVE_ICON_ACTION_CLASS = `hover:not-disabled:border-error hover:not-disabled:bg-white hover:not-disabled:text-error focus-visible:border-error focus-visible:text-error ${UNAVAILABLE_ICON_ACTION_CLASS}`;
+const DESTRUCTIVE_ICON_ACTION_CLASS = cn(
+  'hover:not-disabled:border-error hover:not-disabled:bg-white hover:not-disabled:text-error focus-visible:border-error focus-visible:text-error',
+  UNAVAILABLE_ICON_ACTION_CLASS
+);
 
 const OUTLINE_ACTION_CLASS =
   'border-line bg-white text-foreground before:bg-transparent hover:not-disabled:border-primary hover:not-disabled:text-foreground focus-visible:border-primary focus-visible:text-foreground';

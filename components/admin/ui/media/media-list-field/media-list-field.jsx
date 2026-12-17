@@ -196,7 +196,7 @@ function MediaListField({
               <Button
                 variant={ButtonVariant.OUTLINE}
                 size={ButtonSize.SMALL}
-                className={`${OUTLINE_ACTION_CLASS} group`}
+                className={cn(OUTLINE_ACTION_CLASS, 'group')}
                 aria-expanded={hasOpen}
                 aria-label={collapseAllLabel}
                 onClick={handleCollapseAll}
