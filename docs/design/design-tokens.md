@@ -138,6 +138,7 @@ One class, a value that changes with the screen (redefined in `:root` under the 
 | `--spacing-admin-link-field` | 420 px | The width of the link field of the rich text editor |
 | `--spacing-admin-search` | 480 px | The maximum width of the search field above an admin table at wide screens; at 768 and 375 it takes the full width. The value of the previous project, chosen by the developer on 16 Dec 2026; to be checked against the frames 05–06 |
 | `--spacing-admin-filter` | 168 px | The width of a filter select under the search of an admin table; the filters wrap at narrow screens. The value of the previous project, chosen by the developer on 16 Dec 2026; to be checked against the frames 05–06 |
+| `--spacing-admin-sign-in` | 448 px | The width of the sign-in column (frame 07). The previous `max-w-md` kept as a token, chosen by the developer on 17 Dec 2026; the Figma variable `spacing/admin-sign-in` |
 
 ### Icon sizes
 

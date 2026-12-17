@@ -29,7 +29,7 @@ Only `superadmin` sees "Облікові записи" (`Permission.MANAGE_ACCOU
 
 | Area | Content |
 | --- | --- |
-| Page header | "Облікові записи" + "Хто входить в адмінку і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері."; link styled as the primary button "Новий обліковий запис" with the `plus` icon → `/admin/accounts/new` |
+| Page header | "Облікові записи" + "Хто входить до панелі керування і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері."; link styled as the primary button "Новий обліковий запис" with the `plus` icon → `/admin/accounts/new` |
 | Result count | "3 облікові записи" — `role="status"`, re-announced after a create (the list is where a create lands) |
 | Table | every account in `createdAt` order; no search, no sort, no pagination — a few rows for years |
 
@@ -55,7 +55,7 @@ The layout of the admin catalog forms: `BackLink` "Облікові записи
 | Електронна пошта | `Input`, required ("Обов'язкове"), `type="email"`, `autoComplete="off"`; trimmed and lower-cased on the server |
 | Роль | `Input` in the disabled look, value "Маркетинг", not a form control (the server sets `AdminRole.MARKETING`); helper "Суперадміна створює адміністратор сервера." |
 | Пароль для першого входу | `Input`, required, `type="password"`, `autoComplete="new-password"`, helper "Від {passwordMin} до {passwordMax} символів."; never echoed back by the action (`hideFields`) |
-| Активний — може входити в адмінку | `Checkbox`, checked by default |
+| Активний — може входити до панелі керування | `Checkbox`, checked by default |
 
 Card description: "Адреса електронної пошти — це логін. Пароль задається тут і скидається на сторінці запису."
 
@@ -74,7 +74,7 @@ Title "Редагування облікового запису", the e-mail und
 | Електронна пошта | `Input` disabled, the e-mail; helper "Лише для читання." — the e-mail never changes (it is the sign-in and the audit key) |
 | Роль | as on create: "Маркетинг", not a control |
 | Скинути пароль | `Input`, optional ("Необов'язкове"), `type="password"`, `autoComplete="new-password"`, empty by default; helper "Введіть новий пароль, щоб скинути старий; порожнє поле нічого не змінює. Від {passwordMin} до {passwordMax} символів." An empty value is normalised to "absent" by the schema (never `""`); a value is validated as on create, hashed, and every session of the account is deleted in the same transaction |
-| Активний — може входити в адмінку | `Checkbox`; description "Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений." Unchecking and saving deletes the sessions in the same transaction |
+| Активний — може входити до панелі керування | `Checkbox`; description "Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений." Unchecking and saving deletes the sessions in the same transaction |
 
 Panel: after a save, the status note in the success colour — "Збережено" + "Зміни вже діють." (`role="status"`, replaces the info note); `Button` secondary "Зберегти"; "Створено" and "Останній вхід" (date only for Створено; "Ще не входив" when null). The page stays after Save.
 
@@ -107,7 +107,7 @@ New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові з
 
 | Key | Text |
 | --- | --- |
-| `Admin.accounts.title` / `.description` | Облікові записи / Хто входить в адмінку і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері. |
+| `Admin.accounts.title` / `.description` | Облікові записи / Хто входить до панелі керування і що може робити. Суперадмін керує записами маркетингу; записи суперадмінів змінюються лише на сервері. |
 | `Admin.accounts.newAccount` | Новий обліковий запис |
 | `Admin.accounts.count` | {count, plural, one {# обліковий запис} few {# облікові записи} other {# облікових записів}} |
 | `Admin.accounts.columns.email` / `.role` / `.status` / `.lastLogin` | E-mail / Роль / Стан / Останній вхід |
@@ -123,7 +123,7 @@ New strings for `messages/uk.json`. `Admin.shell.accounts` ("Облікові з
 | `Admin.accounts.fields.role` / `.roleHint` | Роль / Суперадміна створює адміністратор сервера. |
 | `Admin.accounts.fields.firstPassword` / `.firstPasswordHint` | Пароль для першого входу / Від {passwordMin} до {passwordMax} символів. |
 | `Admin.accounts.fields.resetPassword` / `.resetPasswordHint` | Скинути пароль / Введіть новий пароль, щоб скинути старий; порожнє поле нічого не змінює. Від {passwordMin} до {passwordMax} символів. |
-| `Admin.accounts.fields.isActive` / `.isActiveHint` | Активний — може входити в адмінку / Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений. |
+| `Admin.accounts.fields.isActive` / `.isActiveHint` | Активний — може входити до панелі керування / Зняли й зберегли — людина одразу втрачає вхід; запис лишається в списку як вимкнений. |
 | `Admin.accounts.fields.required` / `.optional` | Обов'язкове / Необов'язкове |
 | `Admin.accounts.panel.title` / `.newNote` | Обліковий запис / Після збереження відкриється сторінка нового запису. |
 | `Admin.accounts.panel.saved` / `.savedNote` | Збережено / Зміни вже діють. |
