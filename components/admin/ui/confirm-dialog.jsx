@@ -18,6 +18,7 @@ import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
 import { requireEntry } from '@/lib/helpers/require-entry';
 
+const FIRST_CHOICE_INDEX = 0;
 const DIALOG_CLASS =
   'm-auto border-0 bg-white text-foreground shadow-floating [--focus-ring-color:var(--color-primary)] backdrop:bg-overlay';
 const CONTENT_CLASS = 'gap-layout-24 p-layout-32';
@@ -51,6 +52,7 @@ const TONE_STYLES = {
 function ConfirmDialog({
   alert,
   children,
+  choices = null,
   confirmLabel,
   entityLabel,
   formId,
@@ -80,6 +82,45 @@ function ConfirmDialog({
     </span>
   );
 
+  const cancelButton = (
+    <Button
+      variant={ButtonVariant.OUTLINE}
+      size={ButtonSize.SMALL}
+      className={OUTLINE_ACTION_CLASS}
+      data-modal-initial-focus
+      onClick={onClose}
+    >
+      {translateConfirm('cancel')}
+    </Button>
+  );
+  const confirmButtons = (choices ?? [{ label: confirmLabel }]).map(
+    ({ label, name, value }, index) => {
+      const isFirst = index === FIRST_CHOICE_INDEX;
+      const variant = isFirst ? ButtonVariant.SOLID : ButtonVariant.OUTLINE;
+      const actionClass = isFirst
+        ? toneStyle.confirmClassName
+        : OUTLINE_ACTION_CLASS;
+
+      return (
+        <Button
+          key={label}
+          type={confirmType}
+          form={formId}
+          name={name}
+          value={value}
+          variant={variant}
+          size={ButtonSize.SMALL}
+          className={actionClass}
+          disabled={isConfirmUnavailable}
+          isPending={isConfirmPending}
+          onClick={onConfirm}
+        >
+          {label}
+        </Button>
+      );
+    }
+  );
+
   return (
     <Modal
       className={DIALOG_CLASS}
@@ -107,29 +148,17 @@ function ConfirmDialog({
         {children}
       </div>
       {alert}
-      <div className="flex flex-wrap justify-end gap-layout-12">
-        <Button
-          variant={ButtonVariant.OUTLINE}
-          size={ButtonSize.SMALL}
-          className={OUTLINE_ACTION_CLASS}
-          data-modal-initial-focus
-          onClick={onClose}
-        >
-          {translateConfirm('cancel')}
-        </Button>
-        <Button
-          type={confirmType}
-          form={formId}
-          variant={ButtonVariant.SOLID}
-          size={ButtonSize.SMALL}
-          className={toneStyle.confirmClassName}
-          disabled={isConfirmUnavailable}
-          isPending={isConfirmPending}
-          onClick={onConfirm}
-        >
-          {confirmLabel}
-        </Button>
-      </div>
+      {choices ? (
+        <div className="flex flex-col gap-layout-12">
+          {confirmButtons}
+          {cancelButton}
+        </div>
+      ) : (
+        <div className="flex flex-wrap justify-end gap-layout-12">
+          {cancelButton}
+          {confirmButtons}
+        </div>
+      )}
     </Modal>
   );
 }

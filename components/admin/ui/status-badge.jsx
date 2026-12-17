@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge/badge';
 import { BadgeVariant } from '@/components/ui/badge/badge-variant';
@@ -10,8 +10,8 @@ const STATUS_LABEL_KEYS = {
   [PublishStatus.PUBLISHED]: 'status.published',
 };
 
-async function StatusBadge({ status }) {
-  const translate = await getTranslations(AdminMessages.TABLE);
+function StatusBadge({ status }) {
+  const translate = useTranslations(AdminMessages.TABLE.namespace);
 
   return (
     <Badge variant={BadgeVariant.NEUTRAL}>

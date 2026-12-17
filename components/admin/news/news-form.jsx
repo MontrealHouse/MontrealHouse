@@ -1,27 +1,21 @@
 'use client';
 
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { NewsDetailsFields } from '@/components/admin/news/news-details-fields';
-import { getSaveResultKey } from '@/components/admin/ui/get-save-result-key';
-import { getSavedDates } from '@/components/admin/ui/get-saved-dates';
 import { TranslationFields } from '@/components/admin/ui/locale-tabs/translation-fields';
 import { MediaListField } from '@/components/admin/ui/media/media-list-field/media-list-field';
-import { useUploadStatus } from '@/components/admin/ui/media/use-upload-status';
-import { RecordForm } from '@/components/admin/ui/record-form';
+import { PublicationForm } from '@/components/admin/ui/publication-form/publication-form';
 import { RichTextBodyField } from '@/components/admin/ui/rich-text-editor/rich-text-body-field';
-import { SaveConflict } from '@/components/admin/ui/save-conflict';
-import { SavePanel } from '@/components/admin/ui/save-panel';
-import { useFailedSubmits } from '@/components/admin/ui/use-failed-submits';
-import { useRecordForm } from '@/components/admin/ui/use-record-form';
-import { HiddenFormField } from '@/components/ui/form/hidden-form-field';
 import { AdminMessages } from '@/lib/admin/messages';
 import { getAdminNewsPath } from '@/lib/admin/routes';
+import { defaultLocale } from '@/lib/i18n/locales';
 import { UploadFolder } from '@/lib/media/upload-folder';
 import { MAX_NEWS_MEDIA_ITEMS } from '@/lib/validation/media/media-limits';
 import { NewsField } from '@/lib/validation/news/news-field';
 import {
   newsFormSchema,
+  newsPublishSchema,
   newsTranslationPublishSchema,
   newsUpdateSchema,
 } from '@/lib/validation/news/news-form-schema';
@@ -54,111 +48,82 @@ const toDefaultValue = (record, defaultPublishedOn) =>
       }
     : { [NewsField.PUBLISHED_ON]: defaultPublishedOn };
 
+const findDefaultTitle = record =>
+  record.content[NewsField.TRANSLATIONS][defaultLocale]?.[
+    NewsTranslationField.TITLE
+  ];
+
 function NewsForm({
-  action,
+  actions,
   canManageTypes,
   defaultPublishedOn = null,
   record = null,
   typeOptions,
 }) {
   const translate = useTranslations(AdminMessages.NEWS.namespace);
-  const format = useFormatter();
-  const { isUploading, handleUploadingChange } = useUploadStatus();
-  const {
-    currentRecord,
+  const lastPublishedWarning = {
+    title: translate('confirm.lastPublishedTitle'),
+    text: translate('confirm.lastPublishedWarning'),
+  };
+
+  const isTypeIncomplete = content =>
+    typeOptions.find(option => option.value === content[NewsField.TYPE_ID])
+      ?.hasAllNames === false;
+
+  const toEntityLabel = current =>
+    translate('list.deleteEntity', {
+      title: findDefaultTitle(current) ?? translate('list.noTitle'),
+    });
+
+  const renderFields = ({
+    failedSubmit,
     fields,
     form,
-    formAction,
-    formErrorCode,
-    formProps,
-    isConflict,
-    isEditing,
-    isPending,
-    state,
-  } = useRecordForm({
-    action,
-    createSchema: newsFormSchema,
-    hasOtherChanges: isUploading,
-    record,
-    toDefaultValue: current => toDefaultValue(current, defaultPublishedOn),
-    updateSchema: newsUpdateSchema,
-  });
-  const failedSubmit = useFailedSubmits({ form, result: state });
-  const savedMedia = isEditing
-    ? currentRecord.content[NewsField.MEDIA]
-    : NO_MEDIA;
-  const conflict = isConflict ? (
-    <SaveConflict
-      currentHref={getAdminNewsPath(currentRecord.id)}
-      hasUnsavedChanges={form.dirty}
-    />
-  ) : null;
-  const resultKey = getSaveResultKey({
-    isDirty: form.dirty,
-    isEditing,
-    state,
-  });
-  const uploadingNote = isUploading ? translate('panel.uploading') : null;
-  const resultText = resultKey && !isUploading ? translate(resultKey) : null;
-  const dates = isEditing
-    ? getSavedDates({ format, record: currentRecord, translate })
-    : undefined;
+    isLocked,
+    onUploadingChange,
+    record: current,
+  }) => (
+    <>
+      <NewsDetailsFields
+        canManageTypes={canManageTypes}
+        fields={fields}
+        typeOptions={typeOptions}
+      />
+      <TranslationFields
+        failedSubmit={failedSubmit}
+        field={fields[NewsField.TRANSLATIONS]}
+        form={form}
+        messagesNamespace={AdminMessages.NEWS_FORM.namespace}
+        translationFields={TRANSLATION_FIELDS}
+        translationPublishSchema={newsTranslationPublishSchema}
+      />
+      <MediaListField
+        failedSubmit={failedSubmit}
+        field={fields[NewsField.MEDIA]}
+        folder={UploadFolder.NEWS}
+        form={form}
+        isLocked={isLocked}
+        maxItems={MAX_NEWS_MEDIA_ITEMS}
+        savedValue={current ? current.content[NewsField.MEDIA] : NO_MEDIA}
+        onUploadingChange={onUploadingChange}
+      />
+    </>
+  );
 
   return (
-    <RecordForm
-      errorCode={formErrorCode}
-      formAction={formAction}
-      formProps={formProps}
-      panel={
-        <SavePanel
-          title={translate('panel.title')}
-          formId={form.id}
-          isPending={isPending}
-          isSaveDisabled={isUploading || isConflict}
-          conflict={conflict}
-          dates={dates}
-          note={translate('panel.draft')}
-          progress={uploadingNote}
-          result={resultText}
-        />
-      }
-    >
-      {isEditing ? (
-        <>
-          <HiddenFormField field={fields[NewsField.ID]} />
-          <HiddenFormField field={fields[NewsField.VERSION]} />
-        </>
-      ) : null}
-      <fieldset
-        disabled={isPending}
-        inert={isPending}
-        className="flex min-w-0 flex-col gap-layout-32"
-      >
-        <NewsDetailsFields
-          canManageTypes={canManageTypes}
-          fields={fields}
-          typeOptions={typeOptions}
-        />
-        <TranslationFields
-          failedSubmit={failedSubmit}
-          field={fields[NewsField.TRANSLATIONS]}
-          form={form}
-          messagesNamespace={AdminMessages.NEWS_FORM.namespace}
-          translationFields={TRANSLATION_FIELDS}
-          translationPublishSchema={newsTranslationPublishSchema}
-        />
-        <MediaListField
-          failedSubmit={failedSubmit}
-          field={fields[NewsField.MEDIA]}
-          folder={UploadFolder.NEWS}
-          form={form}
-          isLocked={isPending}
-          maxItems={MAX_NEWS_MEDIA_ITEMS}
-          savedValue={savedMedia}
-          onUploadingChange={handleUploadingChange}
-        />
-      </fieldset>
-    </RecordForm>
+    <PublicationForm
+      actions={actions}
+      createSchema={newsFormSchema}
+      getHref={getAdminNewsPath}
+      isTypeIncomplete={isTypeIncomplete}
+      lastPublishedWarning={lastPublishedWarning}
+      publishSchema={newsPublishSchema}
+      record={record}
+      renderFields={renderFields}
+      toDefaultValue={current => toDefaultValue(current, defaultPublishedOn)}
+      toEntityLabel={toEntityLabel}
+      updateSchema={newsUpdateSchema}
+    />
   );
 }
 

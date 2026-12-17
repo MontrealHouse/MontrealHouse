@@ -10,6 +10,7 @@ import {
   CircleX,
   CloudUpload,
   EllipsisVertical,
+  EyeOff,
   Heading2,
   Heading3,
   Image,
@@ -27,6 +28,7 @@ import {
   TextQuote,
   Trash,
   TriangleAlert,
+  Undo2,
   Users,
   X,
 } from 'lucide-react';
@@ -67,6 +69,8 @@ const ICON_COMPONENTS = {
   [AdminIconName.CIRCLE_ALERT]: CircleAlert,
   [AdminIconName.NEWSPAPER]: Newspaper,
   [AdminIconName.ARROW_UP_RIGHT]: ArrowUpRight,
+  [AdminIconName.UNDO_2]: Undo2,
+  [AdminIconName.EYE_OFF]: EyeOff,
 };
 
 const DEFAULT_ICON_SIZE = IconSize.SIZE_24;

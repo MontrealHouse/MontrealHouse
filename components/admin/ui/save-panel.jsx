@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { PRIMARY_ACTION_CLASS } from '@/components/admin/ui/action-classes';
+import { RecordDates } from '@/components/admin/ui/record-dates';
 import { Button } from '@/components/ui/button/button';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
@@ -59,17 +60,7 @@ function SavePanel({
           {saveLabel}
         </Button>
       </div>
-      {dates.length > 0 ? (
-        <dl className="flex flex-col gap-layout-8 text-functional">
-          {dates.map(({ by, key, label, value }) => (
-            <div key={key}>
-              <dt className="text-muted">{label}</dt>
-              <dd className="text-foreground">{value}</dd>
-              {by ? <dd className="text-fine text-muted">{by}</dd> : null}
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      <RecordDates rows={dates} />
     </aside>
   );
 }
