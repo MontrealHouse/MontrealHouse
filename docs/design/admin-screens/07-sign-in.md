@@ -3,7 +3,7 @@
 The written half of the Figma frame "07. Вхід до панелі керування — сторінка входу (#7)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `40:7053`; the page at 1440 `40:7057`, the states `40:7103`). This file holds what the frame cannot show.
 
 - Route: `/admin/login`, outside the sidebar layout; a signed-in visitor is sent on to the page they came from. Issue #7.
-- Status: **drawn and approved 17 Dec 2026.**
+- Status: **drawn and approved 17 Dec 2026; built the same day** (commit `0c3807a`).
 - Style: the admin look of [../admin-design-findings.md](../admin-design-findings.md) on the file's variables and text styles.
 - Layout: **PROPOSED LAYOUT — not from a wireframe.** No design exists for this page (neither the design team's prototype nor an earlier frame). The developer asked on 17 Dec 2026 for a page that matches the site and the admin, with a dark background instead of the white one. The patterns come from this file: the dark surface of the sidebar (`Aside`, frames 01–06), the `Logo` master on dark, the card and fields of the admin forms, the main action of a screen in copper.
 

@@ -66,6 +66,21 @@ New strings for `messages/uk.json` under `Admin.news.form`:
 | `SelectFormField` | `components/ui/form/select-form-field.jsx` | the Conform field over the site's `Select` (the form layer zone) |
 | `CatalogNewEntryLink` | `components/admin/ui/catalog/catalog-new-entry-link.jsx` | the link with the note, refreshes on return |
 
+## As built
+
+Built on 17 Dec 2026 (commits `8ccbe91`, `4fe0af5`).
+
+- **Routes.** `/admin/news/new` and `/admin/news/[id]` (`app/admin/(with-sidebar)/news/`); an id that is not a uuid or names no news item answers "not found". Both need `Permission.MANAGE_NEWS`.
+- **Cards.** "Деталі публікації", "Зміст", "Медіа", in that order (the developer's decision, 17 Dec 2026: the title before the photos).
+- **Type.** The select starts with "Оберіть тип" (`muted`), then the active types in the order of the types screen; the current type of an item stays in the list as "<name> (архівовано)" when it was archived. The server refuses a type that is neither active nor the item's current one: "Цей тип більше недоступний. Оберіть інший." under the select (`lib/news-types/refuse-unavailable-type.js`). "Новий тип" shows only with `Permission.MANAGE_NEWS_TYPES`, opens the type page in a new tab and refreshes the select when the tab is shown again.
+- **Date.** A new item gets today's date in `Europe/Kyiv` (`lib/i18n/time-zone.js`, `lib/helpers/iso-date.js`).
+- **Saving a draft.** The Ukrainian title (the default locale) is required to save: "Введіть заголовок цією мовою."; in another locale a text without its title is refused: "Додайте заголовок, щоб зберегти текст цією мовою." (the developer's decision, 17 Dec 2026, as in the previous project). An empty alt text takes the title of its locale on save. A save that changes nothing writes nothing and says "Немає змін для збереження.".
+- **Concurrent edits.** The form sends the item's `version`; a save from an older copy is refused with "Дані змінилися, поки сторінка була відкрита. Оновіть сторінку й спробуйте ще раз." and keeps the typed values.
+- **Save panel.** "Чернетка · ще не на сайті"; "Створено" and "Збережено" with the date and the author's e-mail; the result line disappears at the next change; "Зберегти" is unavailable only while a photo uploads.
+- **Leaving.** Unsaved changes open "Піти без збереження?"; leaving a field without typing is not a change (React's server action fields are left out of the comparison, `components/ui/form/use-app-form.js`).
+- **Code.** `components/admin/news/{news-form,news-details-fields}.jsx`; `components/admin/ui/catalog/{catalog-new-entry-link.jsx,use-refresh-on-return.js}`; `components/ui/form/{select-form-field,hidden-form-field}.jsx`; `lib/news/{news-entity,news-content,write-news-media,read-news-for-edit,create-news-action,update-news-action}.js`; `lib/news-types/{get-type-options,refuse-unavailable-type}.js`; `lib/validation/news/{news-form-schema,news-field,news-error-key}.js`; the shared chain `lib/admin/entity/{create-entity,run-mutation,translation-rows}.js` with lists written through the entity's `writeLists`.
+- **Not verified yet:** the 1 MB body limit of a Server Action with a long text, the photo rules in the browser, 768 and 375 (the manual check of step 8).
+
 ## Token usage
 
 - Card: no fill, border `line`, padding and gaps `spacing/layout-24`; title `text/panel-title`; description `text/functional`.

@@ -95,6 +95,11 @@ Under `Admin.newsTypes`:
 
 As built: the shared admin chain `lib/admin/entity/` (`create-entity`, `run-mutation` — the version check only where the record has a version, `content-diff`, `translation-rows`) with `lib/admin/free-slug.js`, `lib/admin/next-order.js` and `lib/helpers/slug.js`; the type configures it in `lib/news-types/news-type-entity.js` and refuses a taken name in `refuse-taken-type-names.js`; one Server Action per file (`create-type-action`, `update-type-action`, `move-type-action`, `delete-type-action`); the form `components/admin/news-types/news-type-form.jsx`, the position control `components/admin/ui/position/position-control.jsx`, the pages under `app/admin/(with-sidebar)/news/types/`. The slug comes from the first name that gives a Latin slug (the English one), `type` when none does; a new type goes last.
 
+## As built — 17 Dec 2026
+
+- The trash is the shared `DeleteRowButton` (`components/admin/ui/table/delete-row-button.jsx`, commit `f9e48cf`): a type that has news shows "Використовується в N новинах. Архівуйте його." in a tooltip aligned to the end of the button; the border and the icon turn `error` on hover.
+- The name fields stand 24 apart side by side and 8 apart when they stack on a narrow screen (commit `8ccbe91`).
+
 ## Token usage
 
 - Table, badges and icon buttons as frame 05.

@@ -3,7 +3,7 @@
 The written half of the Figma frame "08. Огляд — картки з кількостями (#7)" in the file "MontrealHouse Admin Panel" (file key `bs0a6atytBSxYsQLIHSq25`, page "Page 1", node `43:7531`; the marketing screen `44:7680`, the states `44:7912`). This file holds what the frame cannot show.
 
 - Route: `/admin`, both roles (`Permission.VIEW_OVERVIEW`). Issue #7.
-- Status: **drawn and approved 17 Dec 2026** (separate cards, the total on its own row, at most four cards in a row).
+- Status: **drawn and approved 17 Dec 2026; built the same day** (commit `1d045b7`: `lib/admin/overview-counts.js`, `components/admin/overview/overview-card.jsx`, `app/admin/(with-sidebar)/page.js`; the permission `VIEW_NEWS_BY_TYPE` in `lib/auth/permissions.js`). Not verified: the superadmin view in the browser, 768 and 375.
 - Style: the admin look of [../admin-design-findings.md](../admin-design-findings.md) on the file's variables and text styles.
 - Layout: **PROPOSED LAYOUT — not from a wireframe.** The developer asked on 17 Dec 2026 for count cards as in the previous project's overview, with the look of the public site. The public site shows "a number with a caption" in one place: the figure tiles of the Architecture block (`components/home/architecture/architecture-mosaic.jsx`, `FigureTile`): an icon at the top, the number in `text/number`, the caption in `text/functional`. Two ways of setting the cards together were drawn; the developer chose separate cards (variant B) over a mosaic in one grid (variant A, removed from the frame).
 

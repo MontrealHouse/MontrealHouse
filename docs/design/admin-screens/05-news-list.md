@@ -86,6 +86,15 @@ Under `Admin.news` (list) and `Admin.table`:
 
 The shared table of the previous project, ported for this list and the types screen (plan of #7, step 4): `components/admin/ui/table/` (`table-section`, `data-table`, `shared-columns`, `translations-badge`, `table-result-count`, `table-toolbar/`, `table-filter-list/`, `table-pagination/`, `publication-row-actions/delete-row-dialog`), and for this list `components/admin/news/news-columns.jsx`, `lib/news/queries.js`, `lib/news/delete-news-action.js`.
 
+## As built
+
+Built on 17 Dec 2026 (commits `f218aee`, `f9e48cf`).
+
+- **Actions column** (`getActionsColumn` in `components/admin/ui/table/shared-columns.jsx`, `components/admin/news/news-row-actions.jsx`): "Відкрити на сайті" ↗ is unavailable with the tooltip "Ще не на сайті" until publication (#24); "Видалити" 🗑 for both roles. A published item's trash is unavailable, with the reason "Спершу зніміть з публікації" in a tooltip aligned to the end of the button, so it stays on the screen; an available trash has no tooltip (the developer's decision, 17 Dec 2026).
+- **Trash look.** White at rest; on hover and focus the border and the icon turn `error`, the fill stays white (`DESTRUCTIVE_ICON_ACTION_CLASS`, the developer's decision, 17 Dec 2026); the same `DeleteRowButton` serves the types screen.
+- **Delete.** `lib/news/delete-news-action.js` over the shared `lib/admin/entity/delete-entity.js`, as in the previous project: the dialog sends `id` and `version`; a newer version or a published item is refused with `CONFLICT`; an item already deleted counts as done; the delete writes an audit row and revalidates the list and the item's page. A refused delete shows "Запис змінився", "Нічого не видалено. Оновіть список, щоб побачити поточний стан." and "Оновити список" in the dialog, and "Видалити" becomes unavailable.
+- **Strings as built.** The dialog and the row strings live under `Admin.news.list` (`openOnSite`, `notOnSite`, `delete`, `unpublishFirst`, `deleteTitle`, `deleteEntity`, `deleteConsequence`) instead of the proposed `confirm.*`; the conflict strings under `Admin.rowActions`.
+
 ## Token usage
 
 - Table: `white`, border and lines `line`, header `blush`, labels `text/label`; cells `text/functional`; the saved-by line `text/fine` `muted`; row padding `spacing/layout-8` vertical, `spacing/layout-16` horizontal; gaps `spacing/layout-16`.
