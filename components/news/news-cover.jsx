@@ -1,5 +1,5 @@
-import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { MediaImage } from '@/components/ui/media-image/media-image';
+import { RevealBlock } from '@/components/ui/reveal/reveal-block';
 import { cn } from '@/lib/cn';
 
 const COVER_SIZES = '100vw';

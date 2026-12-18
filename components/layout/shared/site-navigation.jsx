@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
-import { NAVIGATION_ITEMS } from './site-navigation-data';
+import { NAVIGATION_ITEMS } from '@/lib/site/navigation';
+
 import { SiteNavigationLink } from './site-navigation-link';
 
 const NUMBER_WIDTH = 2;

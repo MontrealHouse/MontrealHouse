@@ -1,9 +1,9 @@
-import { NEWS_HREF } from '@/components/layout/shared/site-navigation-data';
 import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { NewsCard } from '@/components/ui/news-card/news-card';
 import { cn } from '@/lib/cn';
 import { Link } from '@/lib/i18n/navigation';
+import { NEWS_HREF } from '@/lib/site/navigation';
 
 const CARD_SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 40vw';
 const STEP_PADDING =

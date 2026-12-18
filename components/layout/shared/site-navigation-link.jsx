@@ -2,8 +2,7 @@
 
 import { cn } from '@/lib/cn';
 import { Link, usePathname } from '@/lib/i18n/navigation';
-
-import { NEWS_HREF } from './site-navigation-data';
+import { NEWS_HREF } from '@/lib/site/navigation';
 
 const NEWS_PAGE_PREFIX = '/news/';
 const CURRENT_CLASS = 'underline';

@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
-import { RevealLine } from '@/components/home/shared/reveal-line';
 import { SectionLabel } from '@/components/home/shared/section-label';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
+import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 

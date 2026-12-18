@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
 
 import { LeadEntryProvider } from '@/components/forms/lead-form/lead-entry-provider';
-import { Contacts } from '@/components/home/contacts/contacts';
-import { Reveal } from '@/components/home/shared/reveal';
 import { NewsArticle } from '@/components/news/news-article';
+import { Contacts } from '@/components/ui/contacts/contacts';
+import { Reveal } from '@/components/ui/reveal/reveal';
 import { toLanguageAlternates, toSiteUrl } from '@/lib/i18n/site-url';
 import { getMediaUrl } from '@/lib/media/media-delivery';
 import { toNewsHref } from '@/lib/news/news-href';

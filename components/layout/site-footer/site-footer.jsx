@@ -2,14 +2,11 @@ import { getTranslations } from 'next-intl/server';
 
 import { SiteLogo } from '@/components/layout/shared/site-logo';
 import { SiteNavigation } from '@/components/layout/shared/site-navigation';
-import {
-  APARTMENTS_HREF,
-  HOME_HREF,
-} from '@/components/layout/shared/site-navigation-data';
 import { SitePhone } from '@/components/layout/shared/site-phone';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Link } from '@/lib/i18n/navigation';
+import { APARTMENTS_HREF, HOME_HREF } from '@/lib/site/navigation';
 
 import { FooterWordmark } from './footer-wordmark';
 import { LEGAL_LINKS, SOCIAL_LINKS } from './site-footer-data';

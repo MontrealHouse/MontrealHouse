@@ -1,9 +1,9 @@
 import Image from 'next/image';
 
 import { CountUp } from '@/components/home/shared/count-up';
-import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { Icon } from '@/components/ui/icon/icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
+import { RevealBlock } from '@/components/ui/reveal/reveal-block';
 import { cn } from '@/lib/cn';
 
 import { ARCHITECTURE_MOSAIC } from './architecture-data';

@@ -9,7 +9,8 @@ Next.js leaves the organisation of project files to the team: "Next.js is unopin
 ```text
 app/          routes only: page, layout, route, error, not-found, loading; plus globals.css and fonts
 components/   React components and the client-side hooks and helpers that belong to them
-  ui/           primitives shared by the public site and the admin (Button, Input, Select, Modal…)
+  ui/           primitives shared by the public site and the admin (Button, Input, Select, Modal…),
+                and site blocks that more than one public page renders (ui/contacts/, ui/reveal/)
   layout/       the public site shell: header, footer, locale switcher
   forms/        public forms
   home/         the homepage: one folder per section plus shared/

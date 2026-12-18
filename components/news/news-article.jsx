@@ -1,15 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 
-import { RevealBlock } from '@/components/home/shared/reveal-block';
-import { RevealLine } from '@/components/home/shared/reveal-line';
-import {
-  HOME_HREF,
-  NEWS_HREF,
-} from '@/components/layout/shared/site-navigation-data';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs/breadcrumbs';
 import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { NewsMeta } from '@/components/ui/news-meta/news-meta';
+import { RevealBlock } from '@/components/ui/reveal/reveal-block';
+import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { cn } from '@/lib/cn';
+import { HOME_HREF, NEWS_HREF } from '@/lib/site/navigation';
 
 import { NewsBody } from './news-body';
 import { NewsCover } from './news-cover';
