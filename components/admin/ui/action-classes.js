@@ -17,6 +17,9 @@ const DESTRUCTIVE_ICON_ACTION_CLASS = cn(
   UNAVAILABLE_ICON_ACTION_CLASS
 );
 
+const UNAVAILABLE_ACTION_CLASS =
+  'aria-disabled:pointer-events-none aria-disabled:cursor-default aria-disabled:opacity-45';
+
 const OUTLINE_ACTION_CLASS =
   'border-line bg-white text-foreground before:bg-transparent hover:not-disabled:border-primary hover:not-disabled:text-foreground focus-visible:border-primary focus-visible:text-foreground';
 
@@ -36,5 +39,6 @@ export {
   OUTLINE_ACTION_LINK_CLASSES,
   PRIMARY_ACTION_CLASS,
   TEXT_ACTION_CLASSES,
+  UNAVAILABLE_ACTION_CLASS,
   UNAVAILABLE_ICON_ACTION_CLASS,
 };

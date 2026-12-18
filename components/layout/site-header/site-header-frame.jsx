@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { cn } from '@/lib/cn';
 import { usePathname } from '@/lib/i18n/navigation';
-
-import { HOME_HREF } from '../shared/site-navigation-data';
+import { HOME_HREF } from '@/lib/site/navigation';
 
 import styles from './site-header.module.css';
 

@@ -57,6 +57,7 @@ Differences between the admin as designed in the Figma file "MontrealHouse Admin
 
 - The browser's Back and Forward buttons, and the back gesture on a phone, leave a form with unsaved changes without the dialog. The App Router gives no documented hook for them; `next-navigation-guard` handles them, but npm has only 0.2.0, which supports Next.js 14 and 15 (checked on 16 Dec 2026; 0.3.0 with Next.js 16 is on GitHub only). Revisit when a published version supports Next.js 16 and is checked on the installed one.
 - Autosave of a news draft — a separate task.
+- Red for an irreversible action, widened (17 Dec 2026, frame 09): discarding the saved changes of a published news item cannot be undone, so «Відхилити зміни» in the publication panel turns `error` on hover and its dialog has the error tone, as the delete dialog does. Unpublishing is reversible and keeps the copper hover.
 - The media errors stay red (`error`): the upload error texts, the border of a failed upload, the remove buttons of a photo and the error border of «Завантажити фото». The developer decides later.
 - The sign-in page follows frame 07 (approved 17 Dec 2026, spec `admin-screens/07-sign-in.md`): a dark page, the logo, a grey card with the copper «Увійти».
 

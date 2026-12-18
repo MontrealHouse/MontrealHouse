@@ -7,8 +7,6 @@ import { routing } from '@/lib/i18n/routing';
 
 import '../globals.css';
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }

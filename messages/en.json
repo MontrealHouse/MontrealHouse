@@ -411,6 +411,22 @@
       "imageAlt": "A Montreal House rooftop terrace in the evening, a couple looking over the lights of Kyiv"
     }
   },
+  "News": {
+    "breadcrumbs": {
+      "label": "Breadcrumbs",
+      "home": "Home"
+    },
+    "photos": "Photos",
+    "openPhoto": "Open photo: {alt}",
+    "requestCall": "Request a Call",
+    "share": "Share on Facebook",
+    "more": "More news",
+    "lightbox": {
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "close": "Close"
+    }
+  },
   "Errors": {
     "unexpected": "Something went wrong",
     "retry": "Try again",

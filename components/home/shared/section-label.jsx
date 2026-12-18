@@ -1,9 +1,8 @@
 import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
+import { RevealBlock } from '@/components/ui/reveal/reveal-block';
 import { cn } from '@/lib/cn';
-
-import { RevealBlock } from './reveal-block';
 
 import styles from './section-label.module.css';
 

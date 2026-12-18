@@ -1,8 +1,8 @@
 import Image from 'next/image';
 
-import { RevealBlock } from '@/components/home/shared/reveal-block';
 import { Heading3 } from '@/components/ui/heading-3/heading-3';
 import { Paragraph } from '@/components/ui/paragraph/paragraph';
+import { RevealBlock } from '@/components/ui/reveal/reveal-block';
 import { cn } from '@/lib/cn';
 
 import { ARCHITECTURE_AWARDS } from './architecture-data';

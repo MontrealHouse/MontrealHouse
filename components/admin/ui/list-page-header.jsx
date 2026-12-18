@@ -6,6 +6,7 @@ import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { getButtonClasses } from '@/components/ui/button/button-classes';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 const CREATE_LINK_CLASSES = getButtonClasses({
@@ -18,9 +19,9 @@ function ListPageHeader({ createHref, createLabel, description, title }) {
   return (
     <header className="flex flex-wrap items-start justify-between gap-layout-24">
       <div className="flex min-w-0 flex-1 flex-col gap-layout-16">
-        <h1 className="text-card-title-large text-foreground uppercase">
+        <Heading1 className="text-card-title-large text-foreground uppercase">
           {title}
-        </h1>
+        </Heading1>
         <p className="text-body text-muted">{description}</p>
       </div>
       {createHref ? (

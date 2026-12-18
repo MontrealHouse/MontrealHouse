@@ -8,14 +8,12 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 16 December 2026
+## Current handoff — 17 December 2026
 
-- **State:** #1–#5, #13 and #15–#21 are merged into `dev`. #7 is in progress on `7-feat-add-news-schema-and-admin-list`. The renderer of #13 waits on local branch `13-feat-add-rich-text-editor` for #24.
-- **Plan:** work runs 15–25 December. Lesia: #7, then #23 (choose the mail library first), #24, #37, #27. Viktor: #22, #25–#26, #31.
-- **Decided on 15 December:** one token layer for the site and the admin; site icons from the designers' sprite, admin icons from lucide. The form stops spam with a trap field and a limit per address, without a time check, and checks its fields on submit.
-- **Decided on 16 December:** the news types are a dictionary both roles manage (screen in #7), so #7 waits for nothing; marketing also unpublishes and deletes news, accounts stay superadmin-only; no public news list page — the landing slider is the list (#37, Sprint 3); from the admin prototype only the look is taken, carried into Figma on the site's tokens.
-- **Check at the start of #7:** autofill leaves the form's trap field empty; a screen reader reads the form errors; an unreachable database shows the general error.
-- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); the browser check of the editor on `/admin/news/new`; #39; what the admin "Огляд" page shows.
+- **State:** #1–#5, #7, #13, #15–#22, #25 and #26 are merged into `dev`. #24 is in progress on `24-feat-add-news-publication`, not pushed: the design check and the news decision are recorded. Next: helpers, the renderer from local branch `13-feat-add-rich-text-editor`, publication, the public page, the panel after its Figma frame.
+- **Plan:** work runs 15–25 December. Lesia: #24, then #37, #23 (choose the mail library first), #27. Viktor: #31.
+- **Decided on 17 December:** the admin dialogs use the site's `overlay` backdrop; red in the admin marks only an irreversible delete (the styling decision, J2); the admin forms need JavaScript, the public forms do not (the forms decision, F2). News (the news decision, B1): the slug comes from the English title, no field; the site builds the type hashtag; the landing news block keeps a placeholder when nothing is published (#37).
+- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); #39; the #17 checks — autofill and the trap field, a screen reader on the form errors, an unreachable database. `dev` has no branch protection: #51 merged with a red gate (its missing stylesheet was restored in #52). GitHub deletes a pull request's branch after the merge (switched on 17 December); the local branch is still deleted by hand.
 - **Blocked:** the integrations and the launch tasks wait for the client.
 - **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account before connecting it.
 

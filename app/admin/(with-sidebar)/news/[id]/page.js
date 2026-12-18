@@ -3,13 +3,18 @@ import { notFound } from 'next/navigation';
 
 import { NewsForm } from '@/components/admin/news/news-form';
 import { FormPageHeader } from '@/components/admin/ui/form-page-header';
+import { PublicationAction } from '@/components/admin/ui/publication-form/publication-action';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { hasPermission, Permission } from '@/lib/auth/permissions';
 import { defaultLocale } from '@/lib/i18n/locales';
 import { getFormTypeOptions } from '@/lib/news-types/get-type-options';
+import { discardNewsChangesAction } from '@/lib/news/discard-news-changes-action';
+import { publishNewsAction } from '@/lib/news/publish-news-action';
+import { publishNewsChangesAction } from '@/lib/news/publish-news-changes-action';
 import { getNewsForEdit } from '@/lib/news/read-news-for-edit';
+import { unpublishNewsAction } from '@/lib/news/unpublish-news-action';
 import { updateNewsAction } from '@/lib/news/update-news-action';
 import { idSchema } from '@/lib/validation/mutation-schemas';
 import { NewsField } from '@/lib/validation/news/news-field';
@@ -46,6 +51,20 @@ export default async function AdminEditNewsPage({ params }) {
       NewsTranslationField.TITLE
     ] ?? translate('list.noTitle');
 
+  const unpublishActions = hasPermission(
+    session.user.role,
+    Permission.UNPUBLISH_NEWS
+  )
+    ? { [PublicationAction.UNPUBLISH]: unpublishNewsAction }
+    : {};
+  const actions = {
+    [PublicationAction.SAVE]: updateNewsAction,
+    [PublicationAction.PUBLISH]: publishNewsAction,
+    [PublicationAction.PUBLISH_CHANGES]: publishNewsChangesAction,
+    [PublicationAction.DISCARD_CHANGES]: discardNewsChangesAction,
+    ...unpublishActions,
+  };
+
   return (
     <div className="flex flex-col gap-layout-32">
       <FormPageHeader
@@ -55,7 +74,7 @@ export default async function AdminEditNewsPage({ params }) {
         subtitle={title}
       />
       <NewsForm
-        action={updateNewsAction}
+        actions={actions}
         canManageTypes={hasPermission(
           session.user.role,
           Permission.MANAGE_NEWS_TYPES

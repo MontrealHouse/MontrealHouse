@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { NewsForm } from '@/components/admin/news/news-form';
 import { FormPageHeader } from '@/components/admin/ui/form-page-header';
+import { PublicationAction } from '@/components/admin/ui/publication-form/publication-action';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
@@ -35,7 +36,7 @@ export default async function AdminNewNewsPage() {
         title={translate('newTitle')}
       />
       <NewsForm
-        action={createNewsAction}
+        actions={{ [PublicationAction.SAVE]: createNewsAction }}
         canManageTypes={hasPermission(
           session.user.role,
           Permission.MANAGE_NEWS_TYPES

@@ -93,7 +93,6 @@ model AuditLog {
   userId    String      @db.Uuid
   entity    String
   entityId  String
-  locale    String?     @db.VarChar(8)
   action    AuditAction
   diff      Json?
   createdAt DateTime    @default(now()) @db.Timestamptz(3)
@@ -181,12 +180,11 @@ model News {
 }
 
 model NewsTranslation {
-  newsId  String  @db.Uuid
-  locale  String  @db.VarChar(8)
-  title   String
-  excerpt String?
-  body    Json?
-  news    News    @relation(fields: [newsId], references: [id], onDelete: Cascade)
+  newsId String @db.Uuid
+  locale String @db.VarChar(8)
+  title  String
+  body   Json?
+  news   News   @relation(fields: [newsId], references: [id], onDelete: Cascade)
 
   @@id([newsId, locale])
 }

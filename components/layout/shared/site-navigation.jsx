@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
-import { Link } from '@/lib/i18n/navigation';
+import { NAVIGATION_ITEMS } from '@/lib/site/navigation';
 
-import { NAVIGATION_ITEMS } from './site-navigation-data';
+import { SiteNavigationLink } from './site-navigation-link';
 
 const NUMBER_WIDTH = 2;
 
@@ -23,7 +23,7 @@ async function SiteNavigation({
       <List className={listClassName}>
         {NAVIGATION_ITEMS.map(({ hash, label: labelKey }, index) => (
           <li key={hash}>
-            <Link href={{ pathname: '/', hash }} className={linkClassName}>
+            <SiteNavigationLink hash={hash} className={linkClassName}>
               {isNumbered ? (
                 <span
                   aria-hidden="true"
@@ -33,7 +33,7 @@ async function SiteNavigation({
                 </span>
               ) : null}
               {translate(labelKey)}
-            </Link>
+            </SiteNavigationLink>
           </li>
         ))}
       </List>

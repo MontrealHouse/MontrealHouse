@@ -28,7 +28,7 @@
   }
 
   .clip.awaitingView {
-    clip-path: var(--reveal-clip-start);
+    clip-path: var(--reveal-clip-start, inset(100% 0 0));
   }
 
   .clip.entering {
@@ -59,7 +59,7 @@
 
 @keyframes clip-into-view {
   from {
-    clip-path: var(--reveal-clip-start);
+    clip-path: var(--reveal-clip-start, inset(100% 0 0));
   }
 
   to {

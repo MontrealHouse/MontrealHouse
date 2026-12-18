@@ -8,7 +8,6 @@
 }
 
 .tile {
-  --reveal-clip-start: inset(100% 0 0);
   --reveal-delay: var(--tile-mobile-delay);
 }
 

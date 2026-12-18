@@ -3,10 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-import { Button } from '@/components/ui/button/button';
-import { ButtonVariant } from '@/components/ui/button/button-variant';
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
+import { PreviousNextControls } from '@/components/ui/previous-next-controls/previous-next-controls';
 import { cn } from '@/lib/cn';
 
 import {
@@ -294,22 +291,13 @@ function HeroStage({
             <span className="ms-layout-8">{scenes[active].title}</span>
           </p>
           <div className="flex gap-layout-6">
-            <Button
-              variant={ButtonVariant.ICON_LIGHT}
-              className="bg-brown/20 backdrop-blur-[8px] focus-visible:outline-blush"
-              aria-label={previousLabel}
-              onClick={() => requestScene(PREVIOUS_SCENE)}
-            >
-              <Icon name={IconName.WEST} />
-            </Button>
-            <Button
-              variant={ButtonVariant.ICON_LIGHT}
-              className="bg-brown/20 backdrop-blur-[8px] focus-visible:outline-blush"
-              aria-label={nextLabel}
-              onClick={() => requestScene(NEXT_SCENE)}
-            >
-              <Icon name={IconName.EAST} />
-            </Button>
+            <PreviousNextControls
+              buttonClassName="bg-brown/20 backdrop-blur-[8px]"
+              previousLabel={previousLabel}
+              nextLabel={nextLabel}
+              onPrevious={() => requestScene(PREVIOUS_SCENE)}
+              onNext={() => requestScene(NEXT_SCENE)}
+            />
           </div>
         </div>
       </div>

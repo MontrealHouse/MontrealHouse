@@ -8,10 +8,6 @@ import {
   SiteLogo,
 } from '@/components/layout/shared/site-logo';
 import { SiteNavigation } from '@/components/layout/shared/site-navigation';
-import {
-  APARTMENTS_HREF,
-  HOME_HREF,
-} from '@/components/layout/shared/site-navigation-data';
 import { SitePhone } from '@/components/layout/shared/site-phone';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
@@ -21,6 +17,7 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { cn } from '@/lib/cn';
 import { Link } from '@/lib/i18n/navigation';
+import { APARTMENTS_HREF, HOME_HREF } from '@/lib/site/navigation';
 
 import { SiteHeaderFrame } from './site-header-frame';
 

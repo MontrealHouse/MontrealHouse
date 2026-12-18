@@ -29,6 +29,8 @@ const AdminIconName = {
   CIRCLE_ALERT: 'circleAlert',
   NEWSPAPER: 'newspaper',
   ARROW_UP_RIGHT: 'arrowUpRight',
+  UNDO_2: 'undo2',
+  EYE_OFF: 'eyeOff',
 };
 
 export { AdminIconName };

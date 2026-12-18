@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Paragraphs } from '@/components/home/shared/paragraphs';
-import { RevealLine } from '@/components/home/shared/reveal-line';
 import { SectionLabel } from '@/components/home/shared/section-label';
 import {
   SITE_MAP_LABEL_KEYS,
@@ -10,6 +9,7 @@ import {
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { LinkButton } from '@/components/ui/link-button/link-button';
+import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { cn } from '@/lib/cn';
