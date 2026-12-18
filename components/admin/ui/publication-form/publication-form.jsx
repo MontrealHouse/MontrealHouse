@@ -11,8 +11,8 @@ import { MutationField } from '@/lib/validation/mutation-field';
 function PublicationForm({
   actions,
   createSchema,
+  checkTypeIncomplete,
   getHref,
-  isTypeIncomplete,
   lastPublishedWarning = null,
   publishSchema,
   record: initialRecord = null,
@@ -33,7 +33,7 @@ function PublicationForm({
     hasUnsavedChanges,
     isConflict,
     isIncomplete,
-    isTypeIncomplete: hasIncompleteType,
+    hasIncompleteType,
     panelTitleRef,
     pendingAction,
     record,
@@ -42,8 +42,8 @@ function PublicationForm({
   } = usePublicationForm({
     actions,
     createSchema,
+    checkTypeIncomplete,
     hasOtherChanges: isUploading,
-    isTypeIncomplete,
     publishSchema,
     record: initialRecord,
     toDefaultValue,
@@ -68,7 +68,7 @@ function PublicationForm({
           hasUnsavedChanges={hasUnsavedChanges}
           isConflict={isConflict}
           isIncomplete={isIncomplete}
-          isTypeIncomplete={hasIncompleteType}
+          hasIncompleteType={hasIncompleteType}
           isUploading={isUploading}
           lastPublishedWarning={lastPublishedWarning}
           noteId={noteId}

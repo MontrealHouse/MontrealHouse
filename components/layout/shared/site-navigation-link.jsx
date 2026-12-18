@@ -2,13 +2,13 @@
 
 import { cn } from '@/lib/cn';
 import { Link, usePathname } from '@/lib/i18n/navigation';
+import { isNewsHref } from '@/lib/news/news-href';
 import { NEWS_HREF } from '@/lib/site/navigation';
 
-const NEWS_PAGE_PREFIX = '/news/';
 const CURRENT_CLASS = 'underline';
 
 const isCurrentSection = (hash, pathname) =>
-  hash === NEWS_HREF.hash && pathname.startsWith(NEWS_PAGE_PREFIX);
+  hash === NEWS_HREF.hash && isNewsHref(pathname);
 
 function SiteNavigationLink({ children, className, hash }) {
   const pathname = usePathname();

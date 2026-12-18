@@ -1,3 +1,5 @@
+import { cn } from '@/lib/cn';
+
 const TileSize = {
   QUARTER: 'quarter',
   HALF: 'half',
@@ -66,12 +68,10 @@ const getTileSize = (index, count) => {
 const getTileClassName = (index, count) => {
   const isEvenLast = count % EVEN_DIVISOR === 0 && index === count - 1;
 
-  return [
+  return cn(
     TILE_CLASSES[getTileSize(index, count)],
-    isEvenLast && EVEN_LAST_CLASS,
-  ]
-    .filter(Boolean)
-    .join(' ');
+    isEvenLast && EVEN_LAST_CLASS
+  );
 };
 
 export { getTileClassName };

@@ -39,7 +39,7 @@ function PublicationPanel({
   hasUnsavedChanges = false,
   isConflict = false,
   isIncomplete = false,
-  isTypeIncomplete = false,
+  hasIncompleteType = false,
   isUploading = false,
   lastPublishedWarning = null,
   noteId,
@@ -53,14 +53,14 @@ function PublicationPanel({
   const titleId = useId();
   const publishHintId = useId();
   const state = getPublicationState(record);
-  const blocker = getPublicationBlocker({
-    hasUnsavedChanges,
-    isIncomplete,
-    isTypeIncomplete,
-    isUploading,
-  });
   const hasPublishButton = state !== PublicationState.NEW;
   const hasNothingToPublish = state === PublicationState.PUBLISHED;
+  const blocker = getPublicationBlocker({
+    hasUnsavedChanges,
+    isIncomplete: isIncomplete && !hasNothingToPublish,
+    hasIncompleteType: hasIncompleteType && !hasNothingToPublish,
+    isUploading,
+  });
   const isPublishBlocked =
     isConflict || blocker !== null || hasNothingToPublish;
   const publishDescribedBy = findPublishDescriptionId(

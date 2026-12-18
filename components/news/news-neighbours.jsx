@@ -9,9 +9,7 @@ const CARD_SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 40vw';
 const STEP_PADDING =
   'px-(--page-padding) pt-layout-20 pb-layout-28 md:pt-layout-24 md:pb-layout-32 lg:pt-layout-36 lg:pb-layout-48 xl:pt-layout-48 xl:pb-layout-64';
 
-function NeighbourStep({ direction, label, locale, news }) {
-  const isOlder = direction === IconName.WEST;
-
+function NeighbourStep({ isOlder = false, label, locale, news }) {
   return (
     <div className={cn('grid content-start gap-layout-16', STEP_PADDING)}>
       <p className="flex items-center gap-layout-8 text-button uppercase">
@@ -51,7 +49,7 @@ function NewsNeighbours({ labels, locale, neighbours }) {
     <nav aria-label={labels.more} className="grid md:grid-cols-2">
       {neighbours.older ? (
         <NeighbourStep
-          direction={IconName.WEST}
+          isOlder
           label={labels.previous}
           locale={locale}
           news={neighbours.older}
@@ -61,7 +59,6 @@ function NewsNeighbours({ labels, locale, neighbours }) {
       )}
       {neighbours.newer ? (
         <NeighbourStep
-          direction={IconName.EAST}
           label={labels.next}
           locale={locale}
           news={neighbours.newer}

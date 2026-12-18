@@ -13,7 +13,7 @@ function usePublicationForm({
   actions,
   createSchema,
   hasOtherChanges = false,
-  isTypeIncomplete,
+  checkTypeIncomplete,
   publishSchema,
   record: initialRecord,
   toDefaultValue,
@@ -44,7 +44,7 @@ function usePublicationForm({
     formProps,
     hasUnsavedChanges: isEditing && form.dirty,
     isIncomplete: hasPublicationErrors(record, publishSchema),
-    isTypeIncomplete: isEditing && isTypeIncomplete(record.content),
+    hasIncompleteType: isEditing && checkTypeIncomplete(record.content),
     saveAction,
   };
 }

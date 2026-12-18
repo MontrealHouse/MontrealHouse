@@ -8,7 +8,7 @@ const PublicationBlocker = {
 const getPublicationBlocker = ({
   hasUnsavedChanges,
   isIncomplete,
-  isTypeIncomplete,
+  hasIncompleteType,
   isUploading,
 }) => {
   if (isUploading) {
@@ -21,7 +21,7 @@ const getPublicationBlocker = ({
     return PublicationBlocker.INCOMPLETE;
   }
 
-  return isTypeIncomplete ? PublicationBlocker.TYPE_INCOMPLETE : null;
+  return hasIncompleteType ? PublicationBlocker.TYPE_INCOMPLETE : null;
 };
 
 export { getPublicationBlocker, PublicationBlocker };

@@ -5,6 +5,7 @@ import { Heading3 } from '@/components/ui/heading-3/heading-3';
 import { Paragraph } from '@/components/ui/paragraph/paragraph';
 import { RichTextInline } from '@/components/ui/rich-text/rich-text-inline';
 import { cn } from '@/lib/cn';
+import { requireEntry } from '@/lib/helpers/require-entry';
 import { RichTextBlockType } from '@/lib/validation/rich-text/rich-text-block-type';
 import { RichTextHeadingLevel } from '@/lib/validation/rich-text/rich-text-heading-level';
 
@@ -29,6 +30,13 @@ const HEADINGS_BY_LEVEL = {
 };
 
 const ATTRIBUTION_PREFIX = '— ';
+
+const BLOCK_RENDERERS = {
+  [RichTextBlockType.PARAGRAPH]: renderParagraph,
+  [RichTextBlockType.HEADING]: renderHeading,
+  [RichTextBlockType.LIST]: renderList,
+  [RichTextBlockType.QUOTE]: renderQuote,
+};
 
 const getBlockSpacing = (previous, current) => {
   if (!previous) {
@@ -99,19 +107,12 @@ function renderQuote(block, className) {
   );
 }
 
-const BLOCK_RENDERERS = {
-  [RichTextBlockType.PARAGRAPH]: renderParagraph,
-  [RichTextBlockType.HEADING]: renderHeading,
-  [RichTextBlockType.LIST]: renderList,
-  [RichTextBlockType.QUOTE]: renderQuote,
-};
-
 function renderBlock(block, className) {
-  if (!Object.hasOwn(BLOCK_RENDERERS, block.type)) {
-    throw new Error(`Unknown rich text block: ${block.type}`);
-  }
-
-  return BLOCK_RENDERERS[block.type](block, className);
+  return requireEntry(
+    BLOCK_RENDERERS,
+    block.type,
+    'rich text block'
+  )(block, className);
 }
 
 function RichTextBlocks({ blocks }) {

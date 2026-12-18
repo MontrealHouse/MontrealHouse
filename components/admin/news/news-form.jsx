@@ -66,7 +66,7 @@ function NewsForm({
     text: translate('confirm.lastPublishedWarning'),
   };
 
-  const isTypeIncomplete = content =>
+  const checkTypeIncomplete = content =>
     typeOptions.find(option => option.value === content[NewsField.TYPE_ID])
       ?.hasAllNames === false;
 
@@ -115,7 +115,7 @@ function NewsForm({
       actions={actions}
       createSchema={newsFormSchema}
       getHref={getAdminNewsPath}
-      isTypeIncomplete={isTypeIncomplete}
+      checkTypeIncomplete={checkTypeIncomplete}
       lastPublishedWarning={lastPublishedWarning}
       publishSchema={newsPublishSchema}
       record={record}

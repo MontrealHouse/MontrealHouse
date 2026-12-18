@@ -197,6 +197,8 @@ Include the before-and-after results and any unchecked scenarios in the pull req
 
 To be written when the test environment on Vercel is set up and verified.
 
+**Migrations on a shared database.** CI applies the migrations only to its own database, and the Vercel deployment runs none: a migration reaches the test or the live database when a person runs `pnpm db:migrate:deploy` against it, with `DATABASE_URL_UNPOOLED` pointing at that database. Run it after the deployment of the code that goes with it is live. The running code reads and writes tables without naming their columns, so a migration that removes or renames a column breaks the previous code until the new one is live; a migration that only adds a column or a table is safe in either order. Before a destructive migration, check that the columns it removes hold no data.
+
 ---
 
 ## 7. Incident response
