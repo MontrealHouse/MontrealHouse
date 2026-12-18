@@ -2,6 +2,7 @@ import { OUTLINE_ACTION_LINK_CLASSES } from '@/components/admin/ui/action-classe
 import { LeaveGuardLink } from '@/components/admin/ui/unsaved-changes/leave-guard-link';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
+import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 function FormPageHeader({ backHref, backLabel, subtitle, title }) {
@@ -12,9 +13,9 @@ function FormPageHeader({ backHref, backLabel, subtitle, title }) {
         {backLabel}
       </LeaveGuardLink>
       <div className="flex min-w-0 flex-col gap-layout-16">
-        <h1 className="text-card-title-large break-words text-foreground uppercase">
+        <Heading1 className="text-card-title-large break-words text-foreground uppercase">
           {title}
-        </h1>
+        </Heading1>
         {subtitle ? (
           <p className="text-body break-words text-muted">{subtitle}</p>
         ) : null}

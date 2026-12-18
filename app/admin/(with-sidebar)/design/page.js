@@ -4,6 +4,7 @@ import { ButtonPreviewRow } from '@/components/admin/design/button-preview-row';
 import { Button } from '@/components/ui/button/button';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { Heading3 } from '@/components/ui/heading-3/heading-3';
 import { LinkButton } from '@/components/ui/link-button/link-button';
@@ -29,7 +30,7 @@ export default async function AdminDesignPage() {
   return (
     <div className="flex flex-col gap-layout-24">
       <header className="flex flex-col gap-layout-8">
-        <h1>{translate('title')}</h1>
+        <Heading1>{translate('title')}</Heading1>
         <p>{translate('description')}</p>
       </header>
       {Object.values(SectionSurface).map(surface => (
