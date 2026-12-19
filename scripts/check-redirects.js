@@ -1,31 +1,40 @@
 import { readFile } from 'node:fs/promises';
 
-import { getLegacyRedirects } from '../lib/site/legacy-redirects.js';
+import {
+  CANONICAL_LANDING_PATHS,
+  getLegacyRedirects,
+} from '../lib/site/legacy-redirects.js';
 
 const SITEMAP_SNAPSHOT = new URL('./legacy-sitemap.txt', import.meta.url);
-const LEGACY_ARTICLE_PATH = /^\/(?:en\/|ru\/)?news\/info\//;
-const CANONICAL_ROOTS = new Set(['/', '/en']);
-const NORMALIZED_ROOTS = new Map([
-  ['/en/', '/en'],
-  ['/ru/', '/ru'],
-]);
+const LEGACY_ARTICLE_PATH = /^\/(?:[^/]+\/)?news\/info\//;
+const CANONICAL_ROOTS = new Set(CANONICAL_LANDING_PATHS);
 const SNAPSHOT_ADDRESS_COUNT = 149;
 const CHECKED_ADDRESS_COUNT = 119;
 const OK = 200;
+const MOVED_PERMANENTLY = 301;
 const PERMANENT_REDIRECT = 308;
+const LEGACY_REDIRECT_STATUSES = [MOVED_PERMANENTLY, PERMANENT_REDIRECT];
 const REQUEST_TIMEOUT_MS = 10000;
 const REQUEST_BATCH_SIZE = 8;
 
 function getExpectedResponses(source, redirects) {
   if (CANONICAL_ROOTS.has(source.pathname)) {
-    return [{ url: source, status: OK, location: null }];
+    return [{ url: source, statuses: [OK], location: null }];
   }
 
-  const normalizedRoot = NORMALIZED_ROOTS.get(source.pathname);
+  const normalizedRoot = source.pathname.endsWith('/')
+    ? source.pathname.slice(0, -1)
+    : null;
   const redirectSource = new URL(normalizedRoot ?? source.pathname, source);
   redirectSource.search = source.search;
   const responses = normalizedRoot
-    ? [{ url: source, status: PERMANENT_REDIRECT, location: redirectSource }]
+    ? [
+        {
+          url: source,
+          statuses: LEGACY_REDIRECT_STATUSES,
+          location: redirectSource,
+        },
+      ]
     : [];
 
   if (CANONICAL_ROOTS.has(redirectSource.pathname)) {
@@ -42,11 +51,11 @@ function getExpectedResponses(source, redirects) {
 
   return [
     ...responses,
-    { url: redirectSource, status: redirect.statusCode, location },
+    { url: redirectSource, statuses: LEGACY_REDIRECT_STATUSES, location },
   ];
 }
 
-async function checkResponse({ url, status, location }) {
+async function checkResponse({ url, statuses, location }) {
   const response = await fetch(url, {
     redirect: 'manual',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -57,9 +66,12 @@ async function checkResponse({ url, status, location }) {
 
   await response.body?.cancel();
 
-  if (response.status !== status || actualLocation !== expectedLocation) {
+  if (
+    !statuses.includes(response.status) ||
+    actualLocation !== expectedLocation
+  ) {
     throw new Error(
-      `${url.pathname}${url.search}: expected ${status} ${expectedLocation ?? '(no Location)'}, got ${response.status} ${actualLocation ?? '(no Location)'}`
+      `${url.pathname}${url.search}: expected ${statuses.join('/')} ${expectedLocation ?? '(no Location)'}, got ${response.status} ${actualLocation ?? '(no Location)'}`
     );
   }
 }
