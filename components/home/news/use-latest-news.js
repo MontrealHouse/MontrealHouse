@@ -61,7 +61,11 @@ function useLatestNews({ initialHasMore, initialNews, locale }) {
     try {
       const page = await fetchNextPage(locale, cursor, controller.signal);
       cursorRef.current = page.hasMore ? page.news.at(-1) : null;
-      setNews(current => [...current, ...page.news]);
+      setNews(current => {
+        const ids = new Set(current.map(card => card.id));
+
+        return [...current, ...page.news.filter(card => !ids.has(card.id))];
+      });
       setHasMore(page.hasMore);
       setStatus(LoadStatus.IDLE);
     } catch (err) {
