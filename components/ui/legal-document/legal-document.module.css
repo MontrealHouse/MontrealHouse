@@ -1,11 +1,5 @@
 @reference '../../../app/globals.css';
 
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.contentsPanel) {
-    scroll-behavior: smooth;
-  }
-}
-
 @media (width >= --theme(--breakpoint-lg)) {
   .contentsPanel {
     position: relative;

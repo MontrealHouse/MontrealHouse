@@ -322,6 +322,12 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-legal-document]) {
+      scroll-behavior: smooth;
+    }
+  }
+
   :focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color, currentColor);
     outline-offset: var(--focus-ring-offset);
