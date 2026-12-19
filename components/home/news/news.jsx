@@ -11,7 +11,6 @@ import { NewsEmpty } from './news-empty';
 import { NewsRail } from './news-rail';
 
 const NEWS_BLOCK_NUMBER = '06';
-const LATEST_NEWS_LIMIT = 10;
 const CARD_SIZES = '(min-width: 768px) 30vw, 82vw';
 const HEAD_CLASS =
   'mb-section-heading md:flex md:items-end md:justify-between md:gap-gutter';
@@ -22,7 +21,7 @@ async function News() {
     getTranslations('Landing.footer'),
     getLocale(),
   ]);
-  const latestNews = await getLatestPublishedNews(locale, LATEST_NEWS_LIMIT);
+  const { news: latestNews } = await getLatestPublishedNews(locale);
   const heading = (
     <div>
       <SectionLabel className="mb-eyebrow-heading" number={NEWS_BLOCK_NUMBER}>
