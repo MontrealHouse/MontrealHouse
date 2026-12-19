@@ -5,7 +5,6 @@ import { SiteNavigation } from '@/components/layout/shared/site-navigation';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { cn } from '@/lib/cn';
-import { getEnabledLocale } from '@/lib/i18n/locales';
 import { Link } from '@/lib/i18n/navigation';
 import { APARTMENTS_HREF } from '@/lib/site/navigation';
 
@@ -18,17 +17,12 @@ const LOUVRE_PANELS = 9;
 const LOUVRE_WIDTH = 1 / LOUVRE_PANELS;
 const STATUS_IMAGE_SIZES = '(min-width: 1024px) 50vw, 100vw';
 
-async function NotFoundScreen({ locale, requestedPath }) {
+async function NotFoundScreen({ languageHref, locale, requestedPath }) {
   const [translate, contacts, landing] = await Promise.all([
     getTranslations({ locale, namespace: 'Errors.notFoundPage' }),
     getTranslations({ locale, namespace: 'Landing.contacts' }),
     getTranslations({ locale, namespace: 'Landing' }),
   ]);
-
-  const [, prefix] = requestedPath?.split('/') ?? [];
-  const languageHref = getEnabledLocale(prefix)
-    ? requestedPath.slice(prefix.length + 1) || '/'
-    : requestedPath;
 
   return (
     <StatusScreen

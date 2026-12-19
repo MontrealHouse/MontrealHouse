@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { cn } from '@/lib/cn';
-import { getEnabledLocale } from '@/lib/i18n/locales';
 
 import { StatusScreen } from './status-screen';
 
@@ -30,15 +29,11 @@ const DUSK_PHOTO = '/images/landing/hero/hero.webp';
 const STATUS_IMAGE_SIZES = '(min-width: 1024px) 50vw, 100vw';
 const RETRY_DELAY_MS = 1300;
 
-function ErrorScreen({ onRetry, retryPath }) {
+function ErrorScreen({ onRetry, retryHref }) {
   const translate = useTranslations('Errors.serverErrorPage');
   const contacts = useTranslations('Landing.contacts');
   const [isAligning, setIsAligning] = useState(false);
   const retryTimer = useRef(null);
-  const [, prefix] = retryPath?.split('/') ?? [];
-  const languageHref = getEnabledLocale(prefix)
-    ? retryPath.slice(prefix.length + 1) || '/'
-    : retryPath;
 
   useEffect(() => () => window.clearTimeout(retryTimer.current), []);
 
@@ -62,7 +57,7 @@ function ErrorScreen({ onRetry, retryPath }) {
   return (
     <StatusScreen
       isDark
-      languageHref={languageHref}
+      languageHref={retryHref}
       title={{
         label: translate('label'),
         firstLine: translate('firstLine'),
@@ -143,9 +138,9 @@ function ErrorScreen({ onRetry, retryPath }) {
       }
     >
       <div className={styles.actions}>
-        {retryPath ? (
+        {retryHref ? (
           <LinkButton
-            href={languageHref}
+            href={retryHref}
             hasArrow
             onClick={retry}
             aria-busy={isAligning}

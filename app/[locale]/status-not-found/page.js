@@ -5,6 +5,7 @@ import { ErrorScreen } from '@/components/ui/status-screen/error-screen';
 import { NotFoundScreen } from '@/components/ui/status-screen/not-found-screen';
 import {
   FALLBACK_STATUS_HEADER,
+  getPublicStatusRoute,
   REQUEST_PATH_HEADER,
   SERVER_ERROR,
 } from '@/lib/site/public-not-found';
@@ -19,9 +20,14 @@ export default async function StatusNotFoundPage() {
     notFound();
   }
 
+  const url = new URL(requestedPath, 'http://localhost');
+  const { languageHref } = getPublicStatusRoute(url);
+
   if (Number(requestHeaders.get(FALLBACK_STATUS_HEADER)) === SERVER_ERROR) {
-    return <ErrorScreen retryPath={requestedPath} />;
+    return <ErrorScreen retryHref={languageHref} />;
   }
 
-  return <NotFoundScreen requestedPath={requestedPath} />;
+  return (
+    <NotFoundScreen requestedPath={url.pathname} languageHref={languageHref} />
+  );
 }
