@@ -1,6 +1,7 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
 import { defaultLocale, locales } from './lib/i18n/locales.js';
+import { getLegacyRedirects } from './lib/site/legacy-redirects.js';
 import imageDeviceSizes from './next-image-device-sizes.json' with { type: 'json' };
 
 const withNextIntl = createNextIntlPlugin('./lib/i18n/request.js');
@@ -29,6 +30,7 @@ const nextConfig = {
         destination: '/:path',
         permanent: false,
       },
+      ...getLegacyRedirects(),
     ];
   },
   async rewrites() {
