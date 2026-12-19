@@ -191,6 +191,12 @@ Check `http://localhost:3000/` for Ukrainian and `http://localhost:3000/en` for 
 
 Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
 
+### Check the old site redirects
+
+Build the production app and start it with `pnpm start --hostname localhost --port 3000`. Run `pnpm check:redirects http://localhost:3000` against that build, then repeat the command with the live origin during launch. The checker reads `scripts/legacy-sitemap.txt`, the 149-address snapshot from the design team, and checks the 119 entries in the landing redirect scope. It checks the status and Location of each redirect without following it automatically. The canonical pages `/` and `/en` must answer 200 directly. The trailing slash on `/ru/` may be normalized before the redirect to `/`.
+
+The checker prints mismatches and exits with a nonzero status if any address fails. The old individual news addresses are checked when their destinations are available from the news migration.
+
 ### Landing page performance before release
 
 The initial landing page load has a budget of **1 MB transferred (1,000,000 bytes)**. Measure `/` and `/en` at 375 × 812 and 1440 × 900 CSS pixels with device pixel ratio 1. Build and start the app in production mode on `localhost`. Use a free port and leave the client integration identifiers unset for the measurement. Keep the hero video, the external 3D catalogue, and the client's analytics, telephony and messaging scripts outside the base-load total.
