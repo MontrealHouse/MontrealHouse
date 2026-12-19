@@ -51,10 +51,20 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`, `db seed`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
 | `SITE_URL` | No | The public site origin used for the homepage's absolute `hreflang` links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
 | `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
+| `BINOTEL_CALL_TRACKING_URL` | No | The public script URL from the Binotel call tracking snippet. Set it before building. Leave it unset to disable the script. |
+| `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
 | `CLOUDINARY_API_SECRET` | For media uploads | The account's API secret. It signs uploads on the server and never leaves the server. |
+
+### Binotel verification without calls
+
+Copy the public `src` URL from each Binotel snippet into its matching variable. Both scripts must use HTTPS on `widgets.binotel.com`. Rebuild after changing either value. For a test deployment, confirm with the client that the Binotel configuration supports its hostname and that `utm_source=test` matches a configured tracking source.
+
+1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
+2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
+3. Confirm that the Get Call button appears without submitting a request. Coordinate live calls and callback checks with the client.
 
 ### Media uploads (Cloudinary)
 
