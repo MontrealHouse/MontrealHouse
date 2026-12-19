@@ -157,6 +157,12 @@ In PowerShell an unquoted `--` never reaches the script: write `pnpm exec prisma
 
 A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
 
+### Public legal documents
+
+The Ukrainian and English privacy policy and personal data consent live in `messages/legal/uk.json` and `messages/legal/en.json`. The keys `privacy` and `consent` hold the client's approved text. Apply client-approved edits to these files and keep heading order, list items and contact details in sync with the approved source.
+
+Check `/privacy`, `/personal-data-consent`, `/en/privacy` and `/en/personal-data-consent` after an update. Verify that the footer opens both documents and that the lead form opens the consent document in a separate tab in the selected language.
+
 ### Administrator accounts
 
 The admin is at `/admin`; it is in Ukrainian and needs an account to sign in. Accounts have two roles, `superadmin` and `marketing` (`docs/architecture/decisions.md`, decision C1); only `superadmin` manages accounts, and only `marketing` accounts. On the accounts screen, `/admin/accounts`, a `superadmin` sees every account, creates a `marketing` account with a first password, and on the account's page deactivates or reactivates it and sets a new password; deactivating an account or setting its password ends its sessions at once. A `superadmin` account is created, and its password set anew, only from the command line, which needs access to the server. The first account is created the same way:

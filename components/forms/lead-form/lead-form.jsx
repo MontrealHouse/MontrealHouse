@@ -18,7 +18,9 @@ import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
 import { cn } from '@/lib/cn';
 import { ErrorCode } from '@/lib/errors/error-code';
+import { Link } from '@/lib/i18n/navigation';
 import { submitLeadAction } from '@/lib/leads/submit-lead-action';
+import { LEGAL_ROUTES } from '@/lib/site/legal-routes';
 import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 import { LEAD_ATTEMPT_WINDOW_MINUTES } from '@/lib/validation/leads/lead-attempt-policy';
 import { LeadCallTime } from '@/lib/validation/leads/lead-call-time';
@@ -168,7 +170,18 @@ function LeadForm() {
         />
         <CheckboxFormField
           field={fields[LeadField.CONSENT]}
-          label={translate('consent')}
+          label={translate.rich('consent', {
+            consentLink: chunks => (
+              <Link
+                href={LEGAL_ROUTES.consent.href}
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-3"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
           variant={CheckboxVariant.SQUARE}
         />
         <input type="hidden" name={LeadField.ENTRY} value={entry} />

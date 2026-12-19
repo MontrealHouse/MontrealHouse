@@ -159,6 +159,10 @@
   --text-layout-dialog-area--letter-spacing: -0.04em;
   --text-layout-meta-narrow: 0.625rem;
   --text-layout-meta-narrow--line-height: 1.3;
+  --text-legal-title: clamp(2rem, 6.2vw, 7rem);
+  --text-legal-title--line-height: 1;
+  --text-legal-title--font-weight: 600;
+  --text-legal-title--letter-spacing: -0.04em;
   --text-page-title: clamp(1.75rem, -0.0962rem + 3.8462vw, 3.75rem);
   --text-page-title--line-height: 1.08;
   --text-page-title--font-weight: 500;
@@ -318,6 +322,12 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-legal-document]) {
+      scroll-behavior: smooth;
+    }
+  }
+
   :focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color, currentColor);
     outline-offset: var(--focus-ring-offset);
