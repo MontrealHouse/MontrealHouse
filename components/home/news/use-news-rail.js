@@ -10,6 +10,7 @@ const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 const SMOOTH_SCROLL = 'smooth';
 const INSTANT_SCROLL = 'auto';
 const NO_EDGES = { hasPrevious: false, hasNext: false };
+const NEAR_END_VIEWS = 2;
 
 const getScrollBehavior = () =>
   window.matchMedia(MOTION_QUERY).matches ? SMOOTH_SCROLL : INSTANT_SCROLL;
@@ -47,6 +48,9 @@ const readEdges = rail => ({
     rail.scrollLeft + rail.clientWidth < rail.scrollWidth - EDGE_TOLERANCE,
 });
 
+const isNearEnd = rail =>
+  rail.scrollLeft + rail.clientWidth * NEAR_END_VIEWS >= rail.scrollWidth;
+
 const updateEdges = (rail, setEdges) => {
   const edges = readEdges(rail);
 
@@ -58,7 +62,7 @@ const updateEdges = (rail, setEdges) => {
   );
 };
 
-function useNewsRail() {
+function useNewsRail({ canAutoLoad, onLoadMore }) {
   const railRef = useRef(null);
   const dragRef = useRef(null);
   const hasDraggedRef = useRef(false);
@@ -67,8 +71,11 @@ function useNewsRail() {
 
   useEffect(() => {
     const rail = railRef.current;
-    const observer = new ResizeObserver(() => updateEdges(rail, setEdges));
+    const syncEdges = () => updateEdges(rail, setEdges);
+    const observer = new ResizeObserver(syncEdges);
     observer.observe(rail);
+    const contentObserver = new MutationObserver(syncEdges);
+    contentObserver.observe(rail, { childList: true });
 
     const handlePointerMove = ({ clientX }) => {
       const drag = dragRef.current;
@@ -111,6 +118,7 @@ function useNewsRail() {
 
     return () => {
       observer.disconnect();
+      contentObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerUp);
@@ -122,6 +130,10 @@ function useNewsRail() {
     const left = findStep(rail, direction);
 
     if (left === undefined) {
+      if (direction === NEXT) {
+        onLoadMore();
+      }
+
       return;
     }
 
@@ -150,7 +162,14 @@ function useNewsRail() {
 
   const handleDragStart = event => event.preventDefault();
 
-  const handleScroll = () => updateEdges(railRef.current, setEdges);
+  const handleScroll = () => {
+    const rail = railRef.current;
+    updateEdges(rail, setEdges);
+
+    if (canAutoLoad && isNearEnd(rail)) {
+      onLoadMore();
+    }
+  };
 
   return {
     railRef,

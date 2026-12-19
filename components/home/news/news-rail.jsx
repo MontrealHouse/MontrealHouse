@@ -1,19 +1,33 @@
 'use client';
 
+import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
+import { NewsCard } from '@/components/ui/news-card/news-card';
 import { PreviousNextControls } from '@/components/ui/previous-next-controls/previous-next-controls';
 import { cn } from '@/lib/cn';
 
+import { useLatestNews } from './use-latest-news';
 import { useNewsRail } from './use-news-rail';
 
+const CARD_SIZES = '(min-width: 768px) 30vw, 82vw';
+
+const toStatusText = ({ hasFailed, isLoading }, labels) => {
+  if (isLoading) {
+    return labels.loading;
+  }
+
+  return hasFailed ? labels.error : '';
+};
+
 function NewsRail({
-  children,
   headClassName,
   heading,
-  label,
-  nextLabel,
-  previousLabel,
+  initialHasMore,
+  initialNews,
+  labels,
+  locale,
 }) {
+  const latest = useLatestNews({ initialHasMore, initialNews, locale });
   const {
     railRef,
     hasNext,
@@ -22,7 +36,13 @@ function NewsRail({
     railProps,
     scrollToNext,
     scrollToPrevious,
-  } = useNewsRail();
+  } = useNewsRail({
+    canAutoLoad: latest.hasMore && !latest.hasFailed,
+    onLoadMore: latest.loadMore,
+  });
+  const statusText = toStatusText(latest, labels);
+  const hasStatus = latest.isLoading || latest.hasFailed;
+  const canGoNext = hasNext || latest.hasMore;
 
   return (
     <>
@@ -32,9 +52,9 @@ function NewsRail({
           <PreviousNextControls
             variant={ButtonVariant.ICON}
             hasPrevious={hasPrevious}
-            hasNext={hasNext}
-            previousLabel={previousLabel}
-            nextLabel={nextLabel}
+            hasNext={canGoNext}
+            previousLabel={labels.previous}
+            nextLabel={labels.next}
             onPrevious={scrollToPrevious}
             onNext={scrollToNext}
           />
@@ -44,7 +64,8 @@ function NewsRail({
         ref={railRef}
         role="list"
         tabIndex={0}
-        aria-label={label}
+        aria-label={labels.list}
+        aria-busy={latest.isLoading}
         className={cn(
           '-mx-(--page-padding) grid snap-x snap-mandatory scroll-px-(--page-padding) [scrollbar-width:none] auto-cols-[82%] grid-flow-col gap-gutter overflow-x-auto overscroll-x-contain px-(--page-padding) md:mx-0 md:scroll-px-0 md:auto-cols-[calc((100%-var(--spacing-gutter)*2)/3.25)] md:px-0',
           '[@media(hover:hover)_and_(pointer:fine)]:cursor-grab [@media(hover:hover)_and_(pointer:fine)]:snap-none',
@@ -53,8 +74,25 @@ function NewsRail({
         )}
         {...railProps}
       >
-        {children}
+        {latest.news.map(news => (
+          <li key={news.id} className="snap-start">
+            <NewsCard news={news} locale={locale} sizes={CARD_SIZES} />
+          </li>
+        ))}
+        {hasStatus ? (
+          <li className="grid snap-start content-center justify-items-start gap-layout-12 border border-line p-layout-24">
+            <p className="text-label text-muted uppercase">{statusText}</p>
+            {latest.hasFailed ? (
+              <Button variant={ButtonVariant.TEXT} onClick={latest.loadMore}>
+                {labels.retry}
+              </Button>
+            ) : null}
+          </li>
+        ) : null}
       </ul>
+      <p className="sr-only" aria-live="polite">
+        {statusText}
+      </p>
     </>
   );
 }

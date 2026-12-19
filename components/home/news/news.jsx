@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { SectionLabel } from '@/components/home/shared/section-label';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
-import { NewsCard } from '@/components/ui/news-card/news-card';
 import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
 import { getLatestPublishedNews } from '@/lib/news/published-queries';
@@ -11,7 +10,6 @@ import { NewsEmpty } from './news-empty';
 import { NewsRail } from './news-rail';
 
 const NEWS_BLOCK_NUMBER = '06';
-const CARD_SIZES = '(min-width: 768px) 30vw, 82vw';
 const HEAD_CLASS =
   'mb-section-heading md:flex md:items-end md:justify-between md:gap-gutter';
 
@@ -21,7 +19,15 @@ async function News() {
     getTranslations('Landing.footer'),
     getLocale(),
   ]);
-  const { news: latestNews } = await getLatestPublishedNews(locale);
+  const { news: latestNews, hasMore } = await getLatestPublishedNews(locale);
+  const railLabels = {
+    list: translate('sliderLabel'),
+    previous: translate('previousArticle'),
+    next: translate('nextArticle'),
+    loading: translate('loading'),
+    error: translate('loadError'),
+    retry: translate('retry'),
+  };
   const heading = (
     <div>
       <SectionLabel className="mb-eyebrow-heading" number={NEWS_BLOCK_NUMBER}>
@@ -39,16 +45,11 @@ async function News() {
         <NewsRail
           headClassName={HEAD_CLASS}
           heading={heading}
-          label={translate('sliderLabel')}
-          previousLabel={translate('previousArticle')}
-          nextLabel={translate('nextArticle')}
-        >
-          {latestNews.map(news => (
-            <li key={news.id} className="snap-start">
-              <NewsCard news={news} locale={locale} sizes={CARD_SIZES} />
-            </li>
-          ))}
-        </NewsRail>
+          initialHasMore={hasMore}
+          initialNews={latestNews}
+          labels={railLabels}
+          locale={locale}
+        />
       ) : (
         <>
           <div className={HEAD_CLASS}>{heading}</div>
