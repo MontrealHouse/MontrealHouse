@@ -223,10 +223,11 @@ The large line of the hero uses `text-display-title` at weight 600 and letter sp
 | `--transition-duration-spatial` | 500 ms | A movement or a fill: the button fill, the arrow, the underline, the widget panel (`duration-spatial`) |
 | `--transition-duration-enter` | 1100 ms | A block appearing on scroll (`duration-enter`); the landing's reveal reads it |
 | `--transition-duration-reveal` | 800 ms | A large reveal: the menu curtain, the logo, the hero shift (`duration-reveal`) |
+| `--transition-duration-settle` | 1600 ms | A photo settling into its frame after it appears: the façade of the empty news block, read in its CSS Module as `var(--transition-duration-settle)` |
 | `--ease-smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | Most transitions (`ease-smooth`) |
 | `--ease-sweep` | `cubic-bezier(0.77, 0, 0.18, 1)` | The menu curtain, a drawn line (`ease-sweep`) |
 
-All four durations are 0 ms under `prefers-reduced-motion: reduce`. A drawing animation of a map or a check mark (1.4–2.8 s) stays in its component's keyframes.
+All five durations are 0 ms under `prefers-reduced-motion: reduce`. A drawing animation of a map or a check mark (1.4–2.8 s) stays in its component's keyframes.
 
 ## Focus ring
 

@@ -357,7 +357,11 @@
       "allNews": "All news",
       "sliderLabel": "Latest news",
       "previousArticle": "Previous article",
-      "nextArticle": "Next article"
+      "nextArticle": "Next article",
+      "empty": {
+        "title": "No news yet",
+        "text": "Construction reports, news about the complex and offers will appear here. Meanwhile, follow Montreal House on social media."
+      }
     },
     "parking": {
       "label": "Parking",

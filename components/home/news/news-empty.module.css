@@ -1,0 +1,104 @@
+@media (width >= 48rem) {
+  .frame::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: calc(50% - var(--spacing-gutter) / 2 - 1px);
+    inline-size: calc(var(--spacing-gutter) + 2px);
+    border-block-end: 1px solid var(--color-line-strong);
+    content: '';
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .awaiting .panel {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .awaiting::after {
+    transform: scaleX(0);
+  }
+
+  .awaiting .photo {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .awaiting .rise {
+    opacity: 0;
+  }
+
+  .entering .panel {
+    animation: grow-frame var(--transition-duration-enter) var(--ease-sweep)
+      backwards;
+  }
+
+  .entering::after {
+    animation: draw-join var(--transition-duration-spatial) var(--ease-smooth)
+      750ms backwards;
+  }
+
+  .entering .photo {
+    animation: lift-photo var(--transition-duration-enter) var(--ease-smooth)
+      300ms backwards;
+  }
+
+  .entering .image {
+    animation: settle-photo var(--transition-duration-settle) var(--ease-smooth)
+      300ms backwards;
+  }
+
+  .entering .rise {
+    animation: rise-copy var(--transition-duration-reveal) var(--ease-smooth)
+      backwards;
+  }
+
+  .entering .title {
+    animation-delay: 350ms;
+  }
+
+  .entering .text {
+    animation-delay: 450ms;
+  }
+
+  .entering .links {
+    animation-delay: 600ms;
+  }
+}
+
+@keyframes grow-frame {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes draw-join {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lift-photo {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle-photo {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes rise-copy {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-layout-18));
+  }
+}

@@ -7,6 +7,7 @@ import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
 import { getLatestPublishedNews } from '@/lib/news/published-queries';
 
+import { NewsEmpty } from './news-empty';
 import { NewsRail } from './news-rail';
 
 const NEWS_BLOCK_NUMBER = '06';
@@ -16,8 +17,9 @@ const HEAD_CLASS =
   'mb-section-heading md:flex md:items-end md:justify-between md:gap-gutter';
 
 async function News() {
-  const [translate, locale] = await Promise.all([
+  const [translate, translateFooter, locale] = await Promise.all([
     getTranslations('Landing.news'),
+    getTranslations('Landing.footer'),
     getLocale(),
   ]);
   const latestNews = await getLatestPublishedNews(locale, LATEST_NEWS_LIMIT);
@@ -49,7 +51,14 @@ async function News() {
           ))}
         </NewsRail>
       ) : (
-        <div className={HEAD_CLASS}>{heading}</div>
+        <>
+          <div className={HEAD_CLASS}>{heading}</div>
+          <NewsEmpty
+            title={translate('empty.title')}
+            text={translate('empty.text')}
+            socialLabel={translateFooter('social')}
+          />
+        </>
       )}
     </Section>
   );
