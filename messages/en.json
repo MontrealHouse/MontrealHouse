@@ -435,6 +435,26 @@
     }
   },
   "Errors": {
+    "notFoundPage": {
+      "label": "Error 404",
+      "firstLine": "This address",
+      "secondLine": "does not exist",
+      "lead": "The page may have moved, or the link may contain a typo. Our address has not changed.",
+      "requested": "You looked for",
+      "location": "We are here",
+      "sections": "Site sections",
+      "home": "Home",
+      "photoAlt": "The façade of Montreal House from Antonovycha Street"
+    },
+    "serverErrorPage": {
+      "label": "Error 500",
+      "firstLine": "Something",
+      "secondLine": "went wrong",
+      "lead": "This page is temporarily unavailable for technical reasons. Please try again in a few minutes. If you would like advice right now, please call us.",
+      "retry": "Try Again",
+      "home": "Home",
+      "photoAlt": "Montreal House on Antonovycha Street at dusk"
+    },
     "unexpected": "Something went wrong",
     "retry": "Try again",
     "notFound": "Page not found",

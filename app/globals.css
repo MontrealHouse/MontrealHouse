@@ -47,6 +47,7 @@
   --spacing-layout-4: 4px;
   --spacing-layout-6: 6px;
   --spacing-layout-8: 8px;
+  --spacing-layout-10: 10px;
   --spacing-layout-12: 12px;
   --spacing-layout-16: 16px;
   --spacing-layout-18: 18px;
@@ -235,6 +236,23 @@
   --text-body-small: 0.9375rem;
   --text-body-small--line-height: 1.45;
   --text-body-small--font-weight: 400;
+  --text-status-title: clamp(2.5rem, 4.4vw, 5rem);
+  --text-status-title--line-height: 1;
+  --text-status-title--font-weight: 600;
+  --text-status-title--letter-spacing: -0.035em;
+  --text-status-lead: clamp(1rem, 1.25vw, 1.1875rem);
+  --text-status-lead--line-height: 1.45;
+  --text-status-phone: clamp(1.9rem, 3vw, 3.2rem);
+  --text-status-phone--line-height: 1;
+  --text-status-phone--font-weight: 300;
+  --text-status-phone--letter-spacing: -0.035em;
+  --text-status-address: 1.0625rem;
+  --text-status-label: 0.75rem;
+  --text-status-label--font-weight: 500;
+  --text-status-label--letter-spacing: 0.14em;
+  --text-status-detail: 0.75rem;
+  --text-status-detail--font-weight: 500;
+  --text-status-detail--letter-spacing: 0.12em;
   --text-input: 1.125rem;
   --text-input--line-height: 1.4;
   --text-input--font-weight: 400;
@@ -308,6 +326,10 @@
 
 @utility surface-blush {
   --color-background: var(--color-blush);
+}
+
+body:has([data-public-status-screen]) [data-public-site-chrome] {
+  display: none;
 }
 
 @utility surface-dark {
