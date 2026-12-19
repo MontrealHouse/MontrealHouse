@@ -28,6 +28,7 @@ function NewsCard({ className, imageClassName, locale, news, sizes }) {
       </span>
       <span className="grid content-start gap-layout-12">
         <NewsMeta
+          className="wrap-anywhere"
           locale={locale}
           publishedOn={news.publishedOn}
           typeName={news.typeName}
