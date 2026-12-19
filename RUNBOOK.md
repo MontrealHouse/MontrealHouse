@@ -191,6 +191,12 @@ Check `http://localhost:3000/` for Ukrainian and `http://localhost:3000/en` for 
 
 Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
 
+### Check public news error pages
+
+Use a production build on `localhost`. With a working local database, open a missing article in both locales and check for HTTP 404. Start a separate local instance pointed at an unavailable test database to check HTTP 500 on a direct article request in both locales. Disable JavaScript in the browser and verify that the 404 cutout, the whole 500 photo and the language and navigation links render. Use a published article and a healthy database for the 200 control.
+
+The news document fallback reads the renderer response before choosing a status screen. It uses the local port on `localhost`, the Vercel project production origin for its production deployment, or `SITE_URL` on other hosts. Configure `SITE_URL` to point to this deployment when hosting outside Vercel. Verify both error statuses on the deployed origin before release.
+
 ### Check the old site redirects
 
 Build the production app and start it with `pnpm start --hostname localhost --port 3000`. Run `pnpm check:redirects http://localhost:3000` against that build, then repeat the command with the live origin during launch. The checker reads `scripts/legacy-sitemap.txt`, the 149-address snapshot from the design team, and checks the 119 entries in the landing redirect scope. It checks the status and Location of each redirect without following it automatically. The canonical pages `/` and `/en` must answer 200 directly. The trailing slash on `/ru/` may be normalized before the redirect to `/`.

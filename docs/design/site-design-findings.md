@@ -233,3 +233,12 @@ Every variant on the four section surfaces, at rest, hovered, focused from the k
 ### Checked — 15 December 2026
 
 - Chrome, production build, on the primary surface: the form at rest, in focus and with errors; at 125 % scale the line takes one device pixel at rest, during and after the focus animation, as in the prototype; no horizontal scroll at 375, 768 and 1440 px; keyboard; reduced motion.
+
+## Public error pages (#56) — 19 December 2026
+
+The deployed V3 screens and their error stylesheet and script matched the design repository at commit `2922858d37630e851dec4179a207a6c5f590c7cc`. The browser comparison used both languages at 375 × 812, 768 × 1024, 1024 × 768 and 1440 × 900. Both pages fit at 1440 × 900 and switch to a single frame below 1024 px. V3 has no public design-system catalogue. [404 reference](https://montreal-kohl.vercel.app/v3/404.html) · [500 reference](https://montreal-kohl.vercel.app/v3/500.html)
+
+- The developer approved status-specific type roles. At 375 and 1440 px the V3 title is 40 and 63.36 px at weight 600, the lead is 16 and 18 px, and the 500 phone is 30.4 and 43.2 px. The closest shared roles are the page title (28 and 53.85 px at weight 500), body text (16 px), and contact phone (32 and 60.48 px). Base light and dark colours, the header heights, the 52 px buttons and the fluid reference step already match.
+- The developer approved the V3 mobile language switch. The status header uses the sign and phone and keeps both languages visible. The logo at the frame cut-out uses the same site logo as the hero. The error frame uses the V3 double or single contour while the hero uses a stepped contour.
+- The prototype reloads the entire page after aligning the 500 photo strips. The public error boundary uses the framework's segment retry after that alignment. Reduced motion retries immediately. The error copy comes from the V3 screens, and the phone, hours and address use the existing contact data.
+- For an unmatched public page path or a missing article, a direct document request returns the localized 404 composition with status 404. If rendering an article returns 500, the same error layout is rendered as a document with status 500. The cutout, requested path, language links and the uncut dusk photo can render without JavaScript. For the server-rendered 500, retry is also available as a link to the article.
