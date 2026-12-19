@@ -192,7 +192,7 @@
           "apartment": "Apartment",
           "parking": "Parking space"
         },
-        "consent": "I agree to the processing of my personal data",
+        "consent": "I agree to the <consentLink>processing of my personal data</consentLink>",
         "success": "Thank you, we have received your request. A manager will call you at the time you chose."
       }
     },
@@ -416,6 +416,15 @@
       "description": "The rooftop terraces at Montreal House reveal the city from a perspective available to few. Here, you can hold a morning meeting, relax after a busy day, or spend time alone with the panorama of Kyiv. Thoughtful landscaping and a private format turn the roof into a fully fledged space for residents.",
       "requestOffer": "Get an Offer",
       "imageAlt": "A Montreal House rooftop terrace in the evening, a couple looking over the lights of Kyiv"
+    }
+  },
+  "Legal": {
+    "breadcrumbs": "Breadcrumbs",
+    "home": "Home",
+    "contents": "Contents",
+    "description": {
+      "privacy": "How Montreal House collects, uses and protects personal data submitted on the website.",
+      "consent": "The purposes and conditions for processing personal data submitted on the Montreal House website."
     }
   },
   "News": {

@@ -176,6 +176,7 @@ The fluid roles in the table grow between **768 and 1600 px**. Below 768 the rol
 | `text-developer-caption` | 13 | 1.45 / 400 | Developer figure descriptions in V3 |
 | `text-contact-phone` | 32 → 70.4 | 1 / 300 / −0.035em | Contacts telephone link in V3 |
 | `text-number-small` | 20 → 32 | 1 / 300 / −0.03em | The area in a 4 : 3 plan tile |
+| `text-legal-title` | 32 → 112 | 1 / 600 / −0.04em | The title of a legal document |
 | `text-page-title` | 28 → 60 | 1.08 / 500 / −0.025em | The title of a news page |
 | `text-h2` | 32 → 56 | 1.08 / 500 / −0.025em | Section headings (`Heading2`); "All news" at the end of a news page |
 | `text-kicker` | 20 → 44 | 1.05 / 400 / −0.02em | The hero line above the large word |
