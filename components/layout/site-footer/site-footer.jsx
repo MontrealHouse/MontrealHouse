@@ -7,9 +7,10 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Link } from '@/lib/i18n/navigation';
 import { APARTMENTS_HREF, HOME_HREF } from '@/lib/site/navigation';
+import { SOCIAL_LINKS } from '@/lib/site/social-links';
 
 import { FooterWordmark } from './footer-wordmark';
-import { LEGAL_LINKS, SOCIAL_LINKS } from './site-footer-data';
+import { LEGAL_LINKS } from './site-footer-data';
 
 const HEADING_CLASS = 'mb-layout-16 text-label text-mauve uppercase';
 const LINK_CLASS =

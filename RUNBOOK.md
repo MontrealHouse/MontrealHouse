@@ -90,6 +90,18 @@ The answer is `401` with `"ok":false` and `"code":"UNAUTHENTICATED"` in the body
 
 The visitor's browser loads public OpenFreeMap tiles and glyphs when the Location section approaches the viewport. It needs no credentials. If those requests fail or WebGL is unavailable, the section displays the local SVG diagram and keeps the Google Maps link available.
 
+### Latest news on the landing page
+
+The landing page renders the ten latest published news items. When a visitor scrolls the row near its end, the browser asks `GET /api/news/latest` for the next ten. The route is public and only reads; it needs no credentials and is not cached, so each answer reflects the database at that moment.
+
+The query names the locale and the last card shown: `locale` (an enabled locale code), `publishedOn` and `createdAt` (ISO date-times) and `id` (the item's id). The answer is `{"ok":true,"data":{"news":[…],"hasMore":true|false}}`; `hasMore` is `false` when no older item is left. A missing or wrong parameter answers `422` with `"code":"VALIDATION_FAILED"`.
+
+```bash
+curl -s -i "http://localhost:3000/api/news/latest?locale=uk"
+```
+
+Without the card fields this returns `422`, which confirms the route answers. An item appears in the answer only when it is published and has the requested locale's translation.
+
 ---
 
 ## 4. Local development

@@ -105,6 +105,7 @@
   --transition-duration-spatial: 500ms;
   --transition-duration-enter: 1100ms;
   --transition-duration-reveal: 800ms;
+  --transition-duration-settle: 1600ms;
 
   --text-figure: clamp(9rem, 24vw, 24rem);
   --text-figure--line-height: 0.78;
@@ -294,6 +295,7 @@
     --transition-duration-spatial: 0ms;
     --transition-duration-enter: 0ms;
     --transition-duration-reveal: 0ms;
+    --transition-duration-settle: 0ms;
   }
 }
 

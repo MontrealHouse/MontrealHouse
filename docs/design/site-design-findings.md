@@ -1,5 +1,31 @@
 # Public site design findings
 
+## Landing news slider (#37) — 18 December 2026
+
+- The news section follows V3 `index.html` 510–566, `style.css` 160–171, 671–740 and 963–975, `site.js` 703–848 and the `NOTES.md` note "News: empty state and footer switch (2026-12-18)" at design commit `2922858`, the latest on 18 December; the deployed empty state, `?news=empty`, was measured at 1482 and 375 px. The commit added the empty state; the slider is unchanged since `1a1450c`, the commit read for the news page. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html#news) · [Design commit](https://github.com/dobzha/montreal/tree/2922858d37630e851dec4179a207a6c5f590c7cc/prototype/v3)
+- **Head.** The numbered label "06 Новини" returns above the heading, as in V3 and the issue's wireframe; the skeleton had the heading alone. The arrows sit beside the heading from 768 px and under it on phones.
+- **Cards.** Ten latest published items (the developer's decision, 18 December; V3 shows five), as the news page's `NewsCard` with its type hashtag and site date. The row loads ten more when the visitor scrolls near its end, until the oldest item (the developer's decision, 19 December, after testing the row on twenty imported items: ten cards with nothing after them left the visitor without a way on; V3 has no older items to load). The card's title underlines on hover as built for the news page; V3 animates the underline over .6 s, and the underline is not changed here. The title shows at most three lines and ends with an ellipsis, in the row and among the neighbours of the news page (the developer's decision, 19 December; V3 does not limit it, and its titles are short).
+- **Cards in view.** 3.25 cards from 768 px and one card at 82 % of the width on phones, edge to edge, as in V3 (the developer's decision, 18 December). V3 switches at 760 px; the nearest breakpoint is 768 px. The gap is `gap-gutter`.
+- **Scrolling.** As in V3: the arrows step to the next or the previous card and are unavailable at the ends of the row, the next one only once nothing is left to load; a mouse drags the row and, on release, lands on the nearest card, with the click after a drag cancelled; touch scrolls natively with snapping; the focused row scrolls with the arrow keys. Snapping is off only under `(hover: hover) and (pointer: fine)`, V3's two conditions, because snapping pulls the row back when an image loads during a mouse scroll. The motion is the browser's own smooth scrolling and has no duration to tokenise; it is instant during a drag and under reduced motion.
+- **Arrows.** V3's `.square-btn` is the existing `ICON` button variant. A disabled arrow is 45 %, the site's disabled state, for V3's 35 %. The light focus outline of the shared arrows stays with the light variant: on the grey section it would be about 1.02:1 against the 3:1 that WCAG 2.2 asks for non-text contrast, so the dark arrows take the button's own focus ring.
+- **Not taken.** V3's "Усі новини" link beside the arrows still opens the current `montreal.ua/news`, which will not exist, and a link from the block to itself has no use. V3's footer switch "Новини: Стрічка / Заглушка" is a concept preview for the client that V3's notes remove before launch.
+- **Empty state.** With no published item the section shows V3's brand frame (the developer's decision, 18 December, in place of the one line first proposed with the news decision): two frames open at the bottom and joined between their middle legs, the title, one paragraph and the four social links of the footer on the left, the façade photo on the right, cropped by the frame, at least 3:2. On phones one frame holds the copy, with the photo under it at 4:3. It is about as tall as the row of cards (447 px at 1482 px), so the first publication barely moves the page. The copy is the design team's own and waits for the client's approval. The photo is V3's `media/facade.webp`, 1400 × 948.
+- **Empty state tokens.** V3 adds no variable beyond a local `--frame`. The nearest existing tokens, by the developer's rule of 18 December:
+
+  | Element | V3 | Token | Difference |
+  | --- | --- | --- | --- |
+  | Title | `clamp(1.6rem, 2.5vw, 2.6rem)`, 500, line height 1.1, −0.02 em | `text-card-title-large` | −1.6 px at 375, +0.9 px at 1440 |
+  | Paragraph | 17 px, 15 px below 760 px, line height 1.45, muted | `text-body-small md:text-body`, `text-mauve` | −1 px from 768 px; the same colour |
+  | Frame line | brown 42 % | `border-line-strong`, brown 40 % | 2 points |
+  | Padding and gaps | 3x, 2x, 1.5x of the step | the step table of `design-tokens.md`; `mb-heading-text` | none |
+  | Columns | eight columns, 1–4 and 5–8 | `md:grid-cols-2 gap-gutter` | none |
+  | Easing | `--ease`, `--ease-io` | `ease-smooth`, `ease-sweep` | `ease-sweep` is the same curve |
+  | Frame, photo rise, text rise, join | 1 s, 1.2 s, .8 s, .5 s | `duration-enter`, `duration-enter`, `duration-reveal`, `duration-spatial` | at most 10 % |
+  | Photo settle | 1.6 s | a new duration token of 1600 ms | none |
+
+- **Photo settle.** The nearest duration, `duration-enter`, is 31 % shorter than V3's 1.6 s, so the developer chose a new duration token on 18 December rather than the nearest one. The widths of the copy, the title's 14 em and the paragraph's 42 ch, stay geometry in the component.
+- **Motion of the empty state.** As in V3, once the block comes into view: the frame grows down from its top bar, the photo rises inside it and settles, the copy follows, and the join is drawn last. It plays once; under reduced motion and without JavaScript the frame is simply shown.
+
 ## News page (#24) — 17 December 2026
 
 - The news page follows V3 `news-post.html`, `news-post.css` and `news-post.js` at design commit `1a1450c`, the latest on 17 December. The structure matches the issue: breadcrumbs, the type and the date, the title, the cover, the text, the gallery with a lightbox, the call and share links, the previous and the next item, and the contacts without the map. [Deployed V3](https://montreal-kohl.vercel.app/v3/news-post.html) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)

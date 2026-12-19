@@ -4,31 +4,38 @@ import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { cn } from '@/lib/cn';
 
-const CONTROL_BUTTON_CLASS = 'focus-visible:outline-blush';
+const LIGHT_FOCUS_CLASS = 'focus-visible:outline-blush';
 
 function PreviousNextControls({
   buttonClassName,
+  hasNext = true,
+  hasPrevious = true,
   nextLabel,
   onNext,
   onPrevious,
   previousLabel,
+  variant = ButtonVariant.ICON_LIGHT,
 }) {
-  const className = cn(CONTROL_BUTTON_CLASS, buttonClassName);
+  const focusClass =
+    variant === ButtonVariant.ICON_LIGHT ? LIGHT_FOCUS_CLASS : undefined;
+  const className = cn(focusClass, buttonClassName);
 
   return (
     <>
       <Button
-        variant={ButtonVariant.ICON_LIGHT}
+        variant={variant}
         className={className}
         aria-label={previousLabel}
+        disabled={!hasPrevious}
         onClick={onPrevious}
       >
         <Icon name={IconName.WEST} />
       </Button>
       <Button
-        variant={ButtonVariant.ICON_LIGHT}
+        variant={variant}
         className={className}
         aria-label={nextLabel}
+        disabled={!hasNext}
         onClick={onNext}
       >
         <Icon name={IconName.EAST} />

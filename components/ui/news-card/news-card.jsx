@@ -28,12 +28,13 @@ function NewsCard({ className, imageClassName, locale, news, sizes }) {
       </span>
       <span className="grid content-start gap-layout-12">
         <NewsMeta
+          className="wrap-anywhere"
           locale={locale}
           publishedOn={news.publishedOn}
           typeName={news.typeName}
           dateClassName="text-label uppercase"
         />
-        <span className="text-card-title decoration-1 underline-offset-4 group-hover:underline group-focus-visible:underline">
+        <span className="line-clamp-3 text-card-title decoration-1 underline-offset-4 group-hover:underline group-focus-visible:underline">
           {news.title}
         </span>
       </span>
