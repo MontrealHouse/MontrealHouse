@@ -21,7 +21,7 @@ function NewsCover({ className, cover }) {
             sizes={COVER_SIZES}
             loading="eager"
             fetchPriority="high"
-            className="object-contain"
+            className="object-cover"
           />
         </RevealBlock>
       ) : null}
