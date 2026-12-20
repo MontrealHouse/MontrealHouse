@@ -24,6 +24,9 @@ import { ContactsDiagram } from './contacts-diagram';
 import styles from './contacts.module.css';
 
 const MAP_LINK_ID = 'contacts-map-link';
+const CONTACTS_ID = 'contacts';
+// Keep the current path and query when the browser submits without JavaScript.
+const FORM_PERMALINK = `#${CONTACTS_ID}`;
 
 async function Contacts({ hasMap = true }) {
   const [t, mapTranslations, messages, locale] = await Promise.all([
@@ -43,7 +46,7 @@ async function Contacts({ hasMap = true }) {
 
   return (
     <Section
-      id="contacts"
+      id={CONTACTS_ID}
       titleId="contacts-title"
       spacing={SectionSpacing.NONE}
       surface={SectionSurface.PRIMARY}
@@ -122,7 +125,7 @@ async function Contacts({ hasMap = true }) {
         )}
       >
         <NextIntlClientProvider messages={formMessages}>
-          <LeadForm />
+          <LeadForm permalink={FORM_PERMALINK} />
         </NextIntlClientProvider>
       </div>
     </Section>
