@@ -17,7 +17,6 @@ import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { SectionSurface } from '@/components/ui/section/section-surface';
 import { cn } from '@/lib/cn';
-import { getPathname } from '@/lib/i18n/navigation';
 
 import { CONTACTS_BLOCK_NUMBER } from './contacts-data';
 import { ContactsDiagram } from './contacts-diagram';
@@ -25,8 +24,11 @@ import { ContactsDiagram } from './contacts-diagram';
 import styles from './contacts.module.css';
 
 const MAP_LINK_ID = 'contacts-map-link';
+const CONTACTS_ID = 'contacts';
+// Keep the current path and query when the browser submits without JavaScript.
+const FORM_PERMALINK = `#${CONTACTS_ID}`;
 
-async function Contacts({ hasMap = true, href }) {
+async function Contacts({ hasMap = true }) {
   const [t, mapTranslations, messages, locale] = await Promise.all([
     getTranslations('Landing.contacts'),
     getTranslations('Landing.location.map'),
@@ -37,7 +39,6 @@ async function Contacts({ hasMap = true, href }) {
     Errors: messages.Errors,
     Landing: { contacts: { form: messages.Landing.contacts.form } },
   };
-  const permalink = getPathname({ href, locale });
   const mapLabels = Object.fromEntries(
     SITE_MAP_LABEL_KEYS.map(key => [key, mapTranslations(key)])
   );
@@ -45,7 +46,7 @@ async function Contacts({ hasMap = true, href }) {
 
   return (
     <Section
-      id="contacts"
+      id={CONTACTS_ID}
       titleId="contacts-title"
       spacing={SectionSpacing.NONE}
       surface={SectionSurface.PRIMARY}
@@ -124,7 +125,7 @@ async function Contacts({ hasMap = true, href }) {
         )}
       >
         <NextIntlClientProvider messages={formMessages}>
-          <LeadForm permalink={permalink} />
+          <LeadForm permalink={FORM_PERMALINK} />
         </NextIntlClientProvider>
       </div>
     </Section>

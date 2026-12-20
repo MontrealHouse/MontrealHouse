@@ -98,7 +98,7 @@ export default async function NewsPage({ params }) {
             news={news}
             pageUrl={toSiteUrl(href, locale)}
           />
-          <Contacts hasMap={false} href={href} />
+          <Contacts hasMap={false} />
         </LeadEntryProvider>
       </Reveal>
     </main>
