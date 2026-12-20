@@ -2,12 +2,25 @@ import { useEffect, useState } from 'react';
 
 const DESKTOP = '(min-width: 64rem)';
 const BINOTEL_BUTTON = '#bingc-phone-button';
-const WIDGET_GAP = 12;
-const PROTECTED_CONTROLS =
-  '#top, [data-floating-contact-clear], #contacts form';
+const PROTECTED_CONTROLS = '[data-floating-contact-clear], #contacts form';
 
-const rectanglesOverlap = (a, b) =>
-  a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+const overlapsInline = (a, b) => a.left < b.right && a.right > b.left;
+
+const overlapsRect = (a, b) =>
+  overlapsInline(a, b) && a.top < b.bottom && a.bottom > b.top;
+
+function getPanelRoom(panel, obstacles, gap) {
+  const bottomEdge = obstacles.reduce((edge, obstacle) => {
+    const isAbovePanelAnchor = obstacle.top < panel.bottom;
+    const isInLane = overlapsInline(panel, obstacle);
+
+    return isAbovePanelAnchor && isInLane
+      ? Math.max(edge, obstacle.bottom)
+      : edge;
+  }, 0);
+
+  return Math.max(0, panel.bottom - bottomEdge - gap);
+}
 
 function useMessengerPosition({ hostRef, panelRef }) {
   const [isHidden, setIsHidden] = useState(true);
@@ -15,6 +28,13 @@ function useMessengerPosition({ hostRef, panelRef }) {
   useEffect(() => {
     const host = hostRef.current;
     const desktop = window.matchMedia(DESKTOP);
+    const style = getComputedStyle(host);
+    const gap = Number.parseFloat(
+      style.getPropertyValue('--spacing-layout-12')
+    );
+    const minPanelRoom = Number.parseFloat(
+      style.getPropertyValue('--spacing-layout-72')
+    );
     let frame = 0;
     let binotel = null;
 
@@ -38,14 +58,14 @@ function useMessengerPosition({ hostRef, panelRef }) {
       }
 
       const binotelBox = button?.getBoundingClientRect();
-      const visibleBinotel =
+      const isBinotelVisible =
         binotelBox?.width > 0 &&
         binotelBox.height > 0 &&
         binotelBox.bottom > 0 &&
         binotelBox.top < window.innerHeight &&
         getComputedStyle(button).visibility === 'visible';
 
-      if (desktop.matches && visibleBinotel) {
+      if (desktop.matches && isBinotelVisible) {
         host.style.setProperty(
           '--contact-inline-end',
           `${Math.max(0, innerWidth - binotelBox.right)}px`
@@ -61,29 +81,33 @@ function useMessengerPosition({ hostRef, panelRef }) {
 
       const launcher = host.getBoundingClientRect();
 
-      if (!desktop.matches && visibleBinotel) {
-        const room = Math.max(0, binotelBox.left - launcher.left - WIDGET_GAP);
+      if (!desktop.matches && isBinotelVisible) {
+        const room = Math.max(0, binotelBox.left - launcher.left - gap);
         host.style.setProperty('--contact-panel-room', `${room}px`);
       } else {
         host.style.removeProperty('--contact-panel-room');
       }
 
-      const panel = panelRef.current?.getBoundingClientRect();
-      const rectangles = panel ? [launcher, panel] : [launcher];
-      const protectsControls = [
-        ...document.querySelectorAll(PROTECTED_CONTROLS),
-      ].some(control => {
-        const rect = control.getBoundingClientRect();
-        return rectangles.some(box => rectanglesOverlap(box, rect));
-      });
+      const obstacles = [...document.querySelectorAll(PROTECTED_CONTROLS)]
+        .map(control => control.getBoundingClientRect())
+        .filter(rect => rect.width > 0 && rect.height > 0);
 
+      if (isBinotelVisible) {
+        obstacles.push(binotelBox);
+      }
+
+      const panel = panelRef.current.getBoundingClientRect();
+      const room = getPanelRoom(panel, obstacles, gap);
+      const isLauncherBlocked = obstacles.some(obstacle =>
+        overlapsRect(launcher, obstacle)
+      );
+
+      host.style.setProperty('--contact-panel-height', `${room}px`);
       setIsHidden(
-        protectsControls ||
+        isLauncherBlocked ||
           launcher.top < 0 ||
-          Boolean(
-            visibleBinotel &&
-            rectangles.some(box => rectanglesOverlap(box, binotelBox))
-          )
+          room < minPanelRoom ||
+          panel.width < launcher.width
       );
     };
 

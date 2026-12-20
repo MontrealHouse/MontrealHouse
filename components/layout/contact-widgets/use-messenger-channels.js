@@ -1,7 +1,6 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const WIDGET_ENDPOINT = 'https://crm.g-plus.app/api/actions';
 const CHANNEL_SELECTOR =
   '#r-emb a.select-item[href]:not(.callback-button-open, .chat-widget-open)';
 const PAGE_PLACEHOLDER = /%7Bcurrent_url%7D|\{current_url\}/gi;
@@ -45,10 +44,10 @@ function getChannels(markup, pageUrl) {
   return [...channels.values()];
 }
 
-async function loadChannels(widgetId, language, signal) {
+async function loadChannels({ endpoint, widgetId, language, signal }) {
   const { origin, pathname } = window.location;
   const pageUrl = origin + pathname;
-  const response = await fetch(WIDGET_ENDPOINT, {
+  const response = await fetch(endpoint, {
     method: 'POST',
     body: new URLSearchParams({
       action: 'get-callback-widget',
@@ -72,17 +71,17 @@ async function loadChannels(widgetId, language, signal) {
     : [];
 }
 
-function useMessengerChannels(widgetId, language) {
+function useMessengerChannels({ endpoint, widgetId, language }) {
   const pathname = usePathname();
   const [result, setResult] = useState(null);
 
   useEffect(() => {
     const request = new AbortController();
 
-    loadChannels(widgetId, language, request.signal)
+    loadChannels({ endpoint, widgetId, language, signal: request.signal })
       .then(channels => {
         if (!request.signal.aborted) {
-          setResult({ widgetId, language, pathname, channels });
+          setResult({ endpoint, widgetId, language, pathname, channels });
         }
       })
       .catch(() => {
@@ -90,9 +89,10 @@ function useMessengerChannels(widgetId, language) {
       });
 
     return () => request.abort();
-  }, [widgetId, language, pathname]);
+  }, [endpoint, widgetId, language, pathname]);
 
-  return result?.widgetId === widgetId &&
+  return result?.endpoint === endpoint &&
+    result.widgetId === widgetId &&
     result.language === language &&
     result.pathname === pathname
     ? result.channels

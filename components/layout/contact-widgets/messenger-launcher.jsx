@@ -76,7 +76,7 @@ function MessengerLauncher({ channels }) {
         ref={panelRef}
         inert={!hasPanel}
         className={cn(
-          'absolute inset-s-0 inset-be-full mb-layout-8 max-h-[min(40dvh,20rem)] w-[min(20rem,calc(100vw-2*var(--spacing-layout-16)),var(--contact-panel-room,20rem))] overflow-y-auto overscroll-contain border border-blush/40 bg-brown p-layout-12 text-blush lg:inset-s-auto lg:inset-e-0',
+          'absolute inset-s-0 inset-be-full mb-layout-8 max-h-[min(40dvh,20rem,var(--contact-panel-height,20rem))] w-[min(20rem,calc(100vw-2*var(--spacing-layout-16)),var(--contact-panel-room,20rem))] overflow-y-auto overscroll-contain border border-blush/40 bg-brown p-layout-12 text-blush lg:inset-s-auto lg:inset-e-0',
           !hasPanel && 'invisible'
         )}
       >

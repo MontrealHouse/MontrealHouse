@@ -53,6 +53,7 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
 | `BINOTEL_CALL_TRACKING_URL` | No | The public script URL from the Binotel call tracking snippet. Set it before building. Leave it unset to disable the script. |
 | `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
+| `G_PLUS_MESSENGER_ENDPOINT` | No | The public HTTPS endpoint from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `G_PLUS_MESSENGER_WIDGET_ID` | No | The public embed identifier from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
@@ -69,11 +70,11 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 
 ### G+ messenger verification
 
-Set the public embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` and build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. With no supported links or a failed request, the launcher stays hidden.
+Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. With no supported links or a failed request, the launcher stays hidden.
 
-1. After deployment to the client domain, check that the request to `crm.g-plus.app` succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
+1. After deployment to the client domain, check that the request to the configured G+ endpoint succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
 2. Check the lower-left position at 375 px and the position above Binotel at 1440 px. Open the mobile menu, an apartment dialog and the contacts form. The G+ launcher must avoid their controls.
-3. To verify no network overhead with the widget disabled, leave the variable unset and rebuild. The page sends no G+ request.
+3. To verify no network overhead with the widget disabled, leave either variable unset and rebuild. The page sends no G+ request.
 4. Analytics can observe activated channel links via `[data-track="messenger_click"]`. The launcher itself carries no analytics event.
 
 ### Media uploads (Cloudinary)
