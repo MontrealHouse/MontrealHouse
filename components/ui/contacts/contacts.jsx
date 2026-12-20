@@ -46,6 +46,7 @@ async function Contacts({ hasMap = true }) {
 
   return (
     <Section
+      isContained
       id={CONTACTS_ID}
       titleId="contacts-title"
       spacing={SectionSpacing.NONE}

@@ -23,7 +23,12 @@ async function Lifestyle() {
   const translate = await getTranslations('Landing.lifestyle');
 
   return (
-    <Section id="lifestyle" titleId="life-title" surface={SectionSurface.DARK}>
+    <Section
+      isContained
+      id="lifestyle"
+      titleId="life-title"
+      surface={SectionSurface.DARK}
+    >
       <div className="mb-section-heading grid gap-y-layout-24 lg:grid-cols-2 lg:gap-x-gutter">
         <div>
           <SectionLabel className="mb-eyebrow-heading">

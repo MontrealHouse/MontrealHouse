@@ -2,6 +2,7 @@
 @source not '../docs';
 
 @theme static {
+  --container-site: 1520px;
   --color-white: #ffffff;
   --color-copper: #ba503e;
   --color-teal: #037275;
@@ -339,6 +340,11 @@
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+}
+
+@utility site-container {
+  inline-size: min(100%, var(--container-site));
+  margin-inline: auto;
 }
 
 @utility surface-blush {

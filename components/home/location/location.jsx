@@ -32,6 +32,7 @@ async function Location() {
 
   return (
     <Section
+      isContained
       id="location"
       titleId="loc-title"
       spacing={SectionSpacing.NONE}

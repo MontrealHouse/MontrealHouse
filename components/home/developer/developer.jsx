@@ -22,6 +22,7 @@ async function Developer() {
 
   return (
     <Section
+      isContained
       id="developer"
       titleId="dev-title"
       spacing={SectionSpacing.NONE}

@@ -19,7 +19,12 @@ async function Terraces() {
   const translate = await getTranslations('Landing.terraces');
 
   return (
-    <Section id="terraces" titleId="pano-title" spacing={SectionSpacing.MEDIA}>
+    <Section
+      isContained
+      id="terraces"
+      titleId="pano-title"
+      spacing={SectionSpacing.MEDIA}
+    >
       <div
         className={cn(
           styles.stage,

@@ -41,47 +41,52 @@ function StatusScreen({
       >
         {landing('skipToContent')}
       </a>
-      <header
-        className={cn(
-          styles.header,
-          'sticky inset-bs-0 z-20 flex items-center justify-between bg-background xl:justify-start'
-        )}
-      >
-        <Link
-          href="/"
-          aria-label={common('brandHome')}
+      <header className="sticky inset-bs-0 z-20 bg-background">
+        <div
           className={cn(
-            SITE_BAR_LOGO_CLASS,
-            'inline-flex min-h-layout-44 items-center'
+            styles.header,
+            'site-container flex items-center justify-between xl:justify-start'
           )}
         >
-          <Icon
-            name={IconName.SIGN}
-            size={IconSize.SIZE_24}
-            className="fill-current stroke-none nav-language:size-layout-30"
-          />
-        </Link>
-        <div className={cn(styles.headerTools, 'flex items-center')}>
-          {languageHref ? (
-            <LocaleSwitcherLinks href={languageHref} />
-          ) : (
-            <Suspense>
-              <LocaleSwitcher />
-            </Suspense>
-          )}
-          <SitePhone
-            className="inline-flex size-layout-46 items-center justify-center gap-layout-8 border border-line text-functional tabular-nums hover:bg-foreground hover:text-background nav-phone:w-auto nav-phone:px-layout-12"
-            numberClassName="sr-only nav-phone:not-sr-only"
+          <Link
+            href="/"
+            aria-label={common('brandHome')}
+            className={cn(
+              SITE_BAR_LOGO_CLASS,
+              'inline-flex min-h-layout-44 items-center'
+            )}
           >
-            <Icon name={IconName.PHONE} size={IconSize.SIZE_16} />
-          </SitePhone>
+            <Icon
+              name={IconName.SIGN}
+              size={IconSize.SIZE_24}
+              className="fill-current stroke-none nav-language:size-layout-30"
+            />
+          </Link>
+          <div className={cn(styles.headerTools, 'flex items-center')}>
+            {languageHref ? (
+              <LocaleSwitcherLinks href={languageHref} />
+            ) : (
+              <Suspense>
+                <LocaleSwitcher />
+              </Suspense>
+            )}
+            <SitePhone
+              className="inline-flex size-layout-46 items-center justify-center gap-layout-8 border border-line text-functional tabular-nums hover:bg-foreground hover:text-background nav-phone:w-auto nav-phone:px-layout-12"
+              numberClassName="sr-only nav-phone:not-sr-only"
+            >
+              <Icon name={IconName.PHONE} size={IconSize.SIZE_16} />
+            </SitePhone>
+          </div>
         </div>
       </header>
       <main
         id="main"
         tabIndex={-1}
         aria-labelledby="status-title"
-        className={cn(styles.stage, 'grid min-w-0 lg:grid-cols-2')}
+        className={cn(
+          styles.stage,
+          'site-container grid min-w-0 lg:grid-cols-2'
+        )}
       >
         <div className={cn(styles.media, 'relative min-w-0')}>
           {media}

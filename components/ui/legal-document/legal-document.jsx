@@ -42,7 +42,7 @@ async function LegalDocument({ document, documentType, locale }) {
       className="scroll-mt-header"
     >
       <StructuredData nodes={structuredData} />
-      <article className="px-(--page-padding) pt-(--page-padding) pb-layout-48 lg:pb-layout-80 xl:pb-layout-120">
+      <article className="site-container px-(--page-padding) pt-(--page-padding) pb-layout-48 lg:pb-layout-80 xl:pb-layout-120">
         <header>
           <Breadcrumbs label={translate('breadcrumbs')} items={crumbs} />
           <Heading1 className="mt-layout-16 text-legal-title text-balance wrap-break-word lg:mt-layout-48">

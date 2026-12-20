@@ -22,6 +22,7 @@ function Section({
   children,
   className,
   id,
+  isContained = false,
   spacing = SectionSpacing.REGULAR,
   surface = SectionSurface.LIGHT,
   titleId,
@@ -37,13 +38,20 @@ function Section({
     'section spacing'
   );
 
+  const contentClass = cn(spacingClass, className);
+  const sectionClass = cn(
+    BASE_CLASS,
+    surfaceClass,
+    !isContained && contentClass
+  );
+
   return (
-    <section
-      id={id}
-      aria-labelledby={titleId}
-      className={cn(BASE_CLASS, surfaceClass, spacingClass, className)}
-    >
-      {children}
+    <section id={id} aria-labelledby={titleId} className={sectionClass}>
+      {isContained ? (
+        <div className={cn('site-container', contentClass)}>{children}</div>
+      ) : (
+        children
+      )}
     </section>
   );
 }
