@@ -5,6 +5,8 @@ import { cn } from '@/lib/cn';
 const COVER_SIZES = '100vw';
 
 function NewsCover({ className, cover }) {
+  const imageFit = cover?.isWhole ? 'object-contain' : 'object-cover';
+
   return (
     <figure
       className={cn(
@@ -21,7 +23,7 @@ function NewsCover({ className, cover }) {
             sizes={COVER_SIZES}
             loading="eager"
             fetchPriority="high"
-            className="object-cover"
+            className={imageFit}
           />
         </RevealBlock>
       ) : null}

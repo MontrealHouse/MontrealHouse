@@ -5,6 +5,8 @@ import { Link } from '@/lib/i18n/navigation';
 import { toNewsHref } from '@/lib/news/news-href';
 
 function NewsCard({ className, imageClassName, locale, news, sizes }) {
+  const imageFit = news.cover?.isWhole ? 'object-contain' : 'object-cover';
+
   return (
     <Link
       href={toNewsHref(news.slug)}
@@ -22,7 +24,10 @@ function NewsCard({ className, imageClassName, locale, news, sizes }) {
             alt=""
             fill
             sizes={sizes}
-            className="object-cover transition-opacity duration-spatial ease-smooth group-hover:opacity-85"
+            className={cn(
+              imageFit,
+              'transition-opacity duration-spatial ease-smooth group-hover:opacity-85'
+            )}
           />
         ) : null}
       </span>
