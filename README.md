@@ -4,6 +4,10 @@ The website of the Montreal residential complex in Kyiv: a landing page, a news 
 
 Next.js 16 (App Router), React 19, plain JavaScript, Tailwind CSS 4, Prisma 7 on PostgreSQL, Cloudinary, `next-intl`.
 
+## Release status
+
+Version `0.1.0` is the first pre-release. See the [release notes](RELEASE_NOTES.md) and [changelog](CHANGELOG.md).
+
 ## Run locally
 
 Requirements: Node.js 26 (`.nvmrc`), pnpm 12 (`packageManager` in `package.json`), Docker.
