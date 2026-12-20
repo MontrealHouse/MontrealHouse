@@ -195,7 +195,8 @@
         },
         "page": "Page",
         "consent": "I agree to the <consentLink>processing of my personal data</consentLink>",
-        "success": "Thank you, we have received your request. A manager will call you at the time you chose."
+        "success": "Thank you, we have received your request. A manager will call you at the time you chose.",
+        "sendAnother": "Send another request"
       }
     },
     "developer": {

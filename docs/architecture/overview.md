@@ -118,11 +118,27 @@ The site has one callback form, in the contacts section of the landing page (dec
 - **The shared zod schema** `lib/validation/leads/lead-form-schema.js` validates the fields, in the browser after submit and again on the server. The phone is parsed with `libphonenumber-js` (Ukrainian by default, any country with `+`) and stored as E.164; control characters are removed; an empty optional value becomes `null`.
 - **The limit per network address**, 10 requests in 10 minutes, counts only valid requests, in `AttemptWindow` like the sign-in attempts. Over the limit the visitor sees a message and nothing is written.
 
-Then the action stores one `Lead` row with both delivery statuses `pending` and sends nothing; delivery to the CRM and the e-mail copy is a separate step. After the response, `after()` removes expired `AttemptWindow` rows.
+Then the action stores one `Lead` row with both delivery statuses `pending` and shows the thank-you state. Under it a text button, «Надіслати ще одну заявку», returns an empty form. After the response, `after()` starts the first CRM attempt for the new row and, separately, removes expired `AttemptWindow` rows; the visitor never waits for the CRM.
 
 The page address and the five UTM tags come from one source as a set, never mixed. With JavaScript, the browser keeps the tags of the page where the visit entered the site in `sessionStorage` (`lib/leads/visit-entry.js`, recorded on every public page) and the form sends them with the current page address in hidden fields. Without JavaScript the server takes both from the `Referer` header. A page address that is not `http` or `https` is stored as `null`.
 
 A malformed request — arguments that are not a form, or a broken Conform service field — is refused as invalid by the form wrapper `lib/server/with-form-action.js`, and only the event and the code reach the log.
+
+### CRM delivery
+
+The CRM lead goes out through two layers (decision F1):
+
+- **`lib/crm/`** is the only module that knows the G+ API: `config.js` reads the six CRM variables and treats the destination as not configured until all are set; `lead-payload.js` builds the form-encoded parameters (the first name with the surname, the phone, the form id of the chosen interest, the G+ language code from the locale registry, a Ukrainian note with the call time, the purpose, the interest and the page address, and the UTM tags the row has); `create-lead.js` sends one `POST` with a 15-second timeout and no redirects, and reads only the `success` flag of the answer. An ESLint zone allows only `lib/outbox/deliver-to-crm.js` to import it.
+- **`lib/outbox/`** owns the row: `deliver-to-crm.js` takes it with a conditional update (`pending`, `failed`, or `sending` older than 10 minutes, at the attempt count it read) to `sending`, adds one attempt, calls the adapter and writes the result only for its own attempt; `send-submission.js` is the entry point the form and the retry share; `retry-submissions.js` serves the retry route.
+
+| `crmStatus` | Meaning | Next |
+| --- | --- | --- |
+| `pending` | Stored; no attempt yet, or the CRM variables are incomplete | The first attempt after the response; otherwise the retry takes it after 5 minutes |
+| `sending` | An attempt is running | `sent` or `failed` within seconds; after 10 minutes the retry takes it again |
+| `sent` | HTTP 2xx with `success: true` | Final |
+| `failed` | Any other answer, a redirect, a timeout or no connection; `crmLastError` holds `{ code, status, attemptId }` | The next retry run, up to 8 attempts |
+
+The retry is `POST /api/outbox/retry`, guarded by `CRON_SECRET` as a bearer token (`lib/server/cron-request.js`); `GET` answers 405. A run takes up to 10 rows with fewer than 8 attempts, oldest first, starts an attempt only while its time budget under the route's `maxDuration` allows, and answers with counts only: `selected`, `sent`, `failed`, `skipped`, `deferred`. Two runs at once never send one row twice. The mail fields stay `pending`: the e-mail copy is a separate task.
 
 ## Media
 
