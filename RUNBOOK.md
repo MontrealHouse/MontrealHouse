@@ -49,7 +49,7 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | The connection string the application uses through the `pg` adapter (on Neon, the pooled host). It must be present when the application is built and started: the client is created when `lib/db.js` is first loaded, and a missing variable fails that load with `Missing environment variable DATABASE_URL`. |
 | `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`, `db seed`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
-| `SITE_URL` | No | The public site origin used for the absolute addresses of public pages: the `hreflang` links, and the Open Graph and Facebook share address of a news page. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
+| `SITE_URL` | No | The public site origin used by canonical URLs, language alternates, Open Graph, structured data, the sitemap and news share links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
 | `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
 | `BINOTEL_CALL_TRACKING_URL` | No | The public script URL from the Binotel call tracking snippet. Set it before building. Leave it unset to disable the script. |
 | `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
@@ -156,6 +156,10 @@ pnpm exec prisma db seed -- --allow-remote
 In PowerShell an unquoted `--` never reaches the script: write `pnpm exec prisma db seed '--' --allow-remote`.
 
 A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
+
+### Public search metadata
+
+Set `SITE_URL` to the intended public origin before building. Check the canonical links in both languages, the image URL in `og:image`, `/robots.txt` and `/sitemap.xml` on the deployed host. The sitemap includes the homepages, both legal documents in both languages and published news in each available translation. The admin stays outside the sitemap.
 
 ### Public legal documents
 

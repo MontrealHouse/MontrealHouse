@@ -418,6 +418,20 @@
       "imageAlt": "A Montreal House rooftop terrace in the evening, a couple looking over the lights of Kyiv"
     }
   },
+  "Seo": {
+    "siteName": "Montreal House",
+    "titleTemplate": "{title} | Montreal House",
+    "homeTitle": "Montreal House — Residential Complex in Central Kyiv",
+    "homeDescription": "Montreal House is a business-class residential complex at 83 Antonovycha Street in Kyiv. Explore apartments, rooftop terraces, parking and purchase terms.",
+    "shareImageAlt": "The façade of the Montreal House residential complex in Kyiv",
+    "newsDescription": "{title} — news from the Montreal House residential complex.",
+    "developerName": "Alliance Novobud",
+    "salesContact": "Sales",
+    "contactLanguage": "Ukrainian",
+    "streetAddress": "83 Antonovycha Street",
+    "city": "Kyiv",
+    "countryCode": "UA"
+  },
   "Legal": {
     "breadcrumbs": "Breadcrumbs",
     "home": "Home",
