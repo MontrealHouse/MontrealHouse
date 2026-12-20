@@ -277,3 +277,7 @@ The deployed privacy page and stylesheet matched the design repository at commit
 - The client documents are the copy source. Both privacy versions have 12 sections and both consent versions have 8. The contact rows and decorative section numbers use the V3 presentation, with the source heading numbers included in the accessible headings.
 - Compared the production preview with V3 in Chrome at 375 and 1440 px. Verified all four routes at 375, 768 and 1440 px, including keyboard section links, alternate-language metadata and the absence of horizontal scrolling. All four documents also rendered with JavaScript disabled. The lead form kept its entered value when the consent opened in a new tab in either locale.
 - The active contents link changes colour with a fixed font weight so long titles keep their line breaks. On short viewports, the active chapter uses a reading line below the sticky header and the section's scroll offset.
+
+## Search metadata assets (#27) — 20 December 2026
+
+The deployed V3 landing page and the design repository at commit `2922858d37630e851dec4179a207a6c5f590c7cc` both link the square SVG sign as the browser icon. The project uses the matching `sign` symbol for the SVG and the 180 × 180 Apple home screen icon. The 1200 × 630 social image uses the existing façade photo from the hero. [V3 landing page](https://montreal-kohl.vercel.app/v3/index.html)

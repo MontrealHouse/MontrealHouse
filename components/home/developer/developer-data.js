@@ -12,7 +12,6 @@ const DEVELOPER_FIN_OFFSETS = [
   '19%',
   '2%',
 ];
-const DEVELOPER_WEBSITE_URL = 'https://anbud.ua/';
 const DEVELOPER_STAT_KEYS = [
   'experience',
   'familiesAndInvestors',
@@ -26,5 +25,4 @@ export {
   DEVELOPER_FACADE_SOURCE,
   DEVELOPER_FIN_OFFSETS,
   DEVELOPER_STAT_KEYS,
-  DEVELOPER_WEBSITE_URL,
 };

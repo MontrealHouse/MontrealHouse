@@ -1,32 +1,34 @@
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import { LeadEntryProvider } from '@/components/forms/lead-form/lead-entry-provider';
 import { NewsArticle } from '@/components/news/news-article';
 import { Contacts } from '@/components/ui/contacts/contacts';
 import { Reveal } from '@/components/ui/reveal/reveal';
-import { toLanguageAlternates, toSiteUrl } from '@/lib/i18n/site-url';
+import { StructuredData } from '@/components/ui/structured-data/structured-data';
+import { toSiteUrl } from '@/lib/i18n/site-url';
 import { getMediaUrl } from '@/lib/media/media-delivery';
 import { toNewsHref } from '@/lib/news/news-href';
 import {
   getNeighbourNews,
   getPublishedNews,
+  getPublishedNewsLocales,
 } from '@/lib/news/published-queries';
+import { getNewsStructuredData } from '@/lib/seo/news-structured-data';
+import { getPublicMetadata } from '@/lib/seo/public-metadata';
 import { RichTextBlockType } from '@/lib/validation/rich-text/rich-text-block-type';
 
 const OPEN_GRAPH_IMAGE_WIDTH = 1200;
-const OPEN_GRAPH_TYPE = 'article';
 
 const toFirstParagraphText = blocks =>
   blocks
     .find(({ type }) => type === RichTextBlockType.PARAGRAPH)
     ?.children.map(({ text }) => text)
-    .join('');
+    .join('')
+    .trim();
 
-const toOpenGraphImages = cover => {
-  const url = cover ? getMediaUrl(cover.image, OPEN_GRAPH_IMAGE_WIDTH) : null;
-
-  return url ? [{ url, alt: cover.alt }] : undefined;
-};
+const toCoverUrl = cover =>
+  cover ? getMediaUrl(cover.image, OPEN_GRAPH_IMAGE_WIDTH) : null;
 
 export function generateStaticParams() {
   return [];
@@ -40,21 +42,30 @@ export async function generateMetadata({ params }) {
     return {};
   }
 
+  const [availableLocales, translate] = await Promise.all([
+    getPublishedNewsLocales(slug),
+    getTranslations({ locale, namespace: 'Seo' }),
+  ]);
   const href = toNewsHref(news.slug);
-  const description = toFirstParagraphText(news.blocks);
+  const description =
+    toFirstParagraphText(news.blocks) ||
+    translate('newsDescription', { title: news.title });
+  const coverUrl = toCoverUrl(news.cover);
+  const openGraph = {
+    type: 'article',
+    publishedTime: news.firstPublishedAt?.toISOString(),
+    modifiedTime: news.publishedAt?.toISOString(),
+    ...(coverUrl && { images: [{ url: coverUrl, alt: news.cover.alt }] }),
+  };
 
-  return {
+  return getPublicMetadata({
+    locale,
+    href,
     title: news.title,
     description,
-    alternates: { languages: toLanguageAlternates(href) },
-    openGraph: {
-      type: OPEN_GRAPH_TYPE,
-      title: news.title,
-      description,
-      url: toSiteUrl(href, locale),
-      images: toOpenGraphImages(news.cover),
-    },
-  };
+    availableLocales,
+    openGraph,
+  });
 }
 
 export default async function NewsPage({ params }) {
@@ -65,17 +76,27 @@ export default async function NewsPage({ params }) {
     notFound();
   }
 
-  const neighbours = await getNeighbourNews(locale, news);
+  const href = toNewsHref(news.slug);
+  const [neighbours, structuredData] = await Promise.all([
+    getNeighbourNews(locale, news),
+    getNewsStructuredData({
+      locale,
+      href,
+      news,
+      coverUrl: toCoverUrl(news.cover),
+    }),
+  ]);
 
   return (
     <main id="main" tabIndex={-1} className="scroll-mt-header">
+      <StructuredData nodes={structuredData} />
       <Reveal>
         <LeadEntryProvider>
           <NewsArticle
             locale={locale}
             neighbours={neighbours}
             news={news}
-            pageUrl={toSiteUrl(toNewsHref(news.slug), locale)}
+            pageUrl={toSiteUrl(href, locale)}
           />
           <Contacts hasMap={false} />
         </LeadEntryProvider>

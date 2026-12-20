@@ -418,6 +418,20 @@
       "imageAlt": "Тераса на даху Montreal House увечері, пара дивиться на вогні Києва"
     }
   },
+  "Seo": {
+    "siteName": "Montreal House",
+    "titleTemplate": "{title} | Montreal House",
+    "homeTitle": "Montreal House — житловий комплекс у центрі Києва",
+    "homeDescription": "Montreal House — житловий комплекс бізнес-класу на вулиці Антоновича, 83 у Києві. Дізнайтеся про квартири, тераси, паркінг та умови придбання.",
+    "shareImageAlt": "Фасад житлового комплексу Montreal House у Києві",
+    "newsDescription": "{title} — новини житлового комплексу Montreal House.",
+    "developerName": "Alliance Novobud",
+    "salesContact": "Відділ продажу",
+    "contactLanguage": "Українська",
+    "streetAddress": "вул. Антоновича, 83",
+    "city": "Київ",
+    "countryCode": "UA"
+  },
   "Legal": {
     "breadcrumbs": "Шлях",
     "home": "Головна",
