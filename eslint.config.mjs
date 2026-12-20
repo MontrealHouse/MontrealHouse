@@ -288,6 +288,22 @@ const eslintConfig = defineConfig([
   },
   ...toLibraryZoneBlocks(LIBRARY_ZONES),
   {
+    name: 'quality/analytics-vendors-outside-their-zone',
+    ignores: ['lib/analytics/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          globals: ['gtag', 'fbq'].map(name => ({
+            name,
+            message: 'Use track() from lib/analytics/track.js.',
+          })),
+          checkGlobalObject: true,
+        },
+      ],
+    },
+  },
+  {
     name: 'quality/b28-exports-at-the-bottom',
     ignores: FRAMEWORK_EXPORT_FILES,
     rules: {

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
+import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
 
 import { useMessengerPosition } from './use-messenger-position';
@@ -94,7 +95,7 @@ function MessengerLauncher({ channels }) {
                   href={href}
                   target={target}
                   rel={rel}
-                  data-track="messenger_click"
+                  data-track={AnalyticsEvent.MESSENGER_CLICK}
                   className="flex min-h-layout-44 items-center justify-between gap-layout-8 px-layout-8 text-body-small wrap-anywhere underline-offset-4 hover:underline focus-visible:-outline-offset-4 focus-visible:outline-blush"
                 >
                   {channel}

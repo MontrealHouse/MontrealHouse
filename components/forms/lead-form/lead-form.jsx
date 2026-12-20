@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
 
 import { HoneypotField } from '@/components/forms/lead-form/honeypot-field';
 import { useLeadEntry } from '@/components/forms/lead-form/lead-entry-provider';
@@ -16,6 +16,8 @@ import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { ChipGroupFormField } from '@/components/ui/form/chip-group-form-field';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
+import { AnalyticsEvent } from '@/lib/analytics/events';
+import { track } from '@/lib/analytics/track';
 import { cn } from '@/lib/cn';
 import { ErrorCode } from '@/lib/errors/error-code';
 import { Link } from '@/lib/i18n/navigation';
@@ -95,6 +97,7 @@ function LeadForm() {
     shouldRevalidate: REVALIDATE_ON_INPUT,
   });
   const interestName = fields[LeadField.INTEREST].name;
+  const trackedSubmission = useRef(null);
 
   useEffect(
     () =>
@@ -105,6 +108,15 @@ function LeadForm() {
       }),
     [register, form, interestName]
   );
+
+  useEffect(() => {
+    if (!state?.ok || !state.data || trackedSubmission.current === state) {
+      return;
+    }
+
+    trackedSubmission.current = state;
+    track(AnalyticsEvent.FORM_SUBMIT, state.data);
+  }, [state]);
 
   const isDone = state?.ok ?? false;
   const failureCode = getFailureCode(state);

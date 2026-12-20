@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
+import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
 
 import { ApartmentFacts } from './apartment-facts';
@@ -22,7 +23,7 @@ function ApartmentCard({ plan, labels, onOpen }) {
           ? 'border border-line bg-grey text-brown'
           : 'bg-brown text-grey'
       )}
-      data-track="open_layout_card"
+      data-track={AnalyticsEvent.OPEN_LAYOUT_CARD}
       data-layout={plan.key}
       onClick={onOpen}
     >

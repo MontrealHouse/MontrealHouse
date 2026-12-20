@@ -10,7 +10,6 @@ import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { cn } from '@/lib/cn';
 
 import {
-  APARTMENT_CATALOGUE_URL,
   APARTMENTS_ACTIONS_KEY,
   APARTMENTS_BLOCK_NUMBER,
   APARTMENTS_TILES,
@@ -23,9 +22,7 @@ const getModuleUrl = () => {
   const configuredUrl = URL.parse(
     process.env.NEXT_PUBLIC_APARTMENT_MODULE_URL ?? ''
   );
-  return configuredUrl?.protocol === 'https:'
-    ? configuredUrl.href
-    : APARTMENT_CATALOGUE_URL;
+  return configuredUrl?.protocol === 'https:' ? configuredUrl.href : null;
 };
 
 async function Apartments() {

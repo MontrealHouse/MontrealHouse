@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 
+import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
 import { locales } from '@/lib/i18n/locales';
 import { Link, usePathname } from '@/lib/i18n/navigation';
@@ -32,6 +33,9 @@ function LocaleSwitcherLinks({ href, className, linkClassName }) {
                 lang={code}
                 locale={targetLocale}
                 aria-current={ariaCurrent}
+                data-track={
+                  isCurrent ? undefined : AnalyticsEvent.LANGUAGE_CHANGE
+                }
                 aria-label={`${shortLabel} · ${label}`}
                 className={cn(
                   'inline-flex min-h-layout-44 items-center px-layout-6 text-button-small underline-offset-4 opacity-55 transition-opacity duration-control ease-smooth hover:opacity-100 focus-visible:opacity-100 aria-[current=page]:underline aria-[current=page]:opacity-100',
