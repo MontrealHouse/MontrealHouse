@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { Icon } from '@/components/ui/icon/icon';
@@ -27,6 +28,7 @@ function ContactDock({
   phoneLabel,
 }) {
   const translate = useTranslations('Common');
+  const pathname = usePathname();
   const configuredChannels = useMessengerChannels({
     endpoint,
     widgetId,
@@ -36,12 +38,12 @@ function ContactDock({
     ? configuredChannels
     : messengerFallback;
   const [dock, setDock] = useState(null);
-  const [openChannels, setOpenChannels] = useState(null);
+  const [panel, setPanel] = useState(null);
   const messengerTrigger = useRef(null);
   const callbackTrigger = useRef(null);
   const firstChannel = useRef(null);
   const panelId = useId();
-  const hasPanel = openChannels !== null;
+  const hasPanel = panel?.pathname === pathname;
   const isAway = useContactDockPosition(dock, hasPanel);
   const closeLabel = translate('close');
   const { isReady, openCallback } = useBinotelCallback({
@@ -52,6 +54,10 @@ function ContactDock({
     phoneLabel,
   });
 
+  if (panel && panel.pathname !== pathname) {
+    setPanel(null);
+  }
+
   useEffect(() => {
     if (!hasPanel) {
       return;
@@ -59,13 +65,13 @@ function ContactDock({
 
     function handleOutsidePointer(event) {
       if (!dock?.contains(event.target)) {
-        setOpenChannels(null);
+        setPanel(null);
       }
     }
 
     function handleEscape(event) {
       if (event.key === 'Escape') {
-        setOpenChannels(null);
+        setPanel(null);
         messengerTrigger.current?.focus({ preventScroll: true });
       }
     }
@@ -81,7 +87,7 @@ function ContactDock({
   }, [dock, hasPanel]);
 
   function handleClose() {
-    setOpenChannels(null);
+    setPanel(null);
     messengerTrigger.current?.focus({ preventScroll: true });
   }
 
@@ -106,7 +112,7 @@ function ContactDock({
           aria-expanded={hasPanel}
           aria-controls={panelId}
           className={cn(styles.trigger, triggerClasses, 'bg-brown text-blush')}
-          onClick={() => setOpenChannels(open => (open ? null : channels))}
+          onClick={() => setPanel(hasPanel ? null : { pathname, channels })}
         >
           <Icon name={IconName.CHAT} />
           <span className={styles.caption}>{messengerLabel}</span>
@@ -122,7 +128,7 @@ function ContactDock({
               'bg-primary text-on-primary'
             )}
             onClick={() => {
-              setOpenChannels(null);
+              setPanel(null);
               openCallback();
             }}
           >
@@ -134,7 +140,7 @@ function ContactDock({
       <MessengerPanel
         id={panelId}
         isOpen={hasPanel}
-        channels={openChannels ?? channels}
+        channels={hasPanel ? panel.channels : channels}
         firstChannel={firstChannel}
         label={messengerLabel}
         closeLabel={closeLabel}
