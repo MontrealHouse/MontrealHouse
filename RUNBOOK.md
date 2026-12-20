@@ -58,6 +58,8 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | No | The public GA4 Measurement ID (`G-` prefix). Set it before building. |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | No | The public Google Ads tag ID (`AW-` prefix). Set it before building. |
 | `NEXT_PUBLIC_META_PIXEL_ID` | No | The public numeric Meta Pixel ID. Set it before building. |
+| `GOOGLE_TAG_SCRIPT_URL` | For GA4 or Google Ads | Use `https://www.googletagmanager.com/gtag/js`. The site adds the configured tag ID. Set it before building. |
+| `META_PIXEL_SCRIPT_URL` | For Meta Pixel | Use `https://connect.facebook.net/en_US/fbevents.js`. Set it before building. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
@@ -82,7 +84,7 @@ Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier 
 
 ### Public analytics verification
 
-Set the confirmed public IDs before building. The public layout loads GA4 and Google Ads through one Google tag and loads Meta Pixel separately after hydration. An empty or invalid ID disables that destination. Analytics uses direct tags without a consent gate. Keep the IDs empty until the client approves the configuration and event list.
+Set the confirmed public IDs and their script URLs before building. The public layout loads GA4 and Google Ads through one Google tag and loads Meta Pixel separately after hydration. An empty or invalid ID disables that destination. An empty or invalid script URL disables the corresponding script. Use the HTTPS URLs in the table without a query or fragment. Analytics uses direct tags without a consent gate. Keep the IDs empty until the client approves the configuration and event list.
 
 | Event | Trigger | Site parameters |
 | --- | --- | --- |

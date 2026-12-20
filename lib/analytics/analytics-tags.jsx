@@ -2,12 +2,41 @@ import Script from 'next/script';
 
 import { googleTagIds, metaPixelId } from './tag-ids';
 
+function readScriptUrl(value, origin, pathname) {
+  const url = URL.parse(value?.trim() ?? '');
+
+  if (
+    url?.origin !== origin ||
+    url.pathname !== pathname ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  ) {
+    return null;
+  }
+
+  return url;
+}
+
 function GoogleTag() {
   const [primaryId] = googleTagIds;
 
   if (!primaryId) {
     return null;
   }
+
+  const scriptUrl = readScriptUrl(
+    process.env.GOOGLE_TAG_SCRIPT_URL,
+    'https://www.googletagmanager.com',
+    '/gtag/js'
+  );
+
+  if (!scriptUrl) {
+    return null;
+  }
+
+  scriptUrl.searchParams.set('id', primaryId);
 
   return (
     <>
@@ -19,16 +48,23 @@ function GoogleTag() {
           ${googleTagIds.map(id => `window.gtag('config', ${JSON.stringify(id)});`).join('\n')}
         `}
       </Script>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${primaryId}`}
-        strategy="afterInteractive"
-      />
+      <Script src={scriptUrl.href} strategy="afterInteractive" />
     </>
   );
 }
 
 function MetaPixel() {
   if (!metaPixelId) {
+    return null;
+  }
+
+  const scriptUrl = readScriptUrl(
+    process.env.META_PIXEL_SCRIPT_URL,
+    'https://connect.facebook.net',
+    '/en_US/fbevents.js'
+  );
+
+  if (!scriptUrl) {
     return null;
   }
 
@@ -55,10 +91,7 @@ function MetaPixel() {
           window.fbq('track', 'PageView');
         `}
       </Script>
-      <Script
-        src="https://connect.facebook.net/en_US/fbevents.js"
-        strategy="afterInteractive"
-      />
+      <Script src={scriptUrl.href} strategy="afterInteractive" />
     </>
   );
 }
