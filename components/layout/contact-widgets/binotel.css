@@ -57,7 +57,13 @@
       [class$='phone-form-button'],
       [class$='date-selection-select-day'],
       [class$='date-selection-select-hour'],
-      [class$='date-selection-select-minutes']
+      [class$='date-selection-select-minutes'],
+      [class$='date-selection-select-day-hover'],
+      [class$='date-selection-select-hour-hover'],
+      [class$='date-selection-select-minutes-hover'],
+      [class$='date-selection-select-day']:hover,
+      [class$='date-selection-select-hour']:hover,
+      [class$='date-selection-select-minutes']:hover
     ) {
     background: var(--color-copper) !important;
     color: var(--color-on-primary) !important;
@@ -109,5 +115,209 @@
 
   #bingc-phone-button .bingc-phone-button-icon-text span {
     color: var(--color-on-primary) !important;
+  }
+
+  /* The provider positions the original dialog and pickers with fixed dimensions. */
+  #bingc-passive .bingc-passive-overlay {
+    position: fixed !important;
+    inset-block-start: 50% !important;
+    inset-inline: 0 !important;
+    box-sizing: border-box !important;
+    inline-size: min(
+      36rem,
+      calc(100% - 2 * var(--spacing-layout-16))
+    ) !important;
+    block-size: auto !important;
+    max-block-size: calc(100dvb - 2 * var(--spacing-layout-16)) !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    padding: var(--spacing-layout-24) !important;
+    border: 1px solid var(--color-line-strong) !important;
+    box-shadow: var(--shadow-floating);
+    translate: 0 -50%;
+  }
+
+  #bingc-passive .bingc-passive-background {
+    background: var(--color-overlay-strong) !important;
+  }
+
+  #bingc-passive .bingc-passive-close-button {
+    z-index: 3;
+    inset-block-start: var(--spacing-layout-8) !important;
+    inset-inline-end: var(--spacing-layout-8) !important;
+    display: grid !important;
+    place-items: center;
+    inline-size: var(--spacing-layout-44) !important;
+    block-size: var(--spacing-layout-44) !important;
+    opacity: 1 !important;
+  }
+
+  #bingc-passive .bingc-passive-close-button svg {
+    inline-size: var(--spacing-layout-20) !important;
+    block-size: var(--spacing-layout-20) !important;
+  }
+
+  #bingc-passive .bingc-passive-content {
+    max-inline-size: none !important;
+    padding: var(--spacing-layout-32) 0 0 !important;
+  }
+
+  #bingc-passive
+    .bingc-passive-content
+    :is(
+      .bingc-we-will-call-you,
+      .bingc-we-will-call-you-later,
+      .bingc-we-already-call-you,
+      .bingc-something-went-wrong,
+      .bingc-passive-countdown-timer
+    ) {
+    padding: 0 0 var(--spacing-layout-20) !important;
+    font: var(--text-h3--font-weight) var(--text-h3) /
+      var(--text-h3--line-height) var(--font-sans) !important;
+  }
+
+  #bingc-passive .bingc-passive-content .small-text {
+    display: inline-block;
+    margin-block-end: var(--spacing-layout-8);
+    font: var(--text-body--font-weight) var(--text-body) /
+      var(--text-body--line-height) var(--font-sans) !important;
+  }
+
+  #bingc-passive .bingc-passive-get-phone-form {
+    padding: 0 !important;
+  }
+
+  #bingc-passive form.bingc-passive-get-phone-form {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-layout-12);
+  }
+
+  #bingc-passive .bingc-passive-get-phone-form-input-border {
+    display: none !important;
+  }
+
+  #bingc-passive .bingc-passive-get-phone-form-input,
+  #bingc-passive .bingc-passive-phone-form-button {
+    box-sizing: border-box !important;
+    min-inline-size: 0;
+    inline-size: 100% !important;
+    block-size: var(--spacing-layout-52) !important;
+    margin: 0 !important;
+    padding-inline: var(--spacing-layout-12) !important;
+    font: var(--text-body--font-weight) var(--text-body) /
+      var(--text-body--line-height) var(--font-sans) !important;
+  }
+
+  #bingc-passive .bingc-passive-phone-form-button {
+    display: grid !important;
+    place-items: center;
+  }
+
+  #bingc-passive .bingc-passive-get-phone-form-input:focus-visible {
+    outline-color: var(--color-brown) !important;
+    outline-offset: -3px !important;
+  }
+
+  #bingc-passive
+    :is(.bingc-phone-sample, .bingc-statistics, .bingc-sample-countdown-timer) {
+    padding: var(--spacing-layout-8) 0 0 !important;
+    font: var(--text-body-small--font-weight) var(--text-body-small) /
+      var(--text-body-small--line-height) var(--font-sans) !important;
+  }
+
+  #bingc-passive .bingc-phone-sample {
+    opacity: 1 !important;
+  }
+
+  #bingc-passive .bingc-powered-by {
+    position: relative !important;
+    inset: auto !important;
+    margin-block-start: var(--spacing-layout-12) !important;
+    margin-inline-start: auto !important;
+  }
+
+  #bingc-passive .bingc-passive-get-phone-form-date-selection {
+    display: grid !important;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: var(--spacing-layout-8);
+    inline-size: 100% !important;
+    padding: 0 !important;
+  }
+
+  #bingc-passive .bingc-passive-get-phone-form-date-selection::before,
+  #bingc-passive .bingc-passive-get-phone-form-date-selection::after {
+    content: none !important;
+  }
+
+  #bingc-passive
+    .bingc-passive-get-phone-form-date-selection
+    > :is(
+      .bingc-passive-date-selection-select-day,
+      .bingc-passive-date-selection-select-hour,
+      .bingc-passive-date-selection-select-minutes
+    ) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-layout-4);
+    box-sizing: border-box !important;
+    inline-size: auto !important;
+    min-inline-size: 0;
+    min-block-size: var(--spacing-layout-48);
+    margin: 0 !important;
+    padding-inline: var(--spacing-layout-8) !important;
+  }
+
+  #bingc-passive [class*='date-selection-selected-'] {
+    font: var(--text-body--font-weight) var(--text-body) /
+      var(--text-body--line-height) var(--font-sans) !important;
+  }
+
+  #bingc-passive .bingc-passive-date-selection-arrows {
+    position: static !important;
+    flex: none;
+    margin: 0 !important;
+  }
+
+  #bingc-passive .bingc-passive-date-selection-arrows :is(path, polyline) {
+    fill: var(--color-on-primary) !important;
+  }
+
+  #bingc-passive [id*='date-selection-select-'][id$='-container'] {
+    inset-block-start: 100% !important;
+    inset-inline: 0 !important;
+    inline-size: auto !important;
+    min-inline-size: 0 !important;
+    max-block-size: var(--spacing-layout-96);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--color-blush);
+  }
+
+  #bingc-passive [id*='date-selection-select-'][id$='-container'] ul {
+    float: none !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+  }
+
+  #bingc-passive [id*='date-selection-select-'][id$='-container'] li {
+    box-sizing: border-box;
+    inline-size: 100% !important;
+    padding: var(--spacing-layout-8) var(--spacing-layout-4) !important;
+    text-align: center !important;
+    font: var(--text-body--font-weight) var(--text-body) /
+      var(--text-body--line-height) var(--font-sans) !important;
+  }
+
+  @media (width < 36rem) {
+    #bingc-passive .bingc-passive-overlay {
+      padding: var(--spacing-layout-16) !important;
+    }
+
+    #bingc-passive form.bingc-passive-get-phone-form {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }

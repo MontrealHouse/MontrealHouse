@@ -302,3 +302,7 @@ Confirmed the deployed dock stylesheet and script against V3 commit `2922858d376
 ## Shared contact dock — 20 December 2026
 
 The shared V3 dock supersedes the separate G+ and Binotel positions above. At 1152 px and wider, the right-edge tabs use the page gutter and reveal their captions on hover and focus. Below 1152 px, the full-width 52 px bar shows both captions and reserves space at the bottom of the page. G+ uses the brown and blush palette. Get Call keeps the provider form and adopts the site palette, with copper for the main action. [V3 dock stylesheet](https://montreal-kohl.vercel.app/v3/dock.css)
+
+### Native Get Call form
+
+The V3 callback mock-up on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` uses a compact brown panel, light text and an internal close control. It has no scheduling controls. The provider form keeps the MontrealHouse palette and uses the same compact hierarchy in both working-hours modes. After hours, the three controls share one row, with scrollable option lists kept inside the dialog. The phone field and action stack on narrow screens. The provider still manages available slots and callback submission.

@@ -5,6 +5,15 @@ const PASSIVE_ID = 'bingc-passive';
 const CLOSED_CLASS = 'bingc-passive-closed';
 const PHONE_INPUT = '#bingc-passive-get-phone-form-input';
 const TAB_STOPS = 'a[href], input, select, button';
+const SCHEDULE_LIST =
+  '[id^="bingc-passive-date-selection-select-"][id$="-container"]';
+
+function keepScheduleListOpen(event) {
+  if (event.target.closest(SCHEDULE_LIST)) {
+    // Binotel closes the picker on touchmove. Keep native scrolling inside the list.
+    event.stopPropagation();
+  }
+}
 
 function keepFocusInForm(event, form) {
   const stops = [...form.querySelectorAll(TAB_STOPS)].filter(
@@ -66,9 +75,14 @@ function useBinotelCallback({
       }
 
       formObserver.disconnect();
+      form?.removeEventListener('touchmove', keepScheduleListOpen, true);
       form = nextForm;
 
       if (form) {
+        form.addEventListener('touchmove', keepScheduleListOpen, {
+          capture: true,
+          passive: true,
+        });
         form.setAttribute('role', 'dialog');
         form.setAttribute('aria-label', callbackLabel);
         if (form.classList.contains('bingc-language-ua')) {
@@ -114,6 +128,7 @@ function useBinotelCallback({
     return () => {
       formObserver.disconnect();
       insertionObserver.disconnect();
+      form?.removeEventListener('touchmove', keepScheduleListOpen, true);
       document.removeEventListener('keydown', handleKey);
     };
   }, [enabled, triggerRef, callbackLabel, closeLabel, phoneLabel]);
