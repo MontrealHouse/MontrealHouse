@@ -1,0 +1,21 @@
+# Changelog
+
+Notable changes to MontrealHouse are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+### Added
+
+- Add the residential complex landing page in Ukrainian and English, with information about the building, apartments, parking, and contacts.
+- Show published news on the landing page and on localized article pages.
+- Add a Ukrainian admin for managing news, news types, ordered photos, and administrator accounts according to role permissions.
+- Store callback requests and their CRM delivery status in PostgreSQL. Send requests to the configured CRM after saving them and provide a protected retry endpoint.
+- Add localized privacy and personal data consent pages, public error pages, SEO metadata, a sitemap, and redirects for legacy landing URLs.
+- Add configuration for analytics, Binotel, and the G+ messenger widget.
+
+### Deployment notes
+
+- The first pre-release includes four PostgreSQL migrations for admin, leads, and news.
+- Live deployment, production CRM verification, and email delivery are pending. See the [release notes](RELEASE_NOTES.md) for launch checks.
