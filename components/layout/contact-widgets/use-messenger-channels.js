@@ -89,7 +89,7 @@ function useMessengerChannels({ endpoint, widgetId, language }) {
         }
       })
       .catch(() => {
-        // A missing configuration or an unavailable CRM leaves the launcher hidden.
+        // The dock uses its fallback links when the CRM is unavailable.
       });
 
     return () => request.abort();
