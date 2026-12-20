@@ -4,6 +4,13 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+
+- Use the V3 Facebook label in the contact dock.
+- Keep persistent pause and resume controls for the Advantages carousel and Parking model.
+
 ## [0.1.0]
 
 ### Added
