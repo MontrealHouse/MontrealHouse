@@ -105,6 +105,7 @@
   --transition-duration-control: 300ms;
   --transition-duration-spatial: 500ms;
   --transition-duration-enter: 1100ms;
+  --transition-duration-hero-scene: 1200ms;
   --transition-duration-reveal: 800ms;
   --transition-duration-settle: 1600ms;
 
@@ -316,6 +317,7 @@
     --transition-duration-control: 0ms;
     --transition-duration-spatial: 0ms;
     --transition-duration-enter: 0ms;
+    --transition-duration-hero-scene: 0ms;
     --transition-duration-reveal: 0ms;
     --transition-duration-settle: 0ms;
   }
