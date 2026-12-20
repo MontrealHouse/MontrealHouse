@@ -26,6 +26,8 @@
     "db:migrate:status": "prisma migrate status",
     "db:seed": "prisma db seed",
     "admin:account": "node --env-file-if-exists=.env.local scripts/admin-account.js",
+    "news:import": "node --env-file-if-exists=.env.local scripts/import-old-news.js",
+    "news:verify": "node --env-file-if-exists=.env.local scripts/verify-old-news.js",
     "postinstall": "prisma generate",
     "prepare": "husky"
   },
