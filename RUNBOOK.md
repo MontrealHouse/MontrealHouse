@@ -83,7 +83,7 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 
 ### G+ messenger verification
 
-Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. When G+ has no supported links, is unconfigured, or is unavailable, the launcher uses the default Facebook Messenger, Telegram, and Viber links.
+Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. When G+ has no supported links, is unconfigured, or is unavailable, the launcher uses the default Facebook, Telegram, and Viber links.
 
 1. After deployment to the client domain, check that the request to the configured G+ endpoint succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
 2. Check the contact dock on both languages at 375, 768, 1440, and 1920 px. Expect a bottom bar at the two smaller widths and right-edge tabs at the two larger widths. Check that it clears the hero, open dialogs, and the contact form on smaller screens.

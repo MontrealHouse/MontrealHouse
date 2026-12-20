@@ -32,7 +32,7 @@ function getChannels(markup, pageUrl) {
       if (label && CHANNEL_PROTOCOLS.has(url.protocol)) {
         channels.set(url.href, {
           href: url.href,
-          label,
+          label: /^facebook messenger$/i.test(label) ? 'Facebook' : label,
           isWeb: url.protocol === 'https:',
         });
       }

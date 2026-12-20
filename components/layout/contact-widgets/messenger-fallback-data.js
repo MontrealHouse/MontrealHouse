@@ -1,6 +1,6 @@
 const messengerFallback = [
   {
-    label: 'Facebook Messenger',
+    label: 'Facebook',
     href: 'https://m.me/238265223578474',
     isWeb: true,
   },

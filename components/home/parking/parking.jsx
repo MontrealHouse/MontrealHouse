@@ -56,8 +56,6 @@ async function Parking() {
           photoAlt: translate('diagram.parkingImageAlt'),
           caption: translate('diagram.caption'),
           level: translate('diagram.level'),
-          pause: translate('diagram.pause'),
-          resume: translate('diagram.resume'),
           markers: {
             entrance: translate('diagram.entrance'),
             exit: translate('diagram.exit'),
