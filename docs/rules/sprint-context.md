@@ -8,12 +8,12 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 19 December 2026
+## Current handoff — 20 December 2026
 
-- **State:** #1–#5, #7, #13, #15–#22, #24–#26, #31, #33 and #37 are merged into `dev`; the Binotel scripts of #28 too, but #28 stays open for the client's checks. #23 is in progress on `23-feat-deliver-leads-to-crm`, not pushed.
-- **Plan:** work runs until 25 December. Lesia: #23, then #27. Viktor: #28–#30 and #56; #32 and #35 in the launch sprint.
-- **Decided on 19 December:** form delivery (F1) — the e-mail copy moved to #60 (blocked); locally the CRM is the test CRM `pnpm test-crm`; a delivery counts only on HTTP 2xx with `success: true`; the retry takes `failed`, `pending` older than 5 minutes and `sending` older than 10 minutes, at most 8 attempts; on the Vercel test environment the retry is called by hand (the test environment decision, H1).
-- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); #39; the #17 checks — autofill and the trap field, a screen reader on the form errors, an unreachable database; the pg warning «client.query() when the client is already executing a query», source not found; the landing on the Vercel test environment with Neon `dev` data is not checked yet (#37). `dev` has no branch protection; local branches are deleted by hand.
+- **State:** #1–#5, #7, #13, #15–#22, #24–#27, #29, #31, #33, #35, #37 and #56 are merged into `dev`; #28 and #30 too, open for the client's checks. #23: its CRM delivery already reached `dev`; the retry route, the form changes and these docs are on `23-feat-deliver-leads-to-crm`. Next: review of all its commits, then the pull request.
+- **Plan:** work runs until 25 December. Lesia: #23, then #39. Viktor: the client's checks of #28 and #30, #32.
+- **Decided on 20 December:** the CRM `lang` is `gPlusLocale`, shared with the messenger widget; «Надіслати ще одну заявку» returns an empty form; required fields carry an asterisk; buttons show the pointer cursor. A work branch is created from an up-to-date local `dev`, never from `origin/dev`.
+- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); #39; the #17 checks — autofill and the trap field, a screen reader on the form errors, an unreachable database; the pg warning «client.query() when the client is already executing a query», source not found; the landing on the Vercel test environment with Neon `dev` data is not checked yet (#37); «Deploy to Vercel» fails on `dev`. `dev` has no branch protection; local branches are deleted by hand.
 - **Blocked:** the integrations and the launch tasks wait for the client.
 - **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account before connecting it.
 
@@ -38,7 +38,7 @@ Drop a row when it is answered.
 | The news items to migrate; confirmation of the locale scheme, of the redirect of old `/ru/*` addresses to the Ukrainian pages and of the news slug map (decision E1) | The redirects issue and the migration |
 | The two CRM lead-source codes (form ids), the building id, and one checked delivery with the client's developer | Switching on the CRM delivery (F1), #40 |
 | The mail server settings for the e-mail copy | The e-mail delivery, #60 |
-| The Binotel, G+ widget and analytics scripts or identifiers | #28, #29, #30 |
+| The Binotel and analytics checks on the test domain | #28, #30 |
 | Design approval of the home page | The home page, the remaining pages |
 
 ## Known facts easy to forget

@@ -56,6 +56,14 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `G_PLUS_MESSENGER_ENDPOINT` | No | The public HTTPS endpoint from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `G_PLUS_MESSENGER_WIDGET_ID` | No | The public embed identifier from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
+| `CRM_API_URL` | For CRM delivery | The G+ endpoint for creating a lead. Locally, the test CRM: `http://127.0.0.1:4010/api/actions`. Only the live environment points at the real CRM; no other environment ever does. |
+| `CRM_API_TOKEN` | For CRM delivery | The company token from the Integrations page of the CRM. Server only; it is never logged and never reaches the browser. |
+| `CRM_PARTNER_ID` | For CRM delivery | The partner id from the same Integrations page. |
+| `CRM_BUILDING_ID` | For CRM delivery | The id of the Montreal House building in the CRM. |
+| `CRM_APARTMENT_FORM_ID` | For CRM delivery | The form id (`adv_id`) the CRM routes as the apartments source. |
+| `CRM_PARKING_FORM_ID` | For CRM delivery | The form id (`adv_id`) of the parking source. It must differ from the apartments id. |
+| `CRON_SECRET` | For the retry route | The bearer token `POST /api/outbox/retry` requires. Without it the route answers 401 to every call. |
+| `TEST_CRM_MODE` | No | Local only, read by `pnpm test-crm` when it starts: `success` (default), `reject`, `error` or `delay`. Not read from `.env.local`; set it in the terminal. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
 | `CLOUDINARY_API_SECRET` | For media uploads | The account's API secret. It signs uploads on the server and never leaves the server. |
@@ -76,6 +84,45 @@ Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier 
 2. Check the lower-left position at 375 px and the position above Binotel at 1440 px. Open the mobile menu, an apartment dialog and the contacts form. The G+ launcher must avoid their controls.
 3. To verify no network overhead with the widget disabled, leave either variable unset and rebuild. The page sends no G+ request.
 4. Analytics can observe activated channel links via `[data-track="messenger_click"]`. The launcher itself carries no analytics event.
+
+### CRM delivery
+
+A stored request is sent to the CRM right after the visitor sees the thank-you state; a failed or missed one waits for the retry route. Delivery to the client's live CRM has not been verified yet: so far only the local test CRM (section 4, "Local test CRM") confirms the request, and the answer the code expects — HTTP 2xx with `{"success": true}` — follows the example in the G+ documentation. Nothing calls the retry on a schedule yet; the trigger is set when the hosting is chosen. Until then it runs when called by hand.
+
+The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `crmAttemptedAt`, `crmLastError`. Mail columns stay `pending`; e-mail delivery is not part of the site yet.
+
+| `crmStatus` | Meaning |
+| --- | --- |
+| `pending` | No attempt yet, or the CRM variables are incomplete (the log shows `crm_not_configured` once per process) |
+| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `crm_attempt_reclaimed` |
+| `sent` | The CRM answered HTTP 2xx with `success: true` |
+| `failed` | Any other result; the retry sends it again, up to 8 attempts in all |
+
+**Run the retry by hand:**
+
+```bash
+curl -X POST https://<site>/api/outbox/retry -H "Authorization: Bearer <CRON_SECRET>"
+```
+
+The answer is counts only, for example `{"ok":true,"data":{"selected":3,"sent":3,"failed":0,"skipped":0,"deferred":0}}`, and the log writes the same counts as `outbox_retry_finished`. A run takes up to 10 requests, oldest first: `failed`, `pending` older than 5 minutes and `sending` older than 10 minutes, each with fewer than 8 attempts. `skipped` counts requests another run took first or that wait for the CRM variables; `deferred` counts requests left for the next run because the route's time budget ran out. Without the token or with a wrong one the route answers 401, and `GET` answers 405; neither touches the table.
+
+**Read a failure.** `crmLastError` is JSON with the code, the HTTP status and the attempt id; the log record `crm_delivery_failed` carries the same `leadId` and `attemptId`. The CRM's own answer is never stored.
+
+| Code | Cause |
+| --- | --- |
+| `crm_rejected` | HTTP 2xx, but `success` is not `true`: the CRM refused the request (check the token, the partner id, the form ids) |
+| `crm_unreadable` | HTTP 2xx with a body that is not JSON |
+| `crm_status` | HTTP 3xx, 4xx or 5xx; the status is in `status` |
+| `crm_timeout` | No answer within 15 seconds |
+| `crm_unreachable <code>` | No connection, for example `ECONNREFUSED` or `ENOTFOUND` |
+
+**After 8 attempts** a request stays `failed` and the retry no longer takes it. Fix the cause first, then return the requests to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "crmAttempts" = 0 WHERE "crmStatus" = 'failed' AND "crmAttempts" >= 8;
+```
+
+A repeated attempt after a lost answer can reach the CRM twice; whether the CRM merges such a repeat into the existing lead depends on its own setting for repeated requests and duplicates.
 
 ### Media uploads (Cloudinary)
 
@@ -167,6 +214,40 @@ pnpm exec prisma db seed -- --allow-remote
 In PowerShell an unquoted `--` never reaches the script: write `pnpm exec prisma db seed '--' --allow-remote`.
 
 A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
+
+### Local test CRM
+
+`pnpm test-crm` starts `scripts/test-crm.js`, a small server on `http://127.0.0.1:4010/api/actions` that plays the CRM for local checks. It is not a test mode of G+ and never contacts it. It prints every request it receives with the parameter values (the token masked), so send it fictional data only.
+
+`.env.local` for local delivery — fictional values; the two form ids must differ:
+
+```text
+CRM_API_URL=http://127.0.0.1:4010/api/actions
+CRM_API_TOKEN=test-token
+CRM_PARTNER_ID=test-partner
+CRM_BUILDING_ID=test-building
+CRM_APARTMENT_FORM_ID=montreal_callback_apartment
+CRM_PARKING_FORM_ID=montreal_callback_parking
+CRON_SECRET=<a random local value>
+```
+
+Restart `pnpm dev` after changing these: the server reads them when it starts.
+
+The mode is set in the terminal when the test CRM starts; stop it with Ctrl+C and start it again to change the mode:
+
+| Mode | Answer | Expected `crmStatus` |
+| --- | --- | --- |
+| `success` (default) | 200 `{"success":true}` | `sent` |
+| `reject` | 200 `{"success":false}` | `failed`, `crm_rejected` |
+| `error` | 503 | `failed`, `crm_status` 503 |
+| `delay` | 200 after 20 seconds | `failed`, `crm_timeout` (the site waits 15 seconds) |
+
+```powershell
+$env:TEST_CRM_MODE='error'; pnpm test-crm
+Remove-Item Env:TEST_CRM_MODE
+```
+
+A request without `token` or `partner_id`, or with another `action`, gets `{"success":false}` in every mode; a body that is not form-encoded gets 400. To check a missing configuration, comment out one CRM variable, restart `pnpm dev` and send the form: the request stays `pending` with 0 attempts, and the test CRM receives nothing.
 
 ### Public search metadata
 
