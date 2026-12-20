@@ -4,6 +4,7 @@
 
 - Checked against V3 `news-post.css` line 30 (`.post-cover img`, 2:1 with `object-fit: cover`; 3:2 and 4:3 on narrower screens, lines 107 and 115) and `style.css` line 692 (`.news-img img`, the 4:3 card image with `object-fit: cover`) at design commit `2922858`, the latest on 20 December. The design is unchanged since the slider check of 18 December.
 - **Difference.** The cover of an item whose type is the offer (`offer`) shows the whole image with `object-contain` on the news page and on every news card (the landing slider and the previous and next items); the free space is the frame's existing `bg-brown`. Every other item keeps V3's cropped cover. The offers of the old site are advertising banners with text across the whole image, and 20 of the 23 have no other photo to use as the cover, so a crop cuts the text (the developer's decision, 20 December). The item's type is matched by its slug, which the admin does not change; an offer type deleted in the admin leaves the covers cropped.
+- **Near-frame banners.** 13 of the 23 offer banners are 903 × 678 (1.332) against the 4:3 frame (1.333) of the card and of the cover on phones; shown whole, they leave a hairline of the frame's background at one edge. Kept as it is (the developer's decision, 20 December), in place of cropping a banner whose proportions differ from the frame by under 1 % or of a frame without background.
 - No token changes.
 
 ## Landing news slider (#37) — 18 December 2026
