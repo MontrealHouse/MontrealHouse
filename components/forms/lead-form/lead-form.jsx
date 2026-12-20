@@ -23,16 +23,19 @@ import { submitLeadAction } from '@/lib/leads/submit-lead-action';
 import { LEGAL_ROUTES } from '@/lib/site/legal-routes';
 import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 import { LEAD_ATTEMPT_WINDOW_MINUTES } from '@/lib/validation/leads/lead-attempt-policy';
-import { LeadCallTime } from '@/lib/validation/leads/lead-call-time';
 import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 import { LeadField } from '@/lib/validation/leads/lead-field';
 import { leadFormSchema } from '@/lib/validation/leads/lead-form-schema';
 import { LeadInterest } from '@/lib/validation/leads/lead-interest';
-import { LeadPurpose } from '@/lib/validation/leads/lead-purpose';
+import {
+  CALL_TIME_OPTIONS,
+  INTEREST_OPTIONS,
+  LEAD_FORM_MESSAGES_NAMESPACE,
+  PURPOSE_OPTIONS,
+} from '@/lib/validation/leads/lead-options';
 
 import styles from './lead-form.module.css';
 
-const MESSAGES_NAMESPACE = 'Landing.contacts.form';
 const VALIDATE_ON_SUBMIT = 'onSubmit';
 const REVALIDATE_ON_INPUT = 'onInput';
 const ERRORS_NAMESPACE = 'Errors';
@@ -47,23 +50,6 @@ const TITLE_KEYS = {
   [LeadEntry.OFFER]: 'title.offer',
   [LeadEntry.PARKING]: 'title.parking',
 };
-
-const CALL_TIME_OPTIONS = [
-  { value: LeadCallTime.ANY, labelKey: 'callTime.anyTime' },
-  { value: LeadCallTime.MORNING, labelKey: 'callTime.morning' },
-  { value: LeadCallTime.MIDDAY, labelKey: 'callTime.midday' },
-  { value: LeadCallTime.AFTERNOON, labelKey: 'callTime.afternoon' },
-];
-
-const PURPOSE_OPTIONS = [
-  { value: LeadPurpose.LIVING, labelKey: 'purpose.living' },
-  { value: LeadPurpose.INVESTMENT, labelKey: 'purpose.investment' },
-];
-
-const INTEREST_OPTIONS = [
-  { value: LeadInterest.APARTMENT, labelKey: 'interest.apartment' },
-  { value: LeadInterest.PARKING, labelKey: 'interest.parking' },
-];
 
 const FORM_CLASS = 'col-start-1 row-start-1 flex flex-col gap-gutter';
 const ERROR_CLASS = 'text-fine';
@@ -82,7 +68,7 @@ const getFailureCode = state =>
 
 function LeadForm() {
   const locale = useLocale();
-  const translate = useTranslations(MESSAGES_NAMESPACE);
+  const translate = useTranslations(LEAD_FORM_MESSAGES_NAMESPACE);
   const translateErrors = useTranslations(ERRORS_NAMESPACE);
   const { entry, register } = useLeadEntry();
   const [state, formAction, isPending] = useActionState(submitLeadAction, null);
