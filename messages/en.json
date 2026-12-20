@@ -33,6 +33,8 @@
       "listLabel": "Residence advantages",
       "previous": "Previous advantage",
       "next": "Next advantage",
+      "pause": "Pause",
+      "resume": "Resume",
       "cards": {
         "concierge": {
           "label": "Concierge Service",
@@ -389,6 +391,8 @@
         "entrance": "Entrance from Antonovycha St.",
         "exit": "Exit",
         "charging": "EV charging",
+        "pause": "Pause",
+        "resume": "Resume",
         "parkingImageAlt": "Underground parking at Montreal House"
       },
       "shelterImageAlt": "Visualisation of the shelter in the car park: a lounge with sofas, tables and a children’s corner"

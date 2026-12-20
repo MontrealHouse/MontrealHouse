@@ -3,6 +3,9 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
+import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { cn } from '@/lib/cn';
 
 import { PARKING_PHOTO } from './parking-data';
@@ -15,7 +18,10 @@ function ParkingModel({ children, labels }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const animatorRef = useRef(null);
+  const pausedRef = useRef(false);
+  const syncRef = useRef(null);
   const [isReady, setIsReady] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     if (
@@ -33,7 +39,7 @@ function ParkingModel({ children, labels }) {
 
     const sync = () =>
       animatorRef.current?.setPlayback({
-        playing: isVisible && !document.hidden,
+        playing: isVisible && !pausedRef.current && !document.hidden,
         motion: motion.matches,
       });
 
@@ -73,6 +79,7 @@ function ParkingModel({ children, labels }) {
       sync();
     });
 
+    syncRef.current = sync;
     loadObserver.observe(container);
     visibilityObserver.observe(container);
     motion.addEventListener('change', sync);
@@ -80,6 +87,7 @@ function ParkingModel({ children, labels }) {
 
     return () => {
       disposed = true;
+      syncRef.current = null;
       animatorRef.current?.dispose();
       animatorRef.current = null;
       loadObserver.disconnect();
@@ -89,6 +97,11 @@ function ParkingModel({ children, labels }) {
     };
   }, []);
 
+  const handleToggleMotion = () => {
+    pausedRef.current = !pausedRef.current;
+    setIsPaused(pausedRef.current);
+    syncRef.current?.();
+  };
   const photoAlt = isReady ? '' : labels.photoAlt;
   const readyAttribute = isReady || undefined;
 
@@ -187,6 +200,16 @@ function ParkingModel({ children, labels }) {
       <figcaption className="absolute inset-e-layout-12 inset-be-layout-12 bg-grey px-layout-8 py-layout-4 text-fine text-brown lg:inset-s-layout-24 lg:inset-e-auto lg:inset-be-layout-24">
         {labels.caption}
       </figcaption>
+      {isReady ? (
+        <Button
+          size={ButtonSize.SMALL}
+          variant={ButtonVariant.OUTLINE}
+          className="absolute inset-s-layout-12 inset-be-layout-12 bg-grey motion-reduce:hidden lg:inset-s-auto lg:inset-e-layout-24 lg:inset-be-layout-24"
+          onClick={handleToggleMotion}
+        >
+          {isPaused ? labels.resume : labels.pause}
+        </Button>
+      ) : null}
     </figure>
   );
 }

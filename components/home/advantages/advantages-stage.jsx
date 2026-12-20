@@ -3,6 +3,9 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
+import { Button } from '@/components/ui/button/button';
+import { ButtonSize } from '@/components/ui/button/button-size';
+import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Icon } from '@/components/ui/icon/icon';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { IconStroke } from '@/components/ui/icon/icon-stroke';
@@ -63,7 +66,9 @@ function AdvantagesStage({
   intro,
   listLabel,
   nextLabel,
+  pauseLabel,
   previousLabel,
+  resumeLabel,
 }) {
   const stageRef = useRef(null);
   const panelRef = useRef(null);
@@ -80,6 +85,7 @@ function AdvantagesStage({
   const [hasMotion, setHasMotion] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const { active, previous, direction, revision } = selection;
 
   useEffect(() => {
@@ -114,7 +120,8 @@ function AdvantagesStage({
     return () => observer.disconnect();
   }, [active]);
 
-  const isRunning = isInView && hasMotion && !isHovered && !hasFocus;
+  const isRunning =
+    isInView && hasMotion && !isHovered && !hasFocus && !isPaused;
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -173,6 +180,7 @@ function AdvantagesStage({
     onPointerLeave: () => setIsHovered(false),
   };
   const photoDirection = direction === NEXT ? 'forward' : 'backward';
+  const playbackLabel = isPaused ? resumeLabel : pauseLabel;
 
   return (
     <div
@@ -311,7 +319,15 @@ function AdvantagesStage({
         >
           <div className={cn(styles.progress, 'h-full bg-blush')} />
         </div>
-        <div {...interactionProps}>
+        <div className="flex items-center gap-layout-6" {...interactionProps}>
+          <Button
+            variant={ButtonVariant.LIGHT}
+            size={ButtonSize.SMALL}
+            className="motion-reduce:hidden"
+            onClick={() => setIsPaused(current => !current)}
+          >
+            {playbackLabel}
+          </Button>
           <PreviousNextControls
             previousLabel={previousLabel}
             nextLabel={nextLabel}

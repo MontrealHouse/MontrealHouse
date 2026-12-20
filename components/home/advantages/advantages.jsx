@@ -30,7 +30,9 @@ async function Advantages() {
         intro={translate('intro')}
         listLabel={translate('listLabel')}
         nextLabel={translate('next')}
+        pauseLabel={translate('pause')}
         previousLabel={translate('previous')}
+        resumeLabel={translate('resume')}
       >
         <SectionLabel>
           <span>{ADVANTAGES_BLOCK_NUMBER}</span>
