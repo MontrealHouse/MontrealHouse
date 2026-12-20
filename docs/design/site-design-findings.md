@@ -281,3 +281,7 @@ The deployed privacy page and stylesheet matched the design repository at commit
 ## Search metadata assets (#27) — 20 December 2026
 
 The deployed V3 landing page and the design repository at commit `2922858d37630e851dec4179a207a6c5f590c7cc` both link the square SVG sign as the browser icon. The project uses the matching `sign` symbol for the SVG and the 180 × 180 Apple home screen icon. The 1200 × 630 social image uses the existing façade photo from the hero. [V3 landing page](https://montreal-kohl.vercel.app/v3/index.html)
+
+## G+ messenger launcher (#29) — 20 December 2026
+
+Confirmed the deployed dock stylesheet and script against V3 commit `2922858d37630e851dec4179a207a6c5f590c7cc`. The prototype groups two edge tabs at 1440 px and two halves of a 52 px bottom bar at 375 px. The approved G+ launcher uses the same brown and blush colours in a single 52 px square. At the existing desktop breakpoint it sits 12 px above the deployed Binotel button. On narrow screens it sits at the lower left with a 16 px minimum inset. The positions use separate buttons because Binotel keeps its approved placement. [V3 landing page](https://montreal-kohl.vercel.app/v3/index.html)
