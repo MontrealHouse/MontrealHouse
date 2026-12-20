@@ -2,7 +2,8 @@ import { MediaImage } from '@/components/ui/media-image/media-image';
 import { RevealBlock } from '@/components/ui/reveal/reveal-block';
 import { cn } from '@/lib/cn';
 
-const COVER_SIZES = '100vw';
+const COVER_SIZES =
+  '(min-width: 1520px) 1456px, (min-width: 1280px) calc(100vw - 64px), (min-width: 1024px) calc(100vw - 48px), calc(100vw - 32px)';
 
 function NewsCover({ className, cover }) {
   return (

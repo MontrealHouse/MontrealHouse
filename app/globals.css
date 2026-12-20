@@ -2,6 +2,7 @@
 @source not '../docs';
 
 @theme static {
+  --container-site: 1520px;
   --color-white: #ffffff;
   --color-copper: #ba503e;
   --color-teal: #037275;
@@ -267,7 +268,6 @@
 }
 
 :root {
-  --container-site: 1520px;
   --page-padding: 16px;
   --focus-ring-width: 1px;
   --focus-ring-offset: 4px;
