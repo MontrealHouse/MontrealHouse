@@ -29,6 +29,7 @@ async function Parking() {
 
   return (
     <Section
+      isContained
       id="parking"
       titleId="parking-title"
       spacing={SectionSpacing.NONE}

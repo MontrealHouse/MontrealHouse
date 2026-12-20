@@ -58,6 +58,7 @@ async function Apartments() {
 
   return (
     <Section
+      isContained
       id="apartments"
       titleId="apts-title"
       spacing={SectionSpacing.NONE}

@@ -41,45 +41,47 @@ function FooterWordmark() {
           className="object-cover object-[50%_60%]"
         />
       </div>
-      <svg
-        aria-hidden="true"
-        width={width}
-        height={height}
-        viewBox={`0 0 ${width} ${height}`}
-        className="relative block h-auto w-full"
-      >
-        <defs>
-          <mask
-            id={maskId}
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width={width}
-            height={height}
-          >
-            <rect width={width} height={height} className="fill-white" />
-            <text
-              x="50%"
-              y={baseline}
-              textAnchor="middle"
-              textLength={textWidth}
-              lengthAdjust="spacingAndGlyphs"
-              fontSize={fontSize}
-              fontWeight="600"
-              letterSpacing="-0.02em"
-              className="fill-black"
-            >
-              MONTREAL
-            </text>
-          </mask>
-        </defs>
-        <rect
+      <div className="relative grid grid-cols-[1fr_min(100%,var(--container-site))_1fr] before:bg-grey after:bg-grey">
+        <svg
+          aria-hidden="true"
           width={width}
           height={height}
-          mask={`url(#${maskId})`}
-          className="fill-grey"
-        />
-      </svg>
+          viewBox={`0 0 ${width} ${height}`}
+          className="relative block h-auto w-full"
+        >
+          <defs>
+            <mask
+              id={maskId}
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width={width}
+              height={height}
+            >
+              <rect width={width} height={height} className="fill-white" />
+              <text
+                x="50%"
+                y={baseline}
+                textAnchor="middle"
+                textLength={textWidth}
+                lengthAdjust="spacingAndGlyphs"
+                fontSize={fontSize}
+                fontWeight="600"
+                letterSpacing="-0.02em"
+                className="fill-black"
+              >
+                MONTREAL
+              </text>
+            </mask>
+          </defs>
+          <rect
+            width={width}
+            height={height}
+            mask={`url(#${maskId})`}
+            className="fill-grey"
+          />
+        </svg>
+      </div>
     </div>
   );
 }

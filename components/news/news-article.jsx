@@ -53,7 +53,7 @@ async function NewsArticle({ locale, neighbours, news, pageUrl }) {
 
   return (
     <>
-      <article className="px-(--page-padding) pt-(--page-padding) pb-layout-48 md:pb-layout-56 lg:pb-layout-80 xl:pb-layout-120">
+      <article className="site-container px-(--page-padding) pt-(--page-padding) pb-layout-48 md:pb-layout-56 lg:pb-layout-80 xl:pb-layout-120">
         <header>
           <Breadcrumbs label={translate('breadcrumbs.label')} items={crumbs} />
           <RevealBlock

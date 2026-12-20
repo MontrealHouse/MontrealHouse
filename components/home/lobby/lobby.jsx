@@ -16,6 +16,7 @@ async function Lobby() {
 
   return (
     <Section
+      isContained
       id="lobby"
       titleId="lobby-title"
       surface={SectionSurface.BLUSH}

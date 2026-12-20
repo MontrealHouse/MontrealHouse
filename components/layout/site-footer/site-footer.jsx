@@ -22,8 +22,11 @@ async function SiteFooter() {
   const socialLabel = translate('Landing.footer.social');
 
   return (
-    <footer id="footer" className="scroll-mt-header bg-grey text-brown">
-      <div className="grid grid-cols-8 items-start gap-x-gutter gap-y-layout-32 border-bs border-line px-(--page-padding) pt-layout-48 pb-layout-32 md:pt-layout-64 lg:gap-y-layout-48 lg:pt-layout-96 lg:pb-layout-48 xl:gap-y-layout-64 xl:pt-layout-128 xl:pb-layout-64">
+    <footer
+      id="footer"
+      className="scroll-mt-header border-bs border-line bg-grey text-brown"
+    >
+      <div className="site-container grid grid-cols-8 items-start gap-x-gutter gap-y-layout-32 px-(--page-padding) pt-layout-48 pb-layout-32 md:pt-layout-64 lg:gap-y-layout-48 lg:pt-layout-96 lg:pb-layout-48 xl:gap-y-layout-64 xl:pt-layout-128 xl:pb-layout-64">
         <div className="col-span-full grid justify-items-start gap-gutter lg:col-span-3">
           <Link href={HOME_HREF} aria-label={translate('Common.brandHome')}>
             <SiteLogo className="h-auto w-[220px] max-w-full" />
@@ -79,7 +82,7 @@ async function SiteFooter() {
         </nav>
       </div>
       <FooterWordmark />
-      <div className="grid items-center gap-x-layout-24 gap-y-layout-8 px-(--page-padding) py-gutter text-fine text-mauve lg:grid-cols-[auto_1fr] xl:gap-x-layout-48">
+      <div className="site-container grid items-center gap-x-layout-24 gap-y-layout-8 px-(--page-padding) py-gutter text-fine text-mauve lg:grid-cols-[auto_1fr] xl:gap-x-layout-48">
         <p>{translate('Landing.footer.copyright')}</p>
         <nav aria-label={translate('Landing.footer.documents')}>
           <ul className="flex flex-wrap gap-x-gutter gap-y-layout-6">

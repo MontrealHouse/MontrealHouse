@@ -46,7 +46,10 @@ function AllNewsStep({ label }) {
 
 function NewsNeighbours({ labels, locale, neighbours }) {
   return (
-    <nav aria-label={labels.more} className="grid md:grid-cols-2">
+    <nav
+      aria-label={labels.more}
+      className="site-container grid md:grid-cols-2"
+    >
       {neighbours.older ? (
         <NeighbourStep
           isOlder
