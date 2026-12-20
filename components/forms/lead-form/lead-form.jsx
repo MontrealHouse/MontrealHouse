@@ -1,7 +1,8 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { HoneypotField } from '@/components/forms/lead-form/honeypot-field';
 import { useLeadEntry } from '@/components/forms/lead-form/lead-entry-provider';
@@ -53,9 +54,23 @@ const TITLE_KEYS = {
 
 const FORM_CLASS = 'col-start-1 row-start-1 flex flex-col gap-gutter';
 const ERROR_CLASS = 'text-fine';
+const REQUIRED_MARK = ' *';
 
 const toChipOptions = (options, translate) =>
   options.map(({ value, labelKey }) => ({ value, label: translate(labelKey) }));
+
+const addRequiredMark = label => (
+  <>
+    {label}
+    <span aria-hidden="true">{REQUIRED_MARK}</span>
+  </>
+);
+
+const selectEntryInterest = (form, interestName, kind) => {
+  if (kind === LeadEntry.PARKING) {
+    form.update({ name: interestName, value: LeadInterest.PARKING });
+  }
+};
 
 const focusThankYou = node => {
   node?.focus({ preventScroll: true });
@@ -80,19 +95,23 @@ function LeadForm() {
     shouldValidate: VALIDATE_ON_SUBMIT,
     shouldRevalidate: REVALIDATE_ON_INPUT,
   });
+  const formRef = useRef(null);
+  const [dismissedState, setDismissedState] = useState(null);
   const interestName = fields[LeadField.INTEREST].name;
+  const firstNameName = fields[LeadField.FIRST_NAME].name;
 
   useEffect(
-    () =>
-      register(kind => {
-        if (kind === LeadEntry.PARKING) {
-          form.update({ name: interestName, value: LeadInterest.PARKING });
-        }
-      }),
+    () => register(kind => selectEntryInterest(form, interestName, kind)),
     [register, form, interestName]
   );
 
-  const isDone = state?.ok ?? false;
+  const handleSendAnother = () => {
+    flushSync(() => setDismissedState(state));
+    selectEntryInterest(form, interestName, entry);
+    formRef.current?.elements.namedItem(firstNameName)?.focus();
+  };
+
+  const isDone = Boolean(state?.ok) && state !== dismissedState;
   const failureCode = getFailureCode(state);
   const isRateLimited = failureCode === ErrorCode.RATE_LIMITED;
   const hasGeneralError = Boolean(failureCode) && !isRateLimited;
@@ -105,6 +124,7 @@ function LeadForm() {
     <div className="grid">
       <form
         {...formProps}
+        ref={formRef}
         action={formAction}
         aria-labelledby={titleId}
         aria-hidden={formAriaHidden}
@@ -120,7 +140,7 @@ function LeadForm() {
         <div className="grid gap-gutter md:grid-cols-2">
           <FormField
             field={fields[LeadField.FIRST_NAME]}
-            label={translate('firstName')}
+            label={addRequiredMark(translate('firstName'))}
             variant={FieldVariant.UNDERLINE}
             autoComplete="given-name"
           />
@@ -133,7 +153,7 @@ function LeadForm() {
         </div>
         <FormField
           field={fields[LeadField.PHONE]}
-          label={translate('phone')}
+          label={addRequiredMark(translate('phone'))}
           variant={FieldVariant.UNDERLINE}
           type="tel"
           inputMode="tel"
@@ -156,18 +176,20 @@ function LeadForm() {
         />
         <CheckboxFormField
           field={fields[LeadField.CONSENT]}
-          label={translate.rich('consent', {
-            consentLink: chunks => (
-              <Link
-                href={LEGAL_ROUTES.consent.href}
-                target="_blank"
-                rel="noopener"
-                className="underline underline-offset-3"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
+          label={addRequiredMark(
+            translate.rich('consent', {
+              consentLink: chunks => (
+                <Link
+                  href={LEGAL_ROUTES.consent.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline underline-offset-3"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })
+          )}
           variant={CheckboxVariant.SQUARE}
         />
         <input type="hidden" name={LeadField.ENTRY} value={entry} />
@@ -207,6 +229,9 @@ function LeadForm() {
           <p className={cn(styles.thankYouText, 'text-input')}>
             {translate('success')}
           </p>
+          <Button variant={ButtonVariant.TEXT} onClick={handleSendAnother}>
+            {translate('sendAnother')}
+          </Button>
         </div>
       ) : null}
     </div>

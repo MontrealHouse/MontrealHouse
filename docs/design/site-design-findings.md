@@ -260,6 +260,12 @@ Every variant on the four section surfaces, at rest, hovered, focused from the k
 
 - Chrome, production build, on the primary surface: the form at rest, in focus and with errors; at 125 % scale the line takes one device pixel at rest, during and after the focus animation, as in the prototype; no horizontal scroll at 375, 768 and 1440 px; keyboard; reduced motion.
 
+### Send another request and required marks (#23) — 20 December 2026
+
+- Reference: design commit `2922858` (`prototype/v3/index.html` `.form-done`, `site.js` 590–612, `style.css` 626–635). After a submission the prototype shows only the brand sign and the thank-you text; nothing returns the form. Required fields carry only the `required` attribute, with no visible mark; the surname is `data-optional`.
+- New, decided by the developer: a text button «Надіслати ще одну заявку» / «Send another request» under the thank-you text — the existing `Button` text variant without an arrow, inside the thank-you block's existing gap. It returns an empty form: names, phone and consent empty, the default choices («Будь-коли», «Для життя», «Квартира»; «Паркомісце» when the parking button opened the form), the same title. Focus moves to the first-name field. Without JavaScript the button does nothing; reloading the page returns the form.
+- New, decided by the developer: « *» after the first-name, phone and consent labels, in the label's own role and colour (no other colour on the primary surface reads as distinct), hidden from screen readers, which announce the `required` attribute instead. No note explains the asterisk — a deliberate choice against the example of WCAG technique H90, which advises explaining a symbol before its first use.
+
 ## Public error pages (#56) — 19 December 2026
 
 The deployed V3 screens and their error stylesheet and script matched the design repository at commit `2922858d37630e851dec4179a207a6c5f590c7cc`. The browser comparison used both languages at 375 × 812, 768 × 1024, 1024 × 768 and 1440 × 900. Both pages fit at 1440 × 900 and switch to a single frame below 1024 px. V3 has no public design-system catalogue. [404 reference](https://montreal-kohl.vercel.app/v3/404.html) · [500 reference](https://montreal-kohl.vercel.app/v3/500.html)
