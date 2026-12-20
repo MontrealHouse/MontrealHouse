@@ -23,8 +23,8 @@ export default async function sitemap() {
     ...INDEXABLE_STATIC_PATHS.flatMap(href =>
       toLocalizedEntries(href, routing.locales)
     ),
-    ...news.flatMap(({ slug, publishedOn, locales }) =>
-      toLocalizedEntries(toNewsHref(slug), locales, publishedOn ?? undefined)
+    ...news.flatMap(({ slug, lastModified, locales }) =>
+      toLocalizedEntries(toNewsHref(slug), locales, lastModified)
     ),
   ];
 }

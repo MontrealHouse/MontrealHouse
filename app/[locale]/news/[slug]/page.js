@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
   const coverUrl = toCoverUrl(news.cover);
   const openGraph = {
     type: 'article',
-    publishedTime: news.firstPublishedAt?.toISOString(),
+    publishedTime: news.publicationDate,
     modifiedTime: news.publishedAt?.toISOString(),
     ...(coverUrl && { images: [{ url: coverUrl, alt: news.cover.alt }] }),
   };
