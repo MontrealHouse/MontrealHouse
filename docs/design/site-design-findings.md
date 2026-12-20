@@ -309,4 +309,4 @@ The V3 callback mock-up on design commit `2922858d37630e851dec4179a207a6c5f590c7
 
 ### Messenger links when G+ is unavailable
 
-The V3 dock on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` includes Facebook Messenger, Telegram and Viber. Keep those links available until G+ provides usable channels. While a panel is open, keep its links stable so a late G+ response cannot move keyboard focus.
+The V3 dock on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` labels its links Facebook, Telegram and Viber. Keep those links available until G+ provides usable channels. Label the Facebook link the same way when G+ returns it as Facebook Messenger. While a panel is open, keep its links stable so a late G+ response cannot move keyboard focus.
