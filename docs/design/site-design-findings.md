@@ -306,3 +306,7 @@ The shared V3 dock supersedes the separate G+ and Binotel positions above. At 11
 ### Native Get Call form
 
 The V3 callback mock-up on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` uses a compact brown panel, light text and an internal close control. It has no scheduling controls. The provider form keeps the MontrealHouse palette and uses the same compact hierarchy in both working-hours modes. After hours, the three controls share one row, with scrollable option lists kept inside the dialog. The phone field and action stack on narrow screens. The provider still manages available slots and callback submission.
+
+### Messenger links when G+ is unavailable
+
+The V3 dock on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` includes Facebook Messenger, Telegram and Viber. Keep those links available until G+ provides usable channels. While a panel is open, keep its links stable so a late G+ response cannot move keyboard focus.

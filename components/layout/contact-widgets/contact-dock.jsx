@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { cn } from '@/lib/cn';
 
+import { messengerFallback } from './messenger-fallback-data';
 import { MessengerPanel } from './messenger-panel';
 import { useBinotelCallback } from './use-binotel-callback';
 import { useContactDockPosition } from './use-contact-dock-position';
@@ -26,15 +27,21 @@ function ContactDock({
   phoneLabel,
 }) {
   const translate = useTranslations('Common');
-  const channels = useMessengerChannels({ endpoint, widgetId, language });
+  const configuredChannels = useMessengerChannels({
+    endpoint,
+    widgetId,
+    language,
+  });
+  const channels = configuredChannels.length
+    ? configuredChannels
+    : messengerFallback;
   const [dock, setDock] = useState(null);
-  const [isMessengerOpen, setIsMessengerOpen] = useState(false);
+  const [openChannels, setOpenChannels] = useState(null);
   const messengerTrigger = useRef(null);
   const callbackTrigger = useRef(null);
   const firstChannel = useRef(null);
   const panelId = useId();
-  const hasMessenger = channels.length > 0;
-  const hasPanel = hasMessenger && isMessengerOpen;
+  const hasPanel = openChannels !== null;
   const isAway = useContactDockPosition(dock, hasPanel);
   const closeLabel = translate('close');
   const { isReady, openCallback } = useBinotelCallback({
@@ -52,13 +59,13 @@ function ContactDock({
 
     function handleOutsidePointer(event) {
       if (!dock?.contains(event.target)) {
-        setIsMessengerOpen(false);
+        setOpenChannels(null);
       }
     }
 
     function handleEscape(event) {
       if (event.key === 'Escape') {
-        setIsMessengerOpen(false);
+        setOpenChannels(null);
         messengerTrigger.current?.focus({ preventScroll: true });
       }
     }
@@ -74,12 +81,8 @@ function ContactDock({
   }, [dock, hasPanel]);
 
   function handleClose() {
-    setIsMessengerOpen(false);
+    setOpenChannels(null);
     messengerTrigger.current?.focus({ preventScroll: true });
-  }
-
-  if (!hasMessenger && !isReady) {
-    return null;
   }
 
   const messengerLabel = translate('messengers');
@@ -97,23 +100,17 @@ function ContactDock({
       )}
     >
       <div className="grid auto-cols-fr grid-flow-col min-[72rem]:grid-flow-row min-[72rem]:auto-rows-fr min-[72rem]:gap-px">
-        {hasMessenger && (
-          <button
-            ref={messengerTrigger}
-            type="button"
-            aria-expanded={hasPanel}
-            aria-controls={panelId}
-            className={cn(
-              styles.trigger,
-              triggerClasses,
-              'bg-brown text-blush'
-            )}
-            onClick={() => setIsMessengerOpen(open => !open)}
-          >
-            <Icon name={IconName.CHAT} />
-            <span className={styles.caption}>{messengerLabel}</span>
-          </button>
-        )}
+        <button
+          ref={messengerTrigger}
+          type="button"
+          aria-expanded={hasPanel}
+          aria-controls={panelId}
+          className={cn(styles.trigger, triggerClasses, 'bg-brown text-blush')}
+          onClick={() => setOpenChannels(open => (open ? null : channels))}
+        >
+          <Icon name={IconName.CHAT} />
+          <span className={styles.caption}>{messengerLabel}</span>
+        </button>
         {isReady && (
           <button
             ref={callbackTrigger}
@@ -125,7 +122,7 @@ function ContactDock({
               'bg-primary text-on-primary'
             )}
             onClick={() => {
-              setIsMessengerOpen(false);
+              setOpenChannels(null);
               openCallback();
             }}
           >
@@ -134,17 +131,15 @@ function ContactDock({
           </button>
         )}
       </div>
-      {hasMessenger && (
-        <MessengerPanel
-          id={panelId}
-          isOpen={hasPanel}
-          channels={channels}
-          firstChannel={firstChannel}
-          label={messengerLabel}
-          closeLabel={closeLabel}
-          onClose={handleClose}
-        />
-      )}
+      <MessengerPanel
+        id={panelId}
+        isOpen={hasPanel}
+        channels={openChannels ?? channels}
+        firstChannel={firstChannel}
+        label={messengerLabel}
+        closeLabel={closeLabel}
+        onClose={handleClose}
+      />
     </section>
   );
 }
