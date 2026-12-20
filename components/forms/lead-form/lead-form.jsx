@@ -68,12 +68,16 @@ const getFailureCode = state =>
     ? state.code
     : undefined;
 
-function LeadForm() {
+function LeadForm({ permalink }) {
   const locale = useLocale();
   const translate = useTranslations(LEAD_FORM_MESSAGES_NAMESPACE);
   const translateErrors = useTranslations(ERRORS_NAMESPACE);
   const { entry, register } = useLeadEntry();
-  const [state, formAction, isPending] = useActionState(submitLeadAction, null);
+  const [state, formAction, isPending] = useActionState(
+    submitLeadAction,
+    null,
+    permalink
+  );
   const [form, fields, formProps] = useAppForm({
     action: formAction,
     schema: leadFormSchema,

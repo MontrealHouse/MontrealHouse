@@ -59,11 +59,10 @@ function ParkingDiagram({ labels }) {
       {LEVELS.map(({ y, mark }) => (
         <g key={mark} transform={`translate(0 ${y})`}>
           <g transform={ISO} className="fill-none stroke-current">
-            <rect
+            <path
               className={styles.line}
               pathLength="1"
-              width="200"
-              height="120"
+              d="M0 0h200v120H0z"
               vectorEffect="non-scaling-stroke"
             />
             {mark === 'courtyard' ? (

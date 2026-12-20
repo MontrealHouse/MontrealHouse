@@ -17,6 +17,7 @@ import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { SectionSurface } from '@/components/ui/section/section-surface';
 import { cn } from '@/lib/cn';
+import { getPathname } from '@/lib/i18n/navigation';
 
 import { CONTACTS_BLOCK_NUMBER } from './contacts-data';
 import { ContactsDiagram } from './contacts-diagram';
@@ -25,7 +26,7 @@ import styles from './contacts.module.css';
 
 const MAP_LINK_ID = 'contacts-map-link';
 
-async function Contacts({ hasMap = true }) {
+async function Contacts({ hasMap = true, href }) {
   const [t, mapTranslations, messages, locale] = await Promise.all([
     getTranslations('Landing.contacts'),
     getTranslations('Landing.location.map'),
@@ -36,6 +37,7 @@ async function Contacts({ hasMap = true }) {
     Errors: messages.Errors,
     Landing: { contacts: { form: messages.Landing.contacts.form } },
   };
+  const permalink = getPathname({ href, locale });
   const mapLabels = Object.fromEntries(
     SITE_MAP_LABEL_KEYS.map(key => [key, mapTranslations(key)])
   );
@@ -122,7 +124,7 @@ async function Contacts({ hasMap = true }) {
         )}
       >
         <NextIntlClientProvider messages={formMessages}>
-          <LeadForm />
+          <LeadForm permalink={permalink} />
         </NextIntlClientProvider>
       </div>
     </Section>

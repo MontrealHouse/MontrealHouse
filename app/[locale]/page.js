@@ -58,7 +58,7 @@ export default async function Home() {
           <Terms />
           <Developer />
           <News />
-          <Contacts />
+          <Contacts href={HOME_PATH} />
         </LeadEntryProvider>
       </Reveal>
     </main>
