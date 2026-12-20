@@ -17,6 +17,8 @@ import { CheckboxFormField } from '@/components/ui/form/checkbox-form-field';
 import { ChipGroupFormField } from '@/components/ui/form/chip-group-form-field';
 import { FormField } from '@/components/ui/form/form-field';
 import { useAppForm } from '@/components/ui/form/use-app-form';
+import { AnalyticsEvent } from '@/lib/analytics/events';
+import { track } from '@/lib/analytics/track';
 import { cn } from '@/lib/cn';
 import { ErrorCode } from '@/lib/errors/error-code';
 import { Link } from '@/lib/i18n/navigation';
@@ -99,11 +101,21 @@ function LeadForm() {
   const [dismissedState, setDismissedState] = useState(null);
   const interestName = fields[LeadField.INTEREST].name;
   const firstNameName = fields[LeadField.FIRST_NAME].name;
+  const trackedSubmission = useRef(null);
 
   useEffect(
     () => register(kind => selectEntryInterest(form, interestName, kind)),
     [register, form, interestName]
   );
+
+  useEffect(() => {
+    if (!state?.ok || !state.data || trackedSubmission.current === state) {
+      return;
+    }
+
+    trackedSubmission.current = state;
+    track(AnalyticsEvent.FORM_SUBMIT, state.data);
+  }, [state]);
 
   const handleSendAnother = () => {
     flushSync(() => setDismissedState(state));

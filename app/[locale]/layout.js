@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 
 import { ContactWidgets } from '@/components/layout/contact-widgets/contact-widgets';
 import { SiteShell } from '@/components/layout/site-shell';
+import { AnalyticsTags } from '@/lib/analytics/analytics-tags';
+import { ClickTracking } from '@/lib/analytics/click-tracking';
 import { getEnabledLocale } from '@/lib/i18n/locales';
 import { routing } from '@/lib/i18n/routing';
 import { toAbsoluteSiteUrl } from '@/lib/i18n/site-url';
@@ -38,6 +40,8 @@ export default async function LocaleLayout({ children, params }) {
     <SiteShell language={language}>
       {children}
       <ContactWidgets language={language} />
+      <AnalyticsTags />
+      <ClickTracking />
     </SiteShell>
   );
 }

@@ -4,12 +4,14 @@ import { SectionLabel } from '@/components/home/shared/section-label';
 import { Heading2 } from '@/components/ui/heading-2/heading-2';
 import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
+import { NewsView } from '@/lib/analytics/news-view';
 import { getLatestPublishedNews } from '@/lib/news/published-queries';
 
 import { NewsEmpty } from './news-empty';
 import { NewsRail } from './news-rail';
 
 const NEWS_BLOCK_NUMBER = '06';
+const NEWS_SECTION_ID = 'news';
 const HEAD_CLASS =
   'mb-section-heading md:flex md:items-end md:justify-between md:gap-gutter';
 
@@ -40,7 +42,8 @@ async function News() {
   );
 
   return (
-    <Section id="news" titleId="news-title">
+    <Section id={NEWS_SECTION_ID} titleId="news-title">
+      <NewsView sectionId={NEWS_SECTION_ID} />
       {latestNews.length > 0 ? (
         <NewsRail
           headClassName={HEAD_CLASS}

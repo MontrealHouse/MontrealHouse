@@ -55,6 +55,11 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
 | `G_PLUS_MESSENGER_ENDPOINT` | No | The public HTTPS endpoint from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `G_PLUS_MESSENGER_WIDGET_ID` | No | The public embed identifier from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
+| `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | No | The public GA4 Measurement ID (`G-` prefix). Set it before building. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | No | The public Google Ads tag ID (`AW-` prefix). Set it before building. |
+| `NEXT_PUBLIC_META_PIXEL_ID` | No | The public numeric Meta Pixel ID. Set it before building. |
+| `GOOGLE_TAG_SCRIPT_URL` | For GA4 or Google Ads | Use `https://www.googletagmanager.com/gtag/js`. The site adds the configured tag ID. Set it before building. |
+| `META_PIXEL_SCRIPT_URL` | For Meta Pixel | Use `https://connect.facebook.net/en_US/fbevents.js`. Set it before building. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CRM_API_URL` | For CRM delivery | The G+ endpoint for creating a lead. Locally, the test CRM: `http://127.0.0.1:4010/api/actions`. Only the live environment points at the real CRM; no other environment ever does. |
 | `CRM_API_TOKEN` | For CRM delivery | The company token from the Integrations page of the CRM. Server only; it is never logged and never reaches the browser. |
@@ -123,6 +128,25 @@ UPDATE "Lead" SET "crmAttempts" = 0 WHERE "crmStatus" = 'failed' AND "crmAttempt
 ```
 
 A repeated attempt after a lost answer can reach the CRM twice; whether the CRM merges such a repeat into the existing lead depends on its own setting for repeated requests and duplicates.
+
+### Public analytics verification
+
+Set the confirmed public IDs and their script URLs before building. The public layout loads GA4 and Google Ads through one Google tag and loads Meta Pixel separately after hydration. An empty or invalid ID disables that destination. An empty or invalid script URL disables the corresponding script. Use the HTTPS URLs in the table without a query or fragment. Analytics uses direct tags without a consent gate. Keep the IDs empty until the client approves the configuration and event list.
+
+| Event | Trigger | Site parameters |
+| --- | --- | --- |
+| `form_submit` | The callback form is saved as a lead | `form_id`, `entry`, `interest`, `purpose` |
+| `phone_click` | A phone link is activated | None |
+| `messenger_click` | A G+ messenger channel is opened | None |
+| `open_3d_module` | The configured 3D module link is opened from the apartment gallery or dialog | None |
+| `open_layout_card` | A layout tile is opened | None |
+| `view_news_block` | The news section enters the viewport for the first time during the page view | None |
+| `language_change` | A different language is selected in the header or mobile menu | `locale` |
+
+1. With the IDs empty, open `/` and `/en` in a fresh browser session and confirm that Network shows no Google or Meta analytics requests. Record the page weight with an empty cache.
+2. With the confirmed IDs set, check the seven events on both pages in [GA4 DebugView](https://support.google.com/analytics/answer/7201382) and the [Meta Pixel Helper](https://www.facebook.com/business/help/198406697184603). Use test input for the callback form. Confirm that the payload has only the site parameters listed above, without names, phone numbers or e-mail addresses. Check GA4's automatic form interaction measurement for duplicate `form_submit` events.
+3. Check the Google Ads tag in [Tag Assistant](https://tagassistant.google.com/). Conversion actions are configured in the client's account.
+4. Check the browser console and record the page weight with an empty cache and the tags enabled.
 
 ### Media uploads (Cloudinary)
 
