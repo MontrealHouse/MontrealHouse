@@ -106,7 +106,7 @@ curl -X POST https://<site>/api/outbox/retry -H "Authorization: Bearer <CRON_SEC
 
 The answer is counts only, for example `{"ok":true,"data":{"selected":3,"sent":3,"failed":0,"skipped":0,"deferred":0}}`, and the log writes the same counts as `outbox_retry_finished`. A run takes up to 10 requests, oldest first: `failed`, `pending` older than 5 minutes and `sending` older than 10 minutes, each with fewer than 8 attempts. `skipped` counts requests another run took first or that wait for the CRM variables; `deferred` counts requests left for the next run because the route's time budget ran out. Without the token or with a wrong one the route answers 401, and `GET` answers 405; neither touches the table.
 
-**Read a failure.** `crmLastError` is JSON with the code, the HTTP status and the attempt id; the log record `crm_delivery_failed` carries the same `leadId` and `attemptId`. The CRM's own answer is never stored.
+**Read a failure.** `crmLastError` is JSON with the code, the HTTP status and the attempt id; the log record `crm_delivery_failed` carries the same `leadId` and `attemptId`. The CRM's own answer is never stored. The warning `crm_result_discarded` marks a late result of an attempt that another run had already taken back: nothing is stored, and the run counts the request as `skipped`.
 
 | Code | Cause |
 | --- | --- |
