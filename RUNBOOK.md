@@ -53,6 +53,7 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
 | `BINOTEL_CALL_TRACKING_URL` | No | The public script URL from the Binotel call tracking snippet. Set it before building. Leave it unset to disable the script. |
 | `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
+| `G_PLUS_MESSENGER_WIDGET_ID` | No | The public embed identifier from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
@@ -65,6 +66,15 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
 2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
 3. Confirm that the Get Call button appears without submitting a request. Coordinate live calls and callback checks with the client.
+
+### G+ messenger verification
+
+Set the public embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` and build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. With no supported links or a failed request, the launcher stays hidden.
+
+1. After deployment to the client domain, check that the request to `crm.g-plus.app` succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
+2. Check the lower-left position at 375 px and the position above Binotel at 1440 px. Open the mobile menu, an apartment dialog and the contacts form. The G+ launcher must avoid their controls.
+3. To verify no network overhead with the widget disabled, leave the variable unset and rebuild. The page sends no G+ request.
+4. Analytics can observe activated channel links via `[data-track="messenger_click"]`. The launcher itself carries no analytics event.
 
 ### Media uploads (Cloudinary)
 

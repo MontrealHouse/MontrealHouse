@@ -1,5 +1,6 @@
 {
   "Common": {
+    "messengers": "Messengers",
     "siteName": "Montreal",
     "languageSwitcher": "Site language",
     "home": "Back to home",

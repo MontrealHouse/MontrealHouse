@@ -25,6 +25,7 @@ function PreviousNextControls({
       <Button
         variant={variant}
         className={className}
+        data-floating-contact-clear=""
         aria-label={previousLabel}
         disabled={!hasPrevious}
         onClick={onPrevious}
@@ -34,6 +35,7 @@ function PreviousNextControls({
       <Button
         variant={variant}
         className={className}
+        data-floating-contact-clear=""
         aria-label={nextLabel}
         disabled={!hasNext}
         onClick={onNext}
