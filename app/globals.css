@@ -332,6 +332,11 @@
     outline: var(--focus-ring-width) solid var(--focus-ring-color, currentColor);
     outline-offset: var(--focus-ring-offset);
   }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 @utility surface-blush {
