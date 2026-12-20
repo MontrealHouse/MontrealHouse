@@ -4,7 +4,7 @@ on:
   workflow_run:
     workflows: [CI]
     types: [completed]
-    branches: [dev]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -15,7 +15,8 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_repository.full_name == github.repository
-      && github.event.workflow_run.head_branch == 'dev'
+      && (github.event.workflow_run.head_branch == 'dev' ||
+      github.event.workflow_run.head_branch == 'main')
     concurrency:
       group: vercel-${{ github.event.workflow_run.head_branch }}
       cancel-in-progress: false
@@ -63,7 +64,11 @@ jobs:
             echo "Skipping deployment: the branch has a newer commit."
             exit 0
           fi
-          vercel deploy --yes --archive=tgz --prod \
+          deploy_environment=preview
+          if [[ "$DEPLOY_BRANCH" == main ]]; then
+            deploy_environment=production
+          fi
+          vercel deploy --yes --archive=tgz --environment="$deploy_environment" \
             --meta githubDeployment=1 \
             --meta "githubCommitRef=$DEPLOY_BRANCH" \
             --meta "githubCommitSha=$DEPLOY_SHA" \
