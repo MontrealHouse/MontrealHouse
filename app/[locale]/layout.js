@@ -1,10 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-import { BinotelScripts } from '@/components/layout/binotel-scripts';
+import { ContactWidgets } from '@/components/layout/contact-widgets/contact-widgets';
 import { SiteShell } from '@/components/layout/site-shell';
 import { getEnabledLocale } from '@/lib/i18n/locales';
 import { routing } from '@/lib/i18n/routing';
+import { toAbsoluteSiteUrl } from '@/lib/i18n/site-url';
 
 import '../globals.css';
 
@@ -13,9 +14,16 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata() {
-  const translate = await getTranslations('Common');
+  const translate = await getTranslations('Seo');
 
-  return { title: translate('siteName') };
+  return {
+    metadataBase: new URL(toAbsoluteSiteUrl('/')),
+    title: {
+      default: translate('siteName'),
+      template: translate('titleTemplate', { title: '%s' }),
+    },
+    description: translate('homeDescription'),
+  };
 }
 
 export default async function LocaleLayout({ children, params }) {
@@ -29,7 +37,7 @@ export default async function LocaleLayout({ children, params }) {
   return (
     <SiteShell language={language}>
       {children}
-      <BinotelScripts />
+      <ContactWidgets language={language} />
     </SiteShell>
   );
 }

@@ -49,10 +49,12 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | The connection string the application uses through the `pg` adapter (on Neon, the pooled host). It must be present when the application is built and started: the client is created when `lib/db.js` is first loaded, and a missing variable fails that load with `Missing environment variable DATABASE_URL`. |
 | `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`, `db seed`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
-| `SITE_URL` | No | The public site origin used for the absolute addresses of public pages: the `hreflang` links, and the Open Graph and Facebook share address of a news page. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
+| `SITE_URL` | No | The public site origin used by canonical URLs, language alternates, Open Graph, structured data, the sitemap and news share links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
 | `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
 | `BINOTEL_CALL_TRACKING_URL` | No | The public script URL from the Binotel call tracking snippet. Set it before building. Leave it unset to disable the script. |
 | `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
+| `G_PLUS_MESSENGER_ENDPOINT` | No | The public HTTPS endpoint from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
+| `G_PLUS_MESSENGER_WIDGET_ID` | No | The public embed identifier from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
@@ -65,6 +67,15 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
 2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
 3. Confirm that the Get Call button appears without submitting a request. Coordinate live calls and callback checks with the client.
+
+### G+ messenger verification
+
+Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. With no supported links or a failed request, the launcher stays hidden.
+
+1. After deployment to the client domain, check that the request to the configured G+ endpoint succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
+2. Check the lower-left position at 375 px and the position above Binotel at 1440 px. Open the mobile menu, an apartment dialog and the contacts form. The G+ launcher must avoid their controls.
+3. To verify no network overhead with the widget disabled, leave either variable unset and rebuild. The page sends no G+ request.
+4. Analytics can observe activated channel links via `[data-track="messenger_click"]`. The launcher itself carries no analytics event.
 
 ### Media uploads (Cloudinary)
 
@@ -157,6 +168,16 @@ In PowerShell an unquoted `--` never reaches the script: write `pnpm exec prisma
 
 A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
 
+### Public search metadata
+
+Set `SITE_URL` to the intended public origin before building. Check the canonical links in both languages, the image URL in `og:image`, `/robots.txt` and `/sitemap.xml` on the deployed host. The sitemap includes the homepages, both legal documents in both languages and published news in each available translation. The admin stays outside the sitemap.
+
+### Public legal documents
+
+The Ukrainian and English privacy policy and personal data consent live in `messages/legal/uk.json` and `messages/legal/en.json`. The keys `privacy` and `consent` hold the client's approved text. Apply client-approved edits to these files and keep heading order, list items and contact details in sync with the approved source.
+
+Check `/privacy`, `/personal-data-consent`, `/en/privacy` and `/en/personal-data-consent` after an update. Verify that the footer opens both documents and that the lead form opens the consent document in a separate tab in the selected language.
+
 ### Administrator accounts
 
 The admin is at `/admin`; it is in Ukrainian and needs an account to sign in. Accounts have two roles, `superadmin` and `marketing` (`docs/architecture/decisions.md`, decision C1); only `superadmin` manages accounts, and only `marketing` accounts. On the accounts screen, `/admin/accounts`, a `superadmin` sees every account, creates a `marketing` account with a first password, and on the account's page deactivates or reactivates it and sets a new password; deactivating an account or setting its password ends its sessions at once. A `superadmin` account is created, and its password set anew, only from the command line, which needs access to the server. The first account is created the same way:
@@ -202,6 +223,12 @@ pnpm start --hostname localhost --port 3000
 Check `http://localhost:3000/` for Ukrainian and `http://localhost:3000/en` for English. Both should return HTTP 200. The explicit bind hostname `127.0.0.1` can cause a 307 loop on `/` when Next.js processes the internal locale rewrite. Restart with `--hostname localhost` if that happens. [Next.js rewrite issue](https://github.com/vercel/next.js/issues/94745)
 
 Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
+
+### Check public error pages
+
+Use a production build on `localhost`. With a working local database, open a missing article in both locales and check for HTTP 404. Start a separate local instance pointed at an unavailable test database to check HTTP 500 on a direct article request in both locales. In an isolated working copy, use a temporary public page that fails during rendering to check HTTP 500 outside news. Disable JavaScript in the browser and verify that the 404 cutout, the whole 500 photo and the language and navigation links render. Use the landing page and a published article for the 200 controls.
+
+The public document fallback uses the response from the same Next.js process on `localhost` or the deployment-specific `VERCEL_URL` on Vercel. Enable Vercel system environment variables. Where the deployment URL is protected, Vercel supplies `VERCEL_AUTOMATION_BYPASS_SECRET` after an operator configures Protection Bypass for Automation. The app sends it only as a server-side header to the deployment URL. Verify both error statuses on the deployed origin before release.
 
 ### Check the old site redirects
 

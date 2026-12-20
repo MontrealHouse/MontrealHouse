@@ -1,5 +1,6 @@
 {
   "Common": {
+    "messengers": "Messengers",
     "siteName": "Montreal",
     "languageSwitcher": "Site language",
     "home": "Back to home",
@@ -192,7 +193,7 @@
           "apartment": "Apartment",
           "parking": "Parking space"
         },
-        "consent": "I agree to the processing of my personal data",
+        "consent": "I agree to the <consentLink>processing of my personal data</consentLink>",
         "success": "Thank you, we have received your request. A manager will call you at the time you chose."
       }
     },
@@ -418,6 +419,29 @@
       "imageAlt": "A Montreal House rooftop terrace in the evening, a couple looking over the lights of Kyiv"
     }
   },
+  "Seo": {
+    "siteName": "Montreal House",
+    "titleTemplate": "{title} | Montreal House",
+    "homeTitle": "Montreal House — Residential Complex in Central Kyiv",
+    "homeDescription": "Montreal House is a business-class residential complex at 83 Antonovycha Street in Kyiv. Explore apartments, rooftop terraces, parking and purchase terms.",
+    "shareImageAlt": "The façade of the Montreal House residential complex in Kyiv",
+    "newsDescription": "{title} — news from the Montreal House residential complex.",
+    "developerName": "Alliance Novobud",
+    "salesContact": "Sales",
+    "contactLanguage": "Ukrainian",
+    "streetAddress": "83 Antonovycha Street",
+    "city": "Kyiv",
+    "countryCode": "UA"
+  },
+  "Legal": {
+    "breadcrumbs": "Breadcrumbs",
+    "home": "Home",
+    "contents": "Contents",
+    "description": {
+      "privacy": "How Montreal House collects, uses and protects personal data submitted on the website.",
+      "consent": "The purposes and conditions for processing personal data submitted on the Montreal House website."
+    }
+  },
   "News": {
     "breadcrumbs": {
       "label": "Breadcrumbs",
@@ -435,6 +459,26 @@
     }
   },
   "Errors": {
+    "notFoundPage": {
+      "label": "Error 404",
+      "firstLine": "This address",
+      "secondLine": "does not exist",
+      "lead": "The page may have moved, or the link may contain a typo. Our address has not changed.",
+      "requested": "You looked for",
+      "location": "We are here",
+      "sections": "Site sections",
+      "home": "Home",
+      "photoAlt": "The façade of Montreal House from Antonovycha Street"
+    },
+    "serverErrorPage": {
+      "label": "Error 500",
+      "firstLine": "Something",
+      "secondLine": "went wrong",
+      "lead": "This page is temporarily unavailable for technical reasons. Please try again in a few minutes. If you would like advice right now, please call us.",
+      "retry": "Try Again",
+      "home": "Home",
+      "photoAlt": "Montreal House on Antonovycha Street at dusk"
+    },
     "unexpected": "Something went wrong",
     "retry": "Try again",
     "notFound": "Page not found",

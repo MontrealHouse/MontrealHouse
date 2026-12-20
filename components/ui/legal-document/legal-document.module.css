@@ -1,0 +1,16 @@
+@reference '../../../app/globals.css';
+
+@media (width >= --theme(--breakpoint-lg)) {
+  .contentsPanel {
+    position: relative;
+  }
+
+  .contentsPanel::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 100%;
+    inline-size: calc(var(--spacing-gutter) + 2px);
+    border-block-end: 1px solid var(--color-line-strong);
+    content: '';
+  }
+}

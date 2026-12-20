@@ -9,7 +9,10 @@ import { interTight } from '@/lib/fonts';
 import { getMediaConfig } from '@/lib/media/media-delivery';
 
 async function SiteShell({ children, language }) {
-  const { Common, Errors } = await getMessages({ locale: language.code });
+  const { Common, Errors, Landing } = await getMessages({
+    locale: language.code,
+  });
+  const { address, hours } = Landing.contacts;
   const translate = await getTranslations({
     locale: language.code,
     namespace: 'Landing',
@@ -24,19 +27,30 @@ async function SiteShell({ children, language }) {
       <body className="bg-background text-body text-foreground antialiased">
         <NextIntlClientProvider
           locale={language.code}
-          messages={{ Common, Errors }}
+          messages={{
+            Common,
+            Errors,
+            Landing: {
+              skipToContent: Landing.skipToContent,
+              contacts: { address, hours },
+            },
+          }}
         >
-          <a
-            className="sr-only bg-grey text-foreground focus:not-sr-only focus:fixed focus:inset-s-layout-8 focus:inset-bs-layout-8 focus:z-100 focus:px-layout-16 focus:py-layout-12 focus:underline"
-            href="#main"
-          >
-            {translate('skipToContent')}
-          </a>
-          <SiteHeader />
+          <div className="contents" data-public-site-chrome="">
+            <a
+              className="sr-only bg-grey text-foreground focus:not-sr-only focus:fixed focus:inset-s-layout-8 focus:inset-bs-layout-8 focus:z-100 focus:px-layout-16 focus:py-layout-12 focus:underline"
+              href="#main"
+            >
+              {translate('skipToContent')}
+            </a>
+            <SiteHeader />
+          </div>
           <MediaConfigProvider config={getMediaConfig()}>
             {children}
           </MediaConfigProvider>
-          <SiteFooter />
+          <div className="contents" data-public-site-chrome="">
+            <SiteFooter />
+          </div>
           <VisitEntryRecorder />
         </NextIntlClientProvider>
       </body>

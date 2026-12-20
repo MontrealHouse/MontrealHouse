@@ -9,12 +9,9 @@ import { Link, usePathname } from '@/lib/i18n/navigation';
 
 const enabledLocales = locales.filter(locale => locale.isEnabled);
 
-function LocaleSwitcher({ className, linkClassName }) {
+function LocaleSwitcherLinks({ href, className, linkClassName }) {
   const activeLocale = useLocale();
   const translate = useTranslations('Common');
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const href = { pathname, search: searchParams.toString() };
 
   return (
     <nav
@@ -51,4 +48,12 @@ function LocaleSwitcher({ className, linkClassName }) {
   );
 }
 
-export { LocaleSwitcher };
+function LocaleSwitcher(props) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const href = { pathname, search: searchParams.toString() };
+
+  return <LocaleSwitcherLinks {...props} href={href} />;
+}
+
+export { LocaleSwitcher, LocaleSwitcherLinks };

@@ -8,12 +8,9 @@ import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { cn } from '@/lib/cn';
+import { DEVELOPER_WEBSITE_URL } from '@/lib/site/developer';
 
-import {
-  DEVELOPER_BLOCK_NUMBER,
-  DEVELOPER_STAT_KEYS,
-  DEVELOPER_WEBSITE_URL,
-} from './developer-data';
+import { DEVELOPER_BLOCK_NUMBER, DEVELOPER_STAT_KEYS } from './developer-data';
 import { DeveloperFacade } from './developer-facade';
 
 import styles from './developer.module.css';

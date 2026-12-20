@@ -1,7 +1,5 @@
 import { cn } from '@/lib/cn';
-
-const PHONE_NUMBER = '+38 044 334 63 08';
-const PHONE_HREF = `tel:${PHONE_NUMBER.replaceAll(' ', '')}`;
+import { PHONE_HREF, PHONE_NUMBER } from '@/lib/site/site-phone';
 
 function SitePhone({ children, className, numberClassName, ...props }) {
   return (

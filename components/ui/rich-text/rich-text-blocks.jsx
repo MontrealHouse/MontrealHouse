@@ -62,8 +62,10 @@ function renderParagraph(block, className) {
   );
 }
 
-function renderHeading(block, className) {
-  const { Heading, className: roleClassName } = HEADINGS_BY_LEVEL[block.level];
+function renderHeading(block, className, isBeforeSectionHeading) {
+  const level = isBeforeSectionHeading ? RichTextHeadingLevel.H2 : block.level;
+  const { Heading } = HEADINGS_BY_LEVEL[level];
+  const { className: roleClassName } = HEADINGS_BY_LEVEL[block.level];
 
   return (
     <Heading className={cn(roleClassName, className)}>
@@ -107,18 +109,28 @@ function renderQuote(block, className) {
   );
 }
 
-function renderBlock(block, className) {
-  return requireEntry(
-    BLOCK_RENDERERS,
-    block.type,
-    'rich text block'
-  )(block, className);
+function renderBlock(block, className, isBeforeSectionHeading) {
+  return requireEntry(BLOCK_RENDERERS, block.type, 'rich text block')(
+    block,
+    className,
+    isBeforeSectionHeading
+  );
 }
 
 function RichTextBlocks({ blocks }) {
+  const firstSectionHeading = blocks.findIndex(
+    block =>
+      block.type === RichTextBlockType.HEADING &&
+      block.level === RichTextHeadingLevel.H2
+  );
+
   return blocks.map((block, index) => (
     <Fragment key={index}>
-      {renderBlock(block, getBlockSpacing(blocks[index - 1], block))}
+      {renderBlock(
+        block,
+        getBlockSpacing(blocks[index - 1], block),
+        firstSectionHeading < 0 || index < firstSectionHeading
+      )}
     </Fragment>
   ));
 }
