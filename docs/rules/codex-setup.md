@@ -40,6 +40,10 @@ and show the exit codes. Never run git write operations unless I ask.
 
 `docs/tools/quality-criteria-review/SKILL.md` is a Codex skill that reviews the current branch, or the whole `dev` tree part by part, against `docs/rules/quality-criteria.md`, the code conventions, the boundaries and the decisions, and reports by criterion and line without editing anything. Install it in the user scope, `~/.agents/skills/quality-criteria-review/SKILL.md`, and invoke it with `$quality-criteria-review` before a commit. What it checks, its two modes and the sources for the paths: [../tools/README.md](../tools/README.md).
 
+## The reviews before a pull request
+
+`docs/tools/review-branch/SKILL.md` is the Codex skill that runs the three reviews a branch needs before its pull request — correctness, security and the quality criteria (through `$quality-criteria-review`) — and merges them into one ranked report in your private `.dev-notes/reviews/<branch>.md`. Install it in the user scope, `~/.agents/skills/review-branch/SKILL.md`, and run `$review-branch` **in a new session**, not in the one that wrote the code, after the task and its docs are done and the gate is green. Fix the findings in the working session as new commits, then open the pull request (`verification.md`, "Manual checks the gate cannot replace").
+
 ## First session checklist
 
 1. `git fetch origin && git switch dev`; `nvm use`; `pnpm install --frozen-lockfile`; create `.env.local` from `.env.example` with values received from the other developer through a secure channel — never from a chat log or a shared document.

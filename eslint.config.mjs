@@ -47,11 +47,12 @@ const VISITOR_FILE_MODULES = [
   'lib/outbox/send-submission.js',
 ];
 const CRM_ADAPTER_USERS = ['lib/crm/**', 'lib/outbox/deliver-to-crm.js'];
+const ICON_REGISTRY_FILES = ['components/ui/admin-icon/admin-icon.jsx'];
 const LibraryPattern = {
   TIPTAP: {
     group: ['@tiptap/*'],
     message:
-      'TipTap is used only inside components/admin/ui/rich-text-editor/ (decision "Insight body", A8).',
+      'TipTap is used only inside components/admin/ui/rich-text-editor/ (decision B2, A8).',
   },
   CONFORM: {
     group: ['@conform-to/*'],
@@ -88,6 +89,11 @@ const LibraryPattern = {
     regex: '/crm/',
     message:
       'lib/crm/ is imported only by the outbox delivery: send a lead through lib/outbox/ (decision F1, A3).',
+  },
+  LUCIDE: {
+    regex: '^lucide-react(?:/|$)',
+    message:
+      'The lucide-react package is used only by components/ui/admin-icon/admin-icon.jsx: render AdminIcon with an AdminIconName (decision J1, A8).',
   },
 };
 const LIBRARY_ZONES = [
@@ -134,6 +140,11 @@ const LIBRARY_ZONES = [
     name: 'crm-adapter',
     files: CRM_ADAPTER_USERS,
     libraries: [LibraryPattern.CRM_ADAPTER],
+  },
+  {
+    name: 'icon-registry',
+    files: ICON_REGISTRY_FILES,
+    libraries: [LibraryPattern.LUCIDE],
   },
 ];
 const LIBRARY_PATTERNS = Object.values(LibraryPattern);
@@ -276,6 +287,22 @@ const eslintConfig = defineConfig([
     },
   },
   ...toLibraryZoneBlocks(LIBRARY_ZONES),
+  {
+    name: 'quality/analytics-vendors-outside-their-zone',
+    ignores: ['lib/analytics/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          globals: ['gtag', 'fbq'].map(name => ({
+            name,
+            message: 'Use track() from lib/analytics/track.js.',
+          })),
+          checkGlobalObject: true,
+        },
+      ],
+    },
+  },
   {
     name: 'quality/b28-exports-at-the-bottom',
     ignores: FRAMEWORK_EXPORT_FILES,

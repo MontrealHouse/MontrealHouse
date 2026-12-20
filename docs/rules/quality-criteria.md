@@ -57,7 +57,7 @@ Both developers and their agents apply this list when writing code and when revi
 
 ### Rubbish
 
-- **B32.** Dependency versions are exact in `package.json` — no `^`, `~`, `*`. **Project:** both `dependencies` and `devDependencies` are pinned. What stops a caret from creeping back is `saveExact: true` in `pnpm-workspace.yaml`, **not** `.npmrc`: from pnpm 10 only auth and registry settings are read from `.npmrc`, so the `save-exact=true` there is inert (it let a caret through once in the previous project). `pnpm-lock.yaml` is committed and freezes the whole tree, including transitive dependencies.
+- **B32.** Dependency versions are exact in `package.json` — no `^`, `~`, `*`. **Project:** both `dependencies` and `devDependencies` are pinned. What stops a caret from creeping back is `saveExact: true` in `pnpm-workspace.yaml`, **not** `.npmrc`: from pnpm 10 only auth and registry settings are read from `.npmrc`, so the `save-exact=true` there is inert. `pnpm-lock.yaml` is committed and freezes the whole tree, including transitive dependencies.
 - **B33.** No unused dependencies. Enforced by: `pnpm knip`.
 - **B34.** No unused files, exports, modules or commented-out code. Enforced by: `pnpm knip` (files, exports, dependencies) and review (commented-out code).
 

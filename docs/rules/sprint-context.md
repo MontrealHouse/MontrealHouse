@@ -1,24 +1,28 @@
 # Sprint context
 
-The current state only. This file is read at the start of every agent session (`AGENTS.md` lists it; Claude Code imports it through a local `CLAUDE.md`), so every word in it is paid for in every session. The previous project's copy grew from about 950 to 15,000 words in two months — handoffs added above each other and sprint task tables — and had to be cut back by hand. The limits below keep that from happening:
+The current state only. This file is read at the start of every agent session (`AGENTS.md` lists it; Claude Code imports it through a local `CLAUDE.md`), so every word in it is paid for in every session. The limits below keep it short:
 
 - **The whole file: at most 1,000 words.**
 - **One "Current handoff" section, at most 250 words.** A new handoff replaces it; it is never added above the previous one. Earlier versions stay in git (`git log -p docs/rules/sprint-context.md`); there is no archive file.
-- **No copy of the backlog.** Sprints are GitHub milestones (`docs/issues/milestones.json`), tasks are GitHub issues (specifications in `docs/issues/sprint-N/`), owners and statuses are on the board. This file names the current milestone and, in the handoff, the issues in progress — by number, one line each — but never tables of a sprint's tasks, estimates or statuses. When in doubt, GitHub wins: `gh issue list --milestone "<current sprint>"`.
+- **No copy of the backlog.** Sprints are GitHub milestones (`docs/issues/milestones.json`), tasks are GitHub issues (drafted locally, never committed), owners and statuses are on the board. This file names the current milestone and, in the handoff, the issues in progress — by number, one line each — but never tables of a sprint's tasks, estimates or statuses. When in doubt, GitHub wins: `gh issue list --milestone "<current sprint>"`.
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 4 December 2026
+## Current handoff — 20 December 2026
 
-- **Project state:** the repository is empty apart from `docs/`. The Next.js project is not scaffolded yet.
-- **Next step:** scaffold the Next.js 16 project step by step with the developer, porting the tooling listed in `docs/setup/tooling-checklist.md`; copy the templates from `docs/templates/` into place.
+- **State:** #1–#5, #7, #13, #15–#22, #24–#27, #29, #31, #33, #35, #37 and #56 are merged into `dev`; #28 and #30 too, open for the client's checks. #23: its CRM delivery already reached `dev`; the retry route, the form changes and these docs are on `23-feat-deliver-leads-to-crm`. Next: review of all its commits, then the pull request.
+- **Plan:** work runs until 25 December. Lesia: #23, then #39. Viktor: the client's checks of #28 and #30, #32.
+- **Decided on 20 December:** the CRM `lang` is `gPlusLocale`, shared with the messenger widget; «Надіслати ще одну заявку» returns an empty form; required fields carry an asterisk; buttons show the pointer cursor. A work branch is created from an up-to-date local `dev`, never from `origin/dev`.
+- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); #39; the #17 checks — autofill and the trap field, a screen reader on the form errors, an unreachable database; the pg warning «client.query() when the client is already executing a query», source not found; the landing on the Vercel test environment with Neon `dev` data is not checked yet (#37); «Deploy to Vercel» fails on `dev`. `dev` has no branch protection; local branches are deleted by hand.
+- **Blocked:** the integrations and the launch tasks wait for the client.
+- **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account before connecting it.
 
 ## Where the project is
 
-- Four sprints (`docs/issues/milestones.json`): foundation, then the home page with forms and the admin, then the rest of the site, then the launch. The design arrives in parallel with the development, so the client's response time on materials and approvals is the main risk.
-- Scope: a landing page, a news section with a publication page, an admin for news in Ukrainian, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, third-party scripts installed from the client (messenger widget, call tracking, analytics), SEO basics and 301 redirects from the old site. Browsers: current Chrome and Safari, mobile iOS and Android. Decided: locales (E1), form delivery (F1), the material model (B1), the admin roles (C1); open: the design sources (O3) and the hosting of the live site (O4).
-- Team: Lesia and Viktor, as in the previous project; the Vercel test project is on Viktor's account, and he adds its secrets to the repository; `docs/` is committed and changes in pull requests (decision W1). Plain JavaScript (decision A1); branch model `main` ← `dev` ← work branches, `dev` created right after the first commit (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
-- Nothing from the client's contract or specification is quoted in `docs/` — no terms, dates of payment or acceptance, approval windows or internal documents: the repository may be opened or handed to the client with its history. Those live in each developer's `.dev-notes/`.
+- Four weekly sprints (`docs/issues/milestones.json`): foundation; home page, forms and admin; the rest of the site; launch. The design arrives in parallel, so the client's response time is the main risk.
+- Scope: a landing page, a news section with a publication page, a Ukrainian admin for news, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, the client's third-party scripts, SEO basics and 301 redirects from the old site. Decided: locales (E1), form delivery (F1), the news model (B1), the admin roles (C1); open: design sources (O3), hosting (O4).
+- Team: Lesia and Viktor; the Vercel test project is on Viktor's account, and he adds its secrets. `docs/` is committed (W1); plain JavaScript (A1); `main` ← `dev` ← work branches (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
+- Nothing from the client's contract or specification is quoted in `docs/`: the repository may be handed to the client with its history (`docs/README.md`, "Not here, on purpose").
 
 ## Waiting on the client
 
@@ -27,13 +31,15 @@ Drop a row when it is answered.
 | What | Blocks |
 | --- | --- |
 | Confirmation that the client's hosting runs a permanent Node.js 26 LTS process with SSH and TLS | Hosting decision (O4), the deployment |
-| English texts of all pages and the date they arrive | The English version |
+| English texts of the legal documents and the news, and the date they arrive | The English legal pages and news |
 | The final list of analytics events | Analytics |
 | The address of the 3D floor-plan module and how it opens | The "Choose an apartment" block |
 | Visual materials, rights and web licences of the brand fonts | The design, every UI task |
 | The news items to migrate; confirmation of the locale scheme, of the redirect of old `/ru/*` addresses to the Ukrainian pages and of the news slug map (decision E1) | The redirects issue and the migration |
-| The CRM API token, over a secure channel | Switching on the CRM delivery (F1) |
-| Design approval of the concept and of the home page | The home page, the remaining pages |
+| The two CRM lead-source codes (form ids), the building id, and one checked delivery with the client's developer | Switching on the CRM delivery (F1), #40 |
+| The mail server settings for the e-mail copy | The e-mail delivery, #60 |
+| The Binotel and analytics checks on the test domain | #28, #30 |
+| Design approval of the home page | The home page, the remaining pages |
 
 ## Known facts easy to forget
 
@@ -41,6 +47,4 @@ Drop a row when it is answered.
 - Exact dependency versions come from `saveExact: true` in `pnpm-workspace.yaml`; `save-exact=true` in `.npmrc` is inert since pnpm 10.
 - In PowerShell an unquoted `--` never reaches a script: write `pnpm exec prisma db seed '--' --allow-remote`.
 - Prisma 7: `migrate dev` does not regenerate the client (run `pnpm db:generate`), `migrate reset` does not seed (run `pnpm db:seed`), and a running `pnpm dev` keeps the old client until restarted.
-- A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local` for the Prisma CLI: before `migrate dev` or `migrate reset` check that the `Datasource` line names the local database, and remove the variable after every command against a remote one.
-- `.dev-notes/` is each developer's private folder, ignored globally; shareable material goes to `docs/`.
-- Versions are chosen as the current stable of each package on the day of the scaffold: the table and the reasons are in `docs/setup/tooling-checklist.md`, "Versions chosen on 4 December 2026" (Node.js 26 LTS, pnpm 12, Next.js 16.5, Prisma 7.10, ESLint 10).
+- Versions are the current stable of each package on the day of the scaffold; the table and the reasons: `docs/setup/tooling-checklist.md`, "Versions chosen on 4 December 2026".

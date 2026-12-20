@@ -1,0 +1,932 @@
+{
+  "consent": {
+    "title": "CONSENT TO THE PROCESSING OF PERSONAL DATA",
+    "intro": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "By completing forms on the website "
+          },
+          {
+            "text": "https://montreal.ua/",
+            "href": "https://montreal.ua/"
+          },
+          {
+            "text": " (hereinafter referred to as the “Website”), providing my personal data and clicking the “Submit” button or any other equivalent button, I, as a data subject, hereby give my voluntary, informed and unambiguous consent to the processing of my personal data in accordance with the Law of Ukraine “On Personal Data Protection”."
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Personal Data Controller",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Personal Data Controller is LIMITED LIABILITY COMPANY “ZHK MONTREAL” (LLC “ZHK MONTREAL”), Company Registration Number (EDRPOU): 41383052, registered address: Office 3/49, 10-A Akademika Filatova Street, Kyiv, 01042, Ukraine (hereinafter referred to as the “Controller”)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "2. Categories of Personal Data Processed",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "I hereby consent to the processing of the following personal data that I voluntarily provide when using the Website:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "surname, first name and patronymic (if applicable);"
+                }
+              ],
+              [
+                {
+                  "text": "contact telephone number;"
+                }
+              ],
+              [
+                {
+                  "text": "email address (if applicable);"
+                }
+              ],
+              [
+                {
+                  "text": "content of inquiries, requests or messages;"
+                }
+              ],
+              [
+                {
+                  "text": "other information that I voluntarily provide through the Website forms."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Technical data automatically collected when using the Website may also be processed, including IP address, browser type, device information, cookies and information about interactions with the Website, in accordance with the Privacy Policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "3. Purposes of Personal Data Processing",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data is processed for the following purposes:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "receiving, registering and processing inquiries and requests submitted by Website users;"
+                }
+              ],
+              [
+                {
+                  "text": "providing consultations regarding Montreal House residential complex, property specifications, apartment availability, purchase terms and payment options;"
+                }
+              ],
+              [
+                {
+                  "text": "providing feedback and contacting Website users;"
+                }
+              ],
+              [
+                {
+                  "text": "arranging meetings with sales representatives;"
+                }
+              ],
+              [
+                {
+                  "text": "providing information about the residential complex, its infrastructure, construction progress and commercial offers in response to users' inquiries;"
+                }
+              ],
+              [
+                {
+                  "text": "complying with the requirements of applicable Ukrainian legislation;"
+                }
+              ],
+              [
+                {
+                  "text": "ensuring the proper functioning and improvement of the Website."
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "4. Personal Data Processing Activities",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "I hereby consent to the Controller performing the following operations with my personal data: collection, registration, accumulation, storage, adaptation, modification, updating, use, dissemination (transfer), anonymisation and destruction of personal data within the scope of the purposes specified herein and in accordance with applicable Ukrainian legislation."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data may be processed using information systems and automated data processing tools."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "5. Disclosure of Personal Data to Third Parties",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "I agree that the Controller may transfer my personal data to third parties engaged in maintaining the Website, processing inquiries, arranging communication with users and providing relevant services, solely to the extent necessary to achieve the specified processing purposes and subject to compliance with Ukrainian personal data protection legislation."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data may also be transferred to government authorities and other authorised entities in cases and in accordance with the procedures prescribed by Ukrainian law."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "6. Retention and Processing Period",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data shall be processed for as long as necessary to achieve the purposes of processing or for the periods established by applicable Ukrainian legislation."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Once the purposes of processing have been achieved, the applicable retention period has expired, or in other cases provided for by law, personal data shall be deleted or destroyed unless otherwise required by law."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "7. Rights of the Data Subject",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "I acknowledge that, pursuant to Article 8 of the Law of Ukraine “On Personal Data Protection”, I have the right to:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "know the sources from which my personal data was collected, the location of my personal data, the purposes of its processing and the location of the Controller;"
+                }
+              ],
+              [
+                {
+                  "text": "obtain information regarding the conditions for granting access to personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "access my personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "submit a reasoned request for the modification or destruction of my personal data if it is being processed unlawfully or is inaccurate;"
+                }
+              ],
+              [
+                {
+                  "text": "request restriction of the processing of personal data in cases provided for by applicable legislation;"
+                }
+              ],
+              [
+                {
+                  "text": "withdraw my consent to the processing of personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "lodge complaints regarding the processing of personal data with the Ukrainian Parliament Commissioner for Human Rights or with a court;"
+                }
+              ],
+              [
+                {
+                  "text": "exercise any other rights provided for by applicable Ukrainian legislation."
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "8. Confirmation of Consent",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "By ticking the relevant checkbox in a form on the Website and/or submitting the completed form, I confirm that:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "I have read and understood this Consent and the Website's Privacy Policy;"
+                }
+              ],
+              [
+                {
+                  "text": "I provide accurate personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "I give my consent voluntarily and without coercion;"
+                }
+              ],
+              [
+                {
+                  "text": "I understand the purposes and conditions of processing my personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "I have been informed of my rights as a data subject."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "This Consent shall take effect from the moment it is granted by ticking the relevant checkbox on the Website or through another method of consent confirmation that allows the fact of consent being granted to be recorded."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Contact Information Regarding Personal Data Processing:",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "LIMITED LIABILITY COMPANY “ZHK MONTREAL” (LLC “ZHK MONTREAL”)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Email: info@montreal.ua"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Website: "
+              },
+              {
+                "text": "https://montreal.ua/",
+                "href": "https://montreal.ua/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "PRIVACY POLICY",
+    "intro": [],
+    "sections": [
+      {
+        "heading": "1. General Provisions",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "This Privacy Policy sets out the procedures for the collection, use, storage and protection of the personal data of users of the Montreal House website, available at https://montreal.ua/ (hereinafter referred to as the “Website”)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "This Policy has been developed in accordance with the Law of Ukraine “On Personal Data Protection” and other regulatory legal acts of Ukraine."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The owner of the personal data is Limited Liability Company “ZhK Montreal” (hereinafter referred to as the “Company”)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "By using the Website, completing feedback forms or otherwise providing their personal data through the Website, the user confirms that they have read this Privacy Policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "2. What Personal Data We Collect",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "When using the Website, the Company may collect the following personal data of users:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "first name;"
+                }
+              ],
+              [
+                {
+                  "text": "last name;"
+                }
+              ],
+              [
+                {
+                  "text": "telephone number;"
+                }
+              ],
+              [
+                {
+                  "text": "preferred day and time for a telephone call;"
+                }
+              ],
+              [
+                {
+                  "text": "other information that the user voluntarily provides in feedback forms or messages."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Technical data may also be collected automatically when the Website is visited, including:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "the device’s IP address;"
+                }
+              ],
+              [
+                {
+                  "text": "browser type and version;"
+                }
+              ],
+              [
+                {
+                  "text": "the device’s operating system;"
+                }
+              ],
+              [
+                {
+                  "text": "the date and time of the Website visit;"
+                }
+              ],
+              [
+                {
+                  "text": "information about pages viewed and interactions with the Website;"
+                }
+              ],
+              [
+                {
+                  "text": "cookies and other technical identifiers."
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "3. Purpose of the Collection and Processing of Personal Data",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Company collects and processes users’ personal data exclusively for lawful and specific purposes, including:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "processing requests submitted through the Website’s forms;"
+                }
+              ],
+              [
+                {
+                  "text": "communicating with users and providing feedback;"
+                }
+              ],
+              [
+                {
+                  "text": "providing consultations regarding the Montreal House residential complex;"
+                }
+              ],
+              [
+                {
+                  "text": "providing information about apartments, layouts, purchase terms and parking space availability;"
+                }
+              ],
+              [
+                {
+                  "text": "arranging viewings and meetings with representatives of the sales department;"
+                }
+              ],
+              [
+                {
+                  "text": "providing information about current offers and project news, subject to the user’s consent;"
+                }
+              ],
+              [
+                {
+                  "text": "improving the functionality, usability and security of the Website;"
+                }
+              ],
+              [
+                {
+                  "text": "conducting statistical analysis of Website traffic and performance;"
+                }
+              ],
+              [
+                {
+                  "text": "complying with the requirements of applicable Ukrainian law."
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "4. Legal Grounds for the Processing of Personal Data",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data is processed in accordance with Article 11 of the Law of Ukraine “On Personal Data Protection” on the following grounds:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "the consent of the personal data subject to the processing of their personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "the need to take steps prior to entering into a transaction at the request of the personal data subject;"
+                }
+              ],
+              [
+                {
+                  "text": "the need to fulfil obligations established by the laws of Ukraine;"
+                }
+              ],
+              [
+                {
+                  "text": "other grounds provided for by applicable Ukrainian law."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The provision of personal data by the user is voluntary. However, failure to provide information necessary to process a request may make it impossible to provide the relevant consultation or service."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "5. Transfer of Personal Data to Third Parties",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Company does not sell, transfer or disclose users’ personal data to third parties for commercial purposes without proper legal grounds."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data may be transferred in the following cases:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "to ensure the operation and technical maintenance of the Website;"
+                }
+              ],
+              [
+                {
+                  "text": "to service providers that ensure the operation of CRM systems, communication services, hosting and other Company information systems;"
+                }
+              ],
+              [
+                {
+                  "text": "to the Company’s partners and authorized representatives, where necessary to process the user’s request;"
+                }
+              ],
+              [
+                {
+                  "text": "to government authorities in the cases and manner prescribed by the laws of Ukraine."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Where personal data is transferred to third parties, the Company takes the necessary measures to ensure an appropriate level of protection."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "6. Retention Periods for Personal Data",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Personal data is stored for the period necessary to achieve the purposes of its processing or for the period established by the laws of Ukraine."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Once the purpose of processing has been achieved, personal data is deleted or anonymized, unless otherwise provided by the laws of Ukraine or unless there are other lawful grounds for its continued storage."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "7. Use of Cookies",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Website may use cookies and similar technologies to ensure its proper operation, improve the user experience and analyze Website traffic."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Cookies are small text files stored on the user’s device when they visit the Website."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "They may be used for the following purposes:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "ensuring the proper operation of the Website’s functional elements;"
+                }
+              ],
+              [
+                {
+                  "text": "remembering user settings;"
+                }
+              ],
+              [
+                {
+                  "text": "analyzing Website traffic and user behavior;"
+                }
+              ],
+              [
+                {
+                  "text": "assessing the effectiveness of advertising campaigns;"
+                }
+              ],
+              [
+                {
+                  "text": "improving the operation and content of the Website."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Users may independently change their cookie settings in their browser or restrict the use of cookies."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Disabling certain cookies may affect the proper operation of some Website features."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "8. Protection of Personal Data",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Company takes the necessary organizational and technical measures to protect personal data against unlawful processing, loss, destruction, damage, unauthorized access and disclosure."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Access to personal data is granted only to authorized persons who need such information to perform their official duties."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "9. Users’ Rights",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "In accordance with the Law of Ukraine “On Personal Data Protection”, users have the right to:"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "isOrdered": false,
+            "items": [
+              [
+                {
+                  "text": "know the sources of collection, location of their personal data and the purpose of its processing;"
+                }
+              ],
+              [
+                {
+                  "text": "receive information about the conditions for granting access to personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "access their personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "request the amendment or deletion of their personal data in cases provided for by law;"
+                }
+              ],
+              [
+                {
+                  "text": "object to the processing of their personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "withdraw their consent to the processing of personal data;"
+                }
+              ],
+              [
+                {
+                  "text": "submit complaints regarding the processing of personal data to the Ukrainian Parliament Commissioner for Human Rights or to a court;"
+                }
+              ],
+              [
+                {
+                  "text": "exercise other rights provided for by the laws of Ukraine."
+                }
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "To exercise their rights, users may contact the Company using the contact details provided in this Policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "10. Links to Third-Party Resources",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Website may contain links to third-party websites and use integrated services provided by other companies, including mapping services."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Company is not responsible for the privacy policies or the procedures for collecting and processing personal data used by third-party resources."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Users are advised to review the privacy policies of the relevant resources themselves before using them."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "11. Amendments to the Privacy Policy",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The Company reserves the right to make changes and additions to this Privacy Policy if there are changes in the laws of Ukraine, the functionality of the Website or the procedures for processing personal data."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "The updated version of the Policy is published on the Website and takes effect from the moment of its publication, unless otherwise provided in its provisions."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "Users are advised to review this page periodically to familiarize themselves with the current version of the Policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "12. Contact Information",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "text": "For questions regarding the collection, processing and protection of personal data, as well as to exercise their rights, users may contact the Company:"
+              }
+            ]
+          }
+        ],
+        "contacts": [
+          {
+            "label": "Personal Data Owner",
+            "value": "Limited Liability Company “ZhK Montreal”"
+          },
+          {
+            "label": "Address",
+            "value": "Office 3/49, 10-A Akademika Filatova Street, Kyiv, 01042, Ukraine"
+          },
+          {
+            "label": "Telephone",
+            "value": "+38 044 334 63 08",
+            "href": "tel:+380443346308"
+          },
+          {
+            "label": "Email",
+            "value": "info@montreal.ua",
+            "href": "mailto:info@montreal.ua"
+          },
+          {
+            "label": "Website",
+            "value": "https://montreal.ua/",
+            "href": "https://montreal.ua/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+const CONTACTS_BLOCK_NUMBER = '07';
+
+export { CONTACTS_BLOCK_NUMBER };

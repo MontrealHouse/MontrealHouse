@@ -42,7 +42,7 @@ Name in the report which of these were done and which were left to the developer
 - **Media:** an upload from the admin stores the pointer (`publicId`, `width`, `height`); the sign endpoint returns 401 without a session; after a production build with unique, non-secret control values for the Cloudinary key and secret, searching `.next/static` for each literal value finds no matches (search values, not variable names).
 - **Forms:** a submission creates the database row first, then is delivered to the destination in `decisions.md`; with the destination unreachable the visitor still sees the thank-you page and the row records the failure, retried by the scheduled route (when the outbox pattern is adopted).
 - **Redirects and SEO:** old URLs land on the new routes (when a site is replaced); `sitemap.xml` and `hreflang` list the enabled locales.
-- **Code review:** the diff against `quality-criteria.md`, findings cited by ID; rendered pages through <https://validator.w3.org/nu/> (B3) as part of the QA pass.
+- **The three reviews before the pull request, in a session that did not write the code:** correctness, security (mandatory for auth, uploads, integrations and `proxy.js`) and the quality criteria, findings cited by ID — the `review-branch` tool in [../tools/README.md](../tools/README.md) (Claude Code `/review-branch`, Codex `$review-branch`). The working session stops when the task and its docs are done and the gate is green, and asks for that session; the author fixes the findings in new commits, and only then opens the pull request. Rendered pages through <https://validator.w3.org/nu/> (B3) as part of the QA pass.
 
 ## Environment notes
 

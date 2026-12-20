@@ -1,0 +1,13 @@
+.number::after {
+  display: inline-block;
+  inline-size: var(--section-label-rule-width, var(--spacing-layout-18));
+  block-size: 1px;
+  margin-inline-start: var(
+    --section-label-rule-gap,
+    calc(var(--spacing-layout-20) / 2)
+  );
+  vertical-align: middle;
+  background: currentColor;
+  opacity: var(--section-label-rule-opacity, 0.5);
+  content: '';
+}

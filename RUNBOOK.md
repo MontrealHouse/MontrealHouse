@@ -2,7 +2,7 @@
 
 Operational guide for developing, checking and deploying the MontrealHouse website. Every new service, environment or critical workflow gets exact commands, an owner and a verification procedure here.
 
-**Current state:** the repository holds the Next.js 16 scaffold with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 configured against a local PostgreSQL in Docker, and the documentation in `docs/`. The schema has no models and no migrations yet; there is no public page beyond the start page and no admin.
+**Current state:** the repository holds the Next.js 16 site with the shared tooling (ESLint, Prettier, Husky with commitlint, Knip), Prisma 7 against PostgreSQL (locally in Docker), and the documentation in `docs/`. The migrations create the administrator tables, the form submissions and the news; they are applied locally and in CI. The public site has the landing page in Ukrainian and English and a page for each published news item (`/news/<slug>`, `/en/news/<slug>`). The admin has sign-in, the overview, the accounts screen for the superadmin, the news types and the news with their media, text and publication; the model is described in `docs/architecture/overview.md`.
 
 ## Contents
 
@@ -43,7 +43,146 @@ Who owns the account behind each environment is recorded in the developers' priv
 
 ## 3. Access and configuration
 
-Variable names are listed in `.env.example`; values live only in `.env.local` locally and in each environment's settings. To be filled as each service is connected.
+Variable names are listed in `.env.example`; values live only in `.env.local` locally and in each environment's settings. The table grows as each service is connected.
+
+| Variable | Required | Meaning |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | The connection string the application uses through the `pg` adapter (on Neon, the pooled host). It must be present when the application is built and started: the client is created when `lib/db.js` is first loaded, and a missing variable fails that load with `Missing environment variable DATABASE_URL`. |
+| `DATABASE_URL_UNPOOLED` | Yes | The direct connection string for the Prisma CLI (`migrate`, `generate`, `db seed`), read through `prisma.config.mjs`. On Neon, the host without `-pooler`; locally the same as `DATABASE_URL`. |
+| `SITE_URL` | No | The public site origin used by canonical URLs, language alternates, Open Graph, structured data, the sitemap and news share links. Defaults to `https://montreal.ua`. Set it to the environment's origin before building, for example `http://localhost:3000` for local verification. Rebuild when the value changes. |
+| `NEXT_PUBLIC_APARTMENT_MODULE_URL` | No | The public HTTPS address used by the apartment tile and layout dialog. If unset or invalid, both links open the current apartment catalogue. Set the client module address before building and verify both links in a new tab. Rebuild when the value changes. |
+| `BINOTEL_CALL_TRACKING_URL` | No | The public script URL from the Binotel call tracking snippet. Set it before building. Leave it unset to disable the script. |
+| `BINOTEL_CALLBACK_URL` | No | The public script URL from the Binotel Get Call snippet. Set it before building. Leave it unset to disable the widget. |
+| `G_PLUS_MESSENGER_ENDPOINT` | No | The public HTTPS endpoint from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
+| `G_PLUS_MESSENGER_WIDGET_ID` | No | The public embed identifier from the G+ Open Lines snippet. Set it before building. Leave it unset to disable the widget. |
+| `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | No | The public GA4 Measurement ID (`G-` prefix). Set it before building. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | No | The public Google Ads tag ID (`AW-` prefix). Set it before building. |
+| `NEXT_PUBLIC_META_PIXEL_ID` | No | The public numeric Meta Pixel ID. Set it before building. |
+| `GOOGLE_TAG_SCRIPT_URL` | For GA4 or Google Ads | Use `https://www.googletagmanager.com/gtag/js`. The site adds the configured tag ID. Set it before building. |
+| `META_PIXEL_SCRIPT_URL` | For Meta Pixel | Use `https://connect.facebook.net/en_US/fbevents.js`. Set it before building. |
+| `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
+| `CRM_API_URL` | For CRM delivery | The G+ endpoint for creating a lead. Locally, the test CRM: `http://127.0.0.1:4010/api/actions`. Only the live environment points at the real CRM; no other environment ever does. |
+| `CRM_API_TOKEN` | For CRM delivery | The company token from the Integrations page of the CRM. Server only; it is never logged and never reaches the browser. |
+| `CRM_PARTNER_ID` | For CRM delivery | The partner id from the same Integrations page. |
+| `CRM_BUILDING_ID` | For CRM delivery | The id of the Montreal House building in the CRM. |
+| `CRM_APARTMENT_FORM_ID` | For CRM delivery | The form id (`adv_id`) the CRM routes as the apartments source. |
+| `CRM_PARKING_FORM_ID` | For CRM delivery | The form id (`adv_id`) of the parking source. It must differ from the apartments id. |
+| `CRON_SECRET` | For the retry route | The bearer token `POST /api/outbox/retry` requires. Without it the route answers 401 to every call. |
+| `TEST_CRM_MODE` | No | Local only, read by `pnpm test-crm` when it starts: `success` (default), `reject`, `error` or `delay`. Not read from `.env.local`; set it in the terminal. |
+| `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
+| `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
+| `CLOUDINARY_API_SECRET` | For media uploads | The account's API secret. It signs uploads on the server and never leaves the server. |
+
+### Binotel verification without calls
+
+Copy the public `src` URL from each Binotel snippet into its matching variable. Both scripts must use HTTPS on `widgets.binotel.com`. Rebuild after changing either value. For a test deployment, confirm with the client that the Binotel configuration supports its hostname and that `utm_source=test` matches a configured tracking source.
+
+1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
+2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
+3. After scrolling past the hero, open Get Call from the contact dock. Check that the provider form uses the site palette and that the original floating button is hidden. Close the form without submitting a request. Coordinate live callback checks with the client.
+
+### G+ messenger verification
+
+Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. When G+ has no supported links, is unconfigured, or is unavailable, the launcher uses the default Facebook Messenger, Telegram, and Viber links.
+
+1. After deployment to the client domain, check that the request to the configured G+ endpoint succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
+2. Check the contact dock on both languages at 375, 768, 1440, and 1920 px. Expect a bottom bar at the two smaller widths and right-edge tabs at the two larger widths. Check that it clears the hero, open dialogs, and the contact form on smaller screens.
+3. Leave either G+ variable unset and rebuild. Check that the page sends no G+ request and that the three default links still appear.
+4. Analytics can observe activated channel links via `[data-track="messenger_click"]`. The launcher itself carries no analytics event.
+
+### CRM delivery
+
+A stored request is sent to the CRM right after the visitor sees the thank-you state; a failed or missed one waits for the retry route. Delivery to the client's live CRM has not been verified yet: so far only the local test CRM (section 4, "Local test CRM") confirms the request, and the answer the code expects — HTTP 2xx with `{"success": true}` — follows the example in the G+ documentation. Nothing calls the retry on a schedule yet; the trigger is set when the hosting is chosen. Until then it runs when called by hand.
+
+The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `crmAttemptedAt`, `crmLastError`. Mail columns stay `pending`; e-mail delivery is not part of the site yet.
+
+| `crmStatus` | Meaning |
+| --- | --- |
+| `pending` | No attempt yet, or the CRM variables are incomplete (the log shows `crm_not_configured` once per process) |
+| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `crm_attempt_reclaimed` |
+| `sent` | The CRM answered HTTP 2xx with `success: true` |
+| `failed` | Any other result; the retry sends it again, up to 8 attempts in all |
+
+**Run the retry by hand:**
+
+```bash
+curl -X POST https://<site>/api/outbox/retry -H "Authorization: Bearer <CRON_SECRET>"
+```
+
+The answer is counts only, for example `{"ok":true,"data":{"selected":3,"sent":3,"failed":0,"skipped":0,"deferred":0}}`, and the log writes the same counts as `outbox_retry_finished`. A run takes up to 10 requests, oldest first: `failed`, `pending` older than 5 minutes and `sending` older than 10 minutes, each with fewer than 8 attempts. `skipped` counts requests another run took first or that wait for the CRM variables; `deferred` counts requests left for the next run because the route's time budget ran out. Without the token or with a wrong one the route answers 401, and `GET` answers 405; neither touches the table.
+
+**Read a failure.** `crmLastError` is JSON with the code, the HTTP status and the attempt id; the log record `crm_delivery_failed` carries the same `leadId` and `attemptId`. The CRM's own answer is never stored. The warning `crm_result_discarded` marks a late result of an attempt that another run had already taken back: nothing is stored, and the run counts the request as `skipped`.
+
+| Code | Cause |
+| --- | --- |
+| `crm_rejected` | HTTP 2xx, but `success` is not `true`: the CRM refused the request (check the token, the partner id, the form ids) |
+| `crm_unreadable` | HTTP 2xx with a body that is not JSON |
+| `crm_status` | HTTP 3xx, 4xx or 5xx; the status is in `status` |
+| `crm_timeout` | No answer within 15 seconds |
+| `crm_unreachable <code>` | No connection, for example `ECONNREFUSED` or `ENOTFOUND` |
+
+**After 8 attempts** a request stays `failed` and the retry no longer takes it. Fix the cause first, then return the requests to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "crmAttempts" = 0 WHERE "crmStatus" = 'failed' AND "crmAttempts" >= 8;
+```
+
+A repeated attempt after a lost answer can reach the CRM twice; whether the CRM merges such a repeat into the existing lead depends on its own setting for repeated requests and duplicates.
+
+### Public analytics verification
+
+Set the confirmed public IDs and their script URLs before building. The public layout loads GA4 and Google Ads through one Google tag and loads Meta Pixel separately after hydration. An empty or invalid ID disables that destination. An empty or invalid script URL disables the corresponding script. Use the HTTPS URLs in the table without a query or fragment. Analytics uses direct tags without a consent gate. Keep the IDs empty until the client approves the configuration and event list.
+
+| Event | Trigger | Site parameters |
+| --- | --- | --- |
+| `form_submit` | The callback form is saved as a lead | `form_id`, `entry`, `interest`, `purpose` |
+| `phone_click` | A phone link is activated | None |
+| `messenger_click` | A G+ messenger channel is opened | None |
+| `open_3d_module` | The configured 3D module link is opened from the apartment gallery or dialog | None |
+| `open_layout_card` | A layout tile is opened | None |
+| `view_news_block` | The news section enters the viewport for the first time during the page view | None |
+| `language_change` | A different language is selected in the header or mobile menu | `locale` |
+
+1. With the IDs empty, open `/` and `/en` in a fresh browser session and confirm that Network shows no Google or Meta analytics requests. Record the page weight with an empty cache.
+2. With the confirmed IDs set, check the seven events on both pages in [GA4 DebugView](https://support.google.com/analytics/answer/7201382) and the [Meta Pixel Helper](https://www.facebook.com/business/help/198406697184603). Use test input for the callback form. Confirm that the payload has only the site parameters listed above, without names, phone numbers or e-mail addresses. Check GA4's automatic form interaction measurement for duplicate `form_submit` events.
+3. Check the Google Ads tag in [Tag Assistant](https://tagassistant.google.com/). Conversion actions are configured in the client's account.
+4. Check the browser console and record the page weight with an empty cache and the tags enabled.
+
+### Media uploads (Cloudinary)
+
+Files are stored in Cloudinary, never in the database: the database keeps only pointers (`publicId`, width, height). An upload from the admin takes three steps:
+
+1. The admin page sends `POST /admin/api/cloudinary/sign` with the JSON body `{"folder":"news"}`. The endpoint needs a signed-in administrator; without a session it answers 401, for any other folder 422.
+2. The server signs the upload parameters with the API secret (SHA-256) and returns the cloud name, the API key, the signature and the parameters.
+3. The browser sends the file with these values straight to Cloudinary. Cloudinary accepts only JPG, PNG and WebP, puts the file in the folder `news` and gives it a `publicId` that starts with `news/`.
+
+The accounts have no unsigned upload presets, and none may be added: an unsigned preset lets anyone upload to the account.
+
+The signature uses the `folder` parameter, which places the file and prefixes its `publicId` the same way in both Cloudinary folder modes, fixed and dynamic. Before connecting a new account, read its folder mode on the account's Dashboard ("Folder mode") and check it against this section.
+
+To check the endpoint without a session:
+
+```bash
+curl -s -i -X POST -H "Content-Type: application/json" -d '{"folder":"news"}' http://localhost:3000/admin/api/cloudinary/sign
+```
+
+The answer is `401` with `"ok":false` and `"code":"UNAUTHENTICATED"` in the body.
+
+### Public Location map (OpenFreeMap)
+
+The visitor's browser loads public OpenFreeMap tiles and glyphs when the Location section approaches the viewport. It needs no credentials. If those requests fail or WebGL is unavailable, the section displays the local SVG diagram and keeps the Google Maps link available.
+
+### Latest news on the landing page
+
+The landing page renders the ten latest published news items. When a visitor scrolls the row near its end, the browser asks `GET /api/news/latest` for the next ten. The route is public and only reads; it needs no credentials and is not cached, so each answer reflects the database at that moment.
+
+The query names the locale and the last card shown: `locale` (an enabled locale code), `publishedOn` and `createdAt` (ISO date-times) and `id` (the item's id). The answer is `{"ok":true,"data":{"news":[…],"hasMore":true|false}}`; `hasMore` is `false` when no older item is left. A missing or wrong parameter answers `422` with `"code":"VALIDATION_FAILED"`.
+
+```bash
+curl -s -i "http://localhost:3000/api/news/latest?locale=uk"
+```
+
+Without the card fields this returns `422`, which confirms the route answers. An item appears in the answer only when it is published and has the requested locale's translation.
 
 ---
 
@@ -61,6 +200,9 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 nvm use
 pnpm install
 pnpm db:up
+pnpm db:migrate:deploy
+pnpm db:seed         # the reference rows the admin needs, see "Local database and mail"
+pnpm admin:account   # the first administrator, see "Administrator accounts"
 pnpm dev
 ```
 
@@ -83,7 +225,79 @@ MAIL_HOST=localhost
 MAIL_PORT=1025
 ```
 
-Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`. Until the first migration exists, `pnpm db:migrate:status` ends with exit code 1 and «No migration found» — expected. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
+Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`, `pnpm db:seed`. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
+
+After cloning: `pnpm db:up`, then `pnpm db:migrate:deploy` (or `pnpm db:migrate:dev`), then `pnpm db:migrate:status` — it must report «Database schema is up to date!», then `pnpm db:seed`. The first migration runs `CREATE EXTENSION IF NOT EXISTS citext` (case-insensitive e-mail), so the database role needs the right to create that extension: the local container's role and the CI role are superusers, and on Neon the project's role can create `citext`.
+
+`pnpm db:seed` creates the reference rows the admin needs: the three news types (construction progress, offer, news) with Ukrainian and English names. Run it once on every new database, after `migrate deploy`. A type is matched by its slug: an existing type is left as it is, so a rerun prints «0 created, 3 unchanged» and changes nothing, and a type renamed in the admin keeps its new name; a type deleted in the admin comes back on the next run. The names are data: change them in the admin, not in the seed. The seed reads `DATABASE_URL_UNPOOLED` and refuses a database whose host is not local unless the command carries `--allow-remote`:
+
+```bash
+pnpm exec prisma db seed -- --allow-remote
+```
+
+In PowerShell an unquoted `--` never reaches the script: write `pnpm exec prisma db seed '--' --allow-remote`.
+
+A `DATABASE_URL_UNPOOLED` set in the terminal wins over `.env.local`: read the `Datasource` line the CLI prints before `migrate dev` or `migrate reset` does anything. `reset` asks for confirmation once; `--force` or a non-interactive shell skips the prompt, and it then drops the database it names.
+
+### Local test CRM
+
+`pnpm test-crm` starts `scripts/test-crm.js`, a small server on `http://127.0.0.1:4010/api/actions` that plays the CRM for local checks. It is not a test mode of G+ and never contacts it. It prints every request it receives with the parameter values (the token masked), so send it fictional data only.
+
+`.env.local` for local delivery — fictional values; the two form ids must differ:
+
+```text
+CRM_API_URL=http://127.0.0.1:4010/api/actions
+CRM_API_TOKEN=test-token
+CRM_PARTNER_ID=test-partner
+CRM_BUILDING_ID=test-building
+CRM_APARTMENT_FORM_ID=montreal_callback_apartment
+CRM_PARKING_FORM_ID=montreal_callback_parking
+CRON_SECRET=<a random local value>
+```
+
+Restart `pnpm dev` after changing these: the server reads them when it starts.
+
+The mode is set in the terminal when the test CRM starts; stop it with Ctrl+C and start it again to change the mode:
+
+| Mode | Answer | Expected `crmStatus` |
+| --- | --- | --- |
+| `success` (default) | 200 `{"success":true}` | `sent` |
+| `reject` | 200 `{"success":false}` | `failed`, `crm_rejected` |
+| `error` | 503 | `failed`, `crm_status` 503 |
+| `delay` | 200 after 20 seconds | `failed`, `crm_timeout` (the site waits 15 seconds) |
+
+```powershell
+$env:TEST_CRM_MODE='error'; pnpm test-crm
+Remove-Item Env:TEST_CRM_MODE
+```
+
+A request without `token` or `partner_id`, or with another `action`, gets `{"success":false}` in every mode; a body that is not form-encoded gets 400. To check a missing configuration, comment out one CRM variable, restart `pnpm dev` and send the form: the request stays `pending` with 0 attempts, and the test CRM receives nothing.
+
+### Public search metadata
+
+Set `SITE_URL` to the intended public origin before building. Check the canonical links in both languages, the image URL in `og:image`, `/robots.txt` and `/sitemap.xml` on the deployed host. The sitemap includes the homepages, both legal documents in both languages and published news in each available translation. The admin stays outside the sitemap.
+
+### Public legal documents
+
+The Ukrainian and English privacy policy and personal data consent live in `messages/legal/uk.json` and `messages/legal/en.json`. The keys `privacy` and `consent` hold the client's approved text. Apply client-approved edits to these files and keep heading order, list items and contact details in sync with the approved source.
+
+Check `/privacy`, `/personal-data-consent`, `/en/privacy` and `/en/personal-data-consent` after an update. Verify that the footer opens both documents and that the lead form opens the consent document in a separate tab in the selected language.
+
+### Administrator accounts
+
+The admin is at `/admin`; it is in Ukrainian and needs an account to sign in. Accounts have two roles, `superadmin` and `marketing` (`docs/architecture/decisions.md`, decision C1); only `superadmin` manages accounts, and only `marketing` accounts. On the accounts screen, `/admin/accounts`, a `superadmin` sees every account, creates a `marketing` account with a first password, and on the account's page deactivates or reactivates it and sets a new password; deactivating an account or setting its password ends its sessions at once. A `superadmin` account is created, and its password set anew, only from the command line, which needs access to the server. The first account is created the same way:
+
+```bash
+pnpm admin:account
+```
+
+The script asks, one question at a time: the action (`1` create an administrator, `2` set a new password), the role for a new account (`1` superadmin, `2` marketing), the e-mail, and the password twice — nothing is shown while you type it; 12 to 128 characters. It then prints the database host, the action, the e-mail and the role, and writes nothing until you type `yes`. Setting a new password also ends every session of that account. The script needs an interactive terminal (the VS Code terminal is fine; a piped input is refused), reads `DATABASE_URL_UNPOOLED` from `.env.local` or the environment, and refuses a database whose host is not local unless the command carries `--allow-remote`:
+
+```bash
+pnpm admin:account --allow-remote
+```
+
+A sign-in is limited to five failed attempts per e-mail and thirty per address in fifteen minutes; a session lasts 24 hours and is not extended, after which the user signs in again.
 
 ---
 
@@ -100,7 +314,42 @@ pnpm build
 
 There is no automated test runner; behaviour is checked by hand at `http://localhost:3000`.
 
+### Preview the production build locally
+
+Use `localhost` as the bind hostname and as the browser hostname.
+
+Stop `pnpm dev` first if it is using port `3000`.
+
+```bash
+pnpm build
+pnpm start --hostname localhost --port 3000
+```
+
+Check `http://localhost:3000/` for Ukrainian and `http://localhost:3000/en` for English. Both should return HTTP 200. The explicit bind hostname `127.0.0.1` can cause a 307 loop on `/` when Next.js processes the internal locale rewrite. Restart with `--hostname localhost` if that happens. [Next.js rewrite issue](https://github.com/vercel/next.js/issues/94745)
+
 Husky runs ESLint and Prettier on the staged files before a commit and checks the commit message with commitlint (`CONTRIBUTING.md`).
+
+### Check public error pages
+
+Use a production build on `localhost`. With a working local database, open a missing article in both locales and check for HTTP 404. Start a separate local instance pointed at an unavailable test database to check HTTP 500 on a direct article request in both locales. In an isolated working copy, use a temporary public page that fails during rendering to check HTTP 500 outside news. Disable JavaScript in the browser and verify that the 404 cutout, the whole 500 photo and the language and navigation links render. Use the landing page and a published article for the 200 controls.
+
+The public document fallback uses the response from the same Next.js process on `localhost` or the deployment-specific `VERCEL_URL` on Vercel. Enable Vercel system environment variables. Where the deployment URL is protected, Vercel supplies `VERCEL_AUTOMATION_BYPASS_SECRET` after an operator configures Protection Bypass for Automation. The app sends it only as a server-side header to the deployment URL. Verify both error statuses on the deployed origin before release.
+
+### Check the old site redirects
+
+Build the production app and start it with `pnpm start --hostname localhost --port 3000`. Run `pnpm check:redirects http://localhost:3000` against that build, then repeat the command with the live origin during launch. The checker reads `scripts/legacy-sitemap.txt`, the 149-address snapshot from the design team, and checks the 119 entries in the landing redirect scope. It checks the status and Location of each redirect without following it automatically. The canonical pages `/` and `/en` must answer 200 directly. The trailing slash on `/ru/` may be normalized before the redirect to `/`.
+
+The checker prints mismatches and exits with a nonzero status if any address fails. The old individual news addresses are checked when their destinations are available from the news migration.
+
+### Landing page performance before release
+
+The initial landing page load has a budget of **1 MB transferred (1,000,000 bytes)**. Measure `/` and `/en` at 375 × 812 and 1440 × 900 CSS pixels with device pixel ratio 1. Build and start the app in production mode on `localhost`. Use a free port and leave the client integration identifiers unset for the measurement. Keep the hero video, the external 3D catalogue, and the client's analytics, telephony and messaging scripts outside the base-load total.
+
+For each route and viewport, use a fresh browser profile or disable the cache in Chrome DevTools. Open the page from the top, allow the initial network requests to settle, and record transferred bytes and request count before scrolling or interacting. Also record transferred script bytes, font requests, and the first Hero photo's requested width. Use the same browser, viewport, device pixel ratio and settings for each before-and-after pair. For transfer totals, leave CPU and network throttling off. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/)
+
+Record a separate reload of `/` at 375 × 812 on an applied mobile network profile with 4× CPU slowdown. Record the network and CPU profile, the LCP time and element, and CLS. The LCP element should be the first Hero photo and CLS should be below 0.05. On the same profile, record a separate interaction trace while advancing and returning one Hero slide. Report the lab interaction timing with the scenario. Record field INP separately when real-user data is available. [Chrome DevTools Performance reference](https://developer.chrome.com/docs/devtools/performance/reference/) · [Interaction to Next Paint](https://web.dev/articles/inp)
+
+Include the before-and-after results and any unchecked scenarios in the pull request. Compare the visible page at 375, 768 and 1440 px and check responsive image requests at those widths.
 
 ---
 
@@ -108,15 +357,27 @@ Husky runs ESLint and Prettier on the staged files before a commit and checks th
 
 To be written when the test environment on Vercel is set up and verified.
 
+**Migrations on a shared database.** CI applies the migrations only to its own database, and the Vercel deployment runs none: a migration reaches the test or the live database when a person runs `pnpm db:migrate:deploy` against it, with `DATABASE_URL_UNPOOLED` pointing at that database. Run it after the deployment of the code that goes with it is live. The running code reads and writes tables without naming their columns, so a migration that removes or renames a column breaks the previous code until the new one is live; a migration that only adds a column or a table is safe in either order. Before a destructive migration, check that the columns it removes hold no data.
+
 ---
 
 ## 7. Incident response
 
 1. Record the start time, environment and visible impact.
-2. Check the URL, response status, most recent deployment or commit, and relevant log messages.
-3. Reproduce the problem in an available environment.
-4. Decide whether a rollback, a code fix or a configuration change is appropriate.
-5. After recovery, repeat the check and record the result.
+2. Open `GET /api/health` on the affected environment. Status 200 with the body `{"ok":true,"data":{"status":"ok"}}` means the application process answers requests; the check covers nothing else (no database, no outside service).
+3. Check the URL, response status, most recent deployment or commit, and relevant log messages (see "Logging" below).
+4. Reproduce the problem in an available environment.
+5. Decide whether a rollback, a code fix or a configuration change is appropriate.
+6. After recovery, repeat the check and record the result.
+
+### Logging
+
+The server writes its log to standard output: one JSON object per line when `NODE_ENV` is `production`, a readable line otherwise. Every record carries `time`, `level`, `event`, `module` and `msg`; a record written while a request is handled also carries `requestId`.
+
+- **Where to read.** Wherever the host collects the process's standard output: on Vercel, the project's Runtime Logs; on a server started with `pnpm start`, the process output or the service log.
+- **Search keys.** An API response produced by a thrown error (status 4xx or 500) carries `requestId` in its JSON body, and the record of that failure carries the same value; a refusal the handler returns on purpose (validation, a conflict) carries no `requestId` and is logged at `debug` only. The "Something went wrong" page shows a `digest` in small print, and the `request_error` record written for that render carries the same `digest`.
+- **Levels.** `debug` records appear only in development or with `LOG_LEVEL=debug`. `warn` marks an expected failure (an error of a known class, `route_failed`); `error` marks an unexpected one (`route_crashed` for a route handler, `request_error` for a render caught by Next.js).
+- **Content.** Fields are restricted to an allow-list: a field outside it is dropped and named in `droppedFields`; a key such as `email`, `phone`, `password`, `token`, `authorization` or `cookie` is replaced with `[Filtered]` at any depth. The message of an unexpected error is logged as written, with the first six frames of its stack, so an error message never includes personal data, and the body of an outside service's response never becomes an error message (`docs/rules/code-conventions.md`, "Validation and errors").
 
 ---
 
@@ -133,6 +394,24 @@ Read the error of the specific ESLint or Prettier task, fix the file and stage i
 ### The database port is already in use
 
 `pnpm db:up` fails with «port is already allocated» when another PostgreSQL — a local service or another project's container — holds the port. Pick a free port, set it as `DB_PORT` in your `.env.local` and in the two database URLs, and run `pnpm db:up` again. The compose file reads the port from `.env.local`, so nothing in the repository changes.
+
+### Signed out unexpectedly
+
+A session ends 24 hours after sign-in, when the account is deactivated, or when its password is set anew — on the accounts screen or with `pnpm admin:account`; the next request then lands on `/admin/session-expired`, which clears the cookie and opens the sign-in page with the original address in `next`. Signing in again returns the user to that address. If sign-in itself answers «Забагато спроб», wait fifteen minutes: the attempt counter for that e-mail or address is full.
+
+### A visitor sees «Забагато спроб» under the callback form
+
+The callback form accepts 10 valid requests from one network address in 10 minutes. The counter is a row in the `AttemptWindow` table, and the block lifts 10 minutes after the first request in the window. Several visitors behind one office or mobile network share the counter, and a request without a forwarded address counts as `unknown`. To lift the block without waiting, delete the counter of that address in the database of that environment:
+
+```sql
+DELETE FROM "AttemptWindow"
+WHERE "key" = encode(
+  sha256(convert_to('lead-address:' || '203.0.113.7', 'UTF8')),
+  'hex'
+);
+```
+
+The limit is a constant in `lib/validation/leads/lead-attempt-policy.js`; changing it is a code change. Expired counters are removed after each stored request.
 
 ### Knip reports unused code
 

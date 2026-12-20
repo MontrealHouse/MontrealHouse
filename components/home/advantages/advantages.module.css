@@ -1,0 +1,110 @@
+.stage {
+  --advantages-card-height: 104px;
+  --advantages-card-width: 148px;
+  --advantages-copy-width: min(560px, 100%);
+  --advantages-intro-width: 46ch;
+  --advantages-progress-width: 160px;
+  --advantages-rail-overlap: 118px;
+}
+
+.photo {
+  object-position: var(--photo-phone-position, 50% 50%);
+}
+
+.shade {
+  background: linear-gradient(
+    180deg,
+    var(--color-overlay-strong) 0%,
+    color-mix(in srgb, var(--color-brown) 75%, transparent) 28%,
+    transparent 52% 60%,
+    var(--color-overlay-strong) 100%
+  );
+}
+
+.panel::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--spacing-layout-16);
+  block-size: 2px;
+  background: var(--color-brown);
+  content: '';
+}
+
+.panel::before,
+.progress {
+  transform: scaleX(var(--advantage-progress, 0));
+  transform-origin: 0 50%;
+}
+
+@media (width >= 48rem) {
+  .stage {
+    --advantages-panel-width: clamp(320px, 30%, 440px);
+
+    min-block-size: max(660px, calc(100svh - var(--page-padding)));
+    grid-template-columns: 1fr minmax(0, 46%);
+    grid-template-rows: minmax(min-content, 1fr) auto auto auto;
+  }
+
+  .photo {
+    object-position: 50% 50%;
+  }
+
+  .shade {
+    background:
+      radial-gradient(
+        ellipse 66% 52% at 0% 0%,
+        color-mix(in srgb, var(--color-brown) 75%, transparent) 0%,
+        color-mix(in srgb, var(--color-brown) 70%, transparent) 60%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-brown) 60%, transparent) 0%,
+        transparent 34% 52%,
+        var(--color-overlay-strong) 100%
+      );
+  }
+
+  .panel {
+    transform: translateX(var(--panel-offset, 0px));
+    transition: transform var(--transition-duration-reveal) var(--ease-smooth);
+  }
+
+  .panel::before {
+    inset-inline: var(--spacing-layout-20);
+  }
+}
+
+@media (width >= 64rem) {
+  .stage {
+    --advantages-card-height: 132px;
+    --advantages-copy-width: min(560px, 90%);
+    --advantages-intro-width: min(46ch, 83%);
+  }
+}
+
+@media (width >= 80rem) {
+  .panel::before {
+    inset-inline: var(--spacing-layout-32);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .incoming {
+    animation: slide-in var(--transition-duration-enter) var(--ease-sweep) both;
+  }
+
+  .incoming[data-direction='forward'] {
+    --slide-origin: 100%;
+  }
+
+  .incoming[data-direction='backward'] {
+    --slide-origin: -100%;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--slide-origin));
+  }
+}

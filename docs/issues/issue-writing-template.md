@@ -212,7 +212,7 @@ Decision: use email and password with database sessions. Add session helpers, mi
 The database can store admin accounts and sessions, but the application has no authentication flow yet:
 
 - `/admin/login` does not exist;
-- `/admin/design-system` can be opened without signing in;
+- `/admin` can be opened without signing in;
 - a seeded administrator cannot start or end a browser session.
 
 This ticket adds the secure entry point for administrators: email-and-password login, a database-backed session, logout and protection of every admin route. It provides the shared authorization foundation for the admin shell and the first content CRUD (#8).
@@ -245,7 +245,7 @@ This ticket adds the secure entry point for administrators: email-and-password l
 - [ ] Успішний, помилковий і неавторизований сценарії покриті там, де вони застосовні.
 - [ ] Залежності та відкриті питання не приховані.
 - [ ] Design verification записано до плану, якщо задача відтворює дизайн.
-- [ ] Після створення або зміни scope live GitHub issue і файл у `docs/issues/` синхронізовані.
+- [ ] Після зміни scope оновлено live GitHub issue; локальна чернетка в `docs/issues/sprint-N/` не комітиться й не підтримується.
 - [ ] Зміна scope у вже створеному issue має окремий коментар із причиною.
 - [ ] У prose немає штучного перенесення на 80 символах.
 - [ ] У тілі немає дат і посилань на `docs/`, `.dev-notes/` чи їхні пункти за номером.

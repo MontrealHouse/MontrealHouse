@@ -1,0 +1,19 @@
+.tile:nth-child(2) {
+  --reveal-delay: 70ms;
+}
+
+.tile:nth-child(3) {
+  --reveal-delay: 140ms;
+}
+
+.tile:nth-child(4) {
+  --reveal-delay: 210ms;
+}
+
+.tile:nth-child(5) {
+  --reveal-delay: 280ms;
+}
+
+.tile:nth-child(6) {
+  --reveal-delay: 350ms;
+}
