@@ -8,12 +8,16 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { LinkButton } from '@/components/ui/link-button/link-button';
+import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
 import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 
 import { ApartmentCard } from './apartment-card';
 import { ApartmentDialog } from './apartment-dialog';
-import { APARTMENTS_ACTIONS_KEY } from './apartments-data';
+import {
+  APARTMENT_CATALOGUE_URL,
+  APARTMENTS_ACTIONS_KEY,
+} from './apartments-data';
 
 import styles from './apartments.module.css';
 
@@ -61,12 +65,14 @@ function ApartmentsGallery({ labels, moduleUrl, tiles }) {
                   />
                   <div className="grid gap-layout-8">
                     <LinkButton
-                      href={moduleUrl}
+                      href={moduleUrl ?? APARTMENT_CATALOGUE_URL}
                       size={ButtonSize.SMALL}
                       variant={ButtonVariant.SOLID}
                       className="min-w-0 text-start whitespace-normal max-md:gap-layout-6 max-md:px-layout-8"
                       hasArrow
-                      data-track="open_3d_module"
+                      data-track={
+                        moduleUrl ? AnalyticsEvent.OPEN_3D_MODULE : undefined
+                      }
                     >
                       {labels.chooseApartment}
                     </LinkButton>

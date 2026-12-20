@@ -8,10 +8,12 @@ import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Modal } from '@/components/ui/modal/modal';
+import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
 import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 
 import { ApartmentFacts } from './apartment-facts';
+import { APARTMENT_CATALOGUE_URL } from './apartments-data';
 
 import styles from './apartments.module.css';
 
@@ -90,10 +92,10 @@ function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, opener, plan }) {
         />
         <div className="mt-layout-8 grid justify-items-start gap-layout-12">
           <LinkButton
-            href={moduleUrl}
+            href={moduleUrl ?? APARTMENT_CATALOGUE_URL}
             variant={ButtonVariant.LIGHT}
             hasArrow
-            data-track="open_3d_module"
+            data-track={moduleUrl ? AnalyticsEvent.OPEN_3D_MODULE : undefined}
           >
             {labels.chooseApartment}
           </LinkButton>
