@@ -1,0 +1,51 @@
+.dock {
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  transition: opacity var(--transition-duration-control) var(--ease-smooth);
+}
+
+.away,
+:global(body:has(dialog[open])) .dock,
+:global(body:has(#bingc-passive:not(.bingc-passive-closed))) .dock,
+:global(body:has(#bingc-active:not(.bingc-active-closed))) .dock {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.caption {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (width >= 72rem) {
+  .dock {
+    padding-block-end: 0;
+  }
+
+  .trigger {
+    box-shadow: 0 0 0 1px var(--dock-border);
+  }
+
+  .caption {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--spacing-layout-18);
+    border: 1px solid var(--dock-border);
+    border-inline-end: 0;
+    background: inherit;
+    clip-path: inset(0 0 0 100%);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: clip-path var(--transition-duration-spatial) var(--ease-smooth);
+  }
+
+  .trigger:is(:hover, :focus-visible):not([aria-expanded='true']) .caption {
+    clip-path: inset(0);
+  }
+}

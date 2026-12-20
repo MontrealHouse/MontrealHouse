@@ -76,6 +76,10 @@ function useMessengerChannels({ endpoint, widgetId, language }) {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
+    if (!endpoint || !widgetId) {
+      return;
+    }
+
     const request = new AbortController();
 
     loadChannels({ endpoint, widgetId, language, signal: request.signal })

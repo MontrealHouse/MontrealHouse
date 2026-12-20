@@ -1,5 +1,7 @@
 {
   "Common": {
+    "quickContact": "Швидкий зв’язок",
+    "close": "Закрити",
     "messengers": "Месенджери",
     "siteName": "Монреаль",
     "languageSwitcher": "Мова сайту",

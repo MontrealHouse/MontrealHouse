@@ -374,3 +374,11 @@ body:has([data-public-status-screen]) [data-public-site-chrome] {
     transparent
   );
 }
+
+@media (width < 72rem) {
+  body:has([data-site-contact-dock]) {
+    padding-block-end: calc(
+      var(--spacing-layout-52) + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
