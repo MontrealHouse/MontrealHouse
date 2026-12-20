@@ -291,3 +291,8 @@ The deployed V3 landing page and the design repository at commit `2922858d37630e
 ## G+ messenger launcher (#29) — 20 December 2026
 
 Confirmed the deployed dock stylesheet and script against V3 commit `2922858d37630e851dec4179a207a6c5f590c7cc`. The prototype groups two edge tabs at 1440 px and two halves of a 52 px bottom bar at 375 px. The approved G+ launcher uses the same brown and blush colours in a single 52 px square. At the existing desktop breakpoint it sits 12 px above the deployed Binotel button. On narrow screens it sits at the lower left with a 16 px minimum inset. The positions use separate buttons because Binotel keeps its approved placement. [V3 landing page](https://montreal-kohl.vercel.app/v3/index.html)
+
+
+## Shared contact dock — 20 December 2026
+
+The shared V3 dock supersedes the separate G+ and Binotel positions above. At 1152 px and wider, the right-edge tabs use the page gutter and reveal their captions on hover and focus. Below 1152 px, the full-width 52 px bar shows both captions and reserves space at the bottom of the page. G+ uses the brown and blush palette. Get Call keeps the provider form and adopts the site palette, with copper for the main action. [V3 dock stylesheet](https://montreal-kohl.vercel.app/v3/dock.css)

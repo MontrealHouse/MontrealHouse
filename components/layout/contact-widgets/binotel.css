@@ -1,0 +1,113 @@
+[data-site-contact-dock] {
+  --dock-border: color-mix(in srgb, var(--color-blush) 38%, transparent);
+}
+
+/* Get Call loads an unlayered theme with important declarations after hydration. */
+@layer binotel-theme {
+  body:has([data-binotel-launcher-ready]) #bingc-phone-button {
+    display: none !important;
+  }
+
+  #bingc-passive .bingc-passive-overlay,
+  #bingc-active,
+  #bingc-phone-button .bingc-phone-button-tooltip {
+    background: var(--color-brown) !important;
+    color: var(--color-blush) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active)
+    :is(
+      .bingc-we-will-call-you,
+      .bingc-we-will-call-you-later,
+      .bingc-we-already-call-you,
+      .bingc-something-went-wrong,
+      .bingc-phone-sample,
+      .bingc-statistics,
+      .bingc-powered-by-text,
+      [class$='countdown-timer']
+    ),
+  :is(#bingc-passive, #bingc-active)
+    :is(
+      .bingc-we-will-call-you,
+      .bingc-we-will-call-you-later,
+      .bingc-phone-sample,
+      [class$='countdown-timer']
+    )
+    :is(b, span) {
+    color: var(--color-blush) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) :is(input, select) {
+    border-color: var(--color-blush) !important;
+    background: var(--color-blush) !important;
+    color: var(--color-brown) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) input::placeholder {
+    color: var(--color-brown) !important;
+    opacity: 0.7;
+  }
+
+  :is(#bingc-passive, #bingc-active) input.warning {
+    border-color: var(--color-copper) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active)
+    :is(
+      [class$='phone-form-button'],
+      [class$='date-selection-select-day'],
+      [class$='date-selection-select-hour'],
+      [class$='date-selection-select-minutes']
+    ) {
+    background: var(--color-copper) !important;
+    color: var(--color-on-primary) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) [class*='date-selection-select'] span {
+    color: var(--color-on-primary) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) [class*='date-selection-select'] ul {
+    background: var(--color-blush) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) [class*='date-selection-select'] li {
+    color: var(--color-brown) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) [class*='date-selection-select'] li:hover {
+    background: var(--color-brown) !important;
+    color: var(--color-blush) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active)
+    [class$='phone-form-button']:is(:hover, :active) {
+    background: var(--color-brown) !important;
+    box-shadow: inset 0 0 0 1px var(--color-blush) !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) :is(a, input, select):focus-visible {
+    outline: 2px solid var(--color-blush) !important;
+    outline-offset: 3px !important;
+  }
+
+  :is(#bingc-passive, #bingc-active) a.bingc-powered-by svg polygon,
+  :is(#bingc-passive, #bingc-active) [class$='close-button'] svg polygon,
+  :is(#bingc-passive, #bingc-active) [class$='date-selection-arrows'] path,
+  #bingc-phone-button .bingc-phone-button-icon-icon path {
+    fill: var(--color-on-primary) !important;
+  }
+
+  #bingc-phone-button .bingc-phone-button-circle-outside,
+  #bingc-phone-button .bingc-phone-button-circle-inside {
+    fill: var(--color-copper) !important;
+  }
+
+  #bingc-phone-button .bingc-phone-button-arrow polyline {
+    fill: var(--color-brown) !important;
+  }
+
+  #bingc-phone-button .bingc-phone-button-icon-text span {
+    color: var(--color-on-primary) !important;
+  }
+}

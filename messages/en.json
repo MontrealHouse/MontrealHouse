@@ -1,5 +1,7 @@
 {
   "Common": {
+    "quickContact": "Quick contact",
+    "close": "Close",
     "messengers": "Messengers",
     "siteName": "Montreal",
     "languageSwitcher": "Site language",
