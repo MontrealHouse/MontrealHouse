@@ -32,7 +32,6 @@ const CLOUDINARY_SERVER_ADAPTER_FILES = [
   'lib/cloudinary/private-file.js',
   'lib/cloudinary/library-search.js',
   'lib/cloudinary/delete-library-file.js',
-  'lib/cloudinary/upload-image.js',
 ];
 const CLOUDINARY_ADAPTER_FILES = ['lib/cloudinary/**'];
 const MEDIA_LAYER_FILES = [
@@ -40,8 +39,6 @@ const MEDIA_LAYER_FILES = [
   'components/ui/media-image/**',
   'components/admin/ui/media/**',
   'app/admin/api/**',
-  'scripts/import-old-news.js',
-  'scripts/verify-old-news.js',
 ];
 const VISITOR_FILE_MODULES = [
   'lib/public-forms/submission-file.js',
@@ -70,7 +67,7 @@ const LibraryPattern = {
   CLOUDINARY_SDK: {
     regex: '^cloudinary(?:/|$)',
     message:
-      'The cloudinary SDK is used only by lib/cloudinary/sign-upload.js, lib/cloudinary/private-file.js, lib/cloudinary/library-search.js, lib/cloudinary/delete-library-file.js and lib/cloudinary/upload-image.js (A8).',
+      'The cloudinary SDK is used only by lib/cloudinary/sign-upload.js, lib/cloudinary/private-file.js, lib/cloudinary/library-search.js and lib/cloudinary/delete-library-file.js (A8).',
   },
   CLOUDINARY_ADAPTER: {
     regex: '/cloudinary/(?!private-file(?:\\.js)?$)',

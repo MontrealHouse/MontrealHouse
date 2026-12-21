@@ -299,39 +299,6 @@ pnpm admin:account --allow-remote
 
 A sign-in is limited to five failed attempts per e-mail and thirty per address in fifteen minutes; a session lasts 24 hours and is not extended, after which the user signs in again.
 
-### Import the old news
-
-The news of the previous site are moved into the news tables once per environment by `pnpm news:import`. The script reads a prepared data file (one entry per item: the old address, the date, the type, the address on the new site, the Ukrainian and English title and text, and the photo addresses, the cover first), checks every item with the same rules as the admin, uploads the photos to the Cloudinary account of the environment it runs in and publishes each item with its original date as the date shown on the site. Each item is written in one transaction together with two audit rows, its creation and its publication, under the administrator whose e-mail the command names; the creation row records the old address and the photo sources, which is how a later run recognises an item it has already imported.
-
-Before a run:
-
-1. The database has the committed migrations and the news types: `pnpm db:migrate:deploy`, then `pnpm db:seed` (on a remote database `pnpm exec prisma db seed '--' --allow-remote`).
-2. An administrator exists (`pnpm admin:account`).
-3. `DATABASE_URL_UNPOOLED` and the three `CLOUDINARY_*` variables point at this environment's database and Cloudinary account — set them in the terminal for a remote run, never in a committed file. Each environment has its own Cloudinary account (`docs/architecture/decisions.md`, decision K1): a local run uses the development account, a production run the client's account.
-
-Run it twice, first without writing anything:
-
-```bash
-pnpm news:import --input <data-file> --admin-email <e-mail> --local-images <host>=<folder> --dry-run
-pnpm news:import --input <data-file> --admin-email <e-mail> --local-images <host>=<folder>
-```
-
-`--local-images <host>=<folder>` (repeatable) takes a photo from a local folder instead of its address when the address is on that host and has the same file name, case ignored; it is for photos the old site no longer serves or serves over 10 MiB. Every local file must replace exactly one source. A remote database needs `--allow-remote`, as for the seed.
-
-The dry run classifies every item as new, already imported or a conflict, then checks every new item: the type is active and named in every enabled language, the title and the text pass the admin's form and publication rules, the item has 1 to 25 photos, none repeats, and every photo opens, is a JPEG, PNG or WebP image and is at most 10 MiB. Already imported items are skipped and their photos are not opened again. It prints the counts and writes nothing; any conflict or failed check ends it with exit code 1 and a list of the items and fields. A conflict is an address taken by a news item the import did not create, or an item imported earlier under another address or deleted since; resolve it in the admin before running again.
-
-The run repeats those checks, then imports the new items one by one, the oldest first, printing each address. If a photo fails to upload or the full check fails after the upload, the script stops before writing that item; the photos already uploaded for it stay in Cloudinary without a pointer. Run the same command again: it continues from that item.
-
-After the run, redeploy the environment: the landing page is built at deployment and the script cannot refresh it the way the admin does. A news page is built the first time it is visited and served from the cache after that.
-
-Then verify the import, **right after it and before anyone edits the imported news in the admin** — the check expects each item exactly as the import wrote it, so an edit shows up as a difference:
-
-```bash
-pnpm news:verify --input <data-file> --site <origin>
-```
-
-It compares every item in the database with the data file: published, version 1, no saved changes, the address, the type, the date, the title and the text in every language, the alt text of every photo, both audit rows, and the photos against the sources and the Cloudinary pointers recorded at creation, in order. It then opens every photo in this environment's Cloudinary account and, with `--site`, both language versions of every news page and every link in the texts. A photo, a page or a link on this site must answer 200; an external link that does not answer is listed to check by hand, because other sites may refuse scripts. Without `--site` it checks the database and the photos only — use that where the site is not deployed yet. It reads `DATABASE_URL_UNPOOLED` and `CLOUDINARY_CLOUD_NAME` like the import, needs `--allow-remote` for a remote database, and exits with code 1 on any difference.
-
 ---
 
 ## 5. Quality checks
@@ -372,7 +339,7 @@ The public document fallback uses the response from the same Next.js process on 
 
 Build the production app and start it with `pnpm start --hostname localhost --port 3000`. Run `pnpm check:redirects http://localhost:3000` against that build, then repeat the command with the live origin during launch. The checker reads `scripts/legacy-sitemap.txt`, the 149-address snapshot from the design team, and checks the 119 entries in the landing redirect scope. It checks the status and Location of each redirect without following it automatically. The canonical pages `/` and `/en` must answer 200 directly. The trailing slash on `/ru/` may be normalized before the redirect to `/`.
 
-It also checks the 633 old news addresses: 211 items under `/news/info/`, `/en/news/info/` and `/ru/news/info/`. The 178 imported items lead to their new page in the same language (Russian to Ukrainian), and the 33 items that were not imported lead to the news block of the landing page; the list lives in `lib/site/legacy-article-redirects-data.js`, and every other address under `/news/info/` falls back to the news block too. After the redirects it opens every page they lead to, which must answer 200, so a news page is checked only once the import has run on that environment.
+It also checks the 633 old news addresses: 211 items under `/news/info/`, `/en/news/info/` and `/ru/news/info/`. The 178 imported items lead to their new page in the same language (Russian to Ukrainian), and the 33 items that were not imported lead to the news block of the landing page; the list lives in `lib/site/legacy-article-redirects-data.js`, and every other address under `/news/info/` falls back to the news block too. After the redirects it opens every page they lead to, which must answer 200.
 
 The checker prints mismatches and exits with a nonzero status if any address fails.
 
