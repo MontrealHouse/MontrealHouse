@@ -322,7 +322,7 @@ The dry run classifies every item as new, already imported or a conflict, then c
 
 The run repeats those checks, then imports the new items one by one, the oldest first, printing each address. If a photo fails to upload or the full check fails after the upload, the script stops before writing that item; the photos already uploaded for it stay in Cloudinary without a pointer. Run the same command again: it continues from that item.
 
-After the run, redeploy the environment: the landing page and the news pages are built at deployment, and the script cannot refresh them the way the admin does.
+After the run, redeploy the environment: the landing page is built at deployment and the script cannot refresh it the way the admin does. A news page is built the first time it is visited and served from the cache after that.
 
 Then verify the import, **right after it and before anyone edits the imported news in the admin** — the check expects each item exactly as the import wrote it, so an edit shows up as a difference:
 
