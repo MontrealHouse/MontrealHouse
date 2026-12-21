@@ -2,6 +2,7 @@
 @source not '../docs';
 
 @theme static {
+  --container-site: 1520px;
   --color-white: #ffffff;
   --color-copper: #ba503e;
   --color-teal: #037275;
@@ -105,6 +106,7 @@
   --transition-duration-control: 300ms;
   --transition-duration-spatial: 500ms;
   --transition-duration-enter: 1100ms;
+  --transition-duration-hero-scene: 1200ms;
   --transition-duration-reveal: 800ms;
   --transition-duration-settle: 1600ms;
 
@@ -316,6 +318,7 @@
     --transition-duration-control: 0ms;
     --transition-duration-spatial: 0ms;
     --transition-duration-enter: 0ms;
+    --transition-duration-hero-scene: 0ms;
     --transition-duration-reveal: 0ms;
     --transition-duration-settle: 0ms;
   }
@@ -337,6 +340,11 @@
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+}
+
+@utility site-container {
+  inline-size: min(100%, var(--container-site));
+  margin-inline: auto;
 }
 
 @utility surface-blush {
@@ -365,4 +373,12 @@ body:has([data-public-status-screen]) [data-public-site-chrome] {
     var(--color-on-primary) 40%,
     transparent
   );
+}
+
+@media (width < 72rem) {
+  body:has([data-site-contact-dock]) {
+    padding-block-end: calc(
+      var(--spacing-layout-52) + env(safe-area-inset-bottom, 0px)
+    );
+  }
 }

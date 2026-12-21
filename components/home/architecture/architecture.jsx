@@ -22,6 +22,7 @@ async function Architecture() {
 
   return (
     <Section
+      isContained
       id="architecture"
       titleId="arch-title"
       surface={SectionSurface.PRIMARY}

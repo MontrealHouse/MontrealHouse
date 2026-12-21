@@ -143,7 +143,13 @@ The interactive Location map above supersedes this initial SVG-only layout. The 
 - **Motion.** Use the shared content reveal and draw the two routes once at 1600 ms, with a 180 ms offset between them and a static Montreal House pin. The routes are present in the server markup and visible with reduced motion or without JavaScript. V3's continuously pulsing pin was replaced by the approved static pin.
 - **Browser verification.** Both locale routes stacked at 375 and 768 px and showed an equal-height copy column and map frame at 1440 px, with no horizontal overflow at these widths. The map had a localized accessible name on both routes. The route animation started after the map entered the viewport and reached zero dash offset. Keyboard activation opened a new tab titled “вул. Антоновича, 83 – Карти Google”. The static diagram was checked in both server responses. Reduced motion was not emulated in the browser.
 
+## Public section width — 20 December 2026
+
+- The approved reference for the container is TEUS Group at `796b20d7`. Its full-width sections own their surfaces, and a centered inner shell is capped at 1520 px. TEUS uses fluid insets from 18 to 50 px. MontrealHouse keeps its approved 16, 24 and 32 px insets and shares the 1520 px shell across public sections, header content and footer content. The same shell caps news articles and related cards, legal documents, and the header and content of the public error screens. V3 continues to define the MontrealHouse section layouts. [TEUS container](https://github.com/TEUS-Group/teus-group-website/blob/796b20d70a0a3d1c07035c3c553be4b7f37b76f2/components/ui/container/container.jsx) · [MontrealHouse V3](https://montreal-kohl.vercel.app/v3/index.html)
+
 ## Hero and About the Complex (#20) — 15 December 2026
+
+**Scene transition correction — 20 December 2026.** Inspected the deployed V3 `site.js` and sampled the first scene change in Chrome at 375, 768 and 1440 px. In V3 the eight strips rise independently from the bottom with their starts spread over the first 45% of the 1200 ms transition. The original implementation moved all eight strips together between shared keyframes and used the 1100 ms entrance token. The developer approved matching the deployed transition with a separate 1200 ms Hero scene token. Reduced motion switches to the loaded scene without a wipe. [Deployed V3](https://montreal-kohl.vercel.app/v3/index.html)
 
 - The deployed HTML, CSS and JavaScript match design commit `1a1450c`. The hero was inspected at 375 × 812, 768 × 1024 and 1440 × 900. The prototype has no design-system catalogue. The comparison uses the project's [token mapping](design-tokens.md). [Deployed V3](https://montreal-kohl.vercel.app/v3/) · [Design commit](https://github.com/dobzha/montreal/tree/1a1450c65a84963e97f33ce39a782696632f9c3f/prototype/v3)
 - **Hero composition.** The issue wireframe puts the logo and address in the upper-right notch. The approved V3 composition puts them in the lower-left notch and leaves the upper steps open. At 1440 px the actions sit to the right of the first line. At 768 px the actions stack and the scene caption stays visible. At 375 px the actions sit side by side above the image, the large line can wrap, and the caption is visually hidden. The layout uses the project breakpoint at 768 px for the prototype's 760 px breakpoint. The desktop scroll effect starts at 1024 px wide and 620 px high. [Issue snapshot](https://github.com/MontrealHouse/MontrealHouse/issues/20)
@@ -298,3 +304,16 @@ The deployed V3 landing page and the design repository at commit `2922858d37630e
 ## G+ messenger launcher (#29) — 20 December 2026
 
 Confirmed the deployed dock stylesheet and script against V3 commit `2922858d37630e851dec4179a207a6c5f590c7cc`. The prototype groups two edge tabs at 1440 px and two halves of a 52 px bottom bar at 375 px. The approved G+ launcher uses the same brown and blush colours in a single 52 px square. At the existing desktop breakpoint it sits 12 px above the deployed Binotel button. On narrow screens it sits at the lower left with a 16 px minimum inset. The positions use separate buttons because Binotel keeps its approved placement. [V3 landing page](https://montreal-kohl.vercel.app/v3/index.html)
+
+
+## Shared contact dock — 20 December 2026
+
+The shared V3 dock supersedes the separate G+ and Binotel positions above. At 1152 px and wider, the right-edge tabs use the page gutter and reveal their captions on hover and focus. Below 1152 px, the full-width 52 px bar shows both captions and reserves space at the bottom of the page. G+ uses the brown and blush palette. Get Call keeps the provider form and adopts the site palette, with copper for the main action. [V3 dock stylesheet](https://montreal-kohl.vercel.app/v3/dock.css)
+
+### Native Get Call form
+
+The V3 callback mock-up on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` uses a compact brown panel, light text and an internal close control. It has no scheduling controls. The provider form keeps the MontrealHouse palette and uses the same compact hierarchy in both working-hours modes. After hours, the three controls share one row, with scrollable option lists kept inside the dialog. The phone field and action stack on narrow screens. The provider still manages available slots and callback submission.
+
+### Messenger links when G+ is unavailable
+
+The V3 dock on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` labels its links Facebook, Telegram and Viber. Keep those links available until G+ provides usable channels. Label the Facebook link the same way when G+ returns it as Facebook Messenger. While a panel is open, keep its links stable so a late G+ response cannot move keyboard focus.

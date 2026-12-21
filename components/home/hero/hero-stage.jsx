@@ -12,6 +12,7 @@ import {
   measureHero,
   setHeroGeometry,
 } from './hero-geometry';
+import { animateSceneWipe, SCENE_MOTION_QUERY } from './hero-scene-motion';
 
 import styles from './hero.module.css';
 
@@ -30,6 +31,13 @@ const NEXT_SCENE = 1;
 
 const formatCount = count => String(count).padStart(COUNTER_DIGITS, '0');
 
+const activateScene = (current, index, isAnimating) => ({
+  active: index,
+  previous: current.active,
+  pending: null,
+  isAnimating,
+});
+
 function HeroStage({
   children,
   controlsLabel,
@@ -44,11 +52,14 @@ function HeroStage({
   const frameRef = useRef(null);
   const pathRef = useRef(null);
   const touchRef = useRef(null);
+  const activeImageRef = useRef(null);
   const [gallery, setGallery] = useState({
     active: 0,
     previous: null,
     pending: null,
+    isAnimating: false,
   });
+  const { active, previous, pending, isAnimating } = gallery;
 
   useEffect(() => {
     const pin = pinRef.current;
@@ -111,15 +122,27 @@ function HeroStage({
     };
   }, []);
 
+  useEffect(() => {
+    if (!isAnimating) {
+      return;
+    }
+
+    return animateSceneWipe(activeImageRef.current, () =>
+      setGallery(current => ({ ...current, isAnimating: false }))
+    );
+  }, [active, isAnimating]);
+
   const requestScene = step => {
+    const shouldAnimate = window.matchMedia(SCENE_MOTION_QUERY).matches;
+
     setGallery(current => {
-      if (current.pending !== null) {
+      if (current.pending !== null || current.isAnimating) {
         return current;
       }
 
       const index = (current.active + step + scenes.length) % scenes.length;
       if (current.previous === index) {
-        return { active: index, previous: current.active, pending: null };
+        return activateScene(current, index, shouldAnimate);
       }
 
       return {
@@ -130,16 +153,14 @@ function HeroStage({
   };
 
   const handleSceneLoad = index => {
+    const shouldAnimate = window.matchMedia(SCENE_MOTION_QUERY).matches;
+
     setGallery(current => {
       if (current.pending !== index) {
         return current;
       }
 
-      return {
-        active: index,
-        previous: current.active,
-        pending: null,
-      };
+      return activateScene(current, index, shouldAnimate);
     });
   };
 
@@ -179,7 +200,6 @@ function HeroStage({
     }
   };
 
-  const { active, previous, pending } = gallery;
   const visibleIndices = [...new Set([previous, active, pending])].filter(
     index => index !== null
   );
@@ -216,6 +236,8 @@ function HeroStage({
             const isActive = index === active;
             const isPending = index === pending;
             const isInitial = index === 0 && previous === null && isActive;
+            const isWiping = isActive && isAnimating;
+            const imageRef = isActive ? activeImageRef : undefined;
             const sizes = index === 0 ? FIRST_IMAGE_SIZES : IMAGE_SIZES;
             const alt = isActive ? scene.alt : '';
             const loading = isInitial ? undefined : 'lazy';
@@ -227,6 +249,7 @@ function HeroStage({
             return (
               <Image
                 key={index}
+                ref={imageRef}
                 src={scene.src}
                 alt={alt}
                 fill
@@ -238,7 +261,7 @@ function HeroStage({
                   isActive && 'z-1',
                   isPending && 'invisible',
                   isInitial && styles.introImage,
-                  isActive && !isInitial && styles.sceneWipe
+                  isWiping && styles.sceneWipe
                 )}
                 style={{
                   blockSize: 'calc(100% + var(--spacing-header))',

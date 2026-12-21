@@ -32,7 +32,7 @@ function getChannels(markup, pageUrl) {
       if (label && CHANNEL_PROTOCOLS.has(url.protocol)) {
         channels.set(url.href, {
           href: url.href,
-          label,
+          label: /^facebook messenger$/i.test(label) ? 'Facebook' : label,
           isWeb: url.protocol === 'https:',
         });
       }
@@ -76,6 +76,10 @@ function useMessengerChannels({ endpoint, widgetId, language }) {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
+    if (!endpoint || !widgetId) {
+      return;
+    }
+
     const request = new AbortController();
 
     loadChannels({ endpoint, widgetId, language, signal: request.signal })
@@ -85,7 +89,7 @@ function useMessengerChannels({ endpoint, widgetId, language }) {
         }
       })
       .catch(() => {
-        // A missing configuration or an unavailable CRM leaves the launcher hidden.
+        // The dock uses its fallback links when the CRM is unavailable.
       });
 
     return () => request.abort();

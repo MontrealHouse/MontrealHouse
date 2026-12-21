@@ -1,6 +1,13 @@
-import { BinotelScripts } from '@/components/layout/binotel-scripts';
+import { getTranslations } from 'next-intl/server';
 
-import { MessengerWidget } from './messenger-widget';
+import {
+  BinotelScripts,
+  getBinotelScriptUrl,
+} from '@/components/layout/binotel-scripts';
+
+import { ContactDock } from './contact-dock';
+
+import './binotel.css';
 
 const WIDGET_ID = /^[a-f0-9]{32}$/i;
 const WIDGET_HOST = 'crm.g-plus.app';
@@ -24,21 +31,28 @@ function getMessengerEndpoint(value) {
   return url.href;
 }
 
-function ContactWidgets({ language }) {
+async function ContactWidgets({ language }) {
+  const callbackUrl = getBinotelScriptUrl(process.env.BINOTEL_CALLBACK_URL);
   const widgetId = process.env.G_PLUS_MESSENGER_WIDGET_ID?.trim();
   const endpoint = getMessengerEndpoint(process.env.G_PLUS_MESSENGER_ENDPOINT);
-  const hasMessenger = endpoint && WIDGET_ID.test(widgetId ?? '');
+  const hasGPlus = endpoint && WIDGET_ID.test(widgetId ?? '');
+
+  const translate = await getTranslations({
+    locale: language.code,
+    namespace: 'Landing.contacts.form',
+  });
 
   return (
     <>
-      <BinotelScripts />
-      {hasMessenger ? (
-        <MessengerWidget
-          endpoint={endpoint}
-          widgetId={widgetId}
-          language={language.gPlusLocale}
-        />
-      ) : null}
+      <BinotelScripts callbackUrl={callbackUrl} />
+      <ContactDock
+        endpoint={hasGPlus ? endpoint : null}
+        widgetId={hasGPlus ? widgetId : null}
+        hasCallback={Boolean(callbackUrl)}
+        callbackLabel={translate('requestCall')}
+        phoneLabel={translate('phone')}
+        language={language.gPlusLocale}
+      />
     </>
   );
 }

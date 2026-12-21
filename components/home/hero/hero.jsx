@@ -24,7 +24,12 @@ async function Hero() {
   }));
 
   return (
-    <Section id="top" titleId="hero-title" spacing={SectionSpacing.NONE}>
+    <Section
+      isContained
+      id="top"
+      titleId="hero-title"
+      spacing={SectionSpacing.NONE}
+    >
       <HeroStage
         scenes={scenes}
         controlsLabel={translate('scenes.label')}

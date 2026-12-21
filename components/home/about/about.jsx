@@ -22,6 +22,7 @@ async function About() {
 
   return (
     <Section
+      isContained
       id="about"
       titleId="about-title"
       surface={SectionSurface.PRIMARY}

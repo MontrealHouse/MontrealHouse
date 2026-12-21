@@ -49,12 +49,14 @@ function SiteHeaderFrame({ children }) {
       <header
         className={cn(
           styles.header,
-          'sticky inset-bs-0 z-50 flex h-header items-center justify-between gap-layout-16 border-be border-transparent px-(--page-padding) text-brown transition-[background-color,border-color,backdrop-filter] duration-control ease-smooth data-[solid=true]:border-brown/15 data-[solid=true]:bg-grey/90 data-[solid=true]:backdrop-blur-[14px]'
+          'sticky inset-bs-0 z-50 h-header border-be border-transparent text-brown transition-[background-color,border-color,backdrop-filter] duration-control ease-smooth data-[solid=true]:border-brown/15 data-[solid=true]:bg-grey/90 data-[solid=true]:backdrop-blur-[14px]'
         )}
         data-hero-visible={pathname === HOME_HREF.pathname && isHeroVisible}
         data-solid={pathname !== HOME_HREF.pathname || isSolid}
       >
-        {children}
+        <div className="site-container flex h-full items-center justify-between gap-layout-16 px-(--page-padding)">
+          {children}
+        </div>
       </header>
     </>
   );

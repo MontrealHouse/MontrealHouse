@@ -19,7 +19,12 @@ async function Advantages() {
   }));
 
   return (
-    <Section id="advantages" titleId="adv-title" spacing={SectionSpacing.MEDIA}>
+    <Section
+      isContained
+      id="advantages"
+      titleId="adv-title"
+      spacing={SectionSpacing.MEDIA}
+    >
       <AdvantagesStage
         cards={cards}
         intro={translate('intro')}

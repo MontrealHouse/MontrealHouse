@@ -79,15 +79,15 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 
 1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
 2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
-3. Confirm that the Get Call button appears without submitting a request. Coordinate live calls and callback checks with the client.
+3. After scrolling past the hero, open Get Call from the contact dock. Check that the provider form uses the site palette and that the original floating button is hidden. Close the form without submitting a request. Coordinate live callback checks with the client.
 
 ### G+ messenger verification
 
-Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. With no supported links or a failed request, the launcher stays hidden.
+Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier in `G_PLUS_MESSENGER_WIDGET_ID` from the supplied snippet, then build for the intended domain. Use an Open Lines configuration with linked messenger channels. The G+ endpoint must allow the deployed site origin through CORS. When G+ has no supported links, is unconfigured, or is unavailable, the launcher uses the default Facebook, Telegram, and Viber links.
 
 1. After deployment to the client domain, check that the request to the configured G+ endpoint succeeds on both languages and the returned links appear in the menu. Open each link without sending a message.
-2. Check the lower-left position at 375 px and the position above Binotel at 1440 px. Open the mobile menu, an apartment dialog and the contacts form. The G+ launcher must avoid their controls.
-3. To verify no network overhead with the widget disabled, leave either variable unset and rebuild. The page sends no G+ request.
+2. Check the contact dock on both languages at 375, 768, 1440, and 1920 px. Expect a bottom bar at the two smaller widths and right-edge tabs at the two larger widths. Check that it clears the hero, open dialogs, and the contact form on smaller screens.
+3. Leave either G+ variable unset and rebuild. Check that the page sends no G+ request and that the three default links still appear.
 4. Analytics can observe activated channel links via `[data-track="messenger_click"]`. The launcher itself carries no analytics event.
 
 ### CRM delivery

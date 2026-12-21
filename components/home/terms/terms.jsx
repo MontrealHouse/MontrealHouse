@@ -24,6 +24,7 @@ async function Terms() {
 
   return (
     <Section
+      isContained
       id="terms"
       titleId="terms-title"
       spacing={SectionSpacing.NONE}

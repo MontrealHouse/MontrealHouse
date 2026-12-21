@@ -38,7 +38,7 @@ async function SiteHeader() {
       <SiteNavigation
         label={translate('Common.mainNavigation')}
         className="hidden xl:block"
-        listClassName="flex items-center gap-layout-24"
+        listClassName="flex items-center gap-layout-24 nav-action:gap-layout-12"
         linkClassName="inline-flex min-h-layout-44 items-center text-label whitespace-nowrap uppercase underline-offset-4 hover:underline focus-visible:underline"
       />
       <div className="flex shrink-0 items-center gap-layout-8 lg:gap-layout-16 xl:gap-layout-24">

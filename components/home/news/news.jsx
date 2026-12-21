@@ -42,7 +42,7 @@ async function News() {
   );
 
   return (
-    <Section id={NEWS_SECTION_ID} titleId="news-title">
+    <Section isContained id={NEWS_SECTION_ID} titleId="news-title">
       <NewsView sectionId={NEWS_SECTION_ID} />
       {latestNews.length > 0 ? (
         <NewsRail
