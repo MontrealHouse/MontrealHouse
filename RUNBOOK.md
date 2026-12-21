@@ -339,7 +339,9 @@ The public document fallback uses the response from the same Next.js process on 
 
 Build the production app and start it with `pnpm start --hostname localhost --port 3000`. Run `pnpm check:redirects http://localhost:3000` against that build, then repeat the command with the live origin during launch. The checker reads `scripts/legacy-sitemap.txt`, the 149-address snapshot from the design team, and checks the 119 entries in the landing redirect scope. It checks the status and Location of each redirect without following it automatically. The canonical pages `/` and `/en` must answer 200 directly. The trailing slash on `/ru/` may be normalized before the redirect to `/`.
 
-The checker prints mismatches and exits with a nonzero status if any address fails. The old individual news addresses are checked when their destinations are available from the news migration.
+It also checks the 633 old news addresses: 211 items under `/news/info/`, `/en/news/info/` and `/ru/news/info/`. The 178 imported items lead to their new page in the same language (Russian to Ukrainian), and the 33 items that were not imported lead to the news block of the landing page; the list lives in `lib/site/legacy-article-redirects-data.js`, and every other address under `/news/info/` falls back to the news block too. After the redirects it opens every page they lead to, which must answer 200.
+
+The checker prints mismatches and exits with a nonzero status if any address fails.
 
 ### Landing page performance before release
 
