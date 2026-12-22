@@ -1,17 +1,11 @@
-# v0.1.1 — MontrealHouse
+# v0.1.2 — MontrealHouse
 
-The first published release includes the Ukrainian and English website for the Montreal residential complex in Kyiv. Visitors can explore the complex, read published news, and request a callback. Editors can manage news, news types, and photos in the Ukrainian admin. Superadmins can also manage marketing accounts.
+This release brings in the full development branch since v0.1.1. It includes 178 imported news articles, redirects for all 633 legacy news URLs, SMTP copies of callback requests, and the branded GetCall button at the original site's right-edge offsets.
 
-Callback requests and their CRM delivery status are stored in PostgreSQL. A protected endpoint retries pending, failed, or stalled deliveries. The test environment keeps CRM delivery pending while its CRM configuration is unset. Email delivery is pending.
+The Ukrainian and English versions of imported articles remain available. Russian legacy links to imported articles lead to their Ukrainian version. Legacy links for the 33 articles outside the import lead to the news block. Offer covers display in full.
 
-The contact dock uses the V3 Facebook label. The Advantages carousel and Parking model keep their pause and resume controls. Version 0.1.1 adds no migrations since the pre-release.
+Callback requests are stored before delivery. Email and CRM delivery run independently and have separate retry state. Configure SMTP as described in the [runbook](RUNBOOK.md) and verify delivery in the intended environment. See the runbook for GetCall timing and launch checks.
 
-## Before launch
-
-- Confirm production hosting and configure the production database, media storage, and integrations. See the [runbook](RUNBOOK.md) for environment variables and migration procedures.
-- For an existing database, deploy the matching code before applying the four PostgreSQL migrations. The final migration drops columns, so first check that they contain no data. Verify migration status after applying the migrations.
-- On a fresh database, apply the migrations, verify migration status, and run `pnpm db:seed` to create the reference news types.
-- Verify CRM delivery with the client and configure scheduled retries on the production host.
-- Verify the deployed Ukrainian and English routes, news publishing, admin sign-in, legacy redirects, and public error pages. Complete the landing page performance check on the release candidate.
+This release adds no schema migrations.
 
 [Changelog](CHANGELOG.md)
