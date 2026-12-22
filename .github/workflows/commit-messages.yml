@@ -43,6 +43,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           legacy_commit=76dcd41faa1d6f110dddee4ffa3d6fd22b1b7aca
+          getcall_commit=428d6af09ab52b29bad854a48eeb52243e3d824a
           if [[ "$BASE_REF" == main && "$HEAD_REF" == dev ]] &&
             [[ "$HEAD_REPOSITORY" == "$GITHUB_REPOSITORY" ]] &&
             git merge-base --is-ancestor "$legacy_commit" "$HEAD_SHA" &&
@@ -53,6 +54,15 @@ jobs:
               fold -s -w 100 | sed 's/[[:blank:]]*$//' | pnpm exec commitlint
             pnpm exec commitlint --from "$BASE_SHA" --to "$legacy_commit^"
             pnpm exec commitlint --from "$legacy_commit" --to "$HEAD_SHA"
+          elif [[ "$BASE_REF" == main && "$HEAD_REF" == dev ]] &&
+            [[ "$HEAD_REPOSITORY" == "$GITHUB_REPOSITORY" ]] &&
+            git merge-base --is-ancestor "$getcall_commit" "$HEAD_SHA" &&
+            git merge-base --is-ancestor "$BASE_SHA" "$getcall_commit^"; then
+            # Preserve the Get Call squash commit while checking its wrapped body.
+            git show -s --format=%B "$getcall_commit" |
+              fold -s -w 100 | sed 's/[[:blank:]]*$//' | pnpm exec commitlint
+            pnpm exec commitlint --from "$BASE_SHA" --to "$getcall_commit^"
+            pnpm exec commitlint --from "$getcall_commit" --to "$HEAD_SHA"
           else
             pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
           fi

@@ -6,6 +6,8 @@ const COVER_SIZES =
   '(min-width: 1520px) 1456px, (min-width: 1280px) calc(100vw - 64px), (min-width: 1024px) calc(100vw - 48px), calc(100vw - 32px)';
 
 function NewsCover({ className, cover }) {
+  const imageFit = cover?.isWhole ? 'object-contain' : 'object-cover';
+
   return (
     <figure
       className={cn(
@@ -22,7 +24,7 @@ function NewsCover({ className, cover }) {
             sizes={COVER_SIZES}
             loading="eager"
             fetchPriority="high"
-            className="object-cover"
+            className={imageFit}
           />
         </RevealBlock>
       ) : null}

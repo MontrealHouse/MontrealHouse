@@ -67,6 +67,12 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `CRM_BUILDING_ID` | For CRM delivery | The id of the Montreal House building in the CRM. |
 | `CRM_APARTMENT_FORM_ID` | For CRM delivery | The form id (`adv_id`) the CRM routes as the apartments source. |
 | `CRM_PARKING_FORM_ID` | For CRM delivery | The form id (`adv_id`) of the parking source. It must differ from the apartments id. |
+| `MAIL_HOST` | For the e-mail copy | The SMTP host. Locally `localhost` (Mailpit); with the transactional mail service, `smtp.resend.com`. |
+| `MAIL_PORT` | For the e-mail copy | The SMTP port, a whole number 1–65535. Port 465 uses TLS from the first byte; any host other than a local one must negotiate TLS on any port, or the attempt fails. Locally `1025`. |
+| `MAIL_USER` | For the e-mail copy, except a local host | The SMTP login. With Resend, `resend`. |
+| `MAIL_PASSWORD` | For the e-mail copy, except a local host | The SMTP password. With Resend, an API key of the account. Server only; it is never logged and never reaches the browser. |
+| `MAIL_FROM` | For the e-mail copy | The sender address, on a domain the mail service has verified. |
+| `MAIL_TO` | For the e-mail copy | The one recipient of every copy. On the test environment a developer's mailbox, never the client's address. |
 | `CRON_SECRET` | For the retry route | The bearer token `POST /api/outbox/retry` requires. Without it the route answers 401 to every call. |
 | `TEST_CRM_MODE` | No | Local only, read by `pnpm test-crm` when it starts: `success` (default), `reject`, `error` or `delay`. Not read from `.env.local`; set it in the terminal. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
@@ -79,7 +85,8 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 
 1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
 2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
-3. After scrolling past the hero, open Get Call from the contact dock. Check that the provider form uses the site palette and that the original floating button is hidden. Close the form without submitting a request. Coordinate live callback checks with the client.
+3. Open Get Call from the copper button at the right edge. Verify the button is visible on the first screen and the provider form uses the site palette. Close the form without submitting a request.
+4. In the Binotel account, verify the 30-second callback offer, the 60-second first display, the 240-second repeat delay, and the 40- and 15-second page delays. Set one repeat per session, three connection attempts, and no more automatic impressions after a callback request. Leave the provider button enabled so the site button can open the same form. Verify the timing in a fresh browser session during business hours. Coordinate any live callback check with the client.
 
 ### G+ messenger verification
 
@@ -94,12 +101,12 @@ Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier 
 
 A stored request is sent to the CRM right after the visitor sees the thank-you state; a failed or missed one waits for the retry route. Delivery to the client's live CRM has not been verified yet: so far only the local test CRM (section 4, "Local test CRM") confirms the request, and the answer the code expects — HTTP 2xx with `{"success": true}` — follows the example in the G+ documentation. Nothing calls the retry on a schedule yet; the trigger is set when the hosting is chosen. Until then it runs when called by hand.
 
-The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `crmAttemptedAt`, `crmLastError`. Mail columns stay `pending`; e-mail delivery is not part of the site yet.
+The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `crmAttemptedAt`, `crmLastError`. The e-mail copy has its own columns and its own attempts (see "Mail delivery" below); a failure of one destination never stops the other.
 
 | `crmStatus` | Meaning |
 | --- | --- |
 | `pending` | No attempt yet, or the CRM variables are incomplete (the log shows `crm_not_configured` once per process) |
-| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `crm_attempt_reclaimed` |
+| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `crm_attempt_reclaimed` — unless it was the eighth attempt (see "An eighth attempt left in `sending`" below) |
 | `sent` | The CRM answered HTTP 2xx with `success: true` |
 | `failed` | Any other result; the retry sends it again, up to 8 attempts in all |
 
@@ -109,7 +116,7 @@ The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `c
 curl -X POST https://<site>/api/outbox/retry -H "Authorization: Bearer <CRON_SECRET>"
 ```
 
-The answer is counts only, for example `{"ok":true,"data":{"selected":3,"sent":3,"failed":0,"skipped":0,"deferred":0}}`, and the log writes the same counts as `outbox_retry_finished`. A run takes up to 10 requests, oldest first: `failed`, `pending` older than 5 minutes and `sending` older than 10 minutes, each with fewer than 8 attempts. `skipped` counts requests another run took first or that wait for the CRM variables; `deferred` counts requests left for the next run because the route's time budget ran out. Without the token or with a wrong one the route answers 401, and `GET` answers 405; neither touches the table.
+The answer is counts only, for example `{"ok":true,"data":{"selected":3,"crm":{"sent":1,"failed":0,"skipped":0,"deferred":0},"mail":{"sent":3,"failed":0,"skipped":0,"deferred":0}}}`, and the log writes the same counts as `outbox_retry_finished`. `selected` counts requests; the counts under `crm` and `mail` count attempts. For each destination whose variables are complete, a run takes up to 10 requests due for it, oldest first: `failed`, `pending` older than 5 minutes and `sending` older than 10 minutes, each with fewer than 8 attempts of that destination. A destination with incomplete variables is not selected at all, so requests waiting only for it never fill a run. A request due for both destinations gets the CRM attempt first, then the mail attempt; a destination that already has a request is never sent it again. An attempt starts only while the route's time budget leaves room for it — 25 seconds for the CRM, 55 seconds for mail; `deferred` counts attempts left for the next run. `skipped` counts attempts another run took first. Without the token or with a wrong one the route answers 401, and `GET` answers 405; neither touches the table.
 
 **Read a failure.** `crmLastError` is JSON with the code, the HTTP status and the attempt id; the log record `crm_delivery_failed` carries the same `leadId` and `attemptId`. The CRM's own answer is never stored. The warning `crm_result_discarded` marks a late result of an attempt that another run had already taken back: nothing is stored, and the run counts the request as `skipped`.
 
@@ -127,7 +134,83 @@ The answer is counts only, for example `{"ok":true,"data":{"selected":3,"sent":3
 UPDATE "Lead" SET "crmAttempts" = 0 WHERE "crmStatus" = 'failed' AND "crmAttempts" >= 8;
 ```
 
+**An eighth attempt left in `sending`.** If the process stops during the eighth attempt, the row stays `sending` with 8 attempts: the retry no longer takes it, and the query above does not touch it. A stopped attempt does not show whether the CRM received the lead. Find such rows — older than 10 minutes, so no attempt is still running:
+
+```sql
+SELECT "id", "crmAttemptedAt" FROM "Lead" WHERE "crmStatus" = 'sending' AND "crmAttempts" >= 8 AND "crmAttemptedAt" < now() - interval '10 minutes';
+```
+
+Look for each lead in the CRM. If it is there, mark the row delivered:
+
+```sql
+UPDATE "Lead" SET "crmStatus" = 'sent', "crmLastError" = NULL WHERE "id" = '<id>';
+```
+
+If it is not, fix the cause, return the row to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "crmStatus" = 'failed', "crmAttempts" = 0 WHERE "id" = '<id>';
+```
+
 A repeated attempt after a lost answer can reach the CRM twice; whether the CRM merges such a repeat into the existing lead depends on its own setting for repeated requests and duplicates.
+
+### Mail delivery
+
+Every stored request also goes as an e-mail copy to the one address in `MAIL_TO`, right after the visitor sees the thank-you state, independently of the CRM. The site sends it over SMTP through Nodemailer (`lib/mail/`): a plain-text and an HTML version in Ukrainian with the form fields, the receive time in Kyiv time, the page, the site language and the UTM tags. Each copy carries a `Message-ID` and a `Date` taken from the request and a `Resend-Idempotency-Key` header, `lead-mail/<request id>`, so the mail service delivers a repeated attempt only once within 24 hours. One send is cut off after 45 seconds.
+
+The state is in the `Lead` table: `mailStatus`, `mailAttempts`, `mailAttemptedAt`, `mailLastError`.
+
+| `mailStatus` | Meaning |
+| --- | --- |
+| `pending` | No attempt yet, or the mail variables are incomplete (the log shows `mail_not_configured` once per process, with the name of the first missing variable in `code`) |
+| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `mail_attempt_reclaimed` — unless it was the eighth attempt (see "An eighth attempt left in `sending`" below) |
+| `sent` | The SMTP server accepted the message. Whether it reached the inbox is in the mail service's log |
+| `failed` | Any other result; the retry sends it again, up to 8 attempts in all |
+
+**Read a failure.** `mailLastError` is JSON with the code, the SMTP reply code (or `null` when the server never answered) and the attempt id; the log record `mail_delivery_failed` carries the same `leadId` and `attemptId`. The server's reply text is never stored or logged.
+
+| Code | Cause |
+| --- | --- |
+| `mail_auth_refused` | The server refused the login: check `MAIL_USER` and `MAIL_PASSWORD` |
+| `mail_timeout` | The server did not answer in time, or one send passed 45 seconds |
+| `mail_rejected` | The server answered with a refusal; the reply code is in `status`. Check that `MAIL_FROM` is on a verified domain and that `MAIL_TO` is valid |
+| `mail_unreachable <code>` | No connection, the host was not found, or TLS failed, for example `ECONNREFUSED`: check the host, the port and that the server allows outgoing connections to that port |
+| `mail_failed <code>` | Any other error; the code is the one in the [Nodemailer error reference](https://nodemailer.com/errors) |
+
+**After 8 attempts** a request's mail stays `failed` and the retry no longer takes it. Fix the cause first, then return the requests to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "mailAttempts" = 0 WHERE "mailStatus" = 'failed' AND "mailAttempts" >= 8;
+```
+
+**An eighth attempt left in `sending`.** If the process stops during the eighth attempt, the row's mail stays `sending` with 8 attempts: the retry no longer takes it, and the query above does not touch it. A stopped or cut-off send does not show whether the server accepted the message ([Nodemailer, "An abort does not mean the message was not delivered"](https://nodemailer.com/guides/cancelling-a-send#an-abort-does-not-mean-the-message-was-not-delivered)). Find such rows — older than 10 minutes, so no attempt is still running:
+
+```sql
+SELECT "id", "mailAttemptedAt" FROM "Lead" WHERE "mailStatus" = 'sending' AND "mailAttempts" >= 8 AND "mailAttemptedAt" < now() - interval '10 minutes';
+```
+
+Look for each copy in Resend → Emails, by the request id in the message or the time of the attempt. If it was delivered, mark the row sent:
+
+```sql
+UPDATE "Lead" SET "mailStatus" = 'sent', "mailLastError" = NULL WHERE "id" = '<id>';
+```
+
+If it was not, fix the cause, return the row to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "mailStatus" = 'failed', "mailAttempts" = 0 WHERE "id" = '<id>';
+```
+
+**Connect the mail service.** The copy is sent through Resend from an address on a subdomain of the client's domain:
+
+1. In Resend → Domains, add the sending subdomain with the region, keep the return path `send`, leave click and open tracking and receiving off.
+2. The client's technical support adds the records from the domain's Records tab to DNS, exactly as shown. They sit on the subdomain; the root domain's MX and SPF do not change. Add a `_dmarc` record only if the root domain has none.
+3. When the records are in place, press Verify in Resend; the domain's status must become Verified.
+4. In Resend → API keys, create a key with sending access, one key per environment.
+5. Set the variables: `MAIL_HOST=smtp.resend.com`, `MAIL_PORT=465`, `MAIL_USER=resend`, `MAIL_PASSWORD` the key, `MAIL_FROM` an address on the verified subdomain, `MAIL_TO` the recipient. Restart or redeploy so the server reads them.
+6. Send a test request through the form and check the copy in the recipient's mailbox and in Resend → Emails: the status must be Delivered.
+
+Before the domain is verified, Resend sends only from `onboarding@resend.dev` and only to the address of its own account; this works over SMTP as well.
 
 ### Public analytics verification
 
@@ -223,7 +306,11 @@ DATABASE_URL_UNPOOLED=postgresql://montrealhouse:montrealhouse@localhost:5435/mo
 DB_PORT=5435
 MAIL_HOST=localhost
 MAIL_PORT=1025
+MAIL_FROM=website@notifications.montreal.ua
+MAIL_TO=leads@example.test
 ```
+
+Mailpit needs no login, so `MAIL_USER` and `MAIL_PASSWORD` stay unset locally; it accepts any recipient and delivers nothing further. Send a request through the form: the copy appears at `http://localhost:8025`, and the request's `mailStatus` becomes `sent`. To check a failure, stop the catcher with `docker stop montrealhouse-mailpit`, send a request — `mailStatus` becomes `failed` with `mail_unreachable ECONNREFUSED`, while the CRM delivery is unaffected — then `docker start montrealhouse-mailpit` and run the retry. Mailpit keeps messages in memory: a restart empties it.
 
 Prisma commands: `pnpm db:validate`, `pnpm db:generate` (also runs after every `pnpm install`), `pnpm db:migrate:dev --name <name>`, `pnpm db:migrate:deploy`, `pnpm db:migrate:status`, `pnpm db:seed`. The Prisma CLI reads `.env.local` through `prisma.config.mjs` and uses `DATABASE_URL_UNPOOLED`.
 
@@ -339,7 +426,9 @@ The public document fallback uses the response from the same Next.js process on 
 
 Build the production app and start it with `pnpm start --hostname localhost --port 3000`. Run `pnpm check:redirects http://localhost:3000` against that build, then repeat the command with the live origin during launch. The checker reads `scripts/legacy-sitemap.txt`, the 149-address snapshot from the design team, and checks the 119 entries in the landing redirect scope. It checks the status and Location of each redirect without following it automatically. The canonical pages `/` and `/en` must answer 200 directly. The trailing slash on `/ru/` may be normalized before the redirect to `/`.
 
-The checker prints mismatches and exits with a nonzero status if any address fails. The old individual news addresses are checked when their destinations are available from the news migration.
+It also checks the 633 old news addresses: 211 items under `/news/info/`, `/en/news/info/` and `/ru/news/info/`. The 178 imported items lead to their new page in the same language (Russian to Ukrainian), and the 33 items that were not imported lead to the news block of the landing page; the list lives in `lib/site/legacy-article-redirects-data.js`, and every other address under `/news/info/` falls back to the news block too. After the redirects it opens every page they lead to, which must answer 200.
+
+The checker prints mismatches and exits with a nonzero status if any address fails.
 
 ### Landing page performance before release
 
