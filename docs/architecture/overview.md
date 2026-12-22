@@ -135,14 +135,14 @@ A stored lead goes to two destinations, the CRM and an e-mail copy, each with it
 | `crmStatus` | Meaning | Next |
 | --- | --- | --- |
 | `pending` | Stored; no attempt yet, or the CRM variables are incomplete | The first attempt after the response; otherwise the retry takes it after 5 minutes |
-| `sending` | An attempt is running | `sent` or `failed` within seconds; after 10 minutes the retry takes it again |
+| `sending` | An attempt is running | `sent` or `failed` within seconds; after 10 minutes the retry takes it again, unless it was the eighth attempt — then a person decides (`RUNBOOK.md`, "CRM delivery") |
 | `sent` | HTTP 2xx with `success: true` | Final |
 | `failed` | Any other answer, a redirect, a timeout or no connection; `crmLastError` holds `{ code, status, attemptId }` | The next retry run, up to 8 attempts |
 
 | `mailStatus` | Meaning | Next |
 | --- | --- | --- |
 | `pending` | Stored; no attempt yet, or the mail variables are incomplete | The first attempt after the response; otherwise the retry takes it after 5 minutes |
-| `sending` | An attempt is running | `sent` or `failed` within 45 seconds; after 10 minutes the retry takes it again |
+| `sending` | An attempt is running | `sent` or `failed` within 45 seconds; after 10 minutes the retry takes it again, unless it was the eighth attempt — then a person decides (`RUNBOOK.md`, "Mail delivery") |
 | `sent` | The SMTP server accepted the message | Final |
 | `failed` | A refused login, a refusal, a timeout or the 45-second deadline, no connection; `mailLastError` holds `{ code, status, attemptId }` | The next retry run, up to 8 attempts |
 

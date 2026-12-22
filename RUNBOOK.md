@@ -105,7 +105,7 @@ The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `c
 | `crmStatus` | Meaning |
 | --- | --- |
 | `pending` | No attempt yet, or the CRM variables are incomplete (the log shows `crm_not_configured` once per process) |
-| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `crm_attempt_reclaimed` |
+| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `crm_attempt_reclaimed` — unless it was the eighth attempt (see "An eighth attempt left in `sending`" below) |
 | `sent` | The CRM answered HTTP 2xx with `success: true` |
 | `failed` | Any other result; the retry sends it again, up to 8 attempts in all |
 
@@ -133,6 +133,24 @@ The answer is counts only, for example `{"ok":true,"data":{"selected":3,"crm":{"
 UPDATE "Lead" SET "crmAttempts" = 0 WHERE "crmStatus" = 'failed' AND "crmAttempts" >= 8;
 ```
 
+**An eighth attempt left in `sending`.** If the process stops during the eighth attempt, the row stays `sending` with 8 attempts: the retry no longer takes it, and the query above does not touch it. A stopped attempt does not show whether the CRM received the lead. Find such rows — older than 10 minutes, so no attempt is still running:
+
+```sql
+SELECT "id", "crmAttemptedAt" FROM "Lead" WHERE "crmStatus" = 'sending' AND "crmAttempts" >= 8 AND "crmAttemptedAt" < now() - interval '10 minutes';
+```
+
+Look for each lead in the CRM. If it is there, mark the row delivered:
+
+```sql
+UPDATE "Lead" SET "crmStatus" = 'sent', "crmLastError" = NULL WHERE "id" = '<id>';
+```
+
+If it is not, fix the cause, return the row to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "crmStatus" = 'failed', "crmAttempts" = 0 WHERE "id" = '<id>';
+```
+
 A repeated attempt after a lost answer can reach the CRM twice; whether the CRM merges such a repeat into the existing lead depends on its own setting for repeated requests and duplicates.
 
 ### Mail delivery
@@ -144,7 +162,7 @@ The state is in the `Lead` table: `mailStatus`, `mailAttempts`, `mailAttemptedAt
 | `mailStatus` | Meaning |
 | --- | --- |
 | `pending` | No attempt yet, or the mail variables are incomplete (the log shows `mail_not_configured` once per process, with the name of the first missing variable in `code`) |
-| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `mail_attempt_reclaimed` |
+| `sending` | An attempt is running; a row stuck here for 10 minutes is taken again by the retry, with the warning `mail_attempt_reclaimed` — unless it was the eighth attempt (see "An eighth attempt left in `sending`" below) |
 | `sent` | The SMTP server accepted the message. Whether it reached the inbox is in the mail service's log |
 | `failed` | Any other result; the retry sends it again, up to 8 attempts in all |
 
@@ -162,6 +180,24 @@ The state is in the `Lead` table: `mailStatus`, `mailAttempts`, `mailAttemptedAt
 
 ```sql
 UPDATE "Lead" SET "mailAttempts" = 0 WHERE "mailStatus" = 'failed' AND "mailAttempts" >= 8;
+```
+
+**An eighth attempt left in `sending`.** If the process stops during the eighth attempt, the row's mail stays `sending` with 8 attempts: the retry no longer takes it, and the query above does not touch it. A stopped or cut-off send does not show whether the server accepted the message ([Nodemailer, "An abort does not mean the message was not delivered"](https://nodemailer.com/guides/cancelling-a-send#an-abort-does-not-mean-the-message-was-not-delivered)). Find such rows — older than 10 minutes, so no attempt is still running:
+
+```sql
+SELECT "id", "mailAttemptedAt" FROM "Lead" WHERE "mailStatus" = 'sending' AND "mailAttempts" >= 8 AND "mailAttemptedAt" < now() - interval '10 minutes';
+```
+
+Look for each copy in Resend → Emails, by the request id in the message or the time of the attempt. If it was delivered, mark the row sent:
+
+```sql
+UPDATE "Lead" SET "mailStatus" = 'sent', "mailLastError" = NULL WHERE "id" = '<id>';
+```
+
+If it was not, fix the cause, return the row to the queue and run the retry:
+
+```sql
+UPDATE "Lead" SET "mailStatus" = 'failed', "mailAttempts" = 0 WHERE "id" = '<id>';
 ```
 
 **Connect the mail service.** The copy is sent through Resend from an address on a subdomain of the client's domain:
