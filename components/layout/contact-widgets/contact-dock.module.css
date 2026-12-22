@@ -21,11 +21,11 @@
 }
 
 .away,
-:global(body:has(dialog[open])) :is(.dock, .callback),
+:global(body:has(dialog[open])) :is(.dock, .callback, .backToTop),
 :global(body:has(#bingc-passive:not(.bingc-passive-closed)))
-  :is(.dock, .callback),
+  :is(.dock, .callback, .backToTop),
 :global(body:has(#bingc-active:not(.bingc-active-closed)))
-  :is(.dock, .callback) {
+  :is(.dock, .callback, .backToTop) {
   visibility: hidden;
   opacity: 0;
 }
@@ -73,5 +73,24 @@
 
   .trigger:is(:hover, :focus-visible):not([aria-expanded='true']) .caption {
     clip-path: inset(0);
+  }
+}
+
+.backToTop {
+  background:
+    linear-gradient(var(--color-brown), var(--color-brown)) padding-box,
+    conic-gradient(
+        var(--color-copper) calc(var(--scroll-progress, 0) * 100%),
+        color-mix(in srgb, var(--color-brown) 65%, var(--color-blush)) 0
+      )
+      border-box;
+}
+
+@media (width < 72rem) {
+  .backToTop {
+    inset-block-end: calc(
+      var(--spacing-layout-52) + var(--spacing-layout-12) +
+        env(safe-area-inset-bottom, 0px)
+    );
   }
 }

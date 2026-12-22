@@ -8,6 +8,7 @@ import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { cn } from '@/lib/cn';
 
+import { BackToTop } from './back-to-top';
 import { messengerFallback } from './messenger-fallback-data';
 import { MessengerPanel } from './messenger-panel';
 import { useBinotelCallback } from './use-binotel-callback';
@@ -95,6 +96,7 @@ function ContactDock({
 
   return (
     <>
+      <BackToTop label={translate('backToTop')} isPanelOpen={hasPanel} />
       <section
         ref={setDock}
         aria-label={translate('quickContact')}
