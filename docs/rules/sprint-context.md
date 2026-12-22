@@ -8,11 +8,11 @@ The current state only. This file is read at the start of every agent session (`
 - **"Waiting on the client": one row per open item;** the row is deleted when the item is answered.
 - **"Known facts easy to forget": at most ten, one line each.** A fact that stays true for good moves to `RUNBOOK.md` ("Common issues") or into the rule it belongs to, and leaves this list.
 
-## Current handoff — 20 December 2026
+## Current handoff — 22 December 2026
 
-- **State:** #1–#5, #7, #13, #15–#22, #24–#27, #29, #31, #33, #35, #37 and #56 are merged into `dev`; #28 and #30 too, open for the client's checks. #23: its CRM delivery already reached `dev`; the retry route, the form changes and these docs are on `23-feat-deliver-leads-to-crm`. Next: review of all its commits, then the pull request.
-- **Plan:** work runs until 25 December. Lesia: #23, then #39. Viktor: the client's checks of #28 and #30, #32.
-- **Decided on 20 December:** the CRM `lang` is `gPlusLocale`, shared with the messenger widget; «Надіслати ще одну заявку» returns an empty form; required fields carry an asterisk; buttons show the pointer cursor. A work branch is created from an up-to-date local `dev`, never from `origin/dev`.
+- **State:** #23 and #34 are merged; `dev` is released to `main` as v0.1.1. Open: #28 and #30 (the client's checks), #32, #36, #39, #40, #41, #60. #60 (the e-mail copy) is on `60-feat-deliver-leads-by-mail`, plan approved; next: the shared attempt logic as a refactoring commit.
+- **Plan:** work runs until 25 December. Lesia: #60, then #39. Viktor: the client's checks of #28 and #30, #32.
+- **Decided on 22 December:** the e-mail copy goes over SMTP (port 465) through Resend from `website@notifications.montreal.ua`; the recipient comes from the environment. Lesia holds the Resend account until the hand-over. The live site will run on the client's own server; the hosting records and the retry schedule are a separate task.
 - **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); #39; the #17 checks — autofill and the trap field, a screen reader on the form errors, an unreachable database; the pg warning «client.query() when the client is already executing a query», source not found; the landing on the Vercel test environment with Neon `dev` data is not checked yet (#37); «Deploy to Vercel» fails on `dev`. `dev` has no branch protection; local branches are deleted by hand.
 - **Blocked:** the integrations and the launch tasks wait for the client.
 - **Before production:** the development Cloudinary account is in fixed folder mode, so uploads are signed with `folder`; check the client's account before connecting it.
@@ -37,7 +37,7 @@ Drop a row when it is answered.
 | Visual materials, rights and web licences of the brand fonts | The design, every UI task |
 | The news items to migrate; confirmation of the locale scheme, of the redirect of old `/ru/*` addresses to the Ukrainian pages and of the news slug map (decision E1) | The redirects issue and the migration |
 | The two CRM lead-source codes (form ids), the building id, and one checked delivery with the client's developer | Switching on the CRM delivery (F1), #40 |
-| The mail server settings for the e-mail copy | The e-mail delivery, #60 |
+| DNS records for `notifications.montreal.ua` and consent to the sender | Sending the e-mail copy from the live site, #60 |
 | The Binotel and analytics checks on the test domain | #28, #30 |
 | Design approval of the home page | The home page, the remaining pages |
 
