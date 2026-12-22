@@ -1,12 +1,31 @@
+.dock,
+.callback {
+  --get-call-offset: 100px;
+  --get-call-tab-height: 5.5rem;
+}
+
+.callback {
+  inset-block-end: var(--get-call-offset);
+  --dock-border: color-mix(in srgb, var(--color-blush) 38%, transparent);
+}
+
+@media (width <= 969px) {
+  .callback {
+    --get-call-offset: var(--spacing-layout-80);
+  }
+}
+
 .dock {
   padding-block-end: env(safe-area-inset-bottom, 0px);
   transition: opacity var(--transition-duration-control) var(--ease-smooth);
 }
 
 .away,
-:global(body:has(dialog[open])) .dock,
-:global(body:has(#bingc-passive:not(.bingc-passive-closed))) .dock,
-:global(body:has(#bingc-active:not(.bingc-active-closed))) .dock {
+:global(body:has(dialog[open])) :is(.dock, .callback),
+:global(body:has(#bingc-passive:not(.bingc-passive-closed)))
+  :is(.dock, .callback),
+:global(body:has(#bingc-active:not(.bingc-active-closed)))
+  :is(.dock, .callback) {
   visibility: hidden;
   opacity: 0;
 }
@@ -21,6 +40,13 @@
 @media (width >= 72rem) {
   .dock {
     padding-block-end: 0;
+  }
+
+  :global(body:has([data-binotel-launcher-ready])) .dock {
+    inset-block-end: calc(
+      var(--get-call-offset) + var(--get-call-tab-height) +
+        var(--spacing-layout-8)
+    );
   }
 
   .trigger {

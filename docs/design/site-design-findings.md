@@ -317,3 +317,7 @@ The V3 callback mock-up on design commit `2922858d37630e851dec4179a207a6c5f590c7
 ### Messenger links when G+ is unavailable
 
 The V3 dock on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` labels its links Facebook, Telegram and Viber. Keep those links available until G+ provides usable channels. Label the Facebook link the same way when G+ returns it as Facebook Messenger. While a panel is open, keep its links stable so a late G+ response cannot move keyboard focus.
+
+### Get Call placement from the original site
+
+The [original site](https://montreal.ua/) places Get Call at the right edge, 100 px above the bottom and 80 px at widths up to 969 px. MontrealHouse keeps its copper button, phone icon, and form palette at that position, independent of the messenger panel. The native Get Call script controls the bottom form and suppresses its automatic display at widths up to 979 px. Binotel applies its own page-count delays on full document loads. In-app navigation keeps the existing widget session.
