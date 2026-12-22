@@ -11,7 +11,7 @@ import styles from './contact-dock.module.css';
 const SHOW_AFTER = 600;
 
 function BackToTop({ label, isPanelOpen }) {
-  const button = useRef(null);
+  const buttonRef = useRef(null);
   const [isPastThreshold, setIsPastThreshold] = useState(false);
 
   useEffect(() => {
@@ -26,7 +26,10 @@ function BackToTop({ label, isPanelOpen }) {
       const progress =
         scrollRange > 0 ? Math.min(1, scrollTop / scrollRange) : 0;
 
-      button.current?.style.setProperty('--scroll-progress', String(progress));
+      buttonRef.current?.style.setProperty(
+        '--scroll-progress',
+        String(progress)
+      );
       setIsPastThreshold(scrollTop > SHOW_AFTER);
     }
 
@@ -48,25 +51,27 @@ function BackToTop({ label, isPanelOpen }) {
     };
   }, []);
 
-  function scrollToTop() {
-    document.getElementById('main')?.focus({ preventScroll: true });
+  function handleScrollToTop() {
+    document.querySelector('#main')?.focus({ preventScroll: true });
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
   }
 
+  const isHidden = !isPastThreshold || isPanelOpen;
+
   return (
     <button
-      ref={button}
+      ref={buttonRef}
       type="button"
       aria-label={label}
-      hidden={!isPastThreshold || isPanelOpen}
+      hidden={isHidden}
       className={cn(
         styles.backToTop,
         'fixed inset-s-layout-12 z-40 grid size-layout-44 cursor-pointer place-items-center border-2 border-transparent text-blush focus-visible:-outline-offset-5 focus-visible:outline-blush min-[72rem]:inset-s-auto min-[72rem]:inset-e-layout-12 min-[72rem]:inset-be-layout-24'
       )}
-      onClick={scrollToTop}
+      onClick={handleScrollToTop}
     >
       <Icon name={IconName.ARROW} className="-rotate-45" />
     </button>

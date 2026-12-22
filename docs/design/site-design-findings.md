@@ -321,3 +321,10 @@ The V3 dock on design commit `2922858d37630e851dec4179a207a6c5f590c7cc` labels i
 ### Get Call placement from the original site
 
 The [original site](https://montreal.ua/) places Get Call at the right edge, 100 px above the bottom and 80 px at widths up to 969 px. MontrealHouse keeps its copper button, phone icon, and form palette at that position, independent of the messenger panel. The native Get Call script controls the bottom form and suppresses its automatic display at widths up to 979 px. Binotel applies its own page-count delays on full document loads. In-app navigation keeps the existing widget session.
+
+
+### Get Call bottom bar and back-to-top button — 22 December 2026
+
+Compared the [original public site](https://montreal.ua/) with the new site in Chrome. The original after-hours bar uses a transparent, 28 px day picker inline with the prompt. The new bar had a 50 px copper block because the arrow occupied its own line. Restore the inline layout and reserve the bar's 124 px height while it is open so the footer stays reachable. Keep the MontrealHouse palette.
+
+The original back-to-top button is round and teal, shows scroll progress, and becomes visible above 600 px. The approved MontrealHouse button is a 44 px brown square with the light arrow and copper progress border. It sits below Get Call on wide screens and above the left end of the messenger bar on narrow screens, where the right-side gap is smaller than the button. The button hides while a contact panel is open. Keyboard activation moves focus to the main content, and reduced motion scrolls immediately.
