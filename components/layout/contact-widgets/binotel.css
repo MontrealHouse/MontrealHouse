@@ -73,6 +73,26 @@
     color: var(--color-on-primary) !important;
   }
 
+  /* The bottom bar embeds the day picker in the sentence beside the time controls. */
+  #bingc-active .bingc-offline-form .bingc-active-date-selection-select-day {
+    background: transparent !important;
+  }
+
+  #bingc-active .bingc-offline-form .bingc-active-date-selection-selected-day {
+    color: var(--color-blush) !important;
+    opacity: 1 !important;
+  }
+
+  #bingc-active
+    .bingc-active-date-selection-select-day:hover
+    .bingc-active-date-selection-selected-day {
+    text-decoration: underline;
+  }
+
+  #bingc-active .bingc-active-date-selection-select-day svg {
+    display: inline-block !important;
+  }
+
   :is(#bingc-passive, #bingc-active) [class*='date-selection-select'] ul {
     background: var(--color-blush) !important;
   }
