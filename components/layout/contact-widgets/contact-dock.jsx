@@ -140,7 +140,8 @@ function ContactDock({
             styles.callback,
             styles.trigger,
             triggerClasses,
-            'fixed inset-e-0 z-40 bg-primary px-layout-16 text-on-primary min-[72rem]:w-[var(--page-padding)] min-[72rem]:px-0'
+            'fixed inset-e-0 z-40 bg-primary px-layout-16 text-on-primary min-[72rem]:w-[var(--page-padding)] min-[72rem]:px-0',
+            hasPanel && 'max-[72rem]:invisible'
           )}
           onClick={() => {
             setPanel(null);
