@@ -1003,5 +1003,24 @@
         "noChanges": "Немає змін для збереження."
       }
     }
+  },
+  "LeadMail": {
+    "senderName": "Сайт Montreal House",
+    "subject": "Сайт Montreal House — {interest} — {name}",
+    "title": "Заявка на дзвінок: {interest}",
+    "system": {
+      "lead": "ID заявки",
+      "receivedAt": "Отримано",
+      "receivedAtValue": "{time} (Київ)",
+      "language": "Мова сайту"
+    },
+    "tracking": {
+      "utm_source": "Джерело кампанії",
+      "utm_medium": "Канал",
+      "utm_campaign": "Кампанія",
+      "utm_content": "Оголошення",
+      "utm_term": "Ключове слово"
+    },
+    "footer": "Надіслано з сайту Montreal House"
   }
 }

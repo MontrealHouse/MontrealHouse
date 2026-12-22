@@ -497,5 +497,24 @@
       "consentRequired": "confirm your consent",
       "optionInvalid": "choose an option from the list"
     }
+  },
+  "LeadMail": {
+    "senderName": "Montreal House website",
+    "subject": "Montreal House website — {interest} — {name}",
+    "title": "Callback request: {interest}",
+    "system": {
+      "lead": "Request ID",
+      "receivedAt": "Received",
+      "receivedAtValue": "{time} (Kyiv)",
+      "language": "Site language"
+    },
+    "tracking": {
+      "utm_source": "Campaign source",
+      "utm_medium": "Channel",
+      "utm_campaign": "Campaign",
+      "utm_content": "Ad",
+      "utm_term": "Keyword"
+    },
+    "footer": "Sent from the Montreal House website"
   }
 }
