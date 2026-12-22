@@ -124,12 +124,13 @@ The page address and the five UTM tags come from one source as a set, never mixe
 
 A malformed request — arguments that are not a form, or a broken Conform service field — is refused as invalid by the form wrapper `lib/server/with-form-action.js`, and only the event and the code reach the log.
 
-### CRM delivery
+### Lead delivery
 
-The CRM lead goes out through two layers (decision F1):
+A stored lead goes to two destinations, the CRM and an e-mail copy, each with its own status, attempts and error on the row; a failure of one never stops the other (decision F1). Each destination goes out through two layers:
 
 - **`lib/crm/`** is the only module that knows the G+ API: `config.js` reads the six CRM variables and treats the destination as not configured until all are set; `lead-payload.js` builds the form-encoded parameters (the first name with the surname, the phone, the form id of the chosen interest, the G+ language code from the locale registry, a Ukrainian note with the call time, the purpose, the interest and the page address, and the UTM tags the row has); `create-lead.js` sends one `POST` with a 15-second timeout and no redirects, and reads only the `success` flag of the answer. An ESLint zone allows only `lib/outbox/deliver-to-crm.js` to import it.
-- **`lib/outbox/`** owns the row: `deliver-to-crm.js` takes it with a conditional update (`pending`, `failed`, or `sending` older than 10 minutes, at the attempt count it read) to `sending`, adds one attempt, calls the adapter and writes the result only for its own attempt; `send-submission.js` is the entry point the form and the retry share; `retry-submissions.js` serves the retry route.
+- **`lib/mail/`** is the only module that knows Nodemailer (a library zone enforced by ESLint): `config.js` reads the six `MAIL_*` variables and returns either the settings or the name of the first missing one; `lead-message.js` builds the Ukrainian plain-text and HTML copy (the form fields, the receive time in Kyiv time, the page, the site language and the UTM tags, every value HTML-escaped) with a `Message-ID` and a `Date` taken from the lead and a `Resend-Idempotency-Key` header; `send-mail.js` keeps one transport per process — implicit TLS on port 465, TLS required for any host other than a local one, short connection, greeting, DNS and socket timeouts and a 45-second deadline for one send — and turns a failure into our own code with the SMTP reply code, never the server's text.
+- **`lib/outbox/`** owns the row. `delivery-attempt.js` holds what both destinations share: the lead fields they read, the conditional update that takes a row (`pending`, `failed`, or `sending` older than 10 minutes, at the attempt count it read) to `sending` and adds one attempt, the write of the result only for its own attempt, and the filter of rows due for a retry — each parameterised by the destination's columns. `deliver-to-crm.js` and `deliver-by-mail.js` each describe one destination (its columns, its time reserve, whether its variables are complete, its delivery); `send-submission.js` lists the destinations, runs the first attempt of both in parallel after the response and isolates a crash of one; `retry-submissions.js` serves the retry route.
 
 | `crmStatus` | Meaning | Next |
 | --- | --- | --- |
@@ -138,7 +139,14 @@ The CRM lead goes out through two layers (decision F1):
 | `sent` | HTTP 2xx with `success: true` | Final |
 | `failed` | Any other answer, a redirect, a timeout or no connection; `crmLastError` holds `{ code, status, attemptId }` | The next retry run, up to 8 attempts |
 
-The retry is `POST /api/outbox/retry`, guarded by `CRON_SECRET` as a bearer token (`lib/server/cron-request.js`); `GET` answers 405. A run takes up to 10 rows with fewer than 8 attempts, oldest first, starts an attempt only while its time budget under the route's `maxDuration` allows, and answers with counts only: `selected`, `sent`, `failed`, `skipped`, `deferred`. Two runs at once never send one row twice. The mail fields stay `pending`: the e-mail copy is a separate task.
+| `mailStatus` | Meaning | Next |
+| --- | --- | --- |
+| `pending` | Stored; no attempt yet, or the mail variables are incomplete | The first attempt after the response; otherwise the retry takes it after 5 minutes |
+| `sending` | An attempt is running | `sent` or `failed` within 45 seconds; after 10 minutes the retry takes it again |
+| `sent` | The SMTP server accepted the message | Final |
+| `failed` | A refused login, a refusal, a timeout or the 45-second deadline, no connection; `mailLastError` holds `{ code, status, attemptId }` | The next retry run, up to 8 attempts |
+
+The retry is `POST /api/outbox/retry`, guarded by `CRON_SECRET` as a bearer token (`lib/server/cron-request.js`); `GET` answers 405. A run selects rows separately for each destination whose variables are complete — up to 10 rows due for that destination, with fewer than 8 of its attempts, oldest first — so a destination without settings never fills a run. It merges them by `createdAt`, sends each row only to the destinations due for it (the CRM first, then mail), starts an attempt only while its time budget under the route's `maxDuration` leaves the destination's reserve, and answers with counts only: `selected` and, per destination, `sent`, `failed`, `skipped`, `deferred`. Two runs at once never send one row twice to one destination.
 
 ## Media
 
