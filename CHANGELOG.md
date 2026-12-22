@@ -4,6 +4,22 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Added
+
+- Publish 178 imported news articles in Ukrainian and English and redirect all 633 legacy news URLs.
+- Send a copy of stored callback requests through configured SMTP, with delivery status and retries independent of the CRM.
+
+### Fixed
+
+- Show offer covers without cropping their text.
+- Place the branded GetCall button at the original right-edge offsets and keep it clear of the messenger panel.
+
+### Deployment notes
+
+- This release adds no schema migrations. Enable email delivery with the SMTP settings in the runbook.
+
 ## [0.1.1]
 
 ### Fixed
