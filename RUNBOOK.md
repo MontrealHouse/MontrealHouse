@@ -85,7 +85,8 @@ Copy the public `src` URL from each Binotel snippet into its matching variable. 
 
 1. In a fresh browser session, open `/` and `/en`. Use the Network panel to check that both Binotel scripts load without blocking the main content. Check the console for errors. With both variables unset, check that neither script is requested.
 2. Compare plain `/` with `/?utm_source=test` in separate fresh browser sessions. Compare the displayed number and the `tel:` target in the header, mobile menu, contacts and footer. If the test domain is unsupported, record that and repeat the check on the live domain during launch.
-3. After scrolling past the hero, open Get Call from the contact dock. Check that the provider form uses the site palette and that the original floating button is hidden. Close the form without submitting a request. Coordinate live callback checks with the client.
+3. Open Get Call from the copper button at the right edge. Verify the button is visible on the first screen and the provider form uses the site palette. Close the form without submitting a request.
+4. In the Binotel account, verify the 30-second callback offer, the 60-second first display, the 240-second repeat delay, and the 40- and 15-second page delays. Set one repeat per session, three connection attempts, and no more automatic impressions after a callback request. Leave the provider button enabled so the site button can open the same form. Verify the timing in a fresh browser session during business hours. Coordinate any live callback check with the client.
 
 ### G+ messenger verification
 

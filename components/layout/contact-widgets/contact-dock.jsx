@@ -17,7 +17,7 @@ import { useMessengerChannels } from './use-messenger-channels';
 import styles from './contact-dock.module.css';
 
 const triggerClasses =
-  'relative isolate flex h-layout-52 cursor-pointer items-center justify-center gap-layout-10 focus-visible:-outline-offset-4 focus-visible:outline-current min-[72rem]:h-[5.5rem]';
+  'isolate flex h-layout-52 cursor-pointer items-center justify-center gap-layout-10 focus-visible:-outline-offset-4 focus-visible:outline-current min-[72rem]:h-(--get-call-tab-height)';
 
 function ContactDock({
   endpoint,
@@ -94,59 +94,65 @@ function ContactDock({
   const messengerLabel = translate('messengers');
 
   return (
-    <section
-      ref={setDock}
-      aria-label={translate('quickContact')}
-      data-site-contact-dock=""
-      data-binotel-launcher-ready={isReady ? '' : undefined}
-      className={cn(
-        styles.dock,
-        'fixed inset-x-0 inset-be-0 z-40 bg-brown min-[72rem]:inset-s-auto min-[72rem]:inset-be-layout-72 min-[72rem]:w-[var(--page-padding)]',
-        isAway && styles.away
-      )}
-    >
-      <div className="grid auto-cols-fr grid-flow-col min-[72rem]:grid-flow-row min-[72rem]:auto-rows-fr min-[72rem]:gap-px">
+    <>
+      <section
+        ref={setDock}
+        aria-label={translate('quickContact')}
+        data-site-contact-dock=""
+        className={cn(
+          styles.dock,
+          'fixed inset-x-0 inset-be-0 z-40 bg-brown min-[72rem]:inset-s-auto min-[72rem]:inset-be-layout-72 min-[72rem]:w-[var(--page-padding)]',
+          isAway && styles.away
+        )}
+      >
         <button
           ref={messengerTrigger}
           type="button"
           aria-expanded={hasPanel}
           aria-controls={panelId}
-          className={cn(styles.trigger, triggerClasses, 'bg-brown text-blush')}
+          className={cn(
+            styles.trigger,
+            triggerClasses,
+            'relative w-full bg-brown text-blush'
+          )}
           onClick={() => setPanel(hasPanel ? null : { pathname, channels })}
         >
           <Icon name={IconName.CHAT} />
           <span className={styles.caption}>{messengerLabel}</span>
         </button>
-        {isReady && (
-          <button
-            ref={callbackTrigger}
-            type="button"
-            aria-haspopup="dialog"
-            className={cn(
-              styles.trigger,
-              triggerClasses,
-              'bg-primary text-on-primary'
-            )}
-            onClick={() => {
-              setPanel(null);
-              openCallback();
-            }}
-          >
-            <Icon name={IconName.PHONE} />
-            <span className={styles.caption}>{callbackLabel}</span>
-          </button>
-        )}
-      </div>
-      <MessengerPanel
-        id={panelId}
-        isOpen={hasPanel}
-        channels={hasPanel ? panel.channels : channels}
-        firstChannel={firstChannel}
-        label={messengerLabel}
-        closeLabel={closeLabel}
-        onClose={handleClose}
-      />
-    </section>
+        <MessengerPanel
+          id={panelId}
+          isOpen={hasPanel}
+          channels={hasPanel ? panel.channels : channels}
+          firstChannel={firstChannel}
+          label={messengerLabel}
+          closeLabel={closeLabel}
+          onClose={handleClose}
+        />
+      </section>
+      {isReady && (
+        <button
+          ref={callbackTrigger}
+          type="button"
+          aria-haspopup="dialog"
+          data-binotel-launcher-ready=""
+          className={cn(
+            styles.callback,
+            styles.trigger,
+            triggerClasses,
+            'fixed inset-e-0 z-40 bg-primary px-layout-16 text-on-primary min-[72rem]:w-[var(--page-padding)] min-[72rem]:px-0',
+            hasPanel && 'max-[72rem]:invisible'
+          )}
+          onClick={() => {
+            setPanel(null);
+            openCallback();
+          }}
+        >
+          <Icon name={IconName.PHONE} />
+          <span className={styles.caption}>{callbackLabel}</span>
+        </button>
+      )}
+    </>
   );
 }
 
