@@ -382,3 +382,10 @@ body:has([data-public-status-screen]) [data-public-site-chrome] {
     );
   }
 }
+
+/* Reserve the fixed Get Call bar's desktop height so the footer remains reachable. */
+@media (width >= 980px) {
+  body:has(#bingc-active:not(.bingc-active-closed)) {
+    padding-block-end: 124px;
+  }
+}

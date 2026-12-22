@@ -1,11 +1,10 @@
-# v0.1.2 — MontrealHouse
+# v0.1.3 — MontrealHouse
 
-This release brings in the full development branch since v0.1.1. It includes 178 imported news articles, redirects for all 633 legacy news URLs, SMTP copies of callback requests, and the branded GetCall button at the original site's right-edge offsets.
+This hotfix aligns the automatic GetCall bar and adds a back-to-top button on the Ukrainian and English public pages.
 
-The Ukrainian and English versions of imported articles remain available. Russian legacy links to imported articles lead to their Ukrainian version. Legacy links for the 33 articles outside the import lead to the news block. Offer covers display in full.
+- The day picker stays inline with the prompt in the after-hours GetCall bar. Visitors can scroll to the footer links while the bar is open.
+- The back-to-top button appears after 600 pixels of scrolling and shows scroll progress. It supports keyboard activation and reduced motion, and hides while a contact panel is open.
 
-Callback requests are stored before delivery. Email and CRM delivery run independently and have separate retry state. Configure SMTP as described in the [runbook](RUNBOOK.md) and verify delivery in the intended environment. See the runbook for GetCall timing and launch checks.
+This release adds no Prisma migrations or environment variables.
 
-This release adds no schema migrations.
-
-[Changelog](CHANGELOG.md)
+[Changelog](CHANGELOG.md) · [Compare v0.1.2…v0.1.3](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.2...v0.1.3)
