@@ -4,6 +4,20 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Added
+
+- Show a localized back-to-top button above 600 pixels of scrolling, with keyboard support and a scroll progress indicator.
+
+### Fixed
+
+- Keep the day picker inline in the automatic GetCall bar and leave the footer reachable while the bar is open.
+
+### Deployment notes
+
+- This release adds no schema migrations or environment variables.
+
 ## [0.1.2]
 
 ### Added
