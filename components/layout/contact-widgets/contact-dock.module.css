@@ -9,12 +9,6 @@
   --dock-border: color-mix(in srgb, var(--color-blush) 38%, transparent);
 }
 
-@media (width <= 969px) {
-  .callback {
-    --get-call-offset: var(--spacing-layout-80);
-  }
-}
-
 .dock {
   padding-block-end: env(safe-area-inset-bottom, 0px);
   transition: opacity var(--transition-duration-control) var(--ease-smooth);
@@ -87,10 +81,8 @@
 }
 
 @media (width < 72rem) {
+  .callback,
   .backToTop {
-    inset-block-end: calc(
-      var(--spacing-layout-52) + var(--spacing-layout-12) +
-        env(safe-area-inset-bottom, 0px)
-    );
+    inset-block-end: var(--mobile-contact-control-inset);
   }
 }

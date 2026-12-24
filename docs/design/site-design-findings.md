@@ -328,3 +328,10 @@ The [original site](https://montreal.ua/) places Get Call at the right edge, 100
 Compared the [original public site](https://montreal.ua/) with the new site in Chrome. The original after-hours bar uses a transparent, 28 px day picker inline with the prompt. The new bar had a 50 px copper block because the arrow occupied its own line. Restore the inline layout and reserve the bar's 124 px height while it is open so the footer stays reachable. Keep the MontrealHouse palette.
 
 The original back-to-top button is round and teal, shows scroll progress, and becomes visible above 600 px. The approved MontrealHouse button is a 44 px brown square with the light arrow and copper progress border. It sits below Get Call on wide screens and above the left end of the messenger bar on narrow screens, where the right-side gap is smaller than the button. The button hides while a contact panel is open. Keyboard activation moves focus to the main content, and reduced motion scrolls immediately.
+
+
+### Mobile parking and contact controls — 24 December 2026
+
+Compared the [V3 parking section](https://montreal-kohl.vercel.app/v3/index.html#parking) and production v0.1.3 with the supplied iPhone screenshots. V3 has no parking pause control. In WebKit, the production parking track expanded the 390 px viewport to 406 px and the 768 px viewport to 824 px. At 430 px the closing paragraph extended 8 px into the following section. Constrain the parking media to the grid track and retain the section spacing. On the narrow layout, show the static 3D scene without Pause/Resume.
+
+The production callback button and back-to-top control used different bottom offsets. On the narrow layout, place the 44 px controls on the same row above the messenger bar with a shared safe-area inset. Reserve room below the content so visitors can reach the last footer links and text.
