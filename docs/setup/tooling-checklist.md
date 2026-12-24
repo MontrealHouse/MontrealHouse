@@ -21,7 +21,7 @@ The root-level configuration that enforces the rules in `docs/rules/`: what each
 | `.github/workflows/ci.yml` | On pull requests and pushes to `dev` and `main`: install with the frozen lockfile, lint, format check, knip, migrations against a PostgreSQL service, build; `concurrency` cancels superseded runs | The build gets `DATABASE_URL`, `DATABASE_URL_UNPOOLED` and `CLOUDINARY_CLOUD_NAME` for the CI database and build |
 | `.github/workflows/commit-messages.yml` | commitlint over every commit of a pull request (`commitlint --from … --to …`) and over its title (`COMMITLINT_PR_TITLE=true`) | As described |
 | `.github/workflows/close-issues-on-dev-merge.yml` | Closes the issues named by `Closes #n` in a pull request merged into `dev` (GitHub only closes them on merge into the default branch) | Needed while `dev` is not the default branch |
-| `.github/workflows/deploy-vercel.yml` | Deploys `dev` to Vercel after CI passes, only if the branch head has not moved | `dev` is the Vercel project's Production Branch, deployed with `vercel deploy --prod` (decision H1); Vercel's own Git deployments are off, so only CI deploys. `main` deploys to the launch hosting (open question O4) |
+| `.github/workflows/deploy-vercel.yml` | Deploys `dev` and `main` to Vercel after CI passes, only if the branch head has not moved | `dev` to the Preview environment, `main` to Production, with `vercel deploy --environment` (decision H1); Vercel's own Git deployments are off, so only CI deploys |
 | `prisma.config.mjs`, `prisma/schema.prisma`, `docker-compose.db.yml` | Prisma 7 configuration reading `.env.local`; the local PostgreSQL and Mailpit for development | Forms are tested locally without the live CRM or real mail (decision F1) |
 | `.env.example` | Variable names only | The names the stack reads: the database, Cloudinary, `CRON_SECRET`, `SITE_URL`, `LOG_LEVEL`, the CRM (set only in the launch production environment, decision F1) and `MAIL_*`; a new variable is added here in the same change |
 | `instrumentation.js`, `proxy.js` | Next.js 16 entry points (the proxy replaces `middleware.js`) | The proxy routes locales and checks the admin session cookie |
@@ -52,7 +52,7 @@ Rule: the current stable release of each package, checked against the npm regist
 | `@commitlint/cli`, `@commitlint/config-conventional` | 21.3.0 | Current; Node `>=22.12` |
 | Cloudinary SDK | 2.11.0 | Current; Cloudinary is the file store on every hosting (decision K1) |
 | `@conform-to/react`, `@conform-to/zod` | 1.21.3 | Current (31 October 2026); peers React `>=18`, zod `^4` (decision F2) |
-| Nodemailer | 10.6.3 | Current, if the e-mail copy goes over SMTP; the transport (the hosting's SMTP, or an e-mail API from Vercel) is decided with the hosting (O4) |
+| Nodemailer | 10.6.3 | Current; the e-mail copy goes over SMTP through the transactional mail service (decision F1) |
 
 Checked on 4 December 2026: `npm view <package> version engines peerDependencies`, <https://nodejs.org/dist/index.json> and the Node.js release schedule, Vercel "Supported Node.js versions", ESLint "Migrate to v10.0.0", the pnpm 12.0.0 release notes.
 
