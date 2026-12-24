@@ -12,7 +12,8 @@ import { PARKING_PHOTO } from './parking-data';
 
 import styles from './parking.module.css';
 
-const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
+const MOTION_QUERY =
+  '(min-width: 64rem) and (prefers-reduced-motion: no-preference)';
 
 function ParkingModel({ children, labels }) {
   const containerRef = useRef(null);
@@ -204,7 +205,7 @@ function ParkingModel({ children, labels }) {
         <Button
           size={ButtonSize.SMALL}
           variant={ButtonVariant.OUTLINE}
-          className="absolute inset-s-layout-12 inset-be-layout-12 bg-grey motion-reduce:hidden lg:inset-s-auto lg:inset-e-layout-24 lg:inset-be-layout-24"
+          className="absolute inset-e-layout-24 inset-be-layout-24 bg-grey motion-reduce:hidden max-lg:hidden"
           onClick={handleToggleMotion}
         >
           {isPaused ? labels.resume : labels.pause}
