@@ -488,6 +488,7 @@
     "notFound": "Page not found",
     "RATE_LIMITED": "Too many attempts. Please try again in {attemptWindowMinutes} minutes.",
     "INTERNAL_SERVER_ERROR": "Something went wrong. Please try again.",
+    "UPSTREAM_FAILED": "An external service did not respond. Try again later.",
     "fields": {
       "firstNameRequired": "required",
       "firstNameTooLong": "no more than {nameMax} characters",

@@ -73,11 +73,12 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `MAIL_PASSWORD` | For the e-mail copy, except a local host | The SMTP password. With Resend, an API key of the account. Server only; it is never logged and never reaches the browser. |
 | `MAIL_FROM` | For the e-mail copy | The sender address, on a domain the mail service has verified. |
 | `MAIL_TO` | For the e-mail copy | The one recipient of every copy. On the test environment a developer's mailbox, never the client's address. |
-| `CRON_SECRET` | For the retry route | The bearer token `POST /api/outbox/retry` requires. Without it the route answers 401 to every call. |
+| `CRON_SECRET` | For the retry and media clean-up routes | The bearer token `POST /api/outbox/retry` and `POST /api/media/cleanup` require. Without it both routes answer 401 to every call. Use a long random value, for example the output of `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`, written without quotes and without spaces after it. |
 | `TEST_CRM_MODE` | No | Local only, read by `pnpm test-crm` when it starts: `success` (default), `reject`, `error` or `delay`. Not read from `.env.local`; set it in the terminal. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
 | `CLOUDINARY_API_SECRET` | For media uploads | The account's API secret. It signs uploads on the server and never leaves the server. |
+| `MEDIA_CLEANUP_DELETE_ENABLED` | No | `true` allows `POST /api/media/cleanup` to delete files; any other value or none lets it only list them (see "Media clean-up" below). Set it only where this environment's Cloudinary account serves this one database: the live site. |
 
 ### Binotel verification without calls
 
@@ -249,6 +250,66 @@ curl -s -i -X POST -H "Content-Type: application/json" -d '{"folder":"news"}' ht
 ```
 
 The answer is `401` with `"ok":false` and `"code":"UNAUTHENTICATED"` in the body.
+
+### Media clean-up
+
+A photo uploaded in the admin goes straight to Cloudinary, before the news item is saved. A photo removed from a form, a photo in a form that was never saved and a photo dropped from a published item stay in the account. `POST /api/media/cleanup` finds such files and removes them. Nothing runs on its own: a person starts it.
+
+What one run does:
+
+1. It reads every place in the database that points to a photo: `NewsMedia.publicId` and the photos inside the unpublished changes of a published item (`News.draft`).
+2. It lists the files under `news/` in this environment's Cloudinary account, 500 per request.
+3. A candidate is a file that nothing in the database points to and that was uploaded more than 7 days ago. The 7 days protect a photo in a form that is still open.
+4. Without a body the route only lists the candidates. With `{"apply": true}` it deletes them one by one, and only when `MEDIA_CLEANUP_DELETE_ENABLED=true`.
+
+**Where deletion is allowed.** Only where the Cloudinary account serves this one database: the live site. An account that serves several databases (the development account is shared by the local databases and the test environment) has files that this database does not point to but another one does, and the run would delete them. There the variable stays unset; set it only for a one-off check, knowing that the files of the other databases older than 7 days go.
+
+**Delete unused files:**
+
+1. Tell the editors. Each one saves the changes they need and closes every open news form.
+2. Until the run ends, nobody edits news and no import runs.
+3. List the candidates and check the list:
+   ```bash
+   curl -X POST https://<site>/api/media/cleanup -H "Authorization: Bearer <CRON_SECRET>"
+   ```
+   Result: `{"ok":true,"data":{"found":N,"candidates":[{"publicId":"news/…","bytes":…,"uploadedAt":"…"}]}}`.
+4. Delete them:
+   ```bash
+   curl -X POST https://<site>/api/media/cleanup -H "Authorization: Bearer <CRON_SECRET>" -H "Content-Type: application/json" -d '{"apply":true}'
+   ```
+   Result: `{"ok":true,"data":{"found":N,"deleted":…,"skipped":…,"failed":…,"deferred":…}}`.
+5. List again and read the actual list. Look in the log for `media_cleanup_delete_failed`. Decide whether to run the delete again. The new list need not equal `failed` plus `deferred` of the previous run: a delete that missed its deadline may still finish later, and other files may pass the 7 days in the meantime.
+6. Tell the editors they can work again. They open the forms anew instead of continuing in a form left open.
+
+Warning: a photo uploaded more than 7 days ago into a form that stayed open is a candidate. If the form is saved during the run, or afterwards from that same open form, the photo may already be deleted and the news item shows no photo. Steps 1, 2 and 6 prevent this.
+
+| Count | Meaning |
+| --- | --- |
+| `found` | Candidates when the run started |
+| `deleted` | Deleted; a file Cloudinary no longer has counts here too |
+| `skipped` | Became used between the list and the delete; kept |
+| `failed` | Cloudinary refused or did not answer within 20 seconds; the file may stay, run again later |
+| `deferred` | Not tried because the run's time ran out (the route has 300 seconds, about 500 files); run again |
+
+| Answer | Meaning |
+| --- | --- |
+| 401 `UNAUTHENTICATED` | No `Authorization` header or a wrong `CRON_SECRET` |
+| 403 `FORBIDDEN` | `apply` without `MEDIA_CLEANUP_DELETE_ENABLED=true`; nothing deleted |
+| 405 | A `GET`; the route answers only `POST` |
+| 422 `VALIDATION_FAILED` | The body is not a JSON object, or `apply` is not `true` or `false` |
+| 429 `RATE_LIMITED` | Cloudinary's hourly limit of Admin API requests is used up (500 an hour on the free plan); nothing deleted, run again after an hour |
+| 500 `INTERNAL_SERVER_ERROR` | The run stopped before any deletion; the log says why |
+| 502 `UPSTREAM_FAILED` | Cloudinary did not answer while the files were listed; nothing deleted, run again later |
+
+Log records (no record carries a file name):
+
+- `media_cleanup_run` — the counts of a run.
+- `media_cleanup_delete_disabled` — `apply` refused because the variable is off.
+- `media_cleanup_unknown_pointer` with `columns` — the database has a column named `publicId`, ending in `PublicId` or named `draft` that the clean-up does not know. Nothing deleted. A developer adds the column to `lib/media/media-references.js`.
+- `media_cleanup_no_references` — the database points to no photo at all, so `DATABASE_URL` may name the wrong database. Nothing deleted.
+- `media_cleanup_incomplete_list` with `code` — the file list did not complete: the time ran out, Cloudinary did not answer, or its limit was reached. Nothing deleted.
+- `media_library_search_failed` with `code` and `statusCode` — Cloudinary's answer to one list request.
+- `media_cleanup_delete_failed` with `code` and `statusCode` — one file was not deleted.
 
 ### Public Location map (OpenFreeMap)
 
