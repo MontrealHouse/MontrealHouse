@@ -1,10 +1,10 @@
-# v0.1.3 — MontrealHouse
+# v0.1.4 — MontrealHouse
 
-This hotfix aligns the automatic GetCall bar and adds a back-to-top button on the Ukrainian and English public pages.
+This hotfix fixes mobile horizontal overflow and the position of the callback button on the Ukrainian and English homepages.
 
-- The day picker stays inline with the prompt in the after-hours GetCall bar. Visitors can scroll to the footer links while the bar is open.
-- The back-to-top button appears after 600 pixels of scrolling and shows scroll progress. It supports keyboard activation and reduced motion, and hides while a contact panel is open.
+- The parking diagram and shelter fit the viewport, and the final paragraph has space before the purchase terms section. The narrow layout shows the static 3D scene without a pause control.
+- The callback and back-to-top buttons share a row above the messenger bar. The footer links stay reachable while the controls are visible.
 
 This release adds no Prisma migrations or environment variables.
 
-[Changelog](CHANGELOG.md) · [Compare v0.1.2…v0.1.3](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.2...v0.1.3)
+[Changelog](CHANGELOG.md) · [Compare v0.1.3…v0.1.4](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.3...v0.1.4)

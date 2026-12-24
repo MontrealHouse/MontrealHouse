@@ -4,6 +4,18 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.4]
+
+### Fixed
+
+- Keep the parking diagram and shelter within the mobile viewport and restore the space before the purchase terms section.
+- Show the static 3D parking scene on narrow screens without a pause control.
+- Align the callback and back-to-top controls above the mobile messenger bar and keep the footer links reachable.
+
+### Deployment notes
+
+- This release adds no schema migrations or environment variables.
+
 ## [0.1.3]
 
 ### Added
