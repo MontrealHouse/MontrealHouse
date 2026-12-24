@@ -377,8 +377,14 @@ body:has([data-public-status-screen]) [data-public-site-chrome] {
 
 @media (width < 72rem) {
   body:has([data-site-contact-dock]) {
+    --mobile-contact-control-inset: calc(
+      var(--spacing-layout-52) + var(--spacing-layout-12) +
+        env(safe-area-inset-bottom, 0px)
+    );
+
     padding-block-end: calc(
-      var(--spacing-layout-52) + env(safe-area-inset-bottom, 0px)
+      var(--mobile-contact-control-inset) + var(--spacing-layout-44) +
+        var(--spacing-layout-12)
     );
   }
 }

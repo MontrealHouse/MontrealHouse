@@ -18,7 +18,7 @@ import { useMessengerChannels } from './use-messenger-channels';
 import styles from './contact-dock.module.css';
 
 const triggerClasses =
-  'isolate flex h-layout-52 cursor-pointer items-center justify-center gap-layout-10 focus-visible:-outline-offset-4 focus-visible:outline-current min-[72rem]:h-(--get-call-tab-height)';
+  'isolate flex cursor-pointer items-center justify-center gap-layout-10 focus-visible:-outline-offset-4 focus-visible:outline-current min-[72rem]:h-(--get-call-tab-height)';
 
 function ContactDock({
   endpoint,
@@ -115,7 +115,7 @@ function ContactDock({
           className={cn(
             styles.trigger,
             triggerClasses,
-            'relative w-full bg-brown text-blush'
+            'relative h-layout-52 w-full bg-brown text-blush'
           )}
           onClick={() => setPanel(hasPanel ? null : { pathname, channels })}
         >
@@ -142,7 +142,7 @@ function ContactDock({
             styles.callback,
             styles.trigger,
             triggerClasses,
-            'fixed inset-e-0 z-40 bg-primary px-layout-16 text-on-primary min-[72rem]:w-[var(--page-padding)] min-[72rem]:px-0',
+            'fixed inset-e-layout-12 z-40 h-layout-44 bg-primary px-layout-16 text-on-primary min-[72rem]:inset-e-0 min-[72rem]:w-[var(--page-padding)] min-[72rem]:px-0',
             hasPanel && 'max-[72rem]:invisible'
           )}
           onClick={() => {
