@@ -332,6 +332,6 @@ The original back-to-top button is round and teal, shows scroll progress, and be
 
 ### Mobile parking and contact controls — 24 December 2026
 
-Compared the [V3 parking section](https://montreal-kohl.vercel.app/v3/index.html#parking) and production v0.1.3 with the supplied iPhone screenshots. V3 has no parking pause control. In WebKit, the production parking track expanded the 390 px viewport to 406 px and the 768 px viewport to 824 px. At 430 px the closing paragraph extended 8 px into the following section. Constrain the parking media to the grid track and retain the section spacing. On the narrow layout, show the static 3D scene without Pause/Resume.
+Compared the [V3 parking section](https://montreal-kohl.vercel.app/v3/index.html#parking) and production v0.1.3 with the supplied iPhone screenshots. The deployed V3 parking markup matches design commit `2922858d37630e851dec4179a207a6c5f590c7cc`. V3 has no parking pause control. In WebKit, the production parking track expanded the 390 px viewport to 406 px and the 768 px viewport to 824 px. At 430 px the closing paragraph extended 8 px into the following section. Constrain the parking media to the grid track and retain the section spacing. On the narrow layout, show the static 3D scene without Pause/Resume.
 
 The production callback button and back-to-top control used different bottom offsets. On the narrow layout, place the 44 px controls on the same row above the messenger bar with a shared safe-area inset. Reserve room below the content so visitors can reach the last footer links and text.
