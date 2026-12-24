@@ -34,8 +34,8 @@ Use this runbook to start the project locally, check changes, investigate a buil
 | Environment | Code source | Host | Status |
 | --- | --- | --- | --- |
 | Local | Current checkout | `http://localhost:3000` | Available through `pnpm dev` |
-| Test | `dev` branch | Vercel | Not set up yet |
-| Live website | `main` branch | The client's hosting | Not set up yet (open question O4 in `docs/architecture/decisions.md`) |
+| Test | `dev` branch | Vercel, the Preview environment of the project | Deploys after a green CI run on `dev` |
+| Live website | `main` branch | Vercel, the Production environment of the same project | Deploys after a green CI run on `main`; the domain `montreal.ua` is switched at the launch |
 
 Who owns the account behind each environment is recorded in the developers' private notes, not here; at the hand-over every environment the client keeps is moved to the client's own accounts.
 
@@ -504,7 +504,25 @@ Include the before-and-after results and any unchecked scenarios in the pull req
 
 ## 6. Deployment and rollback
 
-To be written when the test environment on Vercel is set up and verified.
+The site runs on Vercel, in one project. Only the GitHub Actions workflow `.github/workflows/deploy-vercel.yml` deploys it; the project has no Git connection, and work branches get no deployments.
+
+**How a deployment happens:**
+
+1. A push to `dev` or `main` runs CI.
+2. After a green CI run, the workflow deploys that commit, unless the branch already has a newer commit. `dev` goes to the Preview environment (the test environment), `main` to Production (the live site).
+3. The build reads the variables of its environment from the project settings (section 3). Production: the production database, the client's Cloudinary account, the CRM and mail settings, `MEDIA_CLEANUP_DELETE_ENABLED=true`. Preview: the `dev` database branch, the development Cloudinary account, no CRM settings.
+
+The workflow needs the repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. A missing one stops the job with `Missing GitHub Actions secret: <name>`.
+
+**Roll back the live site:**
+
+1. In the project, open the Production Deployment tile and choose **Instant Rollback**, or run `vercel rollback <deployment-url-or-id>`.
+2. Choose the deployment to return to, and confirm. Vercel moves the domains to that deployment. Nothing is rebuilt, and the deployment keeps the environment variables it was built with.
+3. After a rollback, Vercel stops moving the domains to new production deployments: a push to `main` does not replace the rolled-back site. When the fix is live in a new deployment, promote it in the project, or run `vercel promote <deployment-url-or-id>`.
+
+Only a deployment that was once in Production can be a rollback target; on the Hobby plan, only the previous one.
+
+Warning: a rollback does not undo a database migration. The previous version must still work with the new schema; see the next paragraph.
 
 **Migrations on a shared database.** CI applies the migrations only to its own database, and the Vercel deployment runs none: a migration reaches the test or the live database when a person runs `pnpm db:migrate:deploy` against it, with `DATABASE_URL_UNPOOLED` pointing at that database. Run it after the deployment of the code that goes with it is live. The running code reads and writes tables without naming their columns, so a migration that removes or renames a column breaks the previous code until the new one is live; a migration that only adds a column or a table is safe in either order. Before a destructive migration, check that the columns it removes hold no data.
 

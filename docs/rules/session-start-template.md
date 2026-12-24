@@ -52,7 +52,6 @@ Next:
 - After S1-05: S1-06 auth (depends on S1-05).
 
 Deferred / open:
-- O4 hosting — waiting on the client's confirmation.
 - O3 design sources — waiting on the client.
 
 Work format: plan → approval, then Mode A (step by step) for this developer; no

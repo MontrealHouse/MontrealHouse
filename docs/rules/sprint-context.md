@@ -15,15 +15,15 @@ The current state only. This file is read at the start of every agent session (`
 - **Decided on 22–24 December:** unused Cloudinary files are removed by hand through `POST /api/media/cleanup` (a list by default; deletion only with `MEDIA_CLEANUP_DELETE_ENABLED=true`, files older than 7 days). Admin tables: headers wrap, 12px cell padding, a titled and centred actions column.
 - **Development Cloudinary account, 24 December:** 572 unused copies from repeated news imports deleted; 433 photos of Neon `dev` remain.
 - **Not checked in #41:** the photos of the `dev` deployment by eye; a draft or unpublished changes with a photo older than 7 days.
-- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); `uncaughtException` `ECONNRESET` in `pnpm dev` when the admin news form opens; the pg «client.query()» warning; `RUNBOOK.md` (environments, deployment) and the Vercel decision miss that `main` deploys to Vercel Production; two high Dependabot alerts; the e-mail variables on Vercel; #37 on the test environment. `dev` has no branch protection.
+- **Open:** «A React form was unexpectedly submitted» (`site-design-findings.md`, "Open"); `uncaughtException` `ECONNRESET` in `pnpm dev` when the admin news form opens; the pg «client.query()» warning; the scheduled retry has no trigger on Vercel (Vercel Cron calls `GET`); the Vercel project moves to the client's account; two high Dependabot alerts; the e-mail variables on Vercel; #37 on the test environment. `dev` has no branch protection.
 - **Blocked:** the integrations and the launch tasks wait for the client.
 - **Before production:** check the folder mode of the client's Cloudinary account; set `MEDIA_CLEANUP_DELETE_ENABLED=true` there only.
 
 ## Where the project is
 
 - Four weekly sprints (`docs/issues/milestones.json`): foundation; home page, forms and admin; the rest of the site; launch. The design arrives in parallel, so the client's response time is the main risk.
-- Scope: a landing page, a news section with a publication page, a Ukrainian admin for news, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, the client's third-party scripts, SEO basics and 301 redirects from the old site. Decided: locales (E1), form delivery (F1), the news model (B1), the admin roles (C1); open: design sources (O3), hosting (O4).
-- Team: Lesia and Viktor; the Vercel test project is on Viktor's account, and he adds its secrets. `docs/` is committed (W1); plain JavaScript (A1); `main` ← `dev` ← work branches (W2); Vercel is the test environment with `dev` as its production branch, `main` deploys to the client's hosting (H1).
+- Scope: a landing page, a news section with a publication page, a Ukrainian admin for news, Ukrainian and English versions, forms delivered to the client's CRM and by e-mail, the client's third-party scripts, SEO basics and 301 redirects from the old site. Decided: locales (E1), form delivery (F1), the news model (B1), the admin roles (C1); open: design sources (O3). Hosting: Vercel, one project on the client's account (H1).
+- Team: Lesia and Viktor; the Vercel project is on Viktor's account until it moves to the client's, and he adds its secrets. `docs/` is committed (W1); plain JavaScript (A1); `main` ← `dev` ← work branches (W2); Vercel hosts both: `dev` in Preview, `main` in Production (H1).
 - Nothing from the client's contract or specification is quoted in `docs/`: the repository may be handed to the client with its history (`docs/README.md`, "Not here, on purpose").
 
 ## Waiting on the client
@@ -32,7 +32,6 @@ Drop a row when it is answered.
 
 | What | Blocks |
 | --- | --- |
-| Confirmation that the client's hosting runs a permanent Node.js 26 LTS process with SSH and TLS | Hosting decision (O4), the deployment |
 | English texts of the legal documents and the news, and the date they arrive | The English legal pages and news |
 | The final list of analytics events | Analytics |
 | The address of the 3D floor-plan module and how it opens | The "Choose an apartment" block |
