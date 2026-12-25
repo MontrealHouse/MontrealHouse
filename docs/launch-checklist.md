@@ -46,7 +46,7 @@ The 10 Nu warnings identify explicit `role="list"` attributes on native lists. T
 
 ## Domain switch and live checks
 
-- [ ] Confirm the client's written launch approval and the agreed launch window. Keep the old site reachable until the switch is confirmed.
+- [ ] Confirm the client's written launch approval, the signed acceptance act, receipt of payment and the agreed launch window. Keep the old site reachable until the switch is confirmed.
 - [ ] Verify TLS for `montreal.ua` and `www.montreal.ua`, the canonical host redirect, direct HTTP 200 on `/` and `/en`, and HTTP 200 from `/api/health`. Repeat the 119 redirect checks against the live domain.
 - [ ] Check live Binotel substitution on `/` and `/en` for a direct visit and the agreed UTM source in fresh sessions. Match the displayed number and `tel:` in the header, menu, contacts and footer without placing a call. Keep [#28](https://github.com/MontrealHouse/MontrealHouse/issues/28) open until the launch check. Verify any real callback in the separate window agreed with the client.
 - [ ] Confirm delivery of the agreed test lead and messenger message in the client's CRM. Check the seven analytics events in the client's tools once the real tags have been configured.
