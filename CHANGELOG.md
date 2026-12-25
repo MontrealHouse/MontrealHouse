@@ -4,6 +4,21 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.5]
+
+### Fixed
+
+- Open the desktop messenger panel on the first completed click in WebKit.
+- Keep localized news dates identical before and after hydration, including dates on cards loaded later.
+
+### Added
+
+- List unused Cloudinary news media through an authenticated, manually started clean-up route.
+
+### Deployment notes
+
+- This release adds no database migrations. Media deletion requires explicitly enabling `MEDIA_CLEANUP_DELETE_ENABLED`.
+
 ## [0.1.4]
 
 ### Fixed

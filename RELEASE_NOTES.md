@@ -1,10 +1,9 @@
-# v0.1.4 — MontrealHouse
+# v0.1.5 — MontrealHouse
 
-This hotfix fixes mobile horizontal overflow and the position of the callback button on the Ukrainian and English homepages.
+This release fixes the first click on the desktop messenger button in WebKit and the news date mismatch during hydration on the English homepage. The three messenger destinations remain the same. News cards, including those loaded later, display the localized date formatted on the server.
 
-- The parking diagram and shelter fit the viewport, and the final paragraph has space before the purchase terms section. The narrow layout shows the static 3D scene without a pause control.
-- The callback and back-to-top buttons share a row above the messenger bar. The footer links stay reachable while the controls are visible.
+The release also includes a manually started Cloudinary news media clean-up. The authenticated route lists unused files and permits deletion only when explicitly enabled. See the [runbook](RUNBOOK.md) for configuration and operating steps.
 
-This release adds no Prisma migrations or environment variables.
+This release adds no database migrations.
 
-[Changelog](CHANGELOG.md) · [Compare v0.1.3…v0.1.4](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.3...v0.1.4)
+[Changelog](CHANGELOG.md) · [Compare v0.1.4…v0.1.5](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.4...v0.1.5)

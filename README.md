@@ -6,7 +6,7 @@ Next.js 16 (App Router), React 19, plain JavaScript, Tailwind CSS 4, Prisma 7 on
 
 ## Release status
 
-Version `0.1.4` is the current release. See the [release notes](RELEASE_NOTES.md) and [changelog](CHANGELOG.md).
+Version `0.1.5` is the current release. See the [release notes](RELEASE_NOTES.md) and [changelog](CHANGELOG.md).
 
 ## Run locally
 
