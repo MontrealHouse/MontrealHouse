@@ -1,6 +1,6 @@
 # Draft release notes
 
-Candidate reviewed: `dev` at `eba941e). Previous published release: [v0.1.5](https://github.com/MontrealHouse/MontrealHouse/releases/tag/v0.1.5). The release version and launch date are pending.
+Candidate reviewed: `dev` at `eba941e`. Previous published release: [v0.1.5](https://github.com/MontrealHouse/MontrealHouse/releases/tag/v0.1.5). The release version and launch date are pending.
 
 ## What changes
 
