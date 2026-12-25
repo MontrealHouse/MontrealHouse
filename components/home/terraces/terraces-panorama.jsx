@@ -4,12 +4,12 @@ import Image from 'next/image';
 import { useEffect, useId, useRef } from 'react';
 
 import { cn } from '@/lib/cn';
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
 
 import { TERRACES_FINS, TERRACES_IMAGE } from './terraces-data';
 
 import styles from './terraces.module.css';
 
-const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 const REVEAL_THRESHOLD = 0.3;
 
 function TerracesPanorama({ alt }) {
@@ -18,7 +18,7 @@ function TerracesPanorama({ alt }) {
 
   useEffect(() => {
     const panorama = panoramaRef.current;
-    const motion = window.matchMedia(MOTION_QUERY);
+    const motion = window.matchMedia(MOTION_ALLOWED_QUERY);
 
     if (
       !motion.matches ||

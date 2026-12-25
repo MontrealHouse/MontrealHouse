@@ -36,6 +36,8 @@ async function ContactWidgets({ language }) {
   const widgetId = process.env.G_PLUS_MESSENGER_WIDGET_ID?.trim();
   const endpoint = getMessengerEndpoint(process.env.G_PLUS_MESSENGER_ENDPOINT);
   const hasGPlus = endpoint && WIDGET_ID.test(widgetId ?? '');
+  const messengerEndpoint = hasGPlus ? endpoint : null;
+  const messengerWidgetId = hasGPlus ? widgetId : null;
 
   const translate = await getTranslations({
     locale: language.code,
@@ -46,8 +48,8 @@ async function ContactWidgets({ language }) {
     <>
       <BinotelScripts callbackUrl={callbackUrl} />
       <ContactDock
-        endpoint={hasGPlus ? endpoint : null}
-        widgetId={hasGPlus ? widgetId : null}
+        endpoint={messengerEndpoint}
+        widgetId={messengerWidgetId}
         hasCallback={Boolean(callbackUrl)}
         callbackLabel={translate('requestCall')}
         phoneLabel={translate('phone')}

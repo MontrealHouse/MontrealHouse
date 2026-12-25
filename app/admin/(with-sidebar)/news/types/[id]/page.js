@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { NewsTypeForm } from '@/components/admin/news-types/news-type-form';
 import { FormPageHeader } from '@/components/admin/ui/form-page-header';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_NEWS_TYPES_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
@@ -13,9 +14,7 @@ import { updateTypeAction } from '@/lib/news-types/update-type-action';
 import { idSchema } from '@/lib/validation/mutation-schemas';
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.NEWS_TYPES);
-
-  return { title: translate('editTitle') };
+  return getPageMetadata(AdminMessages.NEWS_TYPES, 'editTitle');
 }
 
 export default async function AdminEditNewsTypePage({ params }) {

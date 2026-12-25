@@ -17,7 +17,7 @@ const WALKING_RINGS = [
   { radius: 1000, label: 'outerRadius' },
 ];
 
-const metresPerLongitudeDegree = latitude =>
+const getMetresPerLongitudeDegree = latitude =>
   METRES_PER_DEGREE * Math.cos((latitude * Math.PI) / DEGREES_PER_HALF_TURN);
 
 const enlargeFootprint = polygon => {
@@ -31,7 +31,7 @@ const enlargeFootprint = polygon => {
   return polygon.map(([x, y]) => {
     const distance =
       Math.hypot(
-        (x - centerX) * metresPerLongitudeDegree(centerY),
+        (x - centerX) * getMetresPerLongitudeDegree(centerY),
         (y - centerY) * METRES_PER_DEGREE
       ) || 1;
     const scale = (distance + BUILDING_OVERLAP_METRES) / distance;
@@ -39,9 +39,9 @@ const enlargeFootprint = polygon => {
   });
 };
 
-const circle = (radius, segments = RING_SEGMENTS) => {
+const createCircle = (radius, segments = RING_SEGMENTS) => {
   const [longitude, latitude] = BUILDING_PIN;
-  const x = radius / metresPerLongitudeDegree(latitude);
+  const x = radius / getMetresPerLongitudeDegree(latitude);
   const y = radius / METRES_PER_DEGREE;
   const points = Array.from({ length: segments }, (_, index) => {
     const angle = (index / segments) * Math.PI * 2;
@@ -50,31 +50,35 @@ const circle = (radius, segments = RING_SEGMENTS) => {
   return [...points, points[0]];
 };
 
-const feature = (type, coordinates, properties = {}) => ({
+const createFeature = (type, coordinates, properties = {}) => ({
   type: 'Feature',
   properties,
   geometry: { type, coordinates },
 });
-const collection = features => ({ type: 'FeatureCollection', features });
+const createCollection = features => ({ type: 'FeatureCollection', features });
 
 const makeMapGeometry = labels => ({
-  rings: collection(
-    WALKING_RINGS.map(({ radius }) => feature('LineString', circle(radius)))
+  rings: createCollection(
+    WALKING_RINGS.map(({ radius }) =>
+      createFeature('LineString', createCircle(radius))
+    )
   ),
-  labels: collection(
+  labels: createCollection(
     WALKING_RINGS.map(({ radius, label }) =>
-      feature(
+      createFeature(
         'Point',
         [BUILDING_PIN[0], BUILDING_PIN[1] + radius / METRES_PER_DEGREE],
-        { t: labels[label] }
+        { text: labels[label] }
       )
     )
   ),
-  plot: collection([feature('Polygon', [circle(PLOT.radius, PLOT.segments)])]),
-  buildings: collection(
+  plot: createCollection([
+    createFeature('Polygon', [createCircle(PLOT.radius, PLOT.segments)]),
+  ]),
+  buildings: createCollection(
     buildingFootprints.map(([height, polygon]) =>
-      feature('Polygon', [enlargeFootprint(polygon)], {
-        h: height + BUILDING_OVERLAP_METRES,
+      createFeature('Polygon', [enlargeFootprint(polygon)], {
+        height: height + BUILDING_OVERLAP_METRES,
       })
     )
   ),

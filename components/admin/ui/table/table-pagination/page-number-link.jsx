@@ -9,14 +9,14 @@ import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { cn } from '@/lib/cn';
 
-const PAGE_LINK_CLASSES = 'min-w-layout-44 justify-center px-layout-8';
-const OTHER_PAGE_CLASSES = cn(PAGE_LINK_CLASSES, OUTLINE_ACTION_CLASS);
+const PAGE_LINK_CLASS = 'min-w-layout-44 justify-center px-layout-8';
+const OTHER_PAGE_CLASS = cn(PAGE_LINK_CLASS, OUTLINE_ACTION_CLASS);
 
 function PageNumberLink({ href, isCurrent, label, number }) {
   const { requestResultCountFocus } = useTableFocus();
   const ariaCurrent = isCurrent ? 'page' : undefined;
   const variant = isCurrent ? ButtonVariant.SOLID : ButtonVariant.OUTLINE;
-  const pageClassName = isCurrent ? PAGE_LINK_CLASSES : OTHER_PAGE_CLASSES;
+  const pageClassName = isCurrent ? PAGE_LINK_CLASS : OTHER_PAGE_CLASS;
 
   return (
     <Link

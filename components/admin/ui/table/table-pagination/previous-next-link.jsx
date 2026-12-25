@@ -9,7 +9,7 @@ import { getButtonClasses } from '@/components/ui/button/button-classes';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
-const PREVIOUS_NEXT_CLASSES = 'size-layout-44';
+const PREVIOUS_NEXT_CLASS = 'size-layout-44';
 
 function PreviousNextLink({ href, icon, label }) {
   const { requestResultCountFocus } = useTableFocus();
@@ -20,7 +20,7 @@ function PreviousNextLink({ href, icon, label }) {
       <Button
         disabled
         aria-label={label}
-        className={PREVIOUS_NEXT_CLASSES}
+        className={PREVIOUS_NEXT_CLASS}
         variant={ButtonVariant.ICON}
       >
         {arrowIcon}
@@ -33,7 +33,7 @@ function PreviousNextLink({ href, icon, label }) {
       href={href}
       aria-label={label}
       className={getButtonClasses({
-        className: PREVIOUS_NEXT_CLASSES,
+        className: PREVIOUS_NEXT_CLASS,
         variant: ButtonVariant.ICON,
       })}
       onNavigate={requestResultCountFocus}

@@ -1,10 +1,8 @@
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 
-import {
-  LocaleSwitcher,
-  LocaleSwitcherLinks,
-} from '@/components/layout/locale-switcher';
+import { LocaleSwitcher } from '@/components/layout/locale-switcher';
+import { LocaleSwitcherLinks } from '@/components/layout/locale-switcher-links';
 import {
   SITE_BAR_LOGO_CLASS,
   SiteLogo,
@@ -26,8 +24,8 @@ function StatusScreen({
   title,
   languageHref,
 }) {
-  const common = useTranslations('Common');
-  const landing = useTranslations('Landing');
+  const translateCommon = useTranslations('Common');
+  const translateLanding = useTranslations('Landing');
 
   return (
     <div
@@ -39,7 +37,7 @@ function StatusScreen({
         className="sr-only focus:not-sr-only focus:fixed focus:inset-s-layout-8 focus:inset-bs-layout-8 focus:z-100 focus:bg-background focus:px-layout-16 focus:py-layout-12"
         href="#main"
       >
-        {landing('skipToContent')}
+        {translateLanding('skipToContent')}
       </a>
       <header className="sticky inset-bs-0 z-20 bg-background">
         <div
@@ -50,7 +48,7 @@ function StatusScreen({
         >
           <Link
             href="/"
-            aria-label={common('brandHome')}
+            aria-label={translateCommon('brandHome')}
             className={cn(
               SITE_BAR_LOGO_CLASS,
               'inline-flex min-h-layout-44 items-center'
@@ -92,7 +90,7 @@ function StatusScreen({
           {media}
           <Link
             href="/"
-            aria-label={common('brandHome')}
+            aria-label={translateCommon('brandHome')}
             className={styles.notch}
           >
             <SiteLogo className="block h-auto w-full" />

@@ -1,12 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { locales } from '@/lib/i18n/locales';
+
+const LANGUAGE_CLASS_PREFIX = 'bingc-language-';
 const LAUNCHER_ID = 'bingc-phone-button';
 const PASSIVE_ID = 'bingc-passive';
 const CLOSED_CLASS = 'bingc-passive-closed';
 const PHONE_INPUT = '#bingc-passive-get-phone-form-input';
+const CLOSE_BUTTON = '#bingc-passive-close-button';
 const TAB_STOPS = 'a[href], input, select, button';
 const SCHEDULE_LIST =
   '[id^="bingc-passive-date-selection-select-"][id$="-container"]';
+
+const findFormLocale = form =>
+  locales.find(
+    ({ binotelLocale }) =>
+      binotelLocale &&
+      form.classList.contains(`${LANGUAGE_CLASS_PREFIX}${binotelLocale}`)
+  );
 
 function keepScheduleListOpen(event) {
   if (event.target.closest(SCHEDULE_LIST)) {
@@ -34,17 +45,17 @@ function keepFocusInForm(event, form) {
 }
 
 function useBinotelCallback({
-  enabled,
+  isEnabled,
   triggerRef,
   callbackLabel,
   closeLabel,
   phoneLabel,
 }) {
   const [isReady, setIsReady] = useState(false);
-  const pendingFocus = useRef(false);
+  const isFocusPendingRef = useRef(false);
 
   useEffect(() => {
-    if (!enabled) {
+    if (!isEnabled) {
       return;
     }
 
@@ -59,9 +70,9 @@ function useBinotelCallback({
         phone.setAttribute('aria-label', phoneLabel);
       }
 
-      if (form.classList.contains(CLOSED_CLASS) && pendingFocus.current) {
+      if (form.classList.contains(CLOSED_CLASS) && isFocusPendingRef.current) {
         form.removeAttribute('aria-modal');
-        pendingFocus.current = false;
+        isFocusPendingRef.current = false;
         triggerRef.current?.focus({ preventScroll: true });
       }
     }
@@ -85,11 +96,13 @@ function useBinotelCallback({
         });
         form.setAttribute('role', 'dialog');
         form.setAttribute('aria-label', callbackLabel);
-        if (form.classList.contains('bingc-language-ua')) {
-          form.lang = 'uk';
+        const formLocale = findFormLocale(form);
+
+        if (formLocale) {
+          form.lang = formLocale.code;
         }
         form
-          .querySelector('#bingc-passive-close-button')
+          .querySelector(CLOSE_BUTTON)
           ?.setAttribute('aria-label', closeLabel);
         formObserver.observe(form, {
           attributes: true,
@@ -103,7 +116,7 @@ function useBinotelCallback({
 
     function handleKey(event) {
       if (
-        !pendingFocus.current ||
+        !isFocusPendingRef.current ||
         !form ||
         form.classList.contains(CLOSED_CLASS)
       ) {
@@ -112,7 +125,7 @@ function useBinotelCallback({
 
       if (event.key === 'Escape') {
         event.preventDefault();
-        form.querySelector('#bingc-passive-close-button')?.click();
+        form.querySelector(CLOSE_BUTTON)?.click();
       } else if (event.key === 'Tab') {
         keepFocusInForm(event, form);
       }
@@ -131,7 +144,7 @@ function useBinotelCallback({
       form?.removeEventListener('touchmove', keepScheduleListOpen, true);
       document.removeEventListener('keydown', handleKey);
     };
-  }, [enabled, triggerRef, callbackLabel, closeLabel, phoneLabel]);
+  }, [isEnabled, triggerRef, callbackLabel, closeLabel, phoneLabel]);
 
   function openCallback() {
     const form = document.getElementById(PASSIVE_ID);
@@ -139,15 +152,15 @@ function useBinotelCallback({
 
     if (form && launcher) {
       launcher.click();
-      pendingFocus.current = !form.classList.contains(CLOSED_CLASS);
+      isFocusPendingRef.current = !form.classList.contains(CLOSED_CLASS);
 
-      if (pendingFocus.current) {
+      if (isFocusPendingRef.current) {
         form.setAttribute('aria-modal', 'true');
       }
     }
   }
 
-  return { isReady: enabled && isReady, openCallback };
+  return { isReady: isEnabled && isReady, openCallback };
 }
 
 export { useBinotelCallback };

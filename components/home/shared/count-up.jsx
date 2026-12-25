@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
+
 const COUNT_DURATION_MS = 1600;
 const EASE_OUT_POWER = 3;
 
@@ -10,7 +12,7 @@ function CountUp({ value, duration = COUNT_DURATION_MS }) {
 
   useEffect(() => {
     const visual = visualRef.current;
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const motion = window.matchMedia(MOTION_ALLOWED_QUERY);
 
     if (!motion.matches || typeof IntersectionObserver !== 'function') {
       return undefined;

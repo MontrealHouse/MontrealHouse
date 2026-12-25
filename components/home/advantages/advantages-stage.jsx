@@ -11,12 +11,12 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 import { IconStroke } from '@/components/ui/icon/icon-stroke';
 import { PreviousNextControls } from '@/components/ui/previous-next-controls/previous-next-controls';
 import { cn } from '@/lib/cn';
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
 
 import styles from './advantages.module.css';
 
 const ADVANCE_INTERVAL = 7000;
 const IMAGE_SIZES = '(min-width: 768px) max(100vw, 178svh), 100vw';
-const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 const NEXT = 1;
 const PREVIOUS = -1;
 const COUNT_DIGITS = 2;
@@ -89,7 +89,7 @@ function AdvantagesStage({
   const { active, previous, direction, revision } = selection;
 
   useEffect(() => {
-    const motion = window.matchMedia(MOTION_QUERY);
+    const motion = window.matchMedia(MOTION_ALLOWED_QUERY);
     const syncMotion = () => setHasMotion(motion.matches);
     syncMotion();
     motion.addEventListener('change', syncMotion);

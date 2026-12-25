@@ -21,6 +21,8 @@ import { AnalyticsEvent } from '@/lib/analytics/events';
 import { track } from '@/lib/analytics/track';
 import { cn } from '@/lib/cn';
 import { ErrorCode } from '@/lib/errors/error-code';
+import { isFailure } from '@/lib/errors/result';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 import { Link } from '@/lib/i18n/navigation';
 import { submitLeadAction } from '@/lib/leads/submit-lead-action';
 import { LEGAL_ROUTES } from '@/lib/site/legal-routes';
@@ -41,7 +43,6 @@ import styles from './lead-form.module.css';
 
 const VALIDATE_ON_SUBMIT = 'onSubmit';
 const REVALIDATE_ON_INPUT = 'onInput';
-const ERRORS_NAMESPACE = 'Errors';
 const RATE_LIMITED_VALUES = {
   ...ERROR_MESSAGE_VALUES,
   attemptWindowMinutes: LEAD_ATTEMPT_WINDOW_MINUTES,
@@ -79,14 +80,14 @@ const focusThankYou = node => {
 };
 
 const getFailureCode = state =>
-  state?.ok === false && state.code !== ErrorCode.VALIDATION_FAILED
+  isFailure(state) && state.code !== ErrorCode.VALIDATION_FAILED
     ? state.code
     : undefined;
 
 function LeadForm({ permalink }) {
   const locale = useLocale();
   const translate = useTranslations(LEAD_FORM_MESSAGES_NAMESPACE);
-  const translateErrors = useTranslations(ERRORS_NAMESPACE);
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const { entry, register } = useLeadEntry();
   const [state, formAction, isPending] = useActionState(
     submitLeadAction,
@@ -105,7 +106,7 @@ function LeadForm({ permalink }) {
   const [dismissedState, setDismissedState] = useState(null);
   const interestName = fields[LeadField.INTEREST].name;
   const firstNameName = fields[LeadField.FIRST_NAME].name;
-  const trackedSubmission = useRef(null);
+  const trackedSubmissionRef = useRef(null);
 
   useEffect(
     () => register(kind => selectEntryInterest(form, interestName, kind)),
@@ -113,11 +114,11 @@ function LeadForm({ permalink }) {
   );
 
   useEffect(() => {
-    if (!state?.ok || !state.data || trackedSubmission.current === state) {
+    if (!state?.ok || !state.data || trackedSubmissionRef.current === state) {
       return;
     }
 
-    trackedSubmission.current = state;
+    trackedSubmissionRef.current = state;
     track(AnalyticsEvent.FORM_SUBMIT, state.data);
   }, [state]);
 

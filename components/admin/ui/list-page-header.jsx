@@ -9,7 +9,7 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
-const CREATE_LINK_CLASSES = getButtonClasses({
+const CREATE_LINK_CLASS = getButtonClasses({
   className: PRIMARY_ACTION_CLASS,
   size: ButtonSize.SMALL,
   variant: ButtonVariant.SOLID,
@@ -25,7 +25,7 @@ function ListPageHeader({ createHref, createLabel, description, title }) {
         <p className="text-body text-muted">{description}</p>
       </div>
       {createHref ? (
-        <Link href={createHref} className={CREATE_LINK_CLASSES}>
+        <Link href={createHref} className={CREATE_LINK_CLASS}>
           <AdminIcon name={AdminIconName.PLUS} size={IconSize.SIZE_18} />
           {createLabel}
         </Link>

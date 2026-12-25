@@ -6,7 +6,6 @@ import { MediaRemoveButton } from '@/components/admin/ui/media/media-remove-butt
 import { getUploadErrorText } from '@/components/admin/ui/media/upload-error-text';
 import { UploadProgress } from '@/components/admin/ui/media/upload-progress';
 import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
-import { Tooltip } from '@/components/admin/ui/tooltip';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { Button } from '@/components/ui/button/button';
@@ -15,6 +14,7 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 import { MediaFileErrorKey } from '@/lib/validation/media/media-file-error-key';
 
 const NO_PROGRESS = 0;
@@ -39,7 +39,7 @@ function MediaUploadItem({
   const translateMediaFile = useTranslations(
     AdminMessages.MEDIA_FILE_FIELD.namespace
   );
-  const translateErrors = useTranslations('Errors');
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const { id, file, status } = entry;
 
   const handleComplete = pointer => {
@@ -85,6 +85,8 @@ function MediaUploadItem({
   const handleRemove = () => {
     onRemove(id);
   };
+
+  const cancelUpload = isReady ? undefined : handleCancel;
 
   return (
     <li
@@ -139,20 +141,11 @@ function MediaUploadItem({
           </div>
         </>
       ) : (
-        <>
-          <UploadProgress fileNameId={`${id}-file`} upload={shownUpload} />
-          {isReady ? null : (
-            <Tooltip label={translateMediaFile('cancelUpload')}>
-              <Button
-                variant={ButtonVariant.ICON}
-                aria-label={translateMediaFile('cancelUpload')}
-                onClick={handleCancel}
-              >
-                <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_18} />
-              </Button>
-            </Tooltip>
-          )}
-        </>
+        <UploadProgress
+          fileNameId={`${id}-file`}
+          upload={shownUpload}
+          onCancel={cancelUpload}
+        />
       )}
     </li>
   );

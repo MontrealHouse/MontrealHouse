@@ -1,0 +1,46 @@
+@reference '../../../app/globals.css';
+
+.section {
+  --location-step: var(--spacing-reference-step);
+  --text-h2: var(--text-reference-h2);
+  --text-button: var(--text-reference-link);
+  --text-label--letter-spacing: 0.14em;
+  column-gap: calc(var(--location-step) * 2);
+  padding-inline: calc(var(--location-step) * 2);
+  padding-block: calc(var(--location-step) * 8);
+}
+
+.copy {
+  gap: calc(var(--location-step) * 2);
+}
+
+.label {
+  gap: 10px;
+  margin-block-end: calc(var(--location-step) * 2.5);
+  line-height: var(--text-body--line-height);
+}
+
+.heading {
+  margin-block-end: calc(var(--location-step) * 1.5);
+}
+
+.action {
+  gap: var(--spacing-layout-18);
+  padding-inline: var(--spacing-layout-20) var(--spacing-layout-18);
+  margin-block-start: var(--location-step);
+}
+
+@media (width < --theme(--breakpoint-lg)) {
+  .section {
+    row-gap: calc(var(--location-step) * 5);
+  }
+}
+
+@media (width < --theme(--breakpoint-nav-language)) {
+  .section {
+    --location-step: var(--spacing-layout-8);
+    --text-h2: var(--text-reference-h2-narrow);
+    --text-body: var(--text-location-copy-narrow);
+    padding-block: var(--spacing-layout-56);
+  }
+}

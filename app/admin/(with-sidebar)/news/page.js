@@ -3,10 +3,11 @@ import Link from 'next/link';
 
 import { getNewsColumns } from '@/components/admin/news/news-columns';
 import { getNewsFilters } from '@/components/admin/news/news-filters';
-import { OUTLINE_ACTION_LINK_CLASSES } from '@/components/admin/ui/action-classes';
+import { OUTLINE_ACTION_LINK_CLASS } from '@/components/admin/ui/action-classes';
 import { ListPageHeader } from '@/components/admin/ui/list-page-header';
 import { TableSection } from '@/components/admin/ui/table/table-section';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_NEW_NEWS_PATH, ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
@@ -15,9 +16,7 @@ import { getNewsRows } from '@/lib/news/get-news-rows';
 import { newsListQuerySchema } from '@/lib/validation/news/news-list-query-schema';
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.NEWS_LIST);
-
-  return { title: translate('title') };
+  return getPageMetadata(AdminMessages.NEWS_LIST, 'title');
 }
 
 export default async function AdminNewsListPage({ searchParams }) {
@@ -54,7 +53,7 @@ export default async function AdminNewsListPage({ searchParams }) {
         emptyAction={
           <Link
             href={ADMIN_NEW_NEWS_PATH}
-            className={OUTLINE_ACTION_LINK_CLASSES}
+            className={OUTLINE_ACTION_LINK_CLASS}
           >
             {translate('newItem')}
           </Link>

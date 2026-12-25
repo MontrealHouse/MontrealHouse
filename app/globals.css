@@ -274,7 +274,7 @@
   --focus-ring-offset: 4px;
 }
 
-@media (width < 760px) {
+@media (width < --theme(--breakpoint-nav-language)) {
   :root {
     --text-figure: 44vw;
   }

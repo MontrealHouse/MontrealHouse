@@ -8,6 +8,8 @@ const ATTRIBUTION_ATTRIBUTE = 'data-attribution';
 const EMPTY_ATTRIBUTE = 'data-empty';
 const PLACEHOLDER_ATTRIBUTE = 'data-placeholder';
 const HINT_ATTRIBUTE = 'data-hint';
+const ATTRIBUTION_CLASS = 'text-functional';
+const HINT_CLASS = 'after:text-fine';
 const PARSE_PRIORITY = 60;
 const QUOTE_DEPTH = 1;
 const ATTRIBUTION_DEPTH = 2;
@@ -19,10 +21,10 @@ const isAttribution = node =>
 
 const hasText = node => node.textContent.trim() !== '';
 
-const findQuoteEndsWithoutAttribution = doc => {
+const findQuoteEndsWithoutAttribution = editorDocument => {
   const ends = [];
 
-  doc.forEach((node, offset) => {
+  editorDocument.forEach((node, offset) => {
     if (isQuote(node) && !isAttribution(node.lastChild)) {
       ends.push(offset + node.nodeSize - 1);
     }
@@ -57,6 +59,7 @@ const getQuoteDecorations = (quote, offset, options) => {
   if (!hasText(quote.firstChild) && hasText(attribution)) {
     decorations.push(
       Decoration.node(offset, offset + quote.nodeSize, {
+        class: HINT_CLASS,
         [HINT_ATTRIBUTE]: options.emptyQuoteHint,
       })
     );
@@ -65,37 +68,40 @@ const getQuoteDecorations = (quote, offset, options) => {
   return decorations;
 };
 
-const createQuoteDecorations = (doc, options) => {
+const createQuoteDecorations = (editorDocument, options) => {
   const decorations = [];
 
-  doc.forEach((node, offset) => {
+  editorDocument.forEach((node, offset) => {
     if (isQuote(node)) {
       decorations.push(...getQuoteDecorations(node, offset, options));
     }
   });
 
-  return DecorationSet.create(doc, decorations);
+  return DecorationSet.create(editorDocument, decorations);
 };
 
-const moveCursorOutOfQuote = (tr, paragraphType) => {
-  const quoteEnd = tr.selection.$from.after(QUOTE_DEPTH);
+const moveCursorOutOfQuote = (transaction, paragraphType) => {
+  const quoteEnd = transaction.selection.$from.after(QUOTE_DEPTH);
 
-  tr.insert(quoteEnd, paragraphType.create());
-  tr.setSelection(TextSelection.create(tr.doc, quoteEnd + 1));
+  transaction.insert(quoteEnd, paragraphType.create());
+  transaction.setSelection(TextSelection.create(transaction.doc, quoteEnd + 1));
 
   return true;
 };
 
-const moveCursorToAttribution = tr => {
-  const attributionStart = tr.selection.$from.after(ATTRIBUTION_DEPTH) + 1;
+const moveCursorToAttribution = transaction => {
+  const attributionStart =
+    transaction.selection.$from.after(ATTRIBUTION_DEPTH) + 1;
 
-  tr.setSelection(TextSelection.create(tr.doc, attributionStart));
+  transaction.setSelection(
+    TextSelection.create(transaction.doc, attributionStart)
+  );
 
   return true;
 };
 
-const handleEnterInQuote = (tr, paragraphType) => {
-  const { $from, empty } = tr.selection;
+const handleEnterInQuote = (transaction, paragraphType) => {
+  const { $from, empty } = transaction.selection;
 
   if (
     !empty ||
@@ -106,8 +112,8 @@ const handleEnterInQuote = (tr, paragraphType) => {
   }
 
   return isAttribution($from.parent)
-    ? moveCursorOutOfQuote(tr, paragraphType)
-    : moveCursorToAttribution(tr);
+    ? moveCursorOutOfQuote(transaction, paragraphType)
+    : moveCursorToAttribution(transaction);
 };
 
 const isAtBlockStartAfterQuote = $from => {
@@ -133,45 +139,59 @@ const isAtAttributionEnd = $from =>
   isAttribution($from.parent) &&
   $from.parentOffset === $from.parent.content.size;
 
-const moveCursorBefore = (tr, position) => {
-  tr.setSelection(Selection.near(tr.doc.resolve(position), -1));
+const moveCursorBefore = (transaction, position) => {
+  transaction.setSelection(
+    Selection.near(transaction.doc.resolve(position), -1)
+  );
 
   return true;
 };
 
-const moveCursorAfter = (tr, position) => {
-  tr.setSelection(Selection.near(tr.doc.resolve(position), 1));
+const moveCursorAfter = (transaction, position) => {
+  transaction.setSelection(
+    Selection.near(transaction.doc.resolve(position), 1)
+  );
 
   return true;
 };
 
-const handleBackspaceInQuote = tr => {
-  const { $from, empty } = tr.selection;
+const removeEmptyBlock = (transaction, $from) => {
+  const blockStart = $from.before(QUOTE_DEPTH);
+
+  transaction.delete(blockStart, $from.after(QUOTE_DEPTH));
+
+  return moveCursorBefore(transaction, blockStart - 1);
+};
+
+const handleBackspaceInQuote = transaction => {
+  const { $from, empty } = transaction.selection;
 
   if (!empty) {
     return false;
   }
 
   if (isAtBlockStartAfterQuote($from)) {
-    return moveCursorBefore(tr, $from.before(QUOTE_DEPTH) - 1);
+    return $from.parent.content.size === 0
+      ? removeEmptyBlock(transaction, $from)
+      : moveCursorBefore(transaction, $from.before(QUOTE_DEPTH) - 1);
   }
 
   if (isAtAttributionStart($from)) {
-    return moveCursorBefore(tr, $from.before(ATTRIBUTION_DEPTH));
+    return moveCursorBefore(transaction, $from.before(ATTRIBUTION_DEPTH));
   }
 
   return false;
 };
 
-const handleDeleteInQuote = tr => {
-  const { $from, empty } = tr.selection;
+const handleDeleteInQuote = transaction => {
+  const { $from, empty } = transaction.selection;
 
   if (!empty) {
     return false;
   }
 
   if (isAtQuoteTextEnd($from)) {
-    return moveCursorAfter(tr, $from.after(ATTRIBUTION_DEPTH));
+    return moveCursorAfter(transaction, $from.after(ATTRIBUTION_DEPTH));
   }
 
   if (!isAtAttributionEnd($from)) {
@@ -180,8 +200,8 @@ const handleDeleteInQuote = tr => {
 
   const quoteEnd = $from.after(QUOTE_DEPTH);
 
-  if (quoteEnd < tr.doc.content.size) {
-    moveCursorAfter(tr, quoteEnd);
+  if (quoteEnd < transaction.doc.content.size) {
+    moveCursorAfter(transaction, quoteEnd);
   }
 
   return true;
@@ -199,18 +219,25 @@ const QuoteAttribution = Node.create({
     return [{ tag: `p[${ATTRIBUTION_ATTRIBUTE}]`, priority: PARSE_PRIORITY }];
   },
   renderHTML() {
-    return ['p', { [ATTRIBUTION_ATTRIBUTE]: '' }, 0];
+    return ['p', { class: ATTRIBUTION_CLASS, [ATTRIBUTION_ATTRIBUTE]: '' }, 0];
   },
   addKeyboardShortcuts() {
     return {
       Enter: ({ editor }) =>
-        editor.commands.command(({ tr }) =>
-          handleEnterInQuote(tr, editor.schema.nodes[EditorNodeType.PARAGRAPH])
+        editor.commands.command(({ tr: transaction }) =>
+          handleEnterInQuote(
+            transaction,
+            editor.schema.nodes[EditorNodeType.PARAGRAPH]
+          )
         ),
       Backspace: ({ editor }) =>
-        editor.commands.command(({ tr }) => handleBackspaceInQuote(tr)),
+        editor.commands.command(({ tr: transaction }) =>
+          handleBackspaceInQuote(transaction)
+        ),
       Delete: ({ editor }) =>
-        editor.commands.command(({ tr }) => handleDeleteInQuote(tr)),
+        editor.commands.command(({ tr: transaction }) =>
+          handleDeleteInQuote(transaction)
+        ),
     };
   },
   addProseMirrorPlugins() {
@@ -229,13 +256,13 @@ const QuoteAttribution = Node.create({
             return null;
           }
 
-          const { tr } = newState;
+          const { tr: transaction } = newState;
 
           for (const end of ends.toReversed()) {
-            tr.insert(end, type.create());
+            transaction.insert(end, type.create());
           }
 
-          return tr;
+          return transaction;
         },
         props: {
           decorations: state => createQuoteDecorations(state.doc, options),

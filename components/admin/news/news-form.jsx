@@ -82,33 +82,37 @@ function NewsForm({
     isLocked,
     onUploadingChange,
     record: current,
-  }) => (
-    <>
-      <NewsDetailsFields
-        canManageTypes={canManageTypes}
-        fields={fields}
-        typeOptions={typeOptions}
-      />
-      <TranslationFields
-        failedSubmit={failedSubmit}
-        field={fields[NewsField.TRANSLATIONS]}
-        form={form}
-        messagesNamespace={AdminMessages.NEWS_FORM.namespace}
-        translationFields={TRANSLATION_FIELDS}
-        translationPublishSchema={newsTranslationPublishSchema}
-      />
-      <MediaListField
-        failedSubmit={failedSubmit}
-        field={fields[NewsField.MEDIA]}
-        folder={UploadFolder.NEWS}
-        form={form}
-        isLocked={isLocked}
-        maxItems={MAX_NEWS_MEDIA_ITEMS}
-        savedValue={current ? current.content[NewsField.MEDIA] : NO_MEDIA}
-        onUploadingChange={onUploadingChange}
-      />
-    </>
-  );
+  }) => {
+    const savedMedia = current ? current.content[NewsField.MEDIA] : NO_MEDIA;
+
+    return (
+      <>
+        <NewsDetailsFields
+          canManageTypes={canManageTypes}
+          fields={fields}
+          typeOptions={typeOptions}
+        />
+        <TranslationFields
+          failedSubmit={failedSubmit}
+          field={fields[NewsField.TRANSLATIONS]}
+          form={form}
+          messagesNamespace={AdminMessages.NEWS_FORM.namespace}
+          translationFields={TRANSLATION_FIELDS}
+          translationPublishSchema={newsTranslationPublishSchema}
+        />
+        <MediaListField
+          failedSubmit={failedSubmit}
+          field={fields[NewsField.MEDIA]}
+          folder={UploadFolder.NEWS}
+          form={form}
+          isLocked={isLocked}
+          maxItems={MAX_NEWS_MEDIA_ITEMS}
+          savedValue={savedMedia}
+          onUploadingChange={onUploadingChange}
+        />
+      </>
+    );
+  };
 
   return (
     <PublicationForm

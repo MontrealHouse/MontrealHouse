@@ -515,6 +515,8 @@
       "formInvalid": "Дані форми пошкоджені. Оновіть сторінку й спробуйте ще раз.",
       "bodyInvalid": "Текст не вдалося прочитати. Оновіть сторінку й спробуйте ще раз.",
       "bodyRequiredToPublish": "Напишіть текст, щоб опублікувати.",
+      "bodyTooLong": "Текст задовгий: не більше {bodyMax} символів.",
+      "attributionTooLong": "Підпис цитати задовгий: не більше {attributionMax} символів.",
       "firstNameRequired": "обов’язкове поле",
       "firstNameTooLong": "не більше {nameMax} символів",
       "lastNameTooLong": "не більше {nameMax} символів",
@@ -880,7 +882,8 @@
         "heading3": "Заголовок 3",
         "bulletList": "Маркований список",
         "orderedList": "Нумерований список",
-        "quote": "Цитата"
+        "quote": "Цитата",
+        "quoteUnavailable": "Цитата: лише з одного абзацу тексту"
       },
       "link": {
         "label": "Посилання",

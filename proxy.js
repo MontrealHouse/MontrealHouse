@@ -3,7 +3,7 @@ import createMiddleware from 'next-intl/middleware';
 import { isAdminPath } from '@/lib/admin/routes';
 import { handleAdminRequest } from '@/lib/auth/admin-proxy';
 import { routing } from '@/lib/i18n/routing';
-import { getPublicStatusResponse } from '@/lib/site/public-not-found';
+import { getPublicStatusResponse } from '@/lib/site/public-status-response';
 
 const routeByLocale = createMiddleware(routing);
 

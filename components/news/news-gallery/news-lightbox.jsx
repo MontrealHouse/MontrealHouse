@@ -37,7 +37,7 @@ function NewsLightbox({
     handleKeyDown,
     handlePointerCancel,
     handlePointerDown,
-  } = useDialog({ isOpen, lockScroll: true, onClose, opener });
+  } = useDialog({ isOpen, onClose, opener, shouldLockScroll: true });
   const photo = isOpen ? photos[index] : null;
 
   const step = direction => {

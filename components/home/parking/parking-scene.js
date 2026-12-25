@@ -143,9 +143,15 @@ const OCCUPANCY_PERIOD = 4;
 const BAY_MATCH_TOLERANCE = 0.01;
 const SMOOTHSTEP_COEFFICIENT = 3;
 const SURFACE_ROUGHNESS = 0.85;
+const GLASS_ROUGHNESS = 0.32;
+const EDGE_OPACITY = 0.25;
 
-const vector = point => new Vector3().copy(point);
-const material = (color, options) =>
+const WHEEL_POSITIONS = [-CAR.wheelX, CAR.wheelX].flatMap(x =>
+  [-CAR.wheelZ, CAR.wheelZ].map(z => ({ x, y: CAR.radius, z }))
+);
+
+const toVector = point => new Vector3().copy(point);
+const createMaterial = (color, options) =>
   new MeshStandardMaterial({ color, roughness: SURFACE_ROUGHNESS, ...options });
 const clamp = value => Math.min(Math.max(value, 0), 1);
 const smooth = value => value * value * (SMOOTHSTEP_COEFFICIENT - 2 * value);
@@ -247,7 +253,7 @@ function addWalls(level, { y, isUpper }, { box, paints }) {
   }
 }
 
-function stallsForRow(row, { y, isUpper }) {
+function getStallsForRow(row, { y, isUpper }) {
   const count = isUpper ? row.count : (row.lowerCount ?? row.count);
   const target = isUpper ? UPPER_DESTINATION : LOWER_DESTINATION;
   const lines = Array.from({ length: count + 1 }, (_, index) => ({
@@ -270,7 +276,7 @@ function stallsForRow(row, { y, isUpper }) {
 }
 
 function addStalls(level, floor, { unitBox, paints }) {
-  const rows = ROWS.map(row => stallsForRow(row, floor));
+  const rows = ROWS.map(row => getStallsForRow(row, floor));
   const lines = rows.flatMap(row => row.lines);
   const marks = new InstancedMesh(unitBox, paints.mark, lines.length);
   const transform = new Object3D();
@@ -310,8 +316,8 @@ function addArrow(parent, { arrow, paints }, { x = 0, y = 0, z, angle = 0 }) {
 
 function addRamp(scene, ramp, resources) {
   const { box, paints } = resources;
-  const start = vector(ramp.start);
-  const end = vector(ramp.end);
+  const start = toVector(ramp.start);
+  const end = toVector(ramp.end);
   const length = end.distanceTo(start);
   const group = new Group();
   group.position.copy(start).lerp(end, 1 / 2);
@@ -403,10 +409,6 @@ function createCarGeometry() {
   return { body, cabin, wheel };
 }
 
-const WHEEL_POSITIONS = [-CAR.wheelX, CAR.wheelX].flatMap(x =>
-  [-CAR.wheelZ, CAR.wheelZ].map(z => ({ x, y: CAR.radius, z }))
-);
-
 function addParkedCars(scene, cars, { geometry, paints }) {
   const body = new InstancedMesh(geometry.body, paints.white, cars.length);
   const cabins = new InstancedMesh(geometry.cabin, paints.glass, cars.length);
@@ -453,9 +455,9 @@ function createMovingCar(scene, { geometry, paints }) {
   return car;
 }
 
-function rampPoints(ramp) {
-  const start = vector(ramp.start);
-  const end = vector(ramp.end);
+function getRampPoints(ramp) {
+  const start = toVector(ramp.start);
+  const end = toVector(ramp.end);
   return [
     start,
     start.clone().lerp(end, RAMP_BLEND.first),
@@ -468,12 +470,12 @@ function createRoutes() {
   const low = PARKING_LEVEL.LOWER;
   const high = PARKING_LEVEL.UPPER;
   const entry = [
-    vector(RAMP_LEAD),
-    ...rampPoints(ENTRY),
+    toVector(RAMP_LEAD),
+    ...getRampPoints(ENTRY),
     ...[
       { x: 12.4, y: low, z: 12.7 },
       { x: 9.2, y: low, z: 8.6 },
-    ].map(vector),
+    ].map(toVector),
   ];
   const upperRoute = [
     ...entry,
@@ -482,15 +484,15 @@ function createRoutes() {
       { x: -8, y: low, z: 8.4 },
       { x: -12, y: low, z: 5 },
       { x: -12, y: low, z: 1 },
-    ].map(vector),
-    ...rampPoints(INTERNAL),
+    ].map(toVector),
+    ...getRampPoints(INTERNAL),
     ...[
       { x: 10.8, y: high, z: -0.7 },
       { x: 12, y: high, z: -5.8 },
       { x: 9.4, y: high, z: -9.4 },
       { x: 6, y: high, z: -10.3 },
       UPPER_DESTINATION,
-    ].map(vector),
+    ].map(toVector),
   ];
   const lowerRoute = [
     ...entry,
@@ -498,7 +500,7 @@ function createRoutes() {
       { x: 3.2, y: low, z: 8.4 },
       { ...LOWER_DESTINATION, z: 11.4 },
       LOWER_DESTINATION,
-    ].map(vector),
+    ].map(toVector),
   ];
 
   return [upperRoute, lowerRoute].map(points => {
@@ -573,13 +575,13 @@ function createParkingScene(palette) {
   );
 
   const paints = {
-    slab: material(palette.slab),
-    white: material(palette.white),
-    muted: material(palette.muted),
-    ink: material(palette.ink),
-    accent: material(palette.accent),
-    glass: material(palette.ink, { roughness: 0.32 }),
-    charging: material(palette.white, {
+    slab: createMaterial(palette.slab),
+    white: createMaterial(palette.white),
+    muted: createMaterial(palette.muted),
+    ink: createMaterial(palette.ink),
+    accent: createMaterial(palette.accent),
+    glass: createMaterial(palette.ink, { roughness: GLASS_ROUGHNESS }),
+    charging: createMaterial(palette.white, {
       emissive: palette.accent,
       emissiveIntensity: CHARGE_LIGHT.idle,
     }),
@@ -592,7 +594,7 @@ function createParkingScene(palette) {
     edge: new LineBasicMaterial({
       color: palette.ink,
       transparent: true,
-      opacity: 0.25,
+      opacity: EDGE_OPACITY,
     }),
   };
   const unitBox = new BoxGeometry();

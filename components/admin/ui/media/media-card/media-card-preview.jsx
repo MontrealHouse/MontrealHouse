@@ -6,14 +6,14 @@ import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 
 function MediaCardPreview({
-  areActionsShown = true,
   isDisabled = false,
+  isUploadActionShown = true,
   onUpload,
   thumbnail,
   uploadLabel,
   uploadTooltip,
 }) {
-  const hasActions = areActionsShown && Boolean(onUpload);
+  const hasActions = isUploadActionShown && Boolean(onUpload);
 
   return (
     <div className="flex shrink-0 flex-col items-center gap-layout-8">
