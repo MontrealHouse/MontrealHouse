@@ -4,6 +4,20 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.6]
+
+### Fixed
+
+- Update the displayed number and dial links when Binotel substitutes a tracking number in the header, menu, contacts and footer. Preserve the phone icons.
+
+### Changed
+
+- Record the local launch checks, remaining live checks and rollback point in the launch checklist.
+
+### Deployment notes
+
+- This release adds no database migrations or environment variables.
+
 ## [0.1.5]
 
 ### Fixed
