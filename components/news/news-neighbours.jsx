@@ -9,7 +9,7 @@ const CARD_SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 40vw';
 const STEP_PADDING =
   'px-(--page-padding) pt-layout-20 pb-layout-28 md:pt-layout-24 md:pb-layout-32 lg:pt-layout-36 lg:pb-layout-48 xl:pt-layout-48 xl:pb-layout-64';
 
-function NeighbourStep({ isOlder = false, label, locale, news }) {
+function NeighbourStep({ isOlder = false, label, news }) {
   return (
     <div className={cn('grid content-start gap-layout-16', STEP_PADDING)}>
       <p className="flex items-center gap-layout-8 text-button uppercase">
@@ -19,7 +19,6 @@ function NeighbourStep({ isOlder = false, label, locale, news }) {
       </p>
       <NewsCard
         news={news}
-        locale={locale}
         sizes={CARD_SIZES}
         className="grid-cols-[2fr_3fr] items-start gap-layout-16 md:grid-cols-1 lg:grid-cols-2 lg:gap-gutter"
       />
@@ -44,7 +43,7 @@ function AllNewsStep({ label }) {
   );
 }
 
-function NewsNeighbours({ labels, locale, neighbours }) {
+function NewsNeighbours({ labels, neighbours }) {
   return (
     <nav
       aria-label={labels.more}
@@ -54,18 +53,13 @@ function NewsNeighbours({ labels, locale, neighbours }) {
         <NeighbourStep
           isOlder
           label={labels.previous}
-          locale={locale}
           news={neighbours.older}
         />
       ) : (
         <AllNewsStep label={labels.all} />
       )}
       {neighbours.newer ? (
-        <NeighbourStep
-          label={labels.next}
-          locale={locale}
-          news={neighbours.newer}
-        />
+        <NeighbourStep label={labels.next} news={neighbours.newer} />
       ) : (
         <AllNewsStep label={labels.all} />
       )}

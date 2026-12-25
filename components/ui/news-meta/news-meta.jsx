@@ -1,9 +1,14 @@
 import { cn } from '@/lib/cn';
 import { toIsoDate } from '@/lib/helpers/iso-date';
-import { formatSiteDate } from '@/lib/i18n/site-date';
 import { toTypeHashtag } from '@/lib/news-types/type-hashtag';
 
-function NewsMeta({ className, dateClassName, locale, publishedOn, typeName }) {
+function NewsMeta({
+  className,
+  dateClassName,
+  dateLabel,
+  publishedOn,
+  typeName,
+}) {
   return (
     <p className={cn('flex flex-wrap items-center gap-layout-8', className)}>
       {typeName ? (
@@ -15,7 +20,7 @@ function NewsMeta({ className, dateClassName, locale, publishedOn, typeName }) {
         dateTime={toIsoDate(publishedOn)}
         className={cn('text-muted tabular-nums', dateClassName)}
       >
-        {formatSiteDate(publishedOn, locale)}
+        {dateLabel}
       </time>
     </p>
   );
