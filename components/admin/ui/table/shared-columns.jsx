@@ -61,7 +61,9 @@ const getLastSavedColumn = ({ format, translateTable }) => ({
 
 const getActionsColumn = ({ render, translateTable }) => ({
   id: 'actions',
-  label: <span className="sr-only">{translateTable('columns.actions')}</span>,
+  label: translateTable('columns.actions'),
+  headerClassName: 'text-center',
+  className: 'text-center',
   render,
 });
 

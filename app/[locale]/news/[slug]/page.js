@@ -93,7 +93,6 @@ export default async function NewsPage({ params }) {
       <Reveal>
         <LeadEntryProvider>
           <NewsArticle
-            locale={locale}
             neighbours={neighbours}
             news={news}
             pageUrl={toSiteUrl(href, locale)}

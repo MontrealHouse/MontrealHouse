@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn';
 
-const CELL_CLASSES = 'px-layout-16 py-layout-8 text-start';
+const CELL_CLASSES = 'px-layout-12 py-layout-8 text-start';
 
 function DataTable({
   caption,
@@ -27,7 +27,8 @@ function DataTable({
                 scope="col"
                 className={cn(
                   CELL_CLASSES,
-                  'text-label whitespace-nowrap text-foreground uppercase'
+                  'text-label text-foreground uppercase',
+                  column.headerClassName
                 )}
               >
                 {column.label}

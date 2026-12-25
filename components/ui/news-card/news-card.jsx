@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { Link } from '@/lib/i18n/navigation';
 import { toNewsHref } from '@/lib/news/news-href';
 
-function NewsCard({ className, imageClassName, locale, news, sizes }) {
+function NewsCard({ className, imageClassName, news, sizes }) {
   const imageFit = news.cover?.isWhole ? 'object-contain' : 'object-cover';
 
   return (
@@ -34,7 +34,7 @@ function NewsCard({ className, imageClassName, locale, news, sizes }) {
       <div className="grid content-start gap-layout-12">
         <NewsMeta
           className="wrap-anywhere"
-          locale={locale}
+          dateLabel={news.dateLabel}
           publishedOn={news.publishedOn}
           typeName={news.typeName}
           dateClassName="text-label uppercase"

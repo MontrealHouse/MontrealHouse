@@ -34,8 +34,8 @@ Use this runbook to start the project locally, check changes, investigate a buil
 | Environment | Code source | Host | Status |
 | --- | --- | --- | --- |
 | Local | Current checkout | `http://localhost:3000` | Available through `pnpm dev` |
-| Test | `dev` branch | Vercel | Not set up yet |
-| Live website | `main` branch | The client's hosting | Not set up yet (open question O4 in `docs/architecture/decisions.md`) |
+| Test | `dev` branch | Vercel, the Preview environment of the project | Deploys after a green CI run on `dev` |
+| Live website | `main` branch | Vercel, the Production environment of the same project | Deploys after a green CI run on `main`; the domain `montreal.ua` is switched at the launch |
 
 Who owns the account behind each environment is recorded in the developers' private notes, not here; at the hand-over every environment the client keeps is moved to the client's own accounts.
 
@@ -73,11 +73,12 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `MAIL_PASSWORD` | For the e-mail copy, except a local host | The SMTP password. With Resend, an API key of the account. Server only; it is never logged and never reaches the browser. |
 | `MAIL_FROM` | For the e-mail copy | The sender address, on a domain the mail service has verified. |
 | `MAIL_TO` | For the e-mail copy | The one recipient of every copy. On the test environment a developer's mailbox, never the client's address. |
-| `CRON_SECRET` | For the retry route | The bearer token `POST /api/outbox/retry` requires. Without it the route answers 401 to every call. |
+| `CRON_SECRET` | For the retry and media clean-up routes | The bearer token `POST /api/outbox/retry` and `POST /api/media/cleanup` require. Without it both routes answer 401 to every call. Use a long random value, for example the output of `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`, written without quotes and without spaces after it. |
 | `TEST_CRM_MODE` | No | Local only, read by `pnpm test-crm` when it starts: `success` (default), `reject`, `error` or `delay`. Not read from `.env.local`; set it in the terminal. |
 | `CLOUDINARY_CLOUD_NAME` | For media uploads | The cloud name of this environment's Cloudinary account. Each environment has its own account: development uses a separate account, the live site uses the client's account. Read when an upload is signed; without it the signing request answers 500 and the log names the missing variable. The site builds and runs without it. |
 | `CLOUDINARY_API_KEY` | For media uploads | The account's API key. The server returns it only to a signed-in administrator, inside the signing response; it is never part of the page code. |
 | `CLOUDINARY_API_SECRET` | For media uploads | The account's API secret. It signs uploads on the server and never leaves the server. |
+| `MEDIA_CLEANUP_DELETE_ENABLED` | No | `true` allows `POST /api/media/cleanup` to delete files; any other value or none lets it only list them (see "Media clean-up" below). Set it only where this environment's Cloudinary account serves this one database: the live site. |
 
 ### Binotel verification without calls
 
@@ -250,6 +251,66 @@ curl -s -i -X POST -H "Content-Type: application/json" -d '{"folder":"news"}' ht
 ```
 
 The answer is `401` with `"ok":false` and `"code":"UNAUTHENTICATED"` in the body.
+
+### Media clean-up
+
+A photo uploaded in the admin goes straight to Cloudinary, before the news item is saved. A photo removed from a form, a photo in a form that was never saved and a photo dropped from a published item stay in the account. `POST /api/media/cleanup` finds such files and removes them. Nothing runs on its own: a person starts it.
+
+What one run does:
+
+1. It reads every place in the database that points to a photo: `NewsMedia.publicId` and the photos inside the unpublished changes of a published item (`News.draft`).
+2. It lists the files under `news/` in this environment's Cloudinary account, 500 per request.
+3. A candidate is a file that nothing in the database points to and that was uploaded more than 7 days ago. The 7 days protect a photo in a form that is still open.
+4. Without a body the route only lists the candidates. With `{"apply": true}` it deletes them one by one, and only when `MEDIA_CLEANUP_DELETE_ENABLED=true`.
+
+**Where deletion is allowed.** Only where the Cloudinary account serves this one database: the live site. An account that serves several databases (the development account is shared by the local databases and the test environment) has files that this database does not point to but another one does, and the run would delete them. There the variable stays unset; set it only for a one-off check, knowing that the files of the other databases older than 7 days go.
+
+**Delete unused files:**
+
+1. Tell the editors. Each one saves the changes they need and closes every open news form.
+2. Until the run ends, nobody edits news and no import runs.
+3. List the candidates and check the list:
+   ```bash
+   curl -X POST https://<site>/api/media/cleanup -H "Authorization: Bearer <CRON_SECRET>"
+   ```
+   Result: `{"ok":true,"data":{"found":N,"candidates":[{"publicId":"news/…","bytes":…,"uploadedAt":"…"}]}}`.
+4. Delete them:
+   ```bash
+   curl -X POST https://<site>/api/media/cleanup -H "Authorization: Bearer <CRON_SECRET>" -H "Content-Type: application/json" -d '{"apply":true}'
+   ```
+   Result: `{"ok":true,"data":{"found":N,"deleted":…,"skipped":…,"failed":…,"deferred":…}}`.
+5. List again and read the actual list. Look in the log for `media_cleanup_delete_failed`. Decide whether to run the delete again. The new list need not equal `failed` plus `deferred` of the previous run: a delete that missed its deadline may still finish later, and other files may pass the 7 days in the meantime.
+6. Tell the editors they can work again. They open the forms anew instead of continuing in a form left open.
+
+Warning: a photo uploaded more than 7 days ago into a form that stayed open is a candidate. If the form is saved during the run, or afterwards from that same open form, the photo may already be deleted and the news item shows no photo. Steps 1, 2 and 6 prevent this.
+
+| Count | Meaning |
+| --- | --- |
+| `found` | Candidates when the run started |
+| `deleted` | Deleted; a file Cloudinary no longer has counts here too |
+| `skipped` | Became used between the list and the delete; kept |
+| `failed` | Cloudinary refused or did not answer within 20 seconds; the file may stay, run again later |
+| `deferred` | Not tried because the run's time ran out (the route has 300 seconds, about 500 files); run again |
+
+| Answer | Meaning |
+| --- | --- |
+| 401 `UNAUTHENTICATED` | No `Authorization` header or a wrong `CRON_SECRET` |
+| 403 `FORBIDDEN` | `apply` without `MEDIA_CLEANUP_DELETE_ENABLED=true`; nothing deleted |
+| 405 | A `GET`; the route answers only `POST` |
+| 422 `VALIDATION_FAILED` | The body is not a JSON object, or `apply` is not `true` or `false` |
+| 429 `RATE_LIMITED` | Cloudinary's hourly limit of Admin API requests is used up (500 an hour on the free plan); nothing deleted, run again after an hour |
+| 500 `INTERNAL_SERVER_ERROR` | The run stopped before any deletion; the log says why |
+| 502 `UPSTREAM_FAILED` | Cloudinary did not answer while the files were listed; nothing deleted, run again later |
+
+Log records (no record carries a file name):
+
+- `media_cleanup_run` — the counts of a run.
+- `media_cleanup_delete_disabled` — `apply` refused because the variable is off.
+- `media_cleanup_unknown_pointer` with `columns` — the database has a column named `publicId`, ending in `PublicId` or named `draft` that the clean-up does not know. Nothing deleted. A developer adds the column to `lib/media/media-references.js`.
+- `media_cleanup_no_references` — the database points to no photo at all, so `DATABASE_URL` may name the wrong database. Nothing deleted.
+- `media_cleanup_incomplete_list` with `code` — the file list did not complete: the time ran out, Cloudinary did not answer, or its limit was reached. Nothing deleted.
+- `media_library_search_failed` with `code` and `statusCode` — Cloudinary's answer to one list request.
+- `media_cleanup_delete_failed` with `code` and `statusCode` — one file was not deleted.
 
 ### Public Location map (OpenFreeMap)
 
@@ -444,7 +505,25 @@ Include the before-and-after results and any unchecked scenarios in the pull req
 
 ## 6. Deployment and rollback
 
-To be written when the test environment on Vercel is set up and verified.
+The site runs on Vercel, in one project. Only the GitHub Actions workflow `.github/workflows/deploy-vercel.yml` deploys it; the project has no Git connection, and work branches get no deployments.
+
+**How a deployment happens:**
+
+1. A push to `dev` or `main` runs CI.
+2. After a green CI run, the workflow deploys that commit, unless the branch already has a newer commit. `dev` goes to the Preview environment (the test environment), `main` to Production (the live site).
+3. The build reads the variables of its environment from the project settings (section 3). Production: the production database, the client's Cloudinary account, the CRM and mail settings, `MEDIA_CLEANUP_DELETE_ENABLED=true`. Preview: the `dev` database branch, the development Cloudinary account, no CRM settings.
+
+The workflow needs the repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. A missing one stops the job with `Missing GitHub Actions secret: <name>`.
+
+**Roll back the live site:**
+
+1. In the project, open the Production Deployment tile and choose **Instant Rollback**, or run `vercel rollback <deployment-url-or-id>`.
+2. Choose the deployment to return to, and confirm. Vercel moves the domains to that deployment. Nothing is rebuilt, and the deployment keeps the environment variables it was built with.
+3. After a rollback, Vercel stops moving the domains to new production deployments: a push to `main` does not replace the rolled-back site. When the fix is live in a new deployment, promote it in the project, or run `vercel promote <deployment-url-or-id>`.
+
+Only a deployment that was once in Production can be a rollback target; on the Hobby plan, only the previous one.
+
+Warning: a rollback does not undo a database migration. The previous version must still work with the new schema; see the next paragraph.
 
 **Migrations on a shared database.** CI applies the migrations only to its own database, and the Vercel deployment runs none: a migration reaches the test or the live database when a person runs `pnpm db:migrate:deploy` against it, with `DATABASE_URL_UNPOOLED` pointing at that database. Run it after the deployment of the code that goes with it is live. The running code reads and writes tables without naming their columns, so a migration that removes or renames a column breaks the previous code until the new one is live; a migration that only adds a column or a table is safe in either order. Before a destructive migration, check that the columns it removes hold no data.
 

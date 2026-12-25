@@ -41,7 +41,7 @@ function NewsRowActions({ news }) {
   };
 
   return (
-    <div className="flex items-center gap-layout-8">
+    <div className="flex items-center justify-center gap-layout-8">
       {isPublished ? (
         <Link
           href={toNewsHref(news.slug)}

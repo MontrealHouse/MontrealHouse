@@ -17,7 +17,7 @@ import { NewsNeighbours } from './news-neighbours';
 const COLUMN_CLASS = 'mx-auto w-full max-w-[680px]';
 const BLOCK_SPACE_CLASS = 'mt-layout-44 md:mt-layout-64';
 
-async function NewsArticle({ locale, neighbours, news, pageUrl }) {
+async function NewsArticle({ neighbours, news, pageUrl }) {
   const [translate, translateLanding] = await Promise.all([
     getTranslations('News'),
     getTranslations('Landing.news'),
@@ -61,7 +61,7 @@ async function NewsArticle({ locale, neighbours, news, pageUrl }) {
             className="mt-layout-28 lg:mt-layout-40 xl:mt-layout-56"
           >
             <NewsMeta
-              locale={locale}
+              dateLabel={news.dateLabel}
               publishedOn={news.publishedOn}
               typeName={news.typeName}
               dateClassName="text-body"
@@ -90,11 +90,7 @@ async function NewsArticle({ locale, neighbours, news, pageUrl }) {
           className={cn(COLUMN_CLASS, 'mt-layout-36 md:mt-layout-48')}
         />
       </article>
-      <NewsNeighbours
-        labels={neighbourLabels}
-        locale={locale}
-        neighbours={neighbours}
-      />
+      <NewsNeighbours labels={neighbourLabels} neighbours={neighbours} />
     </>
   );
 }
