@@ -1,9 +1,12 @@
 import { RichTextEditor } from '@/components/admin/ui/rich-text-editor/rich-text-editor';
 import { useFieldErrorText } from '@/components/ui/form/use-field-error-text';
-import { richTextBodyFormSchema } from '@/lib/validation/rich-text/rich-text-body-schemas';
+import {
+  richTextBodySchema,
+  toBodyBlocks,
+} from '@/lib/validation/rich-text/rich-text-body-schemas';
 
 const toEditorValue = fieldValue => {
-  const result = richTextBodyFormSchema.safeParse(fieldValue);
+  const result = richTextBodySchema.safeParse(toBodyBlocks(fieldValue));
 
   return result.success ? result.data : null;
 };

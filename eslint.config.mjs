@@ -52,7 +52,7 @@ const LibraryPattern = {
   TIPTAP: {
     group: ['@tiptap/*'],
     message:
-      'TipTap is used only inside components/admin/ui/rich-text-editor/ (decision B2, A8).',
+      'TipTap is used only inside components/admin/ui/rich-text-editor/ (the news text decision, B2; one API where several exist, A8).',
   },
   CONFORM: {
     group: ['@conform-to/*'],

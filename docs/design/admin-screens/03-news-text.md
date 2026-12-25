@@ -111,7 +111,7 @@ The last one is read only by the tab mark until publishing exists.
 | Link field | width 420, padding 12, gap 12, radius 12, shadow floating | `w-admin-link-field` — **new**, `--spacing-admin-link-field: 420px`; `p-brand-12`, `gap-brand-12`, `rounded-12`, `shadow-floating` |
 | Locked while saving | paper, muted text | `inert:bg-paper`, `inert:text-muted` |
 
-Every new token goes into `app/globals.css`, `lib/cn.js` and `design-tokens.md`. The two text roles are read from the CSS module, because TipTap renders the markup inside the field and it cannot take classes.
+Every new token goes into `app/globals.css`, `lib/cn.js` and `design-tokens.md`. The text roles are Tailwind classes, not CSS module properties (see "As fixed (#39)").
 
 ## Decisions after approval
 
@@ -129,3 +129,14 @@ Taken by the developer on 12 Dec 2026:
 - Frame 02 still shows the back link "Усі новини", three links in the news group and the label "Зображення", although the decisions after its approval changed them. The copy of the page in frame 03 shows the built state: "Огляд", one link "Нова публікація", "Фото". Frame 02 itself is not edited.
 - The project has no global focus ring yet (`code-conventions.md` asks for one); see "Decisions after approval".
 - The locale code in the copied locale tabs uses `#4c545f`, the token `--color-filter-chip-text` (muted 68 % over ink).
+
+## As fixed (#39)
+
+The review findings of the editor, fixed after the editor was merged. The look does not change.
+
+- **Text roles.** The CSS module sets no text property. TipTap renders `h2` and `h3`, so the text area selects them with `[&_h2]:text-h3` and `[&_h3]:text-panel-title`; a quote reads `text-article` from the text area. The attribution node renders with `text-functional`, and the empty-quote hint decoration carries `after:text-fine`. The module keeps the layout, the lists, the quote rule, the colours and the pseudo-element content.
+- **Unavailable buttons.** Every toolbar button is available only where its command can run (`editor.can()`): "Жирний" and "Посилання" are unavailable in the attribution; "Цитата" is unavailable on two paragraphs, a heading or a list item, and its tooltip then reads "Цитата: лише з одного абзацу тексту". An unavailable button has `aria-disabled` and does nothing.
+- **The link button** has one role: `aria-haspopup` and `aria-expanded`, without `aria-pressed`. A pressed format and the cursor on a link both show through `data-active`.
+- **Backspace** at the start of an empty block after a quote removes the block; in a block with text it moves the cursor to the attribution, as before.
+- **The link field** closes on `resize` and when an element that contains its button scrolls, through the same function as the select (`lib/ui/popover.js`). While focus is inside the field, it stays open, so the phone keyboard does not close it. Its width is limited by the same gap the position uses.
+- **Length.** On save and on publish, the text of one language holds at most 100 000 characters, attributions included, and one attribution at most 200. Stored texts are shown as before.

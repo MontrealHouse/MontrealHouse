@@ -6,11 +6,11 @@ import { flushSync } from 'react-dom';
 import { getSelectMenuPosition } from '@/components/ui/select/select-menu-position';
 import { setHiddenFieldValue } from '@/components/ui/select/set-hidden-field-value';
 import { useControlId } from '@/components/ui/use-control-id';
+import { closeOnViewportChange, POPOVER_OPEN_STATE } from '@/lib/ui/popover';
 
 const TYPEAHEAD_TIMEOUT_MS = 700;
 const OPTION_SELECTOR = '[role="option"]';
 const LISTBOX_SELECTOR = '[role="listbox"]';
-const POPOVER_OPEN_STATE = 'open';
 const NEXT = 1;
 const PREVIOUS = -1;
 
@@ -82,20 +82,10 @@ function useSelectControl({
       return undefined;
     }
 
-    const close = () => menuRef.current?.hidePopover();
-    const handleScroll = event => {
-      if (event.target.contains?.(triggerRef.current)) {
-        close();
-      }
-    };
-
-    window.addEventListener('resize', close);
-    window.addEventListener('scroll', handleScroll, true);
-
-    return () => {
-      window.removeEventListener('resize', close);
-      window.removeEventListener('scroll', handleScroll, true);
-    };
+    return closeOnViewportChange({
+      popover: menuRef.current,
+      trigger: triggerRef.current,
+    });
   }, [isOpen]);
 
   useEffect(() => {

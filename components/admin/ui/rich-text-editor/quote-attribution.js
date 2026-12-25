@@ -8,6 +8,8 @@ const ATTRIBUTION_ATTRIBUTE = 'data-attribution';
 const EMPTY_ATTRIBUTE = 'data-empty';
 const PLACEHOLDER_ATTRIBUTE = 'data-placeholder';
 const HINT_ATTRIBUTE = 'data-hint';
+const ATTRIBUTION_CLASS = 'text-functional';
+const HINT_CLASS = 'after:text-fine';
 const PARSE_PRIORITY = 60;
 const QUOTE_DEPTH = 1;
 const ATTRIBUTION_DEPTH = 2;
@@ -57,6 +59,7 @@ const getQuoteDecorations = (quote, offset, options) => {
   if (!hasText(quote.firstChild) && hasText(attribution)) {
     decorations.push(
       Decoration.node(offset, offset + quote.nodeSize, {
+        class: HINT_CLASS,
         [HINT_ATTRIBUTE]: options.emptyQuoteHint,
       })
     );
@@ -145,6 +148,14 @@ const moveCursorAfter = (tr, position) => {
   return true;
 };
 
+const removeEmptyBlock = (tr, $from) => {
+  const blockStart = $from.before(QUOTE_DEPTH);
+
+  tr.delete(blockStart, $from.after(QUOTE_DEPTH));
+
+  return moveCursorBefore(tr, blockStart - 1);
+};
+
 const handleBackspaceInQuote = tr => {
   const { $from, empty } = tr.selection;
 
@@ -153,7 +164,9 @@ const handleBackspaceInQuote = tr => {
   }
 
   if (isAtBlockStartAfterQuote($from)) {
-    return moveCursorBefore(tr, $from.before(QUOTE_DEPTH) - 1);
+    return $from.parent.content.size === 0
+      ? removeEmptyBlock(tr, $from)
+      : moveCursorBefore(tr, $from.before(QUOTE_DEPTH) - 1);
   }
 
   if (isAtAttributionStart($from)) {
@@ -199,7 +212,7 @@ const QuoteAttribution = Node.create({
     return [{ tag: `p[${ATTRIBUTION_ATTRIBUTE}]`, priority: PARSE_PRIORITY }];
   },
   renderHTML() {
-    return ['p', { [ATTRIBUTION_ATTRIBUTE]: '' }, 0];
+    return ['p', { class: ATTRIBUTION_CLASS, [ATTRIBUTION_ATTRIBUTE]: '' }, 0];
   },
   addKeyboardShortcuts() {
     return {

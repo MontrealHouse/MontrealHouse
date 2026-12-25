@@ -63,10 +63,10 @@ Variable names are listed in `.env.example`; values live only in `.env.local` lo
 | `LOG_LEVEL` | No | The lowest level the server logger writes: `debug`, `info`, `warn` or `error`. Default: `info` when `NODE_ENV` is `production`, `debug` otherwise. Read once when the process starts: after a change, restart the process. |
 | `CRM_API_URL` | For CRM delivery | The G+ endpoint for creating a lead. Locally, the test CRM: `http://127.0.0.1:4010/api/actions`. Only the live environment points at the real CRM; no other environment ever does. |
 | `CRM_API_TOKEN` | For CRM delivery | The company token from the Integrations page of the CRM. Server only; it is never logged and never reaches the browser. |
-| `CRM_PARTNER_ID` | For CRM delivery | The partner id from the same Integrations page. |
-| `CRM_BUILDING_ID` | For CRM delivery | The id of the Montreal House building in the CRM. |
-| `CRM_APARTMENT_FORM_ID` | For CRM delivery | The form id (`adv_id`) the CRM routes as the apartments source. |
-| `CRM_PARKING_FORM_ID` | For CRM delivery | The form id (`adv_id`) of the parking source. It must differ from the apartments id. |
+| `CRM_PARTNER_ID` | For CRM delivery | The partner id from the client's integration data. The G+ documentation places it on the Integrations page, which needs an account that can see it. |
+| `CRM_BUILDING_ID` | For CRM delivery | The id of the building in the CRM, shown in the Ad Center records as `Objects: <id>: Montreal House`. |
+| `CRM_APARTMENT_FORM_ID` | For CRM delivery | The Adv ID (`adv_id`) of the Ad Center record, lead channel "Form (partner API)", for the apartments source. A value that no record has still creates the lead, but without the Marketing link. |
+| `CRM_PARKING_FORM_ID` | For CRM delivery | The Adv ID (`adv_id`) of the Ad Center record for the parking source, as above. It must differ from the apartments id. |
 | `MAIL_HOST` | For the e-mail copy | The SMTP host. Locally `localhost` (Mailpit); with the transactional mail service, `smtp.resend.com`. |
 | `MAIL_PORT` | For the e-mail copy | The SMTP port, a whole number 1–65535. Port 465 uses TLS from the first byte; any host other than a local one must negotiate TLS on any port, or the attempt fails. Locally `1025`. |
 | `MAIL_USER` | For the e-mail copy, except a local host | The SMTP login. With Resend, `resend`. |
@@ -100,7 +100,7 @@ Set the public endpoint in `G_PLUS_MESSENGER_ENDPOINT` and the embed identifier 
 
 ### CRM delivery
 
-A stored request is sent to the CRM right after the visitor sees the thank-you state; a failed or missed one waits for the retry route. Delivery to the client's live CRM has not been verified yet: so far only the local test CRM (section 4, "Local test CRM") confirms the request, and the answer the code expects — HTTP 2xx with `{"success": true}` — follows the example in the G+ documentation. Nothing calls the retry on a schedule yet; the trigger is set when the hosting is chosen. Until then it runs when called by hand.
+A stored request is sent to the CRM right after the visitor sees the thank-you state; a failed or missed one waits for the retry route. Delivery to the client's live CRM is verified: the CRM answers an accepted lead with HTTP 2xx and `{"success": true}` and a wrong token with HTTP 403. Nothing calls the retry on a schedule yet; the trigger is set when the hosting is chosen. Until then it runs when called by hand.
 
 The state of each request is in the `Lead` table: `crmStatus`, `crmAttempts`, `crmAttemptedAt`, `crmLastError`. The e-mail copy has its own columns and its own attempts (see "Mail delivery" below); a failure of one destination never stops the other.
 
@@ -123,9 +123,9 @@ The answer is counts only, for example `{"ok":true,"data":{"selected":3,"crm":{"
 
 | Code | Cause |
 | --- | --- |
-| `crm_rejected` | HTTP 2xx, but `success` is not `true`: the CRM refused the request (check the token, the partner id, the form ids) |
+| `crm_rejected` | HTTP 2xx, but `success` is not `true`: the CRM refused the request (check the partner id and the form ids) |
 | `crm_unreadable` | HTTP 2xx with a body that is not JSON |
-| `crm_status` | HTTP 3xx, 4xx or 5xx; the status is in `status` |
+| `crm_status` | HTTP 3xx, 4xx or 5xx; the status is in `status`. A wrong token is 403 |
 | `crm_timeout` | No answer within 15 seconds |
 | `crm_unreachable <code>` | No connection, for example `ECONNREFUSED` or `ENOTFOUND` |
 
@@ -154,6 +154,29 @@ UPDATE "Lead" SET "crmStatus" = 'failed', "crmAttempts" = 0 WHERE "id" = '<id>';
 ```
 
 A repeated attempt after a lost answer can reach the CRM twice; whether the CRM merges such a repeat into the existing lead depends on its own setting for repeated requests and duplicates.
+
+**How a lead appears in the CRM.** Each field of the lead card comes from one request parameter:
+
+| Lead card | Parameter | Value |
+| --- | --- | --- |
+| Name | `name` | The first and last name, in one line |
+| Phone | `phone` | The phone number from the form |
+| Objects | `building_id` | `CRM_BUILDING_ID` |
+| Language | `lang` | The site language of the request |
+| Marketing | `adv_id` | The Ad Center record whose Adv ID is `CRM_APARTMENT_FORM_ID` or `CRM_PARKING_FORM_ID`, by the visitor's interest |
+| Note | `note` | The call time, the purpose, the interest and the page, one per line |
+| UTM Tags | `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` | The UTM tags the request arrived with |
+| Source | — | Set by the CRM itself |
+
+**Verify against the live CRM.** Repeat this check after a change to the delivery or to the CRM variables.
+
+1. Tell the client's CRM team that test leads will arrive.
+2. Use the live environment, or one supervised run from a developer computer. In the second case, put the live CRM values in `.env.local` only for the duration of the check.
+3. Send an apartments request with a name that marks it as a test. Expected: `crmStatus` is `sent` with 1 attempt, and the Marketing row of the lead card shows the Ad Center record of the apartments source.
+4. Send a parking request the same way. Expected: the same, with the record of the parking source.
+5. Set a wrong `CRM_API_TOKEN`, restart and send a request. Expected: `failed`, `crm_status` 403.
+6. Restore the token, restart and run the retry by hand. Expected: `sent`, 2 attempts.
+7. Ask the CRM team to delete the test leads. Remove the live values from `.env.local`.
 
 ### Mail delivery
 
