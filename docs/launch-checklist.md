@@ -35,6 +35,30 @@ Local production build from `dev` at `ac1b9f2`, Chrome, 25 December 2026. The ar
 
 The 10 Nu warnings identify explicit `role="list"` attributes on native lists. This run used one bilingual fixture. Repeat article checks with migrated content and real media on the launch build.
 
+### Local launch preflight
+
+Production-mode local build of `dev` at `eba941e`, 25 December 2026. The database contained one bilingual fixture article. The check used localhost as the site origin and left client integrations and Cloudinary delivery unconfigured.
+
+- [x] **119/119** addresses from the landing redirect map matched the expected HTTP statuses and `Location` headers, with zero failures. The local run used the repository's landing-map checks. The separate migrated-article target checks await a populated release database.
+- [x] `/robots.txt` returned HTTP 200, allowed public crawling, disallowed `/admin` and `/admin/`, and advertised the local sitemap URL.
+- [x] `/sitemap.xml` returned HTTP 200. All eight unique URLs returned direct HTTP 200. The four language pairs covered the homepages, policy, consent and fixture article, each with reciprocal `uk` and `en` alternates and Ukrainian `x-default`.
+- [x] Both homepages returned direct HTTP 200. Canonical URLs and language alternates matched the sitemap. Open Graph had the expected URL, title, description, image, image alt text and reciprocal `uk_UA` and `en_GB` locales. The image URL returned an image.
+- [x] Both homepages had valid JSON-LD syntax with Schema.org `WebSite`, `Organization` and `ApartmentComplex` nodes. Verified the locale, canonical page URL, publisher reference, sales contact, postal address and coordinates.
+- [x] All four Chrome measurements were under the 1,000,000-byte initial-transfer budget. Each run used a fresh context with cache disabled, DPR 1, no throttling and no interaction. The total excludes video and services outside the base load.
+
+| Route | Viewport | Transferred bytes | Requests | Script bytes | Font requests | First Hero image |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `/` | 375 × 812 | 774,538 | 31 | 330,343 | 1 | 1600 px |
+| `/en` | 375 × 812 | 749,514 | 31 | 330,343 | 1 | 1600 px |
+| `/` | 1440 × 900 | 855,495 | 31 | 330,343 | 1 | 1600 px |
+| `/en` | 1440 × 900 | 830,083 | 31 | 330,343 | 1 | 1600 px |
+
+### Rollback point
+
+On the current Vercel project, the production alias resolved to the Ready deployment `dpl_F91Fmxkhn5Y1Rf43qgEXAYyoQ8zh`. The [production workflow](https://github.com/MontrealHouse/MontrealHouse/actions/runs/51779834956) ties that deployment to [`v0.1.5`](https://github.com/MontrealHouse/MontrealHouse/releases/tag/v0.1.5), commit `ead5d71`. The candidate adds no database migrations relative to that tag.
+
+Confirm the rollback target on the final production host before switching DNS. If the release uses the current Vercel project, confirm eligibility for Instant Rollback and follow the [runbook](../RUNBOOK.md#roll-back-the-live-site). The point above identifies the application deployment. Any database recovery is a separate operation.
+
 ## Before switching the domain
 
 - [ ] Confirm the production environment from [#32](https://github.com/MontrealHouse/MontrealHouse/issues/32). Record the release commit and the rollback target. Verify that the previous release can run against the current database schema.
