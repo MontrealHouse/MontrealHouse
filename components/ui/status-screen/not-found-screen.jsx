@@ -18,7 +18,7 @@ const LOUVRE_WIDTH = 1 / LOUVRE_PANELS;
 const STATUS_IMAGE_SIZES = '(min-width: 1024px) 50vw, 100vw';
 
 async function NotFoundScreen({ languageHref, locale, requestedPath }) {
-  const [translate, contacts, landing] = await Promise.all([
+  const [translate, translateContacts, translateLanding] = await Promise.all([
     getTranslations({ locale, namespace: 'Errors.notFoundPage' }),
     getTranslations({ locale, namespace: 'Landing.contacts' }),
     getTranslations({ locale, namespace: 'Landing' }),
@@ -45,6 +45,8 @@ async function NotFoundScreen({ languageHref, locale, requestedPath }) {
           />
           <svg
             className={styles.digits}
+            width="1000"
+            height="423"
             viewBox="0 0 1000 423"
             aria-hidden="true"
           >
@@ -126,7 +128,7 @@ async function NotFoundScreen({ languageHref, locale, requestedPath }) {
               className="hover:underline focus-visible:underline"
               href={{ pathname: '/', hash: 'location' }}
             >
-              {contacts('address.value')}
+              {translateContacts('address.value')}
             </Link>
           </dd>
         </div>
@@ -136,7 +138,7 @@ async function NotFoundScreen({ languageHref, locale, requestedPath }) {
           {translate('home')}
         </LinkButton>
         <LinkButton href={APARTMENTS_HREF} variant={ButtonVariant.OUTLINE}>
-          {landing('apartments.label')}
+          {translateLanding('apartments.label')}
         </LinkButton>
       </div>
     </StatusScreen>

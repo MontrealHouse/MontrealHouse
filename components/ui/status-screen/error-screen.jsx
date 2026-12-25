@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button/button';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { LinkButton } from '@/components/ui/link-button/link-button';
 import { cn } from '@/lib/cn';
+import { MOTION_REDUCED_QUERY } from '@/lib/ui/motion-query';
 
 import { StatusScreen } from './status-screen';
 
@@ -31,24 +32,24 @@ const RETRY_DELAY_MS = 1300;
 
 function ErrorScreen({ onRetry, retryHref }) {
   const translate = useTranslations('Errors.serverErrorPage');
-  const contacts = useTranslations('Landing.contacts');
+  const translateContacts = useTranslations('Landing.contacts');
   const [isAligning, setIsAligning] = useState(false);
-  const retryTimer = useRef(null);
+  const retryTimerRef = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(retryTimer.current), []);
+  useEffect(() => () => window.clearTimeout(retryTimerRef.current), []);
 
-  const retry = event => {
+  const handleRetry = event => {
     event.preventDefault();
     const refresh = onRetry ?? (() => window.location.reload());
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia(MOTION_REDUCED_QUERY).matches) {
       refresh();
 
       return;
     }
 
     setIsAligning(true);
-    retryTimer.current = window.setTimeout(() => {
+    retryTimerRef.current = window.setTimeout(() => {
       setIsAligning(false);
       refresh();
     }, RETRY_DELAY_MS);
@@ -110,17 +111,17 @@ function ErrorScreen({ onRetry, retryHref }) {
           >
             <div>
               <dt className="mb-layout-4 text-status-detail text-muted uppercase">
-                {contacts('hours.label')}
+                {translateContacts('hours.label')}
               </dt>
               <dd className="text-body-small">
-                {contacts('hours.weekdays')}
+                {translateContacts('hours.weekdays')}
                 <br />
-                {contacts('hours.weekends')}
+                {translateContacts('hours.weekends')}
               </dd>
             </div>
             <div>
               <dt className="mb-layout-4 text-status-detail text-muted uppercase">
-                {contacts('address.label')}
+                {translateContacts('address.label')}
               </dt>
               <dd className="text-body-small">
                 <a
@@ -129,7 +130,7 @@ function ErrorScreen({ onRetry, retryHref }) {
                   rel="noopener"
                   className="hover:underline focus-visible:underline"
                 >
-                  {contacts('address.value')}
+                  {translateContacts('address.value')}
                 </a>
               </dd>
             </div>
@@ -142,7 +143,7 @@ function ErrorScreen({ onRetry, retryHref }) {
           <LinkButton
             href={retryHref}
             hasArrow
-            onClick={retry}
+            onClick={handleRetry}
             aria-busy={isAligning}
             variant={ButtonVariant.SOLID}
           >
@@ -152,7 +153,7 @@ function ErrorScreen({ onRetry, retryHref }) {
           <Button
             hasArrow
             isPending={isAligning}
-            onClick={retry}
+            onClick={handleRetry}
             variant={ButtonVariant.SOLID}
           >
             {translate('retry')}

@@ -1,12 +1,11 @@
 import { useTranslations } from 'next-intl';
 
+import { PANEL_NOTE_CLASS } from '@/components/admin/ui/panel-note-class';
 import { PublicationAction } from '@/components/admin/ui/publication-form/publication-action';
 import { SaveConflict } from '@/components/admin/ui/save-conflict';
 import { AdminMessages } from '@/lib/admin/messages';
 import { ErrorCode } from '@/lib/errors/error-code';
 
-const RESULT_CLASS =
-  'bg-blush px-layout-16 py-layout-12 text-functional text-foreground';
 const HIDDEN_RESULT_CLASS = 'sr-only';
 
 const ResultKey = {
@@ -57,7 +56,7 @@ function PublicationResult({
 
   const resultKey = result && !hasUnsavedChanges ? toResultKey(result) : null;
 
-  const resultClass = resultKey ? RESULT_CLASS : HIDDEN_RESULT_CLASS;
+  const resultClass = resultKey ? PANEL_NOTE_CLASS : HIDDEN_RESULT_CLASS;
 
   return (
     <p id={id} role="status" className={resultClass}>

@@ -6,6 +6,7 @@ import { getTableHref } from '@/components/admin/ui/table/table-href';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { AdminMessages } from '@/lib/admin/messages';
 import { getOverviewCounts } from '@/lib/admin/overview-counts';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_ACCOUNTS_PATH, ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
@@ -78,9 +79,7 @@ const renderCards = cards => (
 );
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.HOME);
-
-  return { title: translate('title') };
+  return getPageMetadata(AdminMessages.HOME, 'title');
 }
 
 export default async function AdminHomePage() {

@@ -1,3 +1,5 @@
+@reference '../../../app/globals.css';
+
 .section {
   --parking-step: var(--spacing-layout-8);
   --parking-inset: calc(var(--parking-step) * 2);
@@ -62,7 +64,7 @@
   gap: calc(var(--parking-step) * 2);
 }
 
-@media (width >= 760px) {
+@media (width >= --theme(--breakpoint-nav-language)) {
   .section {
     --parking-step: clamp(
       var(--spacing-layout-8),
@@ -78,7 +80,7 @@
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= --theme(--breakpoint-lg)) {
   .section {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     column-gap: var(--parking-inset);

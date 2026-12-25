@@ -24,6 +24,7 @@ import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { toMediaName } from '@/lib/cloudinary/media-name';
 import { cn } from '@/lib/cn';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 import { ImagePointerField } from '@/lib/validation/media/image-pointer-field';
 import { MediaField } from '@/lib/validation/media/media-field';
@@ -74,7 +75,7 @@ function MediaListField({
   const translateMediaFile = useTranslations(
     AdminMessages.MEDIA_FILE_FIELD.namespace
   );
-  const translateErrors = useTranslations('Errors');
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const format = useFormatter();
   const [announcement, setAnnouncement] = useState('');
   const [notice, setNotice] = useState(NO_NOTICE);

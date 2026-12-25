@@ -6,7 +6,7 @@ function MessengerPanel({
   id,
   isOpen,
   channels,
-  firstChannel,
+  firstChannelRef,
   label,
   closeLabel,
   onClose,
@@ -29,21 +29,27 @@ function MessengerPanel({
         </button>
       </div>
       <ul role="list">
-        {channels.map(({ href, label: channel, isWeb }, index) => (
-          <li key={href} className="border-bs border-blush/40">
-            <a
-              ref={index === 0 ? firstChannel : undefined}
-              href={href}
-              target={isWeb ? '_blank' : undefined}
-              rel={isWeb ? 'noopener' : undefined}
-              data-track={AnalyticsEvent.MESSENGER_CLICK}
-              className="flex min-h-layout-52 items-center justify-between gap-layout-8 wrap-anywhere underline-offset-4 hover:underline focus-visible:-outline-offset-4 focus-visible:outline-blush"
-            >
-              {channel}
-              <Icon name={IconName.ARROW} />
-            </a>
-          </li>
-        ))}
+        {channels.map(({ href, label: channel, isWeb }, index) => {
+          const channelRef = index === 0 ? firstChannelRef : undefined;
+          const target = isWeb ? '_blank' : undefined;
+          const rel = isWeb ? 'noopener' : undefined;
+
+          return (
+            <li key={href} className="border-bs border-blush/40">
+              <a
+                ref={channelRef}
+                href={href}
+                target={target}
+                rel={rel}
+                data-track={AnalyticsEvent.MESSENGER_CLICK}
+                className="flex min-h-layout-52 items-center justify-between gap-layout-8 wrap-anywhere underline-offset-4 hover:underline focus-visible:-outline-offset-4 focus-visible:outline-blush"
+              >
+                {channel}
+                <Icon name={IconName.ARROW} />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
+
 import styles from './news-empty.module.css';
 
-const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 const REVEAL_ROOT_MARGIN = '0px 0px -25% 0px';
 
 function useNewsEmptyEntrance() {
@@ -10,7 +11,7 @@ function useNewsEmptyEntrance() {
 
   useEffect(() => {
     const frame = frameRef.current;
-    const motion = window.matchMedia(MOTION_QUERY);
+    const motion = window.matchMedia(MOTION_ALLOWED_QUERY);
 
     if (
       !motion.matches ||

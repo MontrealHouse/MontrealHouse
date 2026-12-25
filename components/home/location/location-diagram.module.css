@@ -1,0 +1,20 @@
+@media (prefers-reduced-motion: no-preference) {
+  .drawing .route {
+    stroke-dasharray: 1;
+    animation: draw-route 1600ms var(--ease-sweep) backwards;
+  }
+
+  .drawing .route + .route {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

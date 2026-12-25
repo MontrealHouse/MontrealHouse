@@ -16,7 +16,9 @@ import { RevealLine } from '@/components/ui/reveal/reveal-line';
 import { Section } from '@/components/ui/section/section';
 import { SectionSpacing } from '@/components/ui/section/section-spacing';
 import { SectionSurface } from '@/components/ui/section/section-surface';
+import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
+import { CONTACTS_HREF } from '@/lib/site/navigation';
 
 import { CONTACTS_BLOCK_NUMBER } from './contacts-data';
 import { ContactsDiagram } from './contacts-diagram';
@@ -24,12 +26,12 @@ import { ContactsDiagram } from './contacts-diagram';
 import styles from './contacts.module.css';
 
 const MAP_LINK_ID = 'contacts-map-link';
-const CONTACTS_ID = 'contacts';
+const CONTACTS_ID = CONTACTS_HREF.hash;
 // Keep the current path and query when the browser submits without JavaScript.
 const FORM_PERMALINK = `#${CONTACTS_ID}`;
 
 async function Contacts({ hasMap = true }) {
-  const [t, mapTranslations, messages, locale] = await Promise.all([
+  const [translate, mapTranslations, messages, locale] = await Promise.all([
     getTranslations('Landing.contacts'),
     getTranslations('Landing.location.map'),
     getMessages(),
@@ -42,7 +44,7 @@ async function Contacts({ hasMap = true }) {
   const mapLabels = Object.fromEntries(
     SITE_MAP_LABEL_KEYS.map(key => [key, mapTranslations(key)])
   );
-  mapLabels.interactiveLabel = t('map.interactiveLabel');
+  mapLabels.interactiveLabel = translate('map.interactiveLabel');
 
   return (
     <Section
@@ -55,35 +57,35 @@ async function Contacts({ hasMap = true }) {
     >
       <div className="flex min-w-0 flex-col">
         <SectionLabel className={styles.label} number={CONTACTS_BLOCK_NUMBER}>
-          <span>{t('label')}</span>
+          <span>{translate('label')}</span>
         </SectionLabel>
         <Heading2 id="contacts-title">
-          <RevealLine>{t('title')}</RevealLine>
+          <RevealLine>{translate('title')}</RevealLine>
         </Heading2>
         <SitePhone
           className={cn(
             'self-start text-contact-phone tabular-nums',
             styles.phone
           )}
-          data-track="phone_click"
+          data-track={AnalyticsEvent.PHONE_CLICK}
         />
         <dl className={cn('grid border-bs border-line', styles.details)}>
           <div>
             <dt className={cn('text-label uppercase', styles.detailLabel)}>
-              {t('address.label')}
+              {translate('address.label')}
             </dt>
             <dd className="mt-layout-6 text-body-small">
-              {t('address.value')}
+              {translate('address.value')}
             </dd>
           </div>
           <div>
             <dt className={cn('text-label uppercase', styles.detailLabel)}>
-              {t('hours.label')}
+              {translate('hours.label')}
             </dt>
             <dd className="mt-layout-6 text-body-small">
-              {t('hours.weekdays')}
+              {translate('hours.weekdays')}
               <br />
-              {t('hours.weekends')}
+              {translate('hours.weekends')}
             </dd>
           </div>
         </dl>
@@ -92,16 +94,18 @@ async function Contacts({ hasMap = true }) {
             <SiteMap
               className="aspect-4/3 border border-line"
               fallbackFocusId={MAP_LINK_ID}
-              flat
+              isFlat
               labels={mapLabels}
               locale={locale}
             >
               <ContactsDiagram
                 labels={{
-                  diagramLabel: t('map.diagramLabel'),
-                  antonovychaStreet: t('map.antonovychaStreet'),
-                  velykaVasylkivskaStreet: t('map.velykaVasylkivskaStreet'),
-                  buildingName: t('map.buildingName'),
+                  diagramLabel: translate('map.diagramLabel'),
+                  antonovychaStreet: translate('map.antonovychaStreet'),
+                  velykaVasylkivskaStreet: translate(
+                    'map.velykaVasylkivskaStreet'
+                  ),
+                  buildingName: translate('map.buildingName'),
                 }}
               />
             </SiteMap>
@@ -113,7 +117,7 @@ async function Contacts({ hasMap = true }) {
                 hasArrow
                 variant={ButtonVariant.TEXT}
               >
-                {t('map.openGoogleMaps')}
+                {translate('map.openGoogleMaps')}
               </LinkButton>
             </figcaption>
           </figure>

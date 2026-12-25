@@ -10,6 +10,7 @@ import { LinkButton } from '@/components/ui/link-button/link-button';
 import { Modal } from '@/components/ui/modal/modal';
 import { AnalyticsEvent } from '@/lib/analytics/events';
 import { cn } from '@/lib/cn';
+import { CONTACTS_ANCHOR } from '@/lib/site/navigation';
 import { LeadEntry } from '@/lib/validation/leads/lead-entry';
 
 import { ApartmentFacts } from './apartment-facts';
@@ -17,23 +18,21 @@ import { APARTMENT_CATALOGUE_URL } from './apartments-data';
 
 import styles from './apartments.module.css';
 
-const CONTACTS_ANCHOR = '#contacts';
-
 function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, opener, plan }) {
-  const shouldOpenCallback = useRef(false);
+  const shouldOpenCallbackRef = useRef(false);
   const { open } = useLeadEntry();
 
   const handleRequestCallback = () => {
-    shouldOpenCallback.current = true;
+    shouldOpenCallbackRef.current = true;
     onClose();
   };
 
   const handleClosed = () => {
-    if (!shouldOpenCallback.current) {
+    if (!shouldOpenCallbackRef.current) {
       return;
     }
 
-    shouldOpenCallback.current = false;
+    shouldOpenCallbackRef.current = false;
     open(LeadEntry.CALLBACK);
     if (window.location.hash === CONTACTS_ANCHOR) {
       document.querySelector(CONTACTS_ANCHOR)?.scrollIntoView();
@@ -42,11 +41,13 @@ function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, opener, plan }) {
     }
   };
 
+  const trackEvent = moduleUrl ? AnalyticsEvent.OPEN_3D_MODULE : undefined;
+
   return (
     <Modal
       title={plan.room}
       isOpen={isOpen}
-      lockScroll
+      shouldLockScroll
       closeLabel={labels.close}
       onClose={onClose}
       onClosed={handleClosed}
@@ -95,7 +96,7 @@ function ApartmentDialog({ isOpen, labels, moduleUrl, onClose, opener, plan }) {
             href={moduleUrl ?? APARTMENT_CATALOGUE_URL}
             variant={ButtonVariant.LIGHT}
             hasArrow
-            data-track={moduleUrl ? AnalyticsEvent.OPEN_3D_MODULE : undefined}
+            data-track={trackEvent}
           >
             {labels.chooseApartment}
           </LinkButton>

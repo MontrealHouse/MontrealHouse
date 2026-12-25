@@ -1,3 +1,5 @@
+@reference '../../../app/globals.css';
+
 .section {
   --terms-step: var(--spacing-layout-8);
 
@@ -51,7 +53,7 @@
   padding-block: calc(var(--terms-step) * 2.2);
 }
 
-@media (width >= 760px) {
+@media (width >= --theme(--breakpoint-nav-language)) {
   .section {
     --terms-step: clamp(
       var(--spacing-layout-8),
@@ -71,7 +73,7 @@
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= --theme(--breakpoint-lg)) {
   .columns {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     column-gap: calc(var(--terms-step) * 2);

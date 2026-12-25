@@ -13,6 +13,7 @@ import { useAppForm } from '@/components/ui/form/use-app-form';
 import { AdminMessages } from '@/lib/admin/messages';
 import { loginAction } from '@/lib/auth/login-action';
 import { cn } from '@/lib/cn';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 import { LoginField } from '@/lib/validation/auth/login-field';
 import { loginFormSchema } from '@/lib/validation/auth/login-form-schema';
 import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
@@ -21,7 +22,7 @@ const SUBMIT_CLASS = cn(PRIMARY_ACTION_CLASS, 'justify-center');
 
 function LoginForm({ next }) {
   const translate = useTranslations(AdminMessages.LOGIN.namespace);
-  const translateErrors = useTranslations('Errors');
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const [state, formAction, isPending] = useActionState(loginAction, null);
   const [form, fields, formProps] = useAppForm({
     action: formAction,

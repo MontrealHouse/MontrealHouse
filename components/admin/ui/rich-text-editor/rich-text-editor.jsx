@@ -18,10 +18,10 @@ import { cn } from '@/lib/cn';
 
 import styles from './rich-text-editor.module.css';
 
-const isOneEmptyParagraph = doc =>
-  doc.childCount === 1 &&
-  doc.firstChild.type.name === EditorNodeType.PARAGRAPH &&
-  doc.firstChild.content.size === 0;
+const isOneEmptyParagraph = editorDocument =>
+  editorDocument.childCount === 1 &&
+  editorDocument.firstChild.type.name === EditorNodeType.PARAGRAPH &&
+  editorDocument.firstChild.content.size === 0;
 
 function RichTextEditor({
   errorText,
