@@ -76,7 +76,7 @@ function NewsRail({
       >
         {latest.news.map(news => (
           <li key={news.id} className="snap-start">
-            <NewsCard news={news} locale={locale} sizes={CARD_SIZES} />
+            <NewsCard news={news} sizes={CARD_SIZES} />
           </li>
         ))}
         {hasStatus ? (

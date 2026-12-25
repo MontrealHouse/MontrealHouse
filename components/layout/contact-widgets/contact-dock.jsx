@@ -17,6 +17,9 @@ import { useMessengerChannels } from './use-messenger-channels';
 
 import styles from './contact-dock.module.css';
 
+const WIDE_DOCK = '(min-width: 72rem)';
+const POINTER_TOLERANCE = 4;
+
 const triggerClasses =
   'isolate flex cursor-pointer items-center justify-center gap-layout-10 focus-visible:-outline-offset-4 focus-visible:outline-current min-[72rem]:h-(--get-call-tab-height)';
 
@@ -42,6 +45,8 @@ function ContactDock({
   const [panel, setPanel] = useState(null);
   const messengerTrigger = useRef(null);
   const callbackTrigger = useRef(null);
+  const messengerPressRef = useRef(null);
+  const messengerClickRef = useRef(null);
   const firstChannel = useRef(null);
   const panelId = useId();
   const hasPanel = panel?.pathname === pathname;
@@ -92,6 +97,51 @@ function ContactDock({
     messengerTrigger.current?.focus({ preventScroll: true });
   }
 
+  function handleMessengerClick() {
+    window.clearTimeout(messengerClickRef.current);
+    setPanel(hasPanel ? null : { pathname, channels });
+  }
+
+  function handleMessengerPointerDown(event) {
+    window.clearTimeout(messengerClickRef.current);
+    messengerPressRef.current =
+      !hasPanel &&
+      event.pointerType === 'mouse' &&
+      event.button === 0 &&
+      window.matchMedia(WIDE_DOCK).matches
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+        : null;
+  }
+
+  function handleMessengerPointerUp(event) {
+    const press = messengerPressRef.current;
+    messengerPressRef.current = null;
+
+    if (
+      press?.id !== event.pointerId ||
+      Math.hypot(event.clientX - press.x, event.clientY - press.y) >
+        POINTER_TOLERANCE
+    ) {
+      return;
+    }
+
+    const trigger = event.currentTarget;
+    // WebKit can deliver the pointer sequence without a click on the edge tab.
+    // Let the native click run first so a completed press toggles the panel once.
+    messengerClickRef.current = window.setTimeout(() => {
+      if (
+        trigger.isConnected &&
+        trigger.getAttribute('aria-expanded') === 'false'
+      ) {
+        trigger.click();
+      }
+    }, 0);
+  }
+
+  function handleMessengerPointerLeave() {
+    messengerPressRef.current = null;
+  }
+
   const messengerLabel = translate('messengers');
 
   return (
@@ -117,9 +167,13 @@ function ContactDock({
             triggerClasses,
             'relative h-layout-52 w-full bg-brown text-blush'
           )}
-          onClick={() => setPanel(hasPanel ? null : { pathname, channels })}
+          onClick={handleMessengerClick}
+          onPointerDown={handleMessengerPointerDown}
+          onPointerUp={handleMessengerPointerUp}
+          onPointerLeave={handleMessengerPointerLeave}
+          onPointerCancel={handleMessengerPointerLeave}
         >
-          <Icon name={IconName.CHAT} />
+          <Icon name={IconName.CHAT} className="pointer-events-none" />
           <span className={styles.caption}>{messengerLabel}</span>
         </button>
         <MessengerPanel
