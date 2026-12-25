@@ -9,7 +9,11 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 ### Fixed
 
 - Open the desktop messenger panel on the first completed click in WebKit.
-- Keep localized news dates identical before and after hydration, including dates on cards loaded later.
+- Keep localized news dates identical before and after hydration, including dates on cards loaded later and on news articles.
+
+### Changed
+
+- Align headers, spacing and actions in admin tables.
 
 ### Added
 
