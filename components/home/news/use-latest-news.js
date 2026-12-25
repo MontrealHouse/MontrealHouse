@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { LatestNewsQueryField } from '@/lib/validation/news/latest-news-query-field';
+
 const LATEST_NEWS_ROUTE = '/api/news/latest';
 const ABORT_ERROR = 'AbortError';
 
@@ -17,10 +19,10 @@ const toCard = card => ({
 
 const toCursorQuery = (locale, card) =>
   new URLSearchParams({
-    locale,
-    publishedOn: card.publishedOn.toISOString(),
-    createdAt: card.createdAt.toISOString(),
-    id: card.id,
+    [LatestNewsQueryField.LOCALE]: locale,
+    [LatestNewsQueryField.PUBLISHED_ON]: card.publishedOn.toISOString(),
+    [LatestNewsQueryField.CREATED_AT]: card.createdAt.toISOString(),
+    [LatestNewsQueryField.ID]: card.id,
   }).toString();
 
 const fetchNextPage = async (locale, lastCard, signal) => {
