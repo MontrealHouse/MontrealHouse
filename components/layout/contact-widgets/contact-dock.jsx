@@ -118,6 +118,7 @@ function ContactDock({
     messengerPressRef.current = null;
 
     if (
+      event.button !== 0 ||
       press?.id !== event.pointerId ||
       Math.hypot(event.clientX - press.x, event.clientY - press.y) >
         POINTER_TOLERANCE
