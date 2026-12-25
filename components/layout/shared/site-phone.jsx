@@ -32,6 +32,7 @@ function syncTrackedNumber(number) {
 
 function SitePhone({ children, className, numberClassName, ...props }) {
   const hasIcon = Boolean(children);
+  const trackedNumberRef = hasIcon ? syncTrackedNumber : undefined;
 
   return (
     <a
@@ -45,7 +46,7 @@ function SitePhone({ children, className, numberClassName, ...props }) {
     >
       {children}
       <span
-        ref={hasIcon ? syncTrackedNumber : undefined}
+        ref={trackedNumberRef}
         className={cn(
           'phone-number',
           hasIcon && BINOTEL_NUMBER_CLASS,
