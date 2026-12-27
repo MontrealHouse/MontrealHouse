@@ -6,21 +6,28 @@ import { AnalyticsEvent } from './events';
 import { track } from './track';
 
 function NewsView({ sectionId }) {
-  const recorded = useRef(false);
+  const isRecordedRef = useRef(false);
 
   useEffect(() => {
-    const section = document.getElementById(sectionId);
+    const section = document.querySelector(`#${sectionId}`);
 
-    if (!section || recorded.current || !('IntersectionObserver' in window)) {
+    if (
+      !section ||
+      isRecordedRef.current ||
+      !('IntersectionObserver' in window)
+    ) {
       return;
     }
 
     const observer = new IntersectionObserver(entries => {
-      if (recorded.current || !entries.some(entry => entry.isIntersecting)) {
+      if (
+        isRecordedRef.current ||
+        !entries.some(entry => entry.isIntersecting)
+      ) {
         return;
       }
 
-      recorded.current = true;
+      isRecordedRef.current = true;
       observer.disconnect();
       track(AnalyticsEvent.VIEW_NEWS_BLOCK);
     });

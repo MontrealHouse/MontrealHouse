@@ -12,6 +12,7 @@ import { BadgeVariant } from '@/components/ui/badge/badge-variant';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 import { MediaField } from '@/lib/validation/media/media-field';
 
 const FIRST_POSITION = 1;
@@ -50,7 +51,7 @@ function MediaItemRow({
   toggleLabel,
 }) {
   const translate = useTranslations(AdminMessages.NEWS_MEDIA.namespace);
-  const translateErrors = useTranslations('Errors');
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const fields = item.getFieldset();
   const textFields = fields[MediaField.ACCESSIBLE_TEXT].getFieldset();
   const mediaType = fields[MediaField.TYPE].initialValue;
@@ -156,9 +157,9 @@ function MediaItemRow({
         controls={positionSelect}
         isOpen={isOpen}
         leading={handle}
-        mediaType={mediaType}
         preview={preview}
         summary={cardSummary}
+        type={mediaType}
       >
         {children}
       </MediaCard>

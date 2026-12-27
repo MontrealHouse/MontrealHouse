@@ -2,11 +2,13 @@ import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { PRIMARY_ACTION_CLASS } from '@/components/admin/ui/action-classes';
+import { PANEL_NOTE_CLASS } from '@/components/admin/ui/panel-note-class';
 import { RecordDates } from '@/components/admin/ui/record-dates';
 import { Button } from '@/components/ui/button/button';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { AdminMessages } from '@/lib/admin/messages';
+import { cn } from '@/lib/cn';
 
 const NO_DATES = [];
 
@@ -43,9 +45,7 @@ function SavePanel({
           ) : null}
           {conflict ? <div className="mb-layout-24">{conflict}</div> : null}
           {result ? (
-            <div className="mb-layout-24 bg-blush px-layout-16 py-layout-12 text-functional text-foreground">
-              {result}
-            </div>
+            <div className={cn('mb-layout-24', PANEL_NOTE_CLASS)}>{result}</div>
           ) : null}
         </div>
         <Button

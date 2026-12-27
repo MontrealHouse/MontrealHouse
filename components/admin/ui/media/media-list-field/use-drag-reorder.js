@@ -6,6 +6,7 @@ const NO_DRAG = { from: null, insertAt: null };
 const DRAG_DATA_TYPE = 'text/plain';
 const MOVE_EFFECT = 'move';
 const ESCAPE_KEY = 'Escape';
+const KEY_DOWN_EVENT = 'keydown';
 const ROW_SELECTOR = 'li';
 const HALF = 2;
 
@@ -37,10 +38,10 @@ function useDragReorder({ onMove }) {
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener(KEY_DOWN_EVENT, handleKeyDown);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener(KEY_DOWN_EVENT, handleKeyDown);
     };
   }, [isDragging]);
 

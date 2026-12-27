@@ -3,14 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
-import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
+import { TEXT_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
 import { IconSize } from '@/components/ui/icon/icon-size';
 import { Select } from '@/components/ui/select/select';
 
-const CLEAR_ONE_CLASSES =
+const CLEAR_ONE_CLASS =
   'absolute inset-y-0 end-layout-28 my-auto grid size-icon-24 place-items-center text-muted transition-colors duration-control ease-smooth hover:text-foreground';
 
 const renderClearOne = (filter, requestResultCountFocus) =>
@@ -18,7 +18,7 @@ const renderClearOne = (filter, requestResultCountFocus) =>
     <Link
       href={filter.clearHref}
       aria-label={filter.clearLabel}
-      className={CLEAR_ONE_CLASSES}
+      className={CLEAR_ONE_CLASS}
       onNavigate={requestResultCountFocus}
     >
       <AdminIcon name={AdminIconName.CLOSE} size={IconSize.SIZE_16} />
@@ -66,7 +66,7 @@ function TableFilterList({ allLabel, clearHref, clearLabel, filters, query }) {
       {clearHref ? (
         <Link
           href={clearHref}
-          className={TEXT_ACTION_CLASSES}
+          className={TEXT_ACTION_CLASS}
           onNavigate={requestResultCountFocus}
         >
           {clearLabel}

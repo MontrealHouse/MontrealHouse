@@ -5,6 +5,7 @@ import { getNewsTypeFilters } from '@/components/admin/news-types/news-type-filt
 import { ListPageHeader } from '@/components/admin/ui/list-page-header';
 import { TableSection } from '@/components/admin/ui/table/table-section';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import {
   ADMIN_NEW_NEWS_TYPE_PATH,
   ADMIN_NEWS_TYPES_PATH,
@@ -15,9 +16,7 @@ import { getTypeRows } from '@/lib/news-types/type-queries';
 import { catalogListQuerySchema } from '@/lib/validation/catalog/catalog-schemas';
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.NEWS_TYPES);
-
-  return { title: translate('title') };
+  return getPageMetadata(AdminMessages.NEWS_TYPES, 'title');
 }
 
 export default async function AdminNewsTypesPage({ searchParams }) {

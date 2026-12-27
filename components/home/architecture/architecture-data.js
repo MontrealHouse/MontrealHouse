@@ -5,14 +5,14 @@ const MEDIA_ROOT = '/images/landing/architecture';
 const HERO_MEDIA_ROOT = '/images/landing/hero';
 
 const ARCHITECTURE_MOSAIC = [
-  { kind: 'feature', key: 'cascadingLevels', number: '01', wide: true },
+  { kind: 'feature', key: 'cascadingLevels', number: '01', isWide: true },
   {
     kind: 'image',
     key: 'courtyard',
     caption: 'cascadingLevels',
     source: `${HERO_MEDIA_ROOT}/courtyard.webp`,
     position: '58% 55%',
-    wide: true,
+    isWide: true,
   },
   { kind: 'figure', key: 'sections', icon: IconName.SECTIONS, value: 5 },
   { kind: 'figure', key: 'floors', icon: IconName.FLOORS, value: '11–20' },

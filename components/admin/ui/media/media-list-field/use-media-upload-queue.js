@@ -23,10 +23,16 @@ const isBlocking = entry => entry.status === UploadStatus.UPLOADING;
 
 const takeReadyHead = entries => {
   const firstBlocking = entries.findIndex(isBlocking);
-  const head = firstBlocking === -1 ? entries : entries.slice(0, firstBlocking);
-  const ready = head.filter(entry => entry.status === UploadStatus.READY);
+  const headEntries =
+    firstBlocking === -1 ? entries : entries.slice(0, firstBlocking);
+  const readyEntries = headEntries.filter(
+    entry => entry.status === UploadStatus.READY
+  );
 
-  return { ready, rest: entries.filter(entry => !ready.includes(entry)) };
+  return {
+    readyEntries,
+    rest: entries.filter(entry => !readyEntries.includes(entry)),
+  };
 };
 
 function useMediaUploadQueue({ onInsert }) {
@@ -34,9 +40,9 @@ function useMediaUploadQueue({ onInsert }) {
   const uploadsRef = useRef(uploads);
 
   const commit = entries => {
-    const { ready, rest } = takeReadyHead(entries);
+    const { readyEntries, rest } = takeReadyHead(entries);
 
-    for (const entry of ready) {
+    for (const entry of readyEntries) {
       onInsert(entry.pointer);
     }
     uploadsRef.current = rest;
@@ -55,7 +61,7 @@ function useMediaUploadQueue({ onInsert }) {
   const add = (files, freeSlots, presentNames) => {
     const images = files.filter(isImageFile);
     const taken = new Set(presentNames);
-    const fresh = images.filter(file => {
+    const freshFiles = images.filter(file => {
       if (isPresent(file, taken)) {
         return false;
       }
@@ -63,14 +69,14 @@ function useMediaUploadQueue({ onInsert }) {
 
       return true;
     });
-    const accepted = fresh.slice(0, Math.max(freeSlots, 0));
+    const acceptedFiles = freshFiles.slice(0, Math.max(freeSlots, 0));
 
-    commit([...uploadsRef.current, ...accepted.map(toEntry)]);
+    commit([...uploadsRef.current, ...acceptedFiles.map(toEntry)]);
 
     return {
       rejected: files.filter(file => !images.includes(file)).map(toName),
-      duplicates: images.filter(file => !fresh.includes(file)).map(toName),
-      overLimit: fresh.slice(accepted.length).map(toName),
+      duplicates: images.filter(file => !freshFiles.includes(file)).map(toName),
+      overLimit: freshFiles.slice(acceptedFiles.length).map(toName),
     };
   };
 

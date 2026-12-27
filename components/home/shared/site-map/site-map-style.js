@@ -1,53 +1,61 @@
 import reference from './site-map-reference.json';
 
+const BASEMAP_SOURCE_ID = 'omt';
+
 // MapLibre layers from the Montreal House V3 map.
-function createMapStyle(k, roadName, tileOrigin) {
+function createMapStyle(colors, roadName, tileOrigin) {
   return {
     version: 8,
     glyphs: `${tileOrigin}/fonts/{fontstack}/{range}.pbf`,
-    sources: { omt: { type: 'vector', url: `${tileOrigin}/planet` } },
+    sources: {
+      [BASEMAP_SOURCE_ID]: { type: 'vector', url: `${tileOrigin}/planet` },
+    },
     light: {
       anchor: 'viewport',
-      color: k.road,
+      color: colors.road,
       intensity: 0.32,
       position: reference.style.lightPosition,
     },
     layers: [
-      { id: 'bg', type: 'background', paint: { 'background-color': k.bg } },
+      {
+        id: 'bg',
+        type: 'background',
+        paint: { 'background-color': colors.background },
+      },
       {
         id: 'green',
         type: 'fill',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'landcover',
         filter: [
           'in',
           ['get', 'class'],
           ['literal', ['grass', 'wood', 'farmland', 'scrub']],
         ],
-        paint: { 'fill-color': k.green, 'fill-opacity': 0.09 },
+        paint: { 'fill-color': colors.green, 'fill-opacity': 0.09 },
       },
       {
         id: 'park',
         type: 'fill',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'park',
-        paint: { 'fill-color': k.green, 'fill-opacity': 0.1 },
+        paint: { 'fill-color': colors.green, 'fill-opacity': 0.1 },
       },
       {
         id: 'water',
         type: 'fill',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'water',
-        paint: { 'fill-color': k.green, 'fill-opacity': 0.28 },
+        paint: { 'fill-color': colors.green, 'fill-opacity': 0.28 },
       },
       {
         id: 'rail',
         type: 'line',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'transportation',
         filter: ['in', ['get', 'class'], ['literal', ['rail', 'transit']]],
         paint: {
-          'line-color': k.ink,
+          'line-color': colors.ink,
           'line-opacity': 0.25,
           'line-width': 1,
           'line-dasharray': reference.style.railDash,
@@ -56,11 +64,11 @@ function createMapStyle(k, roadName, tileOrigin) {
       {
         id: 'path',
         type: 'line',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'transportation',
         filter: ['in', ['get', 'class'], ['literal', ['path', 'track']]],
         paint: {
-          'line-color': k.road,
+          'line-color': colors.road,
           'line-width': reference.style.pathWidth,
           'line-opacity': 0.9,
         },
@@ -68,19 +76,19 @@ function createMapStyle(k, roadName, tileOrigin) {
       {
         id: 'road-minor',
         type: 'line',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'transportation',
         filter: ['in', ['get', 'class'], ['literal', ['minor', 'service']]],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': k.road,
+          'line-color': colors.road,
           'line-width': reference.style.minorRoadWidth,
         },
       },
       {
         id: 'road-major',
         type: 'line',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'transportation',
         filter: [
           'in',
@@ -92,19 +100,19 @@ function createMapStyle(k, roadName, tileOrigin) {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': k.road,
+          'line-color': colors.road,
           'line-width': reference.style.majorRoadWidth,
         },
       },
       {
         id: 'bld',
         type: 'fill-extrusion',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'building',
         minzoom: 13,
         filter: ['!=', ['get', 'hide_3d'], true],
         paint: {
-          'fill-extrusion-color': k.bld,
+          'fill-extrusion-color': colors.building,
           'fill-extrusion-height': ['get', 'render_height'],
           'fill-extrusion-base': ['get', 'render_min_height'],
           'fill-extrusion-opacity': 0.94,
@@ -114,7 +122,7 @@ function createMapStyle(k, roadName, tileOrigin) {
       {
         id: 'road-label',
         type: 'symbol',
-        source: 'omt',
+        source: BASEMAP_SOURCE_ID,
         'source-layer': 'transportation_name',
         minzoom: 14,
         filter: [
@@ -131,8 +139,8 @@ function createMapStyle(k, roadName, tileOrigin) {
           'text-max-angle': 30,
         },
         paint: {
-          'text-color': k.muted,
-          'text-halo-color': k.road,
+          'text-color': colors.muted,
+          'text-halo-color': colors.road,
           'text-halo-width': 1.4,
         },
       },
@@ -140,7 +148,7 @@ function createMapStyle(k, roadName, tileOrigin) {
   };
 }
 
-function addMapLayers(map, k, { rings, labels, plot, buildings }) {
+function addMapLayers(map, colors, { rings, labels, plot, buildings }) {
   map.addSource('rings', { type: 'geojson', data: rings });
   map.addSource('ring-labels', { type: 'geojson', data: labels });
   map.addSource('plot', { type: 'geojson', data: plot });
@@ -149,7 +157,7 @@ function addMapLayers(map, k, { rings, labels, plot, buildings }) {
       id: 'plot',
       type: 'fill',
       source: 'plot',
-      paint: { 'fill-color': k.accent, 'fill-opacity': 0.14 },
+      paint: { 'fill-color': colors.accent, 'fill-opacity': 0.14 },
     },
     'bld'
   );
@@ -158,7 +166,11 @@ function addMapLayers(map, k, { rings, labels, plot, buildings }) {
       id: 'plot-edge',
       type: 'line',
       source: 'plot',
-      paint: { 'line-color': k.accent, 'line-width': 1.4, 'line-opacity': 0.8 },
+      paint: {
+        'line-color': colors.accent,
+        'line-width': 1.4,
+        'line-opacity': 0.8,
+      },
     },
     'bld'
   );
@@ -168,7 +180,7 @@ function addMapLayers(map, k, { rings, labels, plot, buildings }) {
       type: 'line',
       source: 'rings',
       paint: {
-        'line-color': k.ink,
+        'line-color': colors.ink,
         'line-opacity': 0.42,
         'line-width': 1.1,
         'line-dasharray': reference.style.ringDash,
@@ -183,8 +195,8 @@ function addMapLayers(map, k, { rings, labels, plot, buildings }) {
       type: 'fill-extrusion',
       source: 'site-bld',
       paint: {
-        'fill-extrusion-color': k.accent,
-        'fill-extrusion-height': ['get', 'h'],
+        'fill-extrusion-color': colors.accent,
+        'fill-extrusion-height': ['get', 'height'],
         'fill-extrusion-base': 0,
         'fill-extrusion-opacity': 1,
         'fill-extrusion-vertical-gradient': true,
@@ -197,18 +209,18 @@ function addMapLayers(map, k, { rings, labels, plot, buildings }) {
     type: 'symbol',
     source: 'ring-labels',
     layout: {
-      'text-field': ['get', 't'],
+      'text-field': ['get', 'text'],
       'text-font': ['Noto Sans Regular'],
       'text-size': 11,
       'text-letter-spacing': 0.1,
       'text-allow-overlap': true,
     },
     paint: {
-      'text-color': k.muted,
-      'text-halo-color': k.bg,
+      'text-color': colors.muted,
+      'text-halo-color': colors.background,
       'text-halo-width': 2,
     },
   });
 }
 
-export { addMapLayers, createMapStyle };
+export { addMapLayers, BASEMAP_SOURCE_ID, createMapStyle };

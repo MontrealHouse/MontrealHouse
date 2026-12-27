@@ -1,3 +1,5 @@
+@reference '../../../app/globals.css';
+
 .section {
   --layout-step: var(--spacing-layout-8);
   --layout-inset: calc(var(--layout-step) * 2);
@@ -115,7 +117,7 @@
     var(--spacing-layout-24);
 }
 
-@media (width >= 760px) {
+@media (width >= --theme(--breakpoint-nav-language)) {
   .section {
     --layout-step: clamp(
       var(--spacing-layout-8),
@@ -211,7 +213,7 @@
   }
 }
 
-@media (width >= 1024px) and (prefers-reduced-motion: no-preference) {
+@media (width >= --theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and
     (animation-range: cover 0% cover 100%) {
     .tiles {

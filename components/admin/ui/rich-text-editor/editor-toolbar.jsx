@@ -66,6 +66,7 @@ const TOOLBAR_GROUPS = [
     {
       key: 'quote',
       iconName: AdminIconName.TEXT_QUOTE,
+      unavailableLabelKey: 'quoteUnavailable',
       isActive: editor => editor.isActive(EditorNodeType.QUOTE),
       run: chain => chain.toggleBlockquote(),
     },
@@ -76,7 +77,13 @@ const TOOLBAR_ITEMS = TOOLBAR_GROUPS.flat();
 const FIRST_ITEM_KEY = TOOLBAR_ITEMS[0].key;
 
 const canSetLink = editor =>
-  !editor.state.selection.empty || editor.isActive(EditorMarkType.LINK);
+  (!editor.state.selection.empty || editor.isActive(EditorMarkType.LINK)) &&
+  editor.can().setMark(EditorMarkType.LINK);
+
+const isItemAvailable = (editor, item) =>
+  item.key === LINK_ITEM_KEY
+    ? canSetLink(editor)
+    : item.run(editor.can().chain()).run();
 
 const selectToolbarState = ({ editor }) => {
   if (!editor) {
@@ -84,8 +91,10 @@ const selectToolbarState = ({ editor }) => {
   }
 
   return {
-    canSetLink: canSetLink(editor),
-    pressedItems: Object.fromEntries(
+    availableItems: Object.fromEntries(
+      TOOLBAR_ITEMS.map(item => [item.key, isItemAvailable(editor, item)])
+    ),
+    activeItems: Object.fromEntries(
       TOOLBAR_ITEMS.map(item => [item.key, item.isActive(editor)])
     ),
   };
@@ -95,15 +104,16 @@ function EditorToolbar({ editor }) {
   const translate = useTranslations(AdminMessages.RICH_TEXT_EDITOR.namespace);
   const [focusedKey, setFocusedKey] = useState(FIRST_ITEM_KEY);
   const linkFieldRef = useRef(null);
+  const linkTriggerRef = useRef(null);
   const linkFieldId = useId();
   const [isLinkFieldOpen, setIsLinkFieldOpen] = useState(false);
   const [linkFieldPosition, setLinkFieldPosition] = useState({});
   const toolbarState = useEditorState({ editor, selector: selectToolbarState });
-  const isLinkAvailable = toolbarState?.canSetLink ?? false;
 
   const openLinkField = trigger => {
     const linkField = linkFieldRef.current;
 
+    linkTriggerRef.current = trigger;
     linkField.showPopover();
     setLinkFieldPosition(
       getPopoverPosition({
@@ -127,11 +137,17 @@ function EditorToolbar({ editor }) {
   const renderItem = item => {
     const tabIndex = item.key === focusedKey ? 0 : -1;
     const isLinkItem = item.key === LINK_ITEM_KEY;
-    const isUnavailable = isLinkItem && !isLinkAvailable;
+    const isItemActive = toolbarState?.activeItems[item.key] ?? false;
+    const isUnavailable = !(toolbarState?.availableItems[item.key] ?? false);
     const ariaDisabled = isUnavailable || undefined;
     const ariaHasPopup = isLinkItem ? LINK_FIELD_POPUP : undefined;
     const ariaExpanded = isLinkItem ? isLinkFieldOpen : undefined;
     const ariaControls = isLinkItem ? linkFieldId : undefined;
+    const isPressed = isLinkItem ? undefined : isItemActive;
+    const labelKey =
+      isUnavailable && item.unavailableLabelKey
+        ? item.unavailableLabelKey
+        : item.key;
 
     const handleClick = event => {
       if (!editor || isUnavailable) {
@@ -158,8 +174,9 @@ function EditorToolbar({ editor }) {
         aria-expanded={ariaExpanded}
         aria-haspopup={ariaHasPopup}
         iconName={item.iconName}
-        isPressed={toolbarState?.pressedItems[item.key] ?? false}
-        label={translate(`toolbar.${item.key}`)}
+        isActive={isItemActive}
+        isPressed={isPressed}
+        label={translate(`toolbar.${labelKey}`)}
         tabIndex={tabIndex}
         onClick={handleClick}
         onFocus={handleFocus}
@@ -193,6 +210,7 @@ function EditorToolbar({ editor }) {
         editor={editor}
         id={linkFieldId}
         position={linkFieldPosition}
+        triggerRef={linkTriggerRef}
         onOpenChange={setIsLinkFieldOpen}
       />
     </>

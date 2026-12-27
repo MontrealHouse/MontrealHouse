@@ -10,45 +10,47 @@ import styles from './site-map.module.css';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+const LOAD_ROOT_MARGIN = '600px 0px';
+
 function SiteMap({
   children,
   className,
   fallbackFocusId,
-  flat = false,
+  isFlat = false,
   labels,
   locale,
 }) {
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
-  const [ready, setReady] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    let removed = false;
+    let isRemoved = false;
     let dispose;
     const frame = frameRef.current;
     const container = canvasRef.current;
-    const handleReady = isReady => {
-      if (!isReady && container.contains(document.activeElement)) {
-        document.getElementById(fallbackFocusId)?.focus();
+    const handleReady = isMapReady => {
+      if (!isMapReady && container.contains(document.activeElement)) {
+        document.querySelector(`#${fallbackFocusId}`)?.focus();
       }
-      setReady(isReady);
+      setIsReady(isMapReady);
     };
     const loadMap = async () => {
       try {
         const library = await import('maplibre-gl');
-        if (!removed) {
+        if (!isRemoved) {
           dispose = mountSiteMap({
             library,
             frame,
             container,
-            flat,
+            isFlat,
             locale,
             labels,
             onReady: handleReady,
           });
         }
       } catch {
-        if (!removed) {
+        if (!isRemoved) {
           handleReady(false);
         }
       }
@@ -68,30 +70,30 @@ function SiteMap({
           void loadMap();
         }
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: LOAD_ROOT_MARGIN }
     );
     observer.observe(frame);
 
     return () => {
-      removed = true;
+      isRemoved = true;
       observer.disconnect();
       dispose?.();
     };
-  }, [fallbackFocusId, flat, labels, locale]);
+  }, [fallbackFocusId, isFlat, labels, locale]);
 
   return (
     <div
       ref={frameRef}
-      className={cn(styles.map, className, ready && styles.ready)}
+      className={cn(styles.map, className, isReady && styles.ready)}
     >
       <div
         ref={canvasRef}
         className={styles.canvas}
         role="region"
         aria-label={labels.interactiveLabel}
-        inert={!ready}
+        inert={!isReady}
       />
-      <div className={styles.fallback} aria-hidden={ready}>
+      <div className={styles.fallback} aria-hidden={isReady}>
         {children}
       </div>
     </div>

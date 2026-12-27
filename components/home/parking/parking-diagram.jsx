@@ -3,11 +3,11 @@
 import { useEffect, useRef } from 'react';
 
 import { cn } from '@/lib/cn';
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
 
 import styles from './parking.module.css';
 
-const DRAW_QUERY = '(prefers-reduced-motion: no-preference)';
-const ISO = 'matrix(.866 .5 -.866 .5 0 0)';
+const ISOMETRIC_TRANSFORM = 'matrix(.866 .5 -.866 .5 0 0)';
 const BAY_WIDTH = 25;
 const BAY_DIVIDERS = 7;
 const BAY_X = Array.from(
@@ -27,7 +27,7 @@ function ParkingDiagram({ labels }) {
     const diagram = diagramRef.current;
     if (
       typeof IntersectionObserver !== 'function' ||
-      !window.matchMedia(DRAW_QUERY).matches
+      !window.matchMedia(MOTION_ALLOWED_QUERY).matches
     ) {
       return undefined;
     }
@@ -58,7 +58,10 @@ function ParkingDiagram({ labels }) {
     >
       {LEVELS.map(({ y, mark }) => (
         <g key={mark} transform={`translate(0 ${y})`}>
-          <g transform={ISO} className="fill-none stroke-current">
+          <g
+            transform={ISOMETRIC_TRANSFORM}
+            className="fill-none stroke-current"
+          >
             <path
               className={styles.line}
               pathLength="1"

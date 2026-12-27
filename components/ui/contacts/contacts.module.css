@@ -1,3 +1,5 @@
+@reference '../../../app/globals.css';
+
 .section {
   --contacts-step: var(--spacing-reference-step);
   --text-h2: var(--text-reference-h2);
@@ -69,14 +71,14 @@
   padding-block-end: calc(var(--contacts-step) * 3);
 }
 
-@media (width >= 1024px) {
+@media (width >= --theme(--breakpoint-lg)) {
   .mapFigure {
     margin-block-start: auto;
     padding-block-start: calc(var(--contacts-step) * 4);
   }
 }
 
-@media (width < 760px) {
+@media (width < --theme(--breakpoint-nav-language)) {
   .section {
     --contacts-step: var(--spacing-layout-8);
     --text-h2: var(--text-reference-h2-narrow);

@@ -6,6 +6,8 @@ const PORT = 4010;
 const ENDPOINT_PATH = '/api/actions';
 const EXPECTED_ACTION = 'partner-custom-form';
 const FORM_CONTENT_TYPE = 'application/x-www-form-urlencoded';
+const JSON_CONTENT_TYPE = 'application/json';
+const ACTION_FIELD = 'action';
 const REQUIRED_FIELDS = ['token', 'partner_id'];
 const MASKED_FIELDS = new Set(['token']);
 const DELAY_MS = 20_000;
@@ -50,7 +52,7 @@ const createExchange = response => {
   const reply = (status, body) => {
     const text = JSON.stringify(body);
 
-    response.writeHead(status, { 'Content-Type': 'application/json' });
+    response.writeHead(status, { 'Content-Type': JSON_CONTENT_TYPE });
     response.end(text);
     log(`answered ${status} ${text}`);
   };
@@ -86,7 +88,7 @@ const findProblems = parameters => {
   const missing = REQUIRED_FIELDS.filter(name => !parameters.get(name));
   const problems = missing.map(name => `${name} is missing`);
 
-  if (parameters.get('action') !== EXPECTED_ACTION) {
+  if (parameters.get(ACTION_FIELD) !== EXPECTED_ACTION) {
     problems.push(`action is not ${EXPECTED_ACTION}`);
   }
 

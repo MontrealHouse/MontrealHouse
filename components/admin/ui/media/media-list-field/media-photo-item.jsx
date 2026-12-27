@@ -12,6 +12,7 @@ import { useMediaUpload } from '@/components/admin/ui/media/use-media-upload';
 import { MediaImage } from '@/components/ui/media-image/media-image';
 import { AdminMessages } from '@/lib/admin/messages';
 import { toMediaName } from '@/lib/cloudinary/media-name';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 import { ImagePointerField } from '@/lib/validation/media/image-pointer-field';
 import { imagePointerSchema } from '@/lib/validation/media/image-pointer-schemas';
 import { MediaField } from '@/lib/validation/media/media-field';
@@ -41,7 +42,7 @@ function MediaPhotoItem({
     AdminMessages.MEDIA_FILE_FIELD.namespace
   );
   const translateForm = useTranslations(AdminMessages.FORM.namespace);
-  const translateErrors = useTranslations('Errors');
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const fields = item.getFieldset();
   const textFields = fields[MediaField.ACCESSIBLE_TEXT].getFieldset();
   const pointer = toPointer(item.initialValue);
@@ -123,8 +124,8 @@ function MediaPhotoItem({
 
   const preview = (
     <MediaCardPreview
-      areActionsShown={isOpen}
       isDisabled={isUploading}
+      isUploadActionShown={isOpen}
       onUpload={browse}
       thumbnail={thumbnail}
       uploadLabel={translateMediaFile('uploadNewLabel', { fileName })}

@@ -1,6 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
-import { defaultLocale, locales } from './lib/i18n/locales.js';
+import { defaultLocale, enabledLocaleCodes } from './lib/i18n/locales.js';
 import { getLegacyRedirects } from './lib/site/legacy-redirects.js';
 import imageDeviceSizes from './next-image-device-sizes.json' with { type: 'json' };
 
@@ -10,10 +10,9 @@ const excludedPrefixes = [
   'api',
   '_next',
   '_vercel',
-  ...locales.filter(locale => locale.isEnabled).map(locale => locale.code),
+  ...enabledLocaleCodes,
 ].join('|');
 
-/** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
     // Keep Next.js defaults and add the projected Hero width at 900 px tall.

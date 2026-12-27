@@ -6,14 +6,13 @@ import { DataTable } from '@/components/admin/ui/table/data-table';
 import { TableResultCount } from '@/components/admin/ui/table/table-result-count';
 import { listAccounts } from '@/lib/accounts/queries';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_NEW_ACCOUNT_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.ACCOUNTS);
-
-  return { title: translate('title') };
+  return getPageMetadata(AdminMessages.ACCOUNTS, 'title');
 }
 
 export default async function AdminAccountsPage() {

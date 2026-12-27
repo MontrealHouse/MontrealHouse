@@ -18,9 +18,9 @@ import { Terraces } from '@/components/home/terraces/terraces';
 import { Contacts } from '@/components/ui/contacts/contacts';
 import { Reveal } from '@/components/ui/reveal/reveal';
 import { StructuredData } from '@/components/ui/structured-data/structured-data';
-import { HOME_PATH } from '@/lib/seo/indexable-routes';
 import { getPublicMetadata } from '@/lib/seo/public-metadata';
 import { getHomeStructuredData } from '@/lib/seo/site-structured-data';
+import { SITE_HOME_PATH } from '@/lib/site/navigation';
 
 export async function generateMetadata() {
   const [locale, translate] = await Promise.all([
@@ -30,13 +30,13 @@ export async function generateMetadata() {
 
   return getPublicMetadata({
     locale,
-    href: HOME_PATH,
+    href: SITE_HOME_PATH,
     title: translate('homeTitle'),
     description: translate('homeDescription'),
   });
 }
 
-export default async function Home() {
+export default async function HomePage() {
   const locale = await getLocale();
   const structuredData = await getHomeStructuredData(locale, BUILDING_PIN);
 

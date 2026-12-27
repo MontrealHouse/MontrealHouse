@@ -4,14 +4,13 @@ import { AccountForm } from '@/components/admin/accounts/account-form';
 import { FormPageHeader } from '@/components/admin/ui/form-page-header';
 import { createAccountAction } from '@/lib/accounts/create-account-action';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_ACCOUNTS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.ACCOUNTS);
-
-  return { title: translate('newTitle') };
+  return getPageMetadata(AdminMessages.ACCOUNTS, 'newTitle');
 }
 
 export default async function AdminNewAccountPage() {

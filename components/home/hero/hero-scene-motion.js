@@ -1,4 +1,4 @@
-const SCENE_MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
 const STRIP_COUNT = 8;
 const STAGGER_SPREAD = 0.45;
 const FULL_PERCENT = 100;
@@ -32,7 +32,7 @@ function toSceneClip(progress) {
 }
 
 function animateSceneWipe(image, onFinish) {
-  const motion = window.matchMedia(SCENE_MOTION_QUERY);
+  const motion = window.matchMedia(MOTION_ALLOWED_QUERY);
   const durationToken = getComputedStyle(image)
     .getPropertyValue('--transition-duration-hero-scene')
     .trim();
@@ -82,4 +82,4 @@ function animateSceneWipe(image, onFinish) {
   };
 }
 
-export { animateSceneWipe, SCENE_MOTION_QUERY };
+export { animateSceneWipe };

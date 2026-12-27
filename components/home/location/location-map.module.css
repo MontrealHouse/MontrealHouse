@@ -1,35 +1,5 @@
 @reference '../../../app/globals.css';
 
-.section {
-  --location-step: var(--spacing-reference-step);
-  --text-h2: var(--text-reference-h2);
-  --text-button: var(--text-reference-link);
-  --text-label--letter-spacing: 0.14em;
-  column-gap: calc(var(--location-step) * 2);
-  padding-inline: calc(var(--location-step) * 2);
-  padding-block: calc(var(--location-step) * 8);
-}
-
-.copy {
-  gap: calc(var(--location-step) * 2);
-}
-
-.label {
-  gap: 10px;
-  margin-block-end: calc(var(--location-step) * 2.5);
-  line-height: var(--text-body--line-height);
-}
-
-.heading {
-  margin-block-end: calc(var(--location-step) * 1.5);
-}
-
-.action {
-  gap: var(--spacing-layout-18);
-  padding-inline: var(--spacing-layout-20) var(--spacing-layout-18);
-  margin-block-start: var(--location-step);
-}
-
 .frame {
   padding: calc(var(--location-step) * 2);
   border: 1px solid color-mix(in srgb, var(--color-brown) 24%, transparent);
@@ -41,10 +11,6 @@
 }
 
 @media (width < --theme(--breakpoint-lg)) {
-  .section {
-    row-gap: calc(var(--location-step) * 5);
-  }
-
   .map {
     flex: none;
     min-block-size: 0;
@@ -52,36 +18,8 @@
   }
 }
 
-@media (width < 760px) {
-  .section {
-    --location-step: var(--spacing-layout-8);
-    --text-h2: var(--text-reference-h2-narrow);
-    --text-body: var(--text-location-copy-narrow);
-    padding-block: var(--spacing-layout-56);
-  }
-
+@media (width < --theme(--breakpoint-nav-language)) {
   .frame {
     padding: 10px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .drawing .route {
-    stroke-dasharray: 1;
-    animation: draw-route 1600ms var(--ease-sweep) backwards;
-  }
-
-  .drawing .route + .route {
-    animation-delay: 180ms;
-  }
-}
-
-@keyframes draw-route {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
   }
 }

@@ -32,6 +32,8 @@ function ApartmentsGallery({ labels, moduleUrl, tiles }) {
 
   const handleClosePlan = () => setIsOpen(false);
 
+  const trackEvent = moduleUrl ? AnalyticsEvent.OPEN_3D_MODULE : undefined;
+
   return (
     <>
       <ul
@@ -70,9 +72,7 @@ function ApartmentsGallery({ labels, moduleUrl, tiles }) {
                       variant={ButtonVariant.SOLID}
                       className="min-w-0 text-start whitespace-normal max-md:gap-layout-6 max-md:px-layout-8"
                       hasArrow
-                      data-track={
-                        moduleUrl ? AnalyticsEvent.OPEN_3D_MODULE : undefined
-                      }
+                      data-track={trackEvent}
                     >
                       {labels.chooseApartment}
                     </LinkButton>

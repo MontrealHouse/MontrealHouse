@@ -7,19 +7,20 @@ import { Button } from '@/components/ui/button/button';
 import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { cn } from '@/lib/cn';
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
 
 import { PARKING_PHOTO } from './parking-data';
 
 import styles from './parking.module.css';
 
-const MOTION_QUERY =
-  '(min-width: 64rem) and (prefers-reduced-motion: no-preference)';
+const MOTION_QUERY = `(min-width: 64rem) and ${MOTION_ALLOWED_QUERY}`;
+const LOAD_ROOT_MARGIN = '500px 0px';
 
 function ParkingModel({ children, labels }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const animatorRef = useRef(null);
-  const pausedRef = useRef(false);
+  const isPausedRef = useRef(false);
   const syncRef = useRef(null);
   const [isReady, setIsReady] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -36,18 +37,18 @@ function ParkingModel({ children, labels }) {
     const canvas = canvasRef.current;
     const motion = window.matchMedia(MOTION_QUERY);
     let isVisible = false;
-    let disposed = false;
+    let isDisposed = false;
 
     const sync = () =>
       animatorRef.current?.setPlayback({
-        playing: isVisible && !pausedRef.current && !document.hidden,
-        motion: motion.matches,
+        isPlaying: isVisible && !isPausedRef.current && !document.hidden,
+        hasMotion: motion.matches,
       });
 
     const load = async () => {
       try {
         const { createParkingRenderer } = await import('./parking-renderer');
-        if (disposed) {
+        if (isDisposed) {
           return;
         }
 
@@ -59,7 +60,7 @@ function ParkingModel({ children, labels }) {
         setIsReady(Boolean(animatorRef.current));
         sync();
       } catch {
-        if (!disposed) {
+        if (!isDisposed) {
           setIsReady(false);
         }
       }
@@ -72,7 +73,7 @@ function ParkingModel({ children, labels }) {
           void load();
         }
       },
-      { rootMargin: '500px 0px' }
+      { rootMargin: LOAD_ROOT_MARGIN }
     );
 
     const visibilityObserver = new IntersectionObserver(([entry]) => {
@@ -87,7 +88,7 @@ function ParkingModel({ children, labels }) {
     document.addEventListener('visibilitychange', sync);
 
     return () => {
-      disposed = true;
+      isDisposed = true;
       syncRef.current = null;
       animatorRef.current?.dispose();
       animatorRef.current = null;
@@ -99,8 +100,8 @@ function ParkingModel({ children, labels }) {
   }, []);
 
   const handleToggleMotion = () => {
-    pausedRef.current = !pausedRef.current;
-    setIsPaused(pausedRef.current);
+    isPausedRef.current = !isPausedRef.current;
+    setIsPaused(isPausedRef.current);
     syncRef.current?.();
   };
   const photoAlt = isReady ? '' : labels.photoAlt;

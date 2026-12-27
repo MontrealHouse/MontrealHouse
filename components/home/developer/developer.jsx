@@ -18,7 +18,7 @@ import styles from './developer.module.css';
 const MAX_STANDARD_STAT_LENGTH = 6;
 
 async function Developer() {
-  const t = await getTranslations('Landing.developer');
+  const translate = await getTranslations('Landing.developer');
 
   return (
     <Section
@@ -28,21 +28,21 @@ async function Developer() {
       spacing={SectionSpacing.NONE}
       className={cn('grid items-center', styles.section)}
     >
-      <DeveloperFacade alt={t('imageAlt')} />
+      <DeveloperFacade alt={translate('imageAlt')} />
       <div className={cn('grid min-w-0', styles.copy)}>
         <SectionLabel className={styles.label} number={DEVELOPER_BLOCK_NUMBER}>
-          <span>{t('label')}</span>
+          <span>{translate('label')}</span>
         </SectionLabel>
         <Heading2 id="dev-title">
-          <RevealLine>{t('title')}</RevealLine>
+          <RevealLine>{translate('title')}</RevealLine>
         </Heading2>
-        <p className={styles.paragraph}>{t('paragraphs.experience')}</p>
-        <p className={styles.paragraph}>{t('paragraphs.project')}</p>
+        <p className={styles.paragraph}>{translate('paragraphs.experience')}</p>
+        <p className={styles.paragraph}>{translate('paragraphs.project')}</p>
         <dl
           className={cn('grid grid-cols-3 border-bs border-line', styles.stats)}
         >
           {DEVELOPER_STAT_KEYS.map(key => {
-            const value = t(`stats.${key}.value`);
+            const value = translate(`stats.${key}.value`);
 
             return (
               <div className={styles.stat} key={key}>
@@ -55,7 +55,7 @@ async function Developer() {
                   {value}
                 </dt>
                 <dd className="mt-layout-8 text-developer-caption wrap-anywhere text-muted">
-                  {t(`stats.${key}.label`)}
+                  {translate(`stats.${key}.label`)}
                 </dd>
               </div>
             );
@@ -67,7 +67,7 @@ async function Developer() {
           hasArrow
           variant={ButtonVariant.TEXT}
         >
-          {t('moreAboutDeveloper')}
+          {translate('moreAboutDeveloper')}
         </LinkButton>
       </div>
     </Section>

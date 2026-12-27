@@ -25,8 +25,6 @@ import { ERROR_MESSAGE_VALUES } from '@/lib/validation/error-message-values';
 const NEW_ACCOUNT_DEFAULTS = { [AccountField.IS_ACTIVE]: true };
 const READ_ONLY_FIELD_CLASS = 'pb-layout-20';
 
-const resetPasswordSchema = accountUpdateSchema.shape[AccountField.PASSWORD];
-
 const NEW_FORM_KEYS = {
   description: 'card.newDescription',
   password: 'fields.firstPassword',
@@ -40,6 +38,8 @@ const EDIT_FORM_KEYS = {
   passwordHint: 'fields.resetPasswordHint',
   passwordRequirement: 'fields.optional',
 };
+
+const resetPasswordSchema = accountUpdateSchema.shape[AccountField.PASSWORD];
 
 const toDefaultValue = record =>
   record

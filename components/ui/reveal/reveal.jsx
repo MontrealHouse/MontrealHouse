@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
+
 import styles from './reveal.module.css';
 
 const REVEAL_SELECTOR = `.${styles.line}, .${styles.fade}, .${styles.clip}`;
-const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
 const updateReveal = (entry, observer) => {
   const { boundingClientRect, isIntersecting, rootBounds, target } = entry;
@@ -34,7 +35,7 @@ function Reveal({ children }) {
 
   useEffect(() => {
     const content = contentRef.current;
-    const motionPreference = window.matchMedia(MOTION_QUERY);
+    const motionPreference = window.matchMedia(MOTION_ALLOWED_QUERY);
 
     if (
       !motionPreference.matches ||

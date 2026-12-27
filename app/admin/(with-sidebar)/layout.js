@@ -11,8 +11,8 @@ import {
 } from '@/components/layout/shared/site-logo';
 import { MediaConfigProvider } from '@/components/ui/media-image/media-config-provider';
 import { AdminMessages } from '@/lib/admin/messages';
-import { SITE_HOME_PATH } from '@/lib/admin/routes';
 import { getMediaConfig } from '@/lib/media/media-delivery';
+import { SITE_HOME_PATH } from '@/lib/site/navigation';
 
 export default async function AdminWithSidebarLayout({ children }) {
   const translate = await getTranslations(AdminMessages.SHELL);

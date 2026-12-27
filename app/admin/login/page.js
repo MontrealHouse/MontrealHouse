@@ -9,25 +9,24 @@ import {
 } from '@/components/layout/shared/site-logo';
 import { Heading1 } from '@/components/ui/heading-1/heading-1';
 import { AdminMessages } from '@/lib/admin/messages';
-import { SITE_HOME_PATH } from '@/lib/admin/routes';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { getSafeNextPath } from '@/lib/auth/next-path';
 import { getSession } from '@/lib/auth/session';
+import { SITE_HOME_PATH } from '@/lib/site/navigation';
 import { LoginField } from '@/lib/validation/auth/login-field';
 
 const toNextValue = value => (typeof value === 'string' ? value : '');
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.LOGIN);
-
-  return { title: translate('title') };
+  return getPageMetadata(AdminMessages.LOGIN, 'title');
 }
 
 export default async function AdminLoginPage({ searchParams }) {
   const session = await getSession();
-  const next = toNextValue((await searchParams)[LoginField.NEXT]);
+  const nextPath = toNextValue((await searchParams)[LoginField.NEXT]);
 
   if (session) {
-    redirect(getSafeNextPath(next));
+    redirect(getSafeNextPath(nextPath));
   }
 
   const [translate, translateShell] = await Promise.all([
@@ -49,7 +48,7 @@ export default async function AdminLoginPage({ searchParams }) {
           <Heading1 className="text-card-title-large text-foreground uppercase">
             {translate('title')}
           </Heading1>
-          <LoginForm next={next} />
+          <LoginForm next={nextPath} />
         </section>
       </div>
     </main>

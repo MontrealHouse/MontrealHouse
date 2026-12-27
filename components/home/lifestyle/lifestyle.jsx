@@ -53,30 +53,36 @@ async function Lifestyle() {
         role="list"
         className="grid grid-cols-2 gap-px border border-line bg-line bg-clip-padding md:grid-cols-3 lg:grid-cols-6"
       >
-        {LIFESTYLE_TILES.map(({ key, number, photo, position }) => (
-          <RevealBlock
-            as="li"
-            key={key}
-            className={cn(styles.tile, 'min-w-0 bg-background')}
-          >
-            <Image
-              src={`${LIFESTYLE_PHOTO.root}${photo}.webp`}
-              alt={translate(`tiles.${key}.alt`)}
-              width={LIFESTYLE_PHOTO.width}
-              height={LIFESTYLE_PHOTO.height}
-              sizes={LIFESTYLE_PHOTO.sizes}
-              loading="lazy"
-              className="aspect-3/4 h-auto w-full bg-line object-cover"
-              style={position ? { objectPosition: position } : undefined}
-            />
-            <Paragraph className="flex items-baseline gap-layout-8 px-layout-8 pt-layout-8 pb-layout-12 text-body lg:gap-layout-12 lg:px-layout-12 lg:pt-layout-12 lg:pb-layout-18 xl:gap-layout-16 xl:px-layout-16 xl:pt-layout-16 xl:pb-layout-24">
-              <span className="text-label text-muted tabular-nums">
-                {number}
-              </span>
-              <span>{translate(`tiles.${key}.label`)}</span>
-            </Paragraph>
-          </RevealBlock>
-        ))}
+        {LIFESTYLE_TILES.map(({ key, number, photo, position }) => {
+          const imageStyle = position
+            ? { objectPosition: position }
+            : undefined;
+
+          return (
+            <RevealBlock
+              as="li"
+              key={key}
+              className={cn(styles.tile, 'min-w-0 bg-background')}
+            >
+              <Image
+                src={`${LIFESTYLE_PHOTO.root}${photo}.webp`}
+                alt={translate(`tiles.${key}.alt`)}
+                width={LIFESTYLE_PHOTO.width}
+                height={LIFESTYLE_PHOTO.height}
+                sizes={LIFESTYLE_PHOTO.sizes}
+                loading="lazy"
+                className="aspect-3/4 h-auto w-full bg-line object-cover"
+                style={imageStyle}
+              />
+              <Paragraph className="flex items-baseline gap-layout-8 px-layout-8 pt-layout-8 pb-layout-12 text-body lg:gap-layout-12 lg:px-layout-12 lg:pt-layout-12 lg:pb-layout-18 xl:gap-layout-16 xl:px-layout-16 xl:pt-layout-16 xl:pb-layout-24">
+                <span className="text-label text-muted tabular-nums">
+                  {number}
+                </span>
+                <span>{translate(`tiles.${key}.label`)}</span>
+              </Paragraph>
+            </RevealBlock>
+          );
+        })}
       </ul>
     </Section>
   );

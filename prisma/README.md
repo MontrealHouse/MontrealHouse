@@ -44,7 +44,6 @@ erDiagram
         String userId FK "not null, → AdminUser, onDelete Restrict"
         String entity "not null"
         String entityId "not null"
-        String locale "nullable"
         AuditAction action "not null"
         Json diff "nullable"
         DateTime createdAt "not null, default now()"
@@ -131,7 +130,6 @@ erDiagram
         String newsId PK,FK "not null, → News, onDelete Cascade"
         String locale PK "not null"
         String title "not null"
-        String excerpt "nullable"
         Json body "nullable"
     }
 

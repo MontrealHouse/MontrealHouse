@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useId, useRef } from 'react';
 
-import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
+import { TEXT_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog';
 import { ConfirmDialogTone } from '@/components/admin/ui/confirm-dialog-tone';
 import { useTableFocus } from '@/components/admin/ui/table/table-focus/use-table-focus';
@@ -13,8 +13,8 @@ import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
 import { ErrorCode } from '@/lib/errors/error-code';
-
-const ERRORS_NAMESPACE = 'Errors';
+import { isFailure } from '@/lib/errors/result';
+import { ERROR_MESSAGES_NAMESPACE } from '@/lib/i18n/error-messages';
 
 const renderDeleteAlert = (
   errorCode,
@@ -27,7 +27,7 @@ const renderDeleteAlert = (
         <p>{translate('deleteConflictText')}</p>
         <button
           type="button"
-          className={cn(TEXT_ACTION_CLASSES, 'self-start')}
+          className={cn(TEXT_ACTION_CLASS, 'self-start')}
           onClick={onReload}
         >
           {translate('reloadList')}
@@ -43,13 +43,13 @@ const renderDeleteAlert = (
 
 function DeleteRowDialog({ action, dialog, fields, onClose }) {
   const translate = useTranslations(AdminMessages.ROW_ACTIONS.namespace);
-  const translateErrors = useTranslations(ERRORS_NAMESPACE);
+  const translateErrors = useTranslations(ERROR_MESSAGES_NAMESPACE);
   const router = useRouter();
   const { focusResultCount } = useTableFocus();
   const formId = useId();
   const isSubmittedRef = useRef(false);
   const [state, formAction, isPending] = useActionState(action, null);
-  const errorCode = state?.ok === false ? state.code : null;
+  const errorCode = isFailure(state) ? state.code : null;
   const isConflict = errorCode === ErrorCode.CONFLICT;
 
   useEffect(() => {

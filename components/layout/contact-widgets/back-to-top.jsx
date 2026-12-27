@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/icon/icon';
 import { IconName } from '@/components/ui/icon/icon-name';
 import { cn } from '@/lib/cn';
+import { MOTION_REDUCED_QUERY } from '@/lib/ui/motion-query';
 
 import styles from './contact-dock.module.css';
 
@@ -53,10 +54,12 @@ function BackToTop({ label, isPanelOpen }) {
 
   function handleScrollToTop() {
     document.querySelector('#main')?.focus({ preventScroll: true });
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+    const prefersReducedMotion =
+      window.matchMedia(MOTION_REDUCED_QUERY).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'instant' : 'smooth',
+    });
   }
 
   const isHidden = !isPastThreshold || isPanelOpen;

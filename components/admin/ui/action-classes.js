@@ -23,22 +23,22 @@ const UNAVAILABLE_ACTION_CLASS =
 const OUTLINE_ACTION_CLASS =
   'border-line bg-white text-foreground before:bg-transparent hover:not-disabled:border-primary hover:not-disabled:text-foreground focus-visible:border-primary focus-visible:text-foreground';
 
-const OUTLINE_ACTION_LINK_CLASSES = getButtonClasses({
+const OUTLINE_ACTION_LINK_CLASS = getButtonClasses({
   className: OUTLINE_ACTION_CLASS,
   size: ButtonSize.SMALL,
   variant: ButtonVariant.OUTLINE,
 });
 
-const TEXT_ACTION_CLASSES =
+const TEXT_ACTION_CLASS =
   'inline-flex min-h-layout-44 items-center gap-layout-8 text-button text-foreground uppercase transition-colors duration-control ease-smooth hover:text-primary';
 
 export {
   DESTRUCTIVE_ACTION_CLASS,
   DESTRUCTIVE_ICON_ACTION_CLASS,
   OUTLINE_ACTION_CLASS,
-  OUTLINE_ACTION_LINK_CLASSES,
+  OUTLINE_ACTION_LINK_CLASS,
   PRIMARY_ACTION_CLASS,
-  TEXT_ACTION_CLASSES,
+  TEXT_ACTION_CLASS,
   UNAVAILABLE_ACTION_CLASS,
   UNAVAILABLE_ICON_ACTION_CLASS,
 };

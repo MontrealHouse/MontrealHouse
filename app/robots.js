@@ -1,3 +1,4 @@
+import { ADMIN_ROOT } from '@/lib/admin/routes';
 import { toAbsoluteSiteUrl } from '@/lib/i18n/site-url';
 
 export default function robots() {
@@ -5,7 +6,7 @@ export default function robots() {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin', '/admin/'],
+      disallow: [ADMIN_ROOT, `${ADMIN_ROOT}/`],
     },
     sitemap: toAbsoluteSiteUrl('/sitemap.xml'),
   };

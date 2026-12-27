@@ -1,47 +1,5 @@
-import { Icon } from '@/components/ui/icon/icon';
-import { IconName } from '@/components/ui/icon/icon-name';
-import { NewsCard } from '@/components/ui/news-card/news-card';
-import { cn } from '@/lib/cn';
-import { Link } from '@/lib/i18n/navigation';
-import { NEWS_HREF } from '@/lib/site/navigation';
-
-const CARD_SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 40vw';
-const STEP_PADDING =
-  'px-(--page-padding) pt-layout-20 pb-layout-28 md:pt-layout-24 md:pb-layout-32 lg:pt-layout-36 lg:pb-layout-48 xl:pt-layout-48 xl:pb-layout-64';
-
-function NeighbourStep({ isOlder = false, label, news }) {
-  return (
-    <div className={cn('grid content-start gap-layout-16', STEP_PADDING)}>
-      <p className="flex items-center gap-layout-8 text-button uppercase">
-        {isOlder ? <Icon name={IconName.WEST} /> : null}
-        <span>{label}</span>
-        {isOlder ? null : <Icon name={IconName.EAST} />}
-      </p>
-      <NewsCard
-        news={news}
-        sizes={CARD_SIZES}
-        className="grid-cols-[2fr_3fr] items-start gap-layout-16 md:grid-cols-1 lg:grid-cols-2 lg:gap-gutter"
-      />
-    </div>
-  );
-}
-
-function AllNewsStep({ label }) {
-  return (
-    <Link
-      href={NEWS_HREF}
-      className={cn(
-        'group flex min-h-[120px] items-end justify-between gap-layout-16 text-h2 md:min-h-[200px]',
-        STEP_PADDING
-      )}
-    >
-      <span className="decoration-1 underline-offset-8 group-hover:underline group-focus-visible:underline">
-        {label}
-      </span>
-      <Icon name={IconName.ARROW} className="size-[1em] shrink-0" />
-    </Link>
-  );
-}
+import { AllNewsStep } from './all-news-step';
+import { NeighbourStep } from './neighbour-step';
 
 function NewsNeighbours({ labels, neighbours }) {
   return (

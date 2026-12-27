@@ -2,6 +2,7 @@ import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 
 import { hash } from '../lib/auth/password.js';
+import { isUniqueViolation } from '../lib/errors/unique-violation.js';
 import {
   MAX_PASSWORD_LENGTH,
   MIN_PASSWORD_LENGTH,
@@ -44,8 +45,6 @@ const Answer = {
   YES: 'yes',
   NO: 'no',
 };
-
-const DUPLICATE_KEY = 'P2002';
 
 const silentOutput = new Writable({
   write: (chunk, encoding, callback) => callback(),
@@ -157,7 +156,7 @@ const readRequest = async question => {
     action === Action.CREATE
       ? requireRole(
           await question(
-            `Role — ${RoleChoice.SUPERADMIN}: superadmin, ${RoleChoice.MARKETING}: marketing: `
+            `Role — ${RoleChoice.SUPERADMIN}: ${RoleLabel[AdminRole.SUPERADMIN]}, ${RoleChoice.MARKETING}: ${RoleLabel[AdminRole.MARKETING]}: `
           )
         )
       : null;
@@ -231,7 +230,7 @@ const createAdmin = async (db, { email, role }, password) => {
       data: { email, role, passwordHash: await hash(password) },
     });
   } catch (error) {
-    if (error.code === DUPLICATE_KEY) {
+    if (isUniqueViolation(error)) {
       throw refuse(`An administrator with ${email} already exists.`);
     }
 

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useId } from 'react';
 
-import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
+import { TEXT_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { useRefreshOnReturn } from '@/components/admin/ui/catalog/use-refresh-on-return';
 import { AdminIcon } from '@/components/ui/admin-icon/admin-icon';
 import { AdminIconName } from '@/components/ui/admin-icon/admin-icon-name';
@@ -18,7 +18,7 @@ function CatalogNewEntryLink({ hint, href, label }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-describedby={hintId}
-        className={TEXT_ACTION_CLASSES}
+        className={TEXT_ACTION_CLASS}
         onClick={handleOpen}
       >
         <AdminIcon name={AdminIconName.PLUS} size={IconSize.SIZE_16} />

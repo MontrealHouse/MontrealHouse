@@ -1,3 +1,5 @@
+@reference '../../../app/globals.css';
+
 .section {
   --developer-step: var(--spacing-layout-8);
   --text-h2: var(--text-reference-h2-narrow);
@@ -55,7 +57,7 @@
   line-height: var(--text-body--line-height);
 }
 
-@media (width >= 760px) {
+@media (width >= --theme(--breakpoint-nav-language)) {
   .section {
     --developer-step: var(--spacing-reference-step);
     --text-h2: var(--text-reference-h2);

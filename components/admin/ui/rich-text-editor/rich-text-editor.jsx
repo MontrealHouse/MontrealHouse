@@ -18,10 +18,10 @@ import { cn } from '@/lib/cn';
 
 import styles from './rich-text-editor.module.css';
 
-const isOneEmptyParagraph = doc =>
-  doc.childCount === 1 &&
-  doc.firstChild.type.name === EditorNodeType.PARAGRAPH &&
-  doc.firstChild.content.size === 0;
+const isOneEmptyParagraph = editorDocument =>
+  editorDocument.childCount === 1 &&
+  editorDocument.firstChild.type.name === EditorNodeType.PARAGRAPH &&
+  editorDocument.firstChild.content.size === 0;
 
 function RichTextEditor({
   errorText,
@@ -30,7 +30,6 @@ function RichTextEditor({
   label,
   lang,
   onChange,
-  placeholder,
   requirementLabel,
   value = null,
 }) {
@@ -48,7 +47,7 @@ function RichTextEditor({
     helperText,
     id: controlId,
   });
-  const placeholderText = placeholder ?? translate('placeholder');
+  const placeholderText = translate('placeholder');
   const isInvalid = Boolean(errorText);
   const [isEmpty, setIsEmpty] = useState(
     () => value === null || value.length === 0
@@ -59,7 +58,7 @@ function RichTextEditor({
       'aria-multiline': 'true',
       class: cn(
         styles.content,
-        'p-layout-20 text-article text-foreground focus-visible:outline-none inert:text-muted'
+        'p-layout-20 text-article text-foreground focus-visible:outline-none inert:text-muted [&_h2]:text-h3 [&_h3]:text-panel-title'
       ),
     };
 

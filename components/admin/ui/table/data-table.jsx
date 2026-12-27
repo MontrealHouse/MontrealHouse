@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn';
 
-const CELL_CLASSES = 'px-layout-12 py-layout-8 text-start';
+const CELL_CLASS = 'px-layout-12 py-layout-8 text-start';
 
 function DataTable({
   caption,
@@ -26,7 +26,7 @@ function DataTable({
                 key={column.id}
                 scope="col"
                 className={cn(
-                  CELL_CLASSES,
+                  CELL_CLASS,
                   'text-label text-foreground uppercase',
                   column.headerClassName
                 )}
@@ -39,7 +39,7 @@ function DataTable({
         <tbody className="divide-y divide-line border-t border-line">
           {rows.length === 0 ? (
             <tr>
-              <td className={CELL_CLASSES} colSpan={columns.length}>
+              <td className={CELL_CLASS} colSpan={columns.length}>
                 <div className="flex flex-col items-center gap-layout-8 py-layout-48 text-center">
                   <p className="text-panel-title text-foreground">
                     {emptyTitle}
@@ -64,7 +64,7 @@ function DataTable({
                       key={column.id}
                       scope={scope}
                       className={cn(
-                        CELL_CLASSES,
+                        CELL_CLASS,
                         'text-functional text-foreground',
                         column.className
                       )}

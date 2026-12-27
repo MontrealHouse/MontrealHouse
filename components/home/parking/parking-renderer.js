@@ -24,26 +24,7 @@ const MILLISECONDS_PER_SECOND = 1000;
 const VIEW_PADDING = 1.08;
 const MAX_PIXEL_RATIO = 2;
 
-const FIT_POINTS = [PARKING_LEVEL.UPPER, PARKING_LEVEL.LOWER].flatMap(level =>
-  [-SLAB.halfWidth, SLAB.halfWidth].flatMap(x =>
-    [-SLAB.halfDepth, SLAB.halfDepth].flatMap(z =>
-      [level - SLAB.thickness, level + WALL.height].map(
-        y => new Vector3(x, y, z)
-      )
-    )
-  )
-);
-
 const ROAD_EDGE = STREET.z + STREET.depth;
-FIT_POINTS.push(
-  new Vector3(STREET_CENTER.x - STREET.width / 2, STREET.y, ROAD_EDGE),
-  new Vector3(
-    STREET_CENTER.x + STREET.width / 2,
-    LABEL_POSITIONS.entrance.y,
-    ROAD_EDGE
-  )
-);
-
 const PALETTE = {
   slab: '--color-grey',
   white: '--color-white',
@@ -51,6 +32,24 @@ const PALETTE = {
   ink: '--color-brown',
   accent: '--color-primary',
 };
+
+const FIT_POINTS = [
+  ...[PARKING_LEVEL.UPPER, PARKING_LEVEL.LOWER].flatMap(level =>
+    [-SLAB.halfWidth, SLAB.halfWidth].flatMap(x =>
+      [-SLAB.halfDepth, SLAB.halfDepth].flatMap(z =>
+        [level - SLAB.thickness, level + WALL.height].map(
+          y => new Vector3(x, y, z)
+        )
+      )
+    )
+  ),
+  new Vector3(STREET_CENTER.x - STREET.width / 2, STREET.y, ROAD_EDGE),
+  new Vector3(
+    STREET_CENTER.x + STREET.width / 2,
+    LABEL_POSITIONS.entrance.y,
+    ROAD_EDGE
+  ),
+];
 
 const getPalette = container => {
   const computed = getComputedStyle(container);
@@ -221,9 +220,9 @@ function createParkingRenderer({ canvas, container, onAvailability }) {
     render();
   };
 
-  const setPlayback = ({ playing, motion }) => {
-    isPlaying = playing;
-    hasMotion = motion;
+  const setPlayback = playback => {
+    isPlaying = playback.isPlaying;
+    hasMotion = playback.hasMotion;
     syncPlayback();
   };
 

@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { AnalyticsEvent } from './events';
 import { track } from './track';
 
+const MIDDLE_MOUSE_BUTTON = 1;
+
 const trackedClicks = new Set([
   AnalyticsEvent.MESSENGER_CLICK,
   AnalyticsEvent.OPEN_3D_MODULE,
@@ -36,7 +38,7 @@ function handleClick(event) {
 }
 
 function handleAuxClick(event) {
-  if (event.button === 1) {
+  if (event.button === MIDDLE_MOUSE_BUTTON) {
     handleClick(event);
   }
 }

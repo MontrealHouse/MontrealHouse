@@ -6,6 +6,7 @@ import { FormPageHeader } from '@/components/admin/ui/form-page-header';
 import { getAccount } from '@/lib/accounts/queries';
 import { updateAccountAction } from '@/lib/accounts/update-account-action';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_ACCOUNTS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { Permission } from '@/lib/auth/permissions';
@@ -19,9 +20,7 @@ const findAccount = id =>
   idSchema.safeParse(id).success ? getAccount(id) : null;
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.ACCOUNTS);
-
-  return { title: translate('editTitle') };
+  return getPageMetadata(AdminMessages.ACCOUNTS, 'editTitle');
 }
 
 export default async function AdminAccountPage({ params }) {

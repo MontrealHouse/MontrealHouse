@@ -1,9 +1,12 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import { CONTACTS_ANCHOR } from '@/lib/site/navigation';
+
 const WIDE_DOCK = '(min-width: 72rem)';
-const ALWAYS_CLEAR = '#top, [data-floating-contact-clear]';
-const BAR_CLEAR = '#contacts form';
+const TOP_ID = 'top';
+const ALWAYS_CLEAR = `#${TOP_ID}, [data-floating-contact-clear]`;
+const BAR_CLEAR = `${CONTACTS_ANCHOR} form`;
 
 function useContactDockPosition(dock, hasPanel) {
   const pathname = usePathname();
@@ -36,7 +39,7 @@ function useContactDockPosition(dock, hasPanel) {
           area.height > 0 &&
           area.top < box.bottom + gap &&
           area.bottom > box.top - gap &&
-          (node.id === 'top' ||
+          (node.id === TOP_ID ||
             (area.left < box.right && area.right > box.left))
         );
       });

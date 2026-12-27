@@ -8,12 +8,16 @@ import { ButtonSize } from '@/components/ui/button/button-size';
 import { ButtonVariant } from '@/components/ui/button/button-variant';
 import { Input } from '@/components/ui/input/input';
 import { AdminMessages } from '@/lib/admin/messages';
-import { closeOnViewportChange, POPOVER_OPEN_STATE } from '@/lib/ui/popover';
+import {
+  closeOnViewportChange,
+  POPOVER_MAX_INLINE_SIZE,
+  POPOVER_OPEN_STATE,
+} from '@/lib/ui/popover';
 import { getHrefRefusal } from '@/lib/validation/rich-text/rich-text-href-policy';
 
 const ENTER_KEY = 'Enter';
 
-function LinkField({ editor, id, onOpenChange, position, ref }) {
+function LinkField({ editor, id, onOpenChange, position, ref, triggerRef }) {
   const translate = useTranslations(AdminMessages.RICH_TEXT_EDITOR.namespace);
   const inputRef = useRef(null);
   const [href, setHref] = useState('');
@@ -21,14 +25,18 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isOnLink, setIsOnLink] = useState(false);
   const errorText = refusalKey ? translate(`link.${refusalKey}`) : undefined;
+  const style = { maxInlineSize: POPOVER_MAX_INLINE_SIZE, ...position };
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
-    return closeOnViewportChange(ref.current);
-  }, [isOpen, ref]);
+    return closeOnViewportChange({
+      popover: ref.current,
+      trigger: triggerRef.current,
+    });
+  }, [isOpen, ref, triggerRef]);
 
   const handleToggle = event => {
     const isNowOpen = event.newState === POPOVER_OPEN_STATE;
@@ -49,10 +57,13 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
   };
 
   const closeIntoText = changeLink => {
-    changeLink(
+    const isChanged = changeLink(
       editor.chain().focus().extendMarkRange(EditorMarkType.LINK)
     ).run();
-    ref.current.hidePopover();
+
+    if (isChanged) {
+      ref.current.hidePopover();
+    }
   };
 
   const handleApply = () => {
@@ -89,11 +100,11 @@ function LinkField({ editor, id, onOpenChange, position, ref }) {
     <div
       ref={ref}
       aria-label={translate('link.label')}
-      className="fixed inset-auto m-0 w-admin-link-field max-w-[calc(100vw-24px)] flex-col gap-layout-12 border border-line bg-white p-layout-12 text-foreground shadow-floating open:flex"
+      className="fixed inset-auto m-0 w-admin-link-field flex-col gap-layout-12 border border-line bg-white p-layout-12 text-foreground shadow-floating open:flex"
       id={id}
       popover="auto"
       role="dialog"
-      style={position}
+      style={style}
       onToggle={handleToggle}
     >
       <Input

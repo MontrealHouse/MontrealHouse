@@ -4,6 +4,7 @@ import { NewsForm } from '@/components/admin/news/news-form';
 import { FormPageHeader } from '@/components/admin/ui/form-page-header';
 import { PublicationAction } from '@/components/admin/ui/publication-form/publication-action';
 import { AdminMessages } from '@/lib/admin/messages';
+import { getPageMetadata } from '@/lib/admin/page-metadata';
 import { ADMIN_NEWS_PATH } from '@/lib/admin/routes';
 import { requireAdminPage } from '@/lib/auth/guard';
 import { hasPermission, Permission } from '@/lib/auth/permissions';
@@ -15,9 +16,7 @@ import { createNewsAction } from '@/lib/news/create-news-action';
 const NO_KEPT_TYPE = null;
 
 export async function generateMetadata() {
-  const translate = await getTranslations(AdminMessages.NEWS);
-
-  return { title: translate('newTitle') };
+  return getPageMetadata(AdminMessages.NEWS, 'newTitle');
 }
 
 export default async function AdminNewNewsPage() {

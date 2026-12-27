@@ -3,13 +3,13 @@
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { TEXT_ACTION_CLASSES } from '@/components/admin/ui/action-classes';
+import { TEXT_ACTION_CLASS } from '@/components/admin/ui/action-classes';
 import { Alert } from '@/components/ui/alert/alert';
 import { AlertVariant } from '@/components/ui/alert/alert-variant';
 import { AdminMessages } from '@/lib/admin/messages';
 import { cn } from '@/lib/cn';
 
-const ACTION_CLASS = cn(TEXT_ACTION_CLASSES, 'self-start');
+const ACTION_CLASS = cn(TEXT_ACTION_CLASS, 'self-start');
 
 const reloadPage = () => {
   window.location.reload();

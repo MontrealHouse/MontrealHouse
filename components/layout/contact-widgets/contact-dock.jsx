@@ -9,7 +9,7 @@ import { IconName } from '@/components/ui/icon/icon-name';
 import { cn } from '@/lib/cn';
 
 import { BackToTop } from './back-to-top';
-import { messengerFallback } from './messenger-fallback-data';
+import { MESSENGER_FALLBACK_CHANNELS } from './messenger-fallback-data';
 import { MessengerPanel } from './messenger-panel';
 import { useBinotelCallback } from './use-binotel-callback';
 import { useContactDockPosition } from './use-contact-dock-position';
@@ -40,21 +40,21 @@ function ContactDock({
   });
   const channels = configuredChannels.length
     ? configuredChannels
-    : messengerFallback;
+    : MESSENGER_FALLBACK_CHANNELS;
   const [dock, setDock] = useState(null);
   const [panel, setPanel] = useState(null);
-  const messengerTrigger = useRef(null);
-  const callbackTrigger = useRef(null);
+  const messengerTriggerRef = useRef(null);
+  const callbackTriggerRef = useRef(null);
   const messengerPressRef = useRef(null);
   const messengerClickRef = useRef(null);
-  const firstChannel = useRef(null);
+  const firstChannelRef = useRef(null);
   const panelId = useId();
   const hasPanel = panel?.pathname === pathname;
   const isAway = useContactDockPosition(dock, hasPanel);
   const closeLabel = translate('close');
   const { isReady, openCallback } = useBinotelCallback({
-    enabled: hasCallback,
-    triggerRef: callbackTrigger,
+    isEnabled: hasCallback,
+    triggerRef: callbackTriggerRef,
     callbackLabel,
     closeLabel,
     phoneLabel,
@@ -78,11 +78,11 @@ function ContactDock({
     function handleEscape(event) {
       if (event.key === 'Escape') {
         setPanel(null);
-        messengerTrigger.current?.focus({ preventScroll: true });
+        messengerTriggerRef.current?.focus({ preventScroll: true });
       }
     }
 
-    firstChannel.current?.focus({ preventScroll: true });
+    firstChannelRef.current?.focus({ preventScroll: true });
     document.addEventListener('pointerdown', handleOutsidePointer);
     document.addEventListener('keydown', handleEscape);
 
@@ -94,7 +94,7 @@ function ContactDock({
 
   function handleClose() {
     setPanel(null);
-    messengerTrigger.current?.focus({ preventScroll: true });
+    messengerTriggerRef.current?.focus({ preventScroll: true });
   }
 
   function handleMessengerClick() {
@@ -143,7 +143,13 @@ function ContactDock({
     messengerPressRef.current = null;
   }
 
+  function handleCallbackClick() {
+    setPanel(null);
+    openCallback();
+  }
+
   const messengerLabel = translate('messengers');
+  const panelChannels = hasPanel ? panel.channels : channels;
 
   return (
     <>
@@ -159,7 +165,7 @@ function ContactDock({
         )}
       >
         <button
-          ref={messengerTrigger}
+          ref={messengerTriggerRef}
           type="button"
           aria-expanded={hasPanel}
           aria-controls={panelId}
@@ -180,8 +186,8 @@ function ContactDock({
         <MessengerPanel
           id={panelId}
           isOpen={hasPanel}
-          channels={hasPanel ? panel.channels : channels}
-          firstChannel={firstChannel}
+          channels={panelChannels}
+          firstChannelRef={firstChannelRef}
           label={messengerLabel}
           closeLabel={closeLabel}
           onClose={handleClose}
@@ -189,7 +195,7 @@ function ContactDock({
       </section>
       {isReady && (
         <button
-          ref={callbackTrigger}
+          ref={callbackTriggerRef}
           type="button"
           aria-haspopup="dialog"
           data-binotel-launcher-ready=""
@@ -200,10 +206,7 @@ function ContactDock({
             'fixed inset-e-layout-12 z-40 h-layout-44 bg-primary px-layout-16 text-on-primary min-[72rem]:inset-e-0 min-[72rem]:w-[var(--page-padding)] min-[72rem]:px-0',
             hasPanel && 'max-[72rem]:invisible'
           )}
-          onClick={() => {
-            setPanel(null);
-            openCallback();
-          }}
+          onClick={handleCallbackClick}
         >
           <Icon name={IconName.PHONE} />
           <span className={styles.caption}>{callbackLabel}</span>

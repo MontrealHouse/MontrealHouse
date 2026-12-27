@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { PANEL_NOTE_CLASS } from '@/components/admin/ui/panel-note-class';
 import { PublicationBlocker } from '@/components/admin/ui/publication-form/publication-panel/publication-blocker';
 import { PublicationState } from '@/components/admin/ui/publication-form/publication-panel/publication-state';
 import { AdminMessages } from '@/lib/admin/messages';
@@ -19,10 +20,7 @@ function PublicationNote({ blocker = null, id, state }) {
   }
 
   return (
-    <p
-      id={id}
-      className="bg-blush px-layout-16 py-layout-12 text-functional text-foreground"
-    >
+    <p id={id} className={PANEL_NOTE_CLASS}>
       {translate(`note.${noteKey}`)}
     </p>
   );

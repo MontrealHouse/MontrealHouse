@@ -17,7 +17,7 @@ import { cn } from '@/lib/cn';
 import { LOCATION_PARAGRAPH_KEYS } from './location-data';
 import { LocationMap } from './location-map';
 
-import styles from './location-map.module.css';
+import styles from './location.module.css';
 
 const MAP_LINK_ID = 'location-map-link';
 

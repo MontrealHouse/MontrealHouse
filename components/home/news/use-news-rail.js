@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
+
 const NEXT = 1;
 const PREVIOUS = -1;
 const EDGE_TOLERANCE = 4;
 const DRAG_THRESHOLD = 5;
 const PRIMARY_BUTTON = 0;
 const MOUSE_POINTER = 'mouse';
-const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 const SMOOTH_SCROLL = 'smooth';
 const INSTANT_SCROLL = 'auto';
 const NO_EDGES = { hasPrevious: false, hasNext: false };
 const NEAR_END_VIEWS = 2;
 
 const getScrollBehavior = () =>
-  window.matchMedia(MOTION_QUERY).matches ? SMOOTH_SCROLL : INSTANT_SCROLL;
+  window.matchMedia(MOTION_ALLOWED_QUERY).matches
+    ? SMOOTH_SCROLL
+    : INSTANT_SCROLL;
 
 const getStops = rail => {
   const cards = [...rail.children];

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { PreviousNextControls } from '@/components/ui/previous-next-controls/previous-next-controls';
 import { cn } from '@/lib/cn';
+import { MOTION_ALLOWED_QUERY } from '@/lib/ui/motion-query';
 
 import {
   fitTitle,
@@ -12,13 +13,12 @@ import {
   measureHero,
   setHeroGeometry,
 } from './hero-geometry';
-import { animateSceneWipe, SCENE_MOTION_QUERY } from './hero-scene-motion';
+import { animateSceneWipe } from './hero-scene-motion';
 
 import styles from './hero.module.css';
 
 const PHONE_QUERY = '(width < 48rem)';
-const PIN_QUERY =
-  '(width >= 64rem) and (height >= 620px) and (prefers-reduced-motion: no-preference)';
+const PIN_QUERY = `(width >= 64rem) and (height >= 620px) and ${MOTION_ALLOWED_QUERY}`;
 const IMAGE_SIZES = '(min-width: 768px) max(100vw, 178svh), max(100vw, 170svh)';
 // The first photo is 16:9. Its desktop box covers at least 680 px vertically.
 const FIRST_IMAGE_SIZES =
@@ -133,7 +133,7 @@ function HeroStage({
   }, [active, isAnimating]);
 
   const requestScene = step => {
-    const shouldAnimate = window.matchMedia(SCENE_MOTION_QUERY).matches;
+    const shouldAnimate = window.matchMedia(MOTION_ALLOWED_QUERY).matches;
 
     setGallery(current => {
       if (current.pending !== null || current.isAnimating) {
@@ -153,7 +153,7 @@ function HeroStage({
   };
 
   const handleSceneLoad = index => {
-    const shouldAnimate = window.matchMedia(SCENE_MOTION_QUERY).matches;
+    const shouldAnimate = window.matchMedia(MOTION_ALLOWED_QUERY).matches;
 
     setGallery(current => {
       if (current.pending !== index) {

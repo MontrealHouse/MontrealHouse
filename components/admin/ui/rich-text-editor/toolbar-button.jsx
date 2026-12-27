@@ -10,6 +10,7 @@ function ToolbarButton({
   'aria-expanded': ariaExpanded,
   'aria-haspopup': ariaHasPopup,
   iconName,
+  isActive,
   isPressed,
   label,
   onClick,
@@ -17,6 +18,7 @@ function ToolbarButton({
   tabIndex,
 }) {
   const tooltipId = useId();
+  const dataActive = isActive || undefined;
 
   return (
     <Tooltip id={tooltipId} label={label}>
@@ -27,7 +29,8 @@ function ToolbarButton({
         aria-haspopup={ariaHasPopup}
         aria-labelledby={tooltipId}
         aria-pressed={isPressed}
-        className="inline-flex size-layout-36 items-center justify-center text-foreground transition-colors duration-control ease-smooth hover:bg-grey inert:text-muted aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:hover:bg-transparent aria-pressed:bg-grey"
+        className="inline-flex size-layout-36 items-center justify-center text-foreground transition-colors duration-control ease-smooth hover:bg-grey inert:text-muted aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:hover:bg-transparent data-active:bg-grey"
+        data-active={dataActive}
         data-toolbar-item
         tabIndex={tabIndex}
         type="button"

@@ -46,8 +46,8 @@ const findSelectedQuote = selection => {
   };
 };
 
-const unwrapQuote = (tr, paragraphType) => {
-  const selected = findSelectedQuote(tr.selection);
+const unwrapQuote = (transaction, paragraphType) => {
+  const selected = findSelectedQuote(transaction.selection);
 
   if (!selected) {
     return false;
@@ -62,8 +62,10 @@ const unwrapQuote = (tr, paragraphType) => {
     }
   });
 
-  tr.replaceWith(quoteStart, quoteStart + quote.nodeSize, paragraphs);
-  tr.setSelection(TextSelection.create(tr.doc, quoteStart + 1 + cursorOffset));
+  transaction.replaceWith(quoteStart, quoteStart + quote.nodeSize, paragraphs);
+  transaction.setSelection(
+    TextSelection.create(transaction.doc, quoteStart + 1 + cursorOffset)
+  );
 
   return true;
 };
@@ -77,8 +79,11 @@ const QuoteWithAttribution = Blockquote.extend({
         () =>
         ({ commands, editor }) =>
           editor.isActive(this.name)
-            ? commands.command(({ tr }) =>
-                unwrapQuote(tr, editor.schema.nodes[EditorNodeType.PARAGRAPH])
+            ? commands.command(({ tr: transaction }) =>
+                unwrapQuote(
+                  transaction,
+                  editor.schema.nodes[EditorNodeType.PARAGRAPH]
+                )
               )
             : commands.wrapIn(this.name),
     };
