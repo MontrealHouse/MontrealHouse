@@ -446,7 +446,9 @@ A request without `token` or `partner_id`, or with another `action`, gets `{"suc
 
 ### Public search metadata
 
-Set `SITE_URL` to the intended public origin before building. Check the canonical links in both languages, the image URL in `og:image`, `/robots.txt` and `/sitemap.xml` on the deployed host. The sitemap includes the homepages, both legal documents in both languages and published news in each available translation. The admin stays outside the sitemap.
+Set `SITE_URL` to the intended canonical origin before building. The default social image is shared by Open Graph and the large-image Twitter card. On Vercel, enable system environment variables so that `VERCEL_PROJECT_PRODUCTION_URL` resolves the image path on the project's public production host. With the system variable unset, the image resolves against the canonical origin. A news article with its own image keeps its absolute media URL.
+
+Check the canonical and language alternates for `/` and `/en`. Open each `og:image` URL without signing in and verify the Telegram card from the deployed URL. Check `/robots.txt` and `/sitemap.xml` on the deployed host. The sitemap includes the homepages, both legal documents in both languages and published news in each available translation. The admin stays outside the sitemap.
 
 ### Public legal documents
 
