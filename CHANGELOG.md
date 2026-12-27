@@ -4,6 +4,23 @@ Notable changes to MontrealHouse are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.7]
+
+### Fixed
+
+- Serve the Montreal House photo from the public Vercel host for Open Graph and Twitter Card previews in both languages.
+- Improve the news editor's formatting controls, quote editing and link field. Enforce content limits when saving and publishing.
+- Allow a news article with the slug `info` to open and take the callback form language from the site's locale settings.
+
+### Changed
+
+- Add browser security headers and require HTTPS for remote CRM endpoints.
+- Record production CRM verification and update the site's shared components after the audit.
+
+### Deployment notes
+
+- This release adds no database migrations. Enable Vercel system environment variables for the social image URL.
+
 ## [0.1.6]
 
 ### Fixed

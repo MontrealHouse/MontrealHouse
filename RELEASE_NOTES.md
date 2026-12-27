@@ -1,9 +1,9 @@
-# v0.1.6 — MontrealHouse
+# v0.1.7 — MontrealHouse
 
-Binotel can find the sales phone numbers in the header, menu, contacts and footer. When Binotel substitutes a tracking number, the dial link follows the displayed number. The phone icons in the header and menu stay in place.
+Link previews use the Montreal House photo from the public Vercel host in both languages. The site uses the same photo for Open Graph and Twitter Card. Canonical URLs and language alternates continue to point to montreal.ua. Articles with their own cover keep it.
 
-The [launch checklist](docs/launch-checklist.md) records the local verification and the checks planned for the live domain. All 119 landing redirect-map checks passed locally, both homepages returned HTTP 200 directly, and the local SEO checks passed in both languages. All four cold-cache homepage measurements were under 1 MB. The highest was 855,495 bytes.
+This release also includes the news editor and site audit fixes from dev. Editors get clearer formatting controls and save-time text limits. The site improves article routing and callback language selection, adds browser security headers, and requires HTTPS for remote CRM delivery.
 
-This release adds no database migrations or environment variables. Live number substitution and the remaining launch checks are pending. The rollback point for the current Vercel project is v0.1.5.
+This release adds no database migrations. The default preview image relies on Vercel's system environment variables. The Telegram cards for both homepages can be verified after deployment.
 
-[Changelog](CHANGELOG.md) · [Compare v0.1.5…v0.1.6](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.5...v0.1.6)
+[Changelog](CHANGELOG.md) · [Compare v0.1.6…v0.1.7](https://github.com/MontrealHouse/MontrealHouse/compare/v0.1.6...v0.1.7)
